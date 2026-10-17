@@ -145,7 +145,7 @@ C("C10", "100nF", 450, 230, "POT_INTEG")
 C("C11", "100nF", 510, 230, "POT_FLOOD")
 place("Connector_Generic:Conn_01x04", "J6", "PWR FROM HUB", VH4, 430, 300,
       {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED", "4": "GND"}, desc="Hub J7 / J9, straight through")
-CP("C12", "100uF/16V", 460, 300, "+5V_LED")
+CP("C12", "22uF/16V", 460, 300, "+5V_LED")
 CP("C13", "100uF/25V", 480, 300, "+12V_SEC")
 flag("+5V_LED", 495, 295)
 flag("+12V_SEC", 512, 295)

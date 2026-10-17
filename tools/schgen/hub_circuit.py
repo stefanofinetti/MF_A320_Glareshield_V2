@@ -14,46 +14,44 @@ place("Connector:Barrel_Jack_Switch", "J1", "12V IN", "Connector_BarrelJack:Barr
       30, 45, {"1": "12V_IN", "2": "GND", "3": "GND"}, desc="2.1/5.5 mm, centre positive")
 place("Device:D_Schottky", "D1", "SB560", DIODE, 68, 42.5, {"2": "12V_IN", "1": "+12V"},
       desc="5 A 60 V Schottky, reverse protection")
-PF("F1", "MF-RHT200", "Fuse:Fuse_Bourns_MF-RHT200", 105, 40, "+12V", "12V_BUCK")
+PF("F1", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", 105, 40, "+12V", "12V_LEDREG")
 PF("F2", "MF-RHT200", "Fuse:Fuse_Bourns_MF-RHT200", 128, 40, "+12V", "+12V_SEC")
 PF("F3", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 151, 40, "+12V", "12V_LOGIC")
 LEDR("R1", "LED1", "2k2", 175, 40, "+12V", "12V")
 flag("12V_IN", 30, 62)
 flag("+12V", 45, 62)
-text("F1 LED buck · F2 sections 12 V (backlight + flood) · F3 logic", 100, 62, 1.5)
+text("F1 LED 5 V · F2 sections 12 V (backlight + flood) · F3 logic 5 V", 100, 62, 1.5)
 
-# ---- 2. LED buck 12 -> 5 V --------------------------------------------
-text("2 · LED SUPPLY 12 V → 5 V, 3 A (same design as V1 PSU, with D2 and the 220 uF pair)", 20, 82)
-CP("C1", "100uF/25V", 22, 100, "12V_BUCK")
-C("C2", "100nF", 40, 100, "12V_BUCK")
-place("Regulator_Switching:LM2596S-5", "U1", "LM2596S-5", "Package_TO_SOT_SMD:TO-263-5_TabPin3",
-      65, 100, {"1": "12V_BUCK", "2": "SW_LED", "3": "GND", "4": "+5V_LED", "5": "GND"})
-place("Device:D_Schottky", "D2", "SB560", DIODE_V, 95, 120, {"1": "SW_LED", "2": "GND"},
-      desc="catch diode, cathode on the switch node")
-place("Device:L", "L1", "33uH 3.5A", "Inductor_THT:L_Toroid_Vertical_L10.0mm_W5.0mm_P5.08mm",
-      110, 95, {"1": "SW_LED", "2": "+5V_LED"})
-CP("C3", "220uF/16V", 135, 100, "+5V_LED", fp=CP8)
-CP("C4", "220uF/16V", 155, 100, "+5V_LED", fp=CP8)
-LEDR("R2", "LED2", "680", 172, 92, "+5V_LED", "5V LED")
-flag("12V_BUCK", 20, 120)
-flag("+5V_LED", 192, 120)
+# ---- 2. LED 5 V -------------------------------------------------------
+R78 = "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT"
+text("2 · LED 5 V — RECOM R-78E5.0-1.0 (annunciators only, ~0.4 A worst case in ANN TEST)", 20, 82)
+text("R-78E: 8-28 V in, 1 A, max 220 uF on its output. Hub 57 uF + 22 uF on each section board.", 20, 87, 1.5)
+CP("C1", "100uF/25V", 22, 105, "12V_LEDREG")
+C("C2", "10uF/25V", 40, 105, "12V_LEDREG")
+place("Converter_DCDC:R-78E5.0-1.0", "U1", "R-78E5.0-1.0", R78,
+      65, 105, {"1": "12V_LEDREG", "2": "GND", "3": "+5V_LED"}, desc="RECOM R-78E5.0-1.0, 1 A")
+C("C3", "10uF/10V", 97, 105, "+5V_LED")
+CP("C4", "47uF/16V", 115, 105, "+5V_LED")
+LEDR("R2", "LED2", "680", 140, 97, "+5V_LED", "5V LED")
+flag("12V_LEDREG", 20, 125)
 
 # ---- 3. logic 5 V + selector ------------------------------------------
-text("3 · LOGIC 5 V — P78A05 from 12 V, TPS2115A prefers it, falls back to PC VBUS (V1 mainboard)", 20, 142)
-CP("C5", "100uF/25V", 22, 160, "12V_LOGIC")
-C("C6", "100nF", 38, 165, "12V_LOGIC")
-place("Converter_DCDC:R-78E5.0-1.0", "U2", "P78A05-1000", "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT",
-      62, 160, {"1": "12V_LOGIC", "2": "GND", "3": "5V_EXT"}, desc="P78A05-1000, same pinout as R-78E")
-CP("C7", "100uF", 85, 160, "5V_EXT")
-C("C8", "100nF", 100, 160, "5V_EXT")
-R("R3", "100k", 115, 155, "5V_EXT", "SEL")
-R("R4", "100k", 115, 178, "SEL", "GND")
+text("3 · LOGIC 5 V — R-78E5.0-1.0 from 12 V, TPS2115A prefers it, falls back to PC VBUS (V1 mainboard)", 20, 142)
+text("Capacitance on the R-78E output stays under its 220 uF: 10 uF here, 100 uF after the TPS2115A, 4 x 10 uF on the ports.", 20, 147, 1.5)
+CP("C5", "100uF/25V", 22, 165, "12V_LOGIC")
+C("C6", "10uF/25V", 38, 165, "12V_LOGIC")
+place("Converter_DCDC:R-78E5.0-1.0", "U2", "R-78E5.0-1.0", R78,
+      62, 160, {"1": "12V_LOGIC", "2": "GND", "3": "5V_EXT"}, desc="RECOM R-78E5.0-1.0, 1 A")
+C("C7", "10uF/10V", 88, 165, "5V_EXT")
+C("C8", "100nF", 101, 165, "5V_EXT")
+R("R3", "100k", 116, 162, "5V_EXT", "SEL")
+R("R4", "100k", 116, 185, "SEL", "GND")
 place("TPS2115A:TPS2115A", "U3", "TPS2115A", "Package_SO:TSSOP-8_4.4x3mm_P0.65mm", 145, 162,
       {"8": "5V_EXT", "6": "VBUS_UP", "7": "+5V", "2": "GND", "3": "SEL", "4": "ILIM", "5": "GND", "1": "NC"},
       desc="IN1 = external 5 V whenever above ~4 V, else IN2 = USB VBUS")
 R("R5", "620", 165, 172, "ILIM", "GND")
 C("C9", "100nF", 178, 160, "VBUS_UP")
-CP("C10", "220uF/16V", 192, 160, "+5V", fp=CP8)
+CP("C10", "100uF/16V", 192, 160, "+5V")
 LEDR("R6", "LED3", "680", 190, 172, "+5V", "5V LOGIC")
 flag("12V_LOGIC", 20, 185)
 text("ILIM = 500/R5 ≈ 0.8 A. STAT unused (open drain, low on IN1).", 110, 200, 1.5)

@@ -20,7 +20,7 @@ Working draft, started 2026-10-17. Nothing here is built or tested yet.
           ┌──────▼─────────────────▼──────┐
           │  HUB / POWER board (rear)      │
           │  DC jack · USB-B · FE1.1s hub  │
-          │  buck 12→5 V LED · 5 V logic   │
+          │  2 × R-78E 12→5 V: LED, logic  │
           │  TPS2115A: ext 5 V, else VBUS  │
           └──┬────────┬────────┬───────┬──┘
      USB-A→C │  USB   │  USB   │       │ spare port
@@ -49,7 +49,7 @@ a third of the current, and adapters are everywhere.
 | Rail | From | Feeds |
 |---|---|---|
 | 12 V (`+12V_SEC`) | adapter, F2 2 A | panel backlight strings + flood strip |
-| 5 V_LED | buck on the hub board | annunciators only |
+| 5 V_LED | R-78E5.0-1.0 on the hub board | annunciators only |
 | 5 V logic | separate regulator, TPS2115A fallback to PC VBUS (as today) | hub chip, downstream VBUS → Zeros → OLEDs |
 
 Current budget: TBD once the backlight LEDs are placed on the legends.
@@ -180,9 +180,9 @@ that has been proven in service, or follows the FE1.1s datasheet.
 
 | Block | Parts | Origin |
 |---|---|---|
-| 12 V input | J1 barrel jack, D1 SB560 (reverse protection), F1 2 A buck / F2 1 A flood / F3 0.5 A logic | V1 PSU, 1N5822 → SB560 for 5 A |
-| LED 5 V | U1 LM2596S-5, D2 SB560 catch diode, L1 33 µH, C3 + C4 220 µF | V1 PSU after its rework |
-| Logic 5 V | U2 P78A05-1000 → U3 TPS2115A (IN1 external, IN2 PC VBUS, ILIM 0.8 A) | V1 PSU + V1 mainboard |
+| 12 V input | J1 barrel jack, D1 SB560 (reverse protection), F1 0.7 A LED 5 V / F2 2 A sections 12 V / F3 0.5 A logic | V1 PSU, 1N5822 → SB560 for 5 A |
+| LED 5 V | U1 RECOM R-78E5.0-1.0, 100 µF + 10 µF in, 10 µF + 47 µF out | RECOM datasheet (max 220 µF on the output) |
+| Logic 5 V | U2 RECOM R-78E5.0-1.0 → U3 TPS2115A (IN1 external, IN2 PC VBUS, ILIM 0.8 A) | V1 mainboard selector; R-78E replaces the P78A05, no longer available |
 | Upstream USB | J2 USB-B, U4 USBLC6-2SC6, VBUSM divider | V1 mainboard connector |
 | Hub | U5 FE1.1s, 12 MHz crystal, REXT 2.7k 1 %, 10 µF on VD33/VD18, self-powered | datasheet |
 | Downstream | J3–J6 USB-A, 0.5 A polyfuse + 10 µF per port | — |
@@ -191,8 +191,7 @@ that has been proven in service, or follows the FE1.1s datasheet.
 * **External USB connector: USB-B** (through hole, as V1) until a
   hand-solderable USB-C receptacle turns up. The footprint is the only
   change needed.
-* F1 and the LM2596 limit the LED rail to ~3 A. Confirm once the backlight
-  LEDs are counted.
+* The LED rail is limited to 1 A by the R-78E; it feeds only the annunciators.
 * Values go on the silkscreen, outside each part's outline, so they stay
   readable with the board populated.
 
@@ -267,7 +266,7 @@ outlived the MCU, cannot happen here.
   ~3.2 V across 180 Ω, and the same spread moves the current by only
   10–15 %. That leaves room to raise or lower R for the base brightness.
 * **Why strings and not one LED per resistor:** a quarter of the resistors
-  and a quarter of the current. The LM2596 now feeds only the annunciators.
+  and a quarter of the current. The 5 V LED rail now feeds only the annunciators.
 * **The count is a placeholder:** 4 strings on the EFIS, 5 on the FCU (the
   same LED count as before, in shorter strings), until the legends are
   drawn and counted. Regenerate with the real `NSTR`.
@@ -349,3 +348,35 @@ G-Switch PS-7054DVB-6PN, two per direction, so the disc presses level:
 * The same two small boards serve all six knobs: BARO × 2, SPD, HDG,
   ALT and V/S.
 * Outlines, shaft holes and standoff positions come from FreeCAD.
+
+## Checks before layout (2026-10-17)
+
+* **Footprints:** all 306 assigned footprints exist, in the KiCad 10
+  library or in GSV2. Every symbol's pin numbers match its footprint's pads
+  on all six boards, so *Update PCB from Schematic* has nothing missing.
+* **Current budget.** Typical datasheet values, placeholder LED counts and a
+  ~0.5 A guess for the flood strip. None of it is measured yet.
+
+| Rail | Load | Estimate | Limit |
+|---|---|---|---|
+| Zero 3V3, EFIS | RP2040, 1 OLED, TLC5927, Hall | ~60 mA | RT9013 500 mA |
+| Zero 3V3, FCU | RP2040, 5 OLEDs, TCA9548A, TLC5927, Hall | ~140 mA | RT9013 500 mA |
+| Logic 5 V | hub + 3 Zeros | ~300 mA | R-78E 1 A, TPS2115A 0.8 A; PC USB fallback 500 mA |
+| 12 V → R-78E logic (F3) | logic | ~140 mA | 0.5 A |
+| 5V_LED | 20 annunciators at 19 mA, all on in ANN TEST | ~380 mA | R-78E 1 A |
+| 12 V → R-78E LED (F1) | annunciators | ~200 mA | 0.7 A |
+| +12V_SEC (F2) | 13 strings at 16 mA + flood | ~800 mA | 2 A |
+| Adapter | everything | **~1.15 A** | a 12 V 2 A adapter works; 3 A leaves room for the real LED count |
+
+**Regulators:** both 5 V rails come from a **RECOM R-78E5.0-1.0**. It has
+an 8–28 V input, gives 1 A, and fits the same SIP3 footprint as the 0.5 A
+version. The LM2596 (now oversized) and the P78A05 (no longer available)
+are gone.
+
+The R-78E accepts **at most 220 µF on its output**, so the capacitors were
+cut:
+* LED rail: 10 µF + 47 µF on the hub, 22 µF per section board, ~125 µF in all;
+* logic rail: 10 µF at the converter, 100 µF after the TPS2115A, 4 × 10 µF
+  on the ports, ~170 µF in all.
+
+Each input has 100 µF + 10 µF, following the datasheet.

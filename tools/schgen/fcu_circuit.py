@@ -142,7 +142,7 @@ R("R25", "100k", 545, 360, "ANN_G", "GND")
 text("7 · POWER from the hub", 515, 195)
 place("Connector_Generic:Conn_01x04", "J10", "PWR FROM HUB", VH4, 520, 225,
       {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED", "4": "GND"}, desc="Hub J8, straight through")
-CP("C10", "100uF/16V", 540, 225, "+5V_LED")
+CP("C10", "22uF/16V", 540, 225, "+5V_LED")
 CP("C11", "100uF/25V", 555, 225, "+12V_SEC")
 flag("+5V_LED", 568, 210)
 flag("+12V_SEC", 580, 210)
