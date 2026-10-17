@@ -13,7 +13,7 @@ B12 = "Button_Switch_THT:SW_PUSH-12mm"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 SOIC16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 VH4 = "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
-XH6 = "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
+XH5 = "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
 SIP9 = "Resistor_THT:R_Array_SIP9"
 HDR4 = "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 
@@ -46,7 +46,7 @@ text("2 · INPUTS — 3 × 74HC165, MobiFlight input shift register, 10k pull-up
 chips = [
     ("U2", [f"KORRY_{k}" for k, _, _ in KORRY] + ["BTN_SPD_MACH", "BTN_HDG_TRK"]),
     ("U3", ["BTN_METRIC_ALT", "SPD_PUSH", "SPD_PULL", "HDG_PUSH", "HDG_PULL", "ALT_PUSH", "ALT_PULL", "VS_PUSH"]),
-    ("U4", ["VS_PULL", "ALT_RING", "SPD_RING", "HDG_RING", "VS_RING", "IN_SPARE1", "IN_SPARE2", "IN_SPARE3"]),
+    ("U4", ["VS_PULL", "ALT_100_1000", "IN_SPARE1", "IN_SPARE2", "IN_SPARE3", "IN_SPARE4", "IN_SPARE5", "IN_SPARE6"]),
 ]
 for i, (ref, ins) in enumerate(chips):
     x, y = 150 + i * 80, 62
@@ -62,7 +62,6 @@ for i, (ref, ins) in enumerate(chips):
     place("Device:R_Network08", f"RN{i + 1}", "10k", SIP9, x, y + 48, rn, desc="8 x 10k bussed, SIP-9")
     C(f"C{3 + i}", "100nF", x + 25, y + 10, "+3V3")
 text("Chain: U2 Q7 → GP12. U4 is the last, DS to GND. Bit order: U2 D0 first.", 150, 140, 1.5)
-text("SPD/HDG/VS_RING: pin 5 of the common push/pull header, unused on those knobs.", 150, 144, 1.5)
 
 # ---- 3. backlight -----------------------------------------------------
 text("3 · INTEGRAL BACKLIGHT — all orange LED strings on +12V_SEC, one low-side MOSFET", 420, 18)
@@ -79,14 +78,18 @@ for i, (k, fp, size) in enumerate(KORRY):
 for i, b in enumerate(BUTTONS):
     place("Switch:SW_Push", f"SW{7 + i}", b.replace("_", "/", 1) if b != "METRIC_ALT" else "METRIC ALT", B12,
           160 + (6 + i) * 40, 172, {"1": f"BTN_{b}", "2": "GND"}, desc="12 mm tactile, as V1")
-text("Push/pull stacks — one 6-pin JST XH each: 1 ENC A · 2 ENC B · 3 PUSH · 4 PULL · 5 RING · 6 GND", 150, 195, 1.5)
+text("Push/pull stacks — one 5-pin JST XH each, same as the EFIS: 1 ENC A · 2 ENC B · 3 PUSH · 4 PULL · 5 GND", 150, 195, 1.5)
 for i, k in enumerate(KNOBS):
     x = 175 + i * 85
-    place("Connector_Generic:Conn_01x06", f"J{i + 1}", f"{k} STACK", XH6, x, 225, {
-        "1": f"{k}_ENC_A", "2": f"{k}_ENC_B", "3": f"{k}_PUSH", "4": f"{k}_PULL", "5": f"{k}_RING", "6": "GND"})
+    place("Connector_Generic:Conn_01x05", f"J{i + 1}", f"{k} STACK", XH5, x, 225, {
+        "1": f"{k}_ENC_A", "2": f"{k}_ENC_B", "3": f"{k}_PUSH", "4": f"{k}_PULL", "5": "GND"})
     R(f"R{1 + 2 * i}", "10k", x + 22, 222, "+3V3", f"{k}_ENC_A")
     R(f"R{2 + 2 * i}", "10k", x + 40, 222, "+3V3", f"{k}_ENC_B")
-text("ALT_RING = 100 / 1000 selector", 150, 250, 1.5)
+place("Sensor_Magnetic:DRV5033FAxLPG", "U7", "DRV5033FA", "Package_TO_SOT_THT:TO-92_Inline", 520, 165,
+      {"1": "+3V3", "2": "GND", "3": "ALT_100_1000"}, desc="Omnipolar Hall switch, open drain, magnet in the ALT ring")
+C("C12", "100nF", 562, 165, "+3V3")
+text("ALT 100 / 1000: Hall switch U7 on this board by the shaft, 3 mm magnet in the ring. Low = magnet in front.", 150, 250, 1.5)
+
 
 # ---- 5. TCA9548A + OLEDs ----------------------------------------------
 text("5 · OLEDs — TCA9548A at 0x70 (A0-A2 to GND), one channel per window, all modules at 0x3C (as V1)", 15, 265)

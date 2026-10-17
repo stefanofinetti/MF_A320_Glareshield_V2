@@ -222,7 +222,8 @@ layout.
 |---|---|
 | MCU | RP2040-Zero, fed by its USB-C. 3V3 feeds the OLED, the 74HC165s, the TLC5927 and the pots |
 | OLED | 4-pin module header as V1 (VCC GND SCL SDA), 4.7k I2C pull-ups |
-| BARO stack | 6-pin JST XH: ENC A, ENC B, PUSH, PULL, hPa/inHg, GND. 10k pull-ups on A/B |
+| BARO stack | 5-pin JST XH: ENC A, ENC B, PUSH, PULL, GND. 10k pull-ups on A/B |
+| hPa/inHg | DRV5033FA Hall switch (TO-92) on this board by the shaft, magnet in the BARO ring |
 | Inputs | 4 × 74HC165 (27 used, 5 spare), 4 × 10k SIP-9 bussed networks |
 | Switches | 7 Korry on APEM MJTP1243, MODE and RANGE on the 1P8T, 2 × E-Switch 100 ON-OFF-ON |
 | Annunciators | TLC5927, VDD 3.3 V, R-EXT 1k (no capacitor), 7 green 1206 LEDs. Anode rail dimmed by AO3401A + AO3400A as OVHD v2 (BS170 → AO3400A for 3.3 V gate drive) |
@@ -243,8 +244,9 @@ outlived the MCU, cannot happen here.
 |---|---|
 | MCU | RP2040-Zero, GPIO map as above, GP28 = TCA9548A reset |
 | OLEDs | TCA9548A at 0x70, channels 0–4 = SPD, HDG, HDG-V/S / TRK-FPA, ALT, V/S. 4.7k pull-ups on the main bus and on every channel, as V1. 4-pin module headers (VCC GND SCL SDA) |
-| Push/pull stacks | 4 × 6-pin JST XH, same pinout as the EFIS: ENC A, ENC B, PUSH, PULL, RING, GND. Only ALT uses RING (100/1000). 10k pull-ups on A/B |
-| Inputs | 3 × 74HC165 (21 used, 3 spare). V1's LVL_OFF was the V/S push, now VS_PUSH |
+| Push/pull stacks | 4 × 5-pin JST XH, same pinout as the EFIS: ENC A, ENC B, PUSH, PULL, GND. 10k pull-ups on A/B |
+| ALT 100/1000 | DRV5033FA Hall switch (TO-92) on this board by the ALT shaft, magnet in the ring |
+| Inputs | 3 × 74HC165 (18 used, 6 spare). V1's LVL_OFF was the V/S push, now VS_PUSH |
 | Switches | LOC, EXPED, APPR on APEM MJTP1243; AP1, AP2, A/THR on TE 1825910-6 (`SW_PUSH_6mm`); SPD/MACH, HDG/TRK, METRIC ALT on 12 mm tactiles, as V1 |
 | Annunciators | TLC5927 + 6 green 1206 LEDs, anode rail dimmer as the EFIS |
 | Integral | 6 white 1206 LEDs with 91R, AO3400A on GP26. Panel and 12 mm button LEDs to be added |
@@ -309,3 +311,26 @@ bench against photos of real aircraft. Candidates:
 * **Orange.** The RMP V5 part, already in hand.
 * **Yellow/amber.** Same Vf class, so the strings of 4 stay.
 * **Extra-warm white (≈2200 K).** Vf ≈ 3 V, so the strings drop to 3.
+
+## Ring selectors: hPa/inHg and ALT 100/1000 (2026-10-17)
+
+The rings sit in front of the panel, around the shaft. Their sensor
+therefore belongs on the **section board**, by the shaft hole, not on the
+push/pull stack behind it. An earlier draft carried a RING pin on every
+stack header. That was wrong, and it is gone: the stack header is 5 pins
+everywhere, and one push/pull board serves all five knobs.
+
+**Sensor: DRV5033FA in TO-92**, an omnipolar Hall switch (2.5–38 V,
+open-drain). A 3 mm magnet is embedded in the printed ring, and the output
+goes straight into a 74HC165 input, whose 10k pull-up it shares. The
+input reads low when the magnet faces the sensor.
+
+* **Why Hall:** no contact, no force on the ring, and it tolerates the play
+  of printed parts. The detent feel is free to be designed into the ring.
+* **What V1 used:** an ON-ON lever switch moved by the ring.
+* **Other options considered:** a lever microswitch, which needs a cam and
+  takes actuation force, and a slotted opto, which needs a flag and an LED
+  current. Both work, and both are more sensitive to print tolerances.
+* **To confirm in the 3D design:** magnet size and the air gap, so the field
+  at the sensor clears the DRV5033FA threshold in one position and drops
+  below release in the other.

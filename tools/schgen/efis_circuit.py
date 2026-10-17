@@ -13,7 +13,7 @@ SOIC16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 VH4 = "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
 VH2 = "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical"
 XH3 = "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
-XH6 = "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
+XH5 = "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
 SIP9 = "Resistor_THT:R_Array_SIP9"
 
 KORRY = ["FD", "LS", "CSTR", "WPT", "VORD", "NDB", "ARPT"]
@@ -45,18 +45,22 @@ for i, s in enumerate(["GP0 SDA · GP1 SCL (OLED)", "GP2/GP3 BARO encoder A/B", 
     text(s, 15, 105 + i * 4, 1.5)
 
 # ---- 2. OLED + BARO stack ---------------------------------------------
-text("2 · QNH OLED (module on the board) · BARO push/pull stack", 15, 145)
+text("2 · QNH OLED (module on the board) · BARO stack · hPa/inHg selector", 15, 145)
 place("Connector_Generic:Conn_01x04", "J1", "OLED QNH", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
       25, 170, {"1": "+3V3", "2": "GND", "3": "SCL", "4": "SDA"}, desc="Pin order as V1: VCC GND SCL SDA")
 R("R1", "4.7k", 45, 165, "+3V3", "SDA")
 R("R2", "4.7k", 62, 165, "+3V3", "SCL")
 C("C3", "10uF", 80, 170, "+3V3")
-place("Connector_Generic:Conn_01x06", "J2", "BARO STACK", XH6, 25, 215, {
-    "1": "BARO_ENC_A", "2": "BARO_ENC_B", "3": "BARO_PUSH", "4": "BARO_PULL", "5": "BARO_UNIT", "6": "GND"},
+place("Connector_Generic:Conn_01x05", "J2", "BARO STACK", XH5, 25, 215, {
+    "1": "BARO_ENC_A", "2": "BARO_ENC_B", "3": "BARO_PUSH", "4": "BARO_PULL", "5": "GND"},
     desc="To the encoder and push/pull boards")
 R("R3", "10k", 45, 210, "+3V3", "BARO_ENC_A")
 R("R4", "10k", 62, 210, "+3V3", "BARO_ENC_B")
-text("BARO_UNIT = hPa / inHg ring", 15, 235, 1.5)
+place("Sensor_Magnetic:DRV5033FAxLPG", "U7", "DRV5033FA", "Package_TO_SOT_THT:TO-92_Inline", 90, 215,
+      {"1": "+3V3", "2": "GND", "3": "BARO_UNIT"}, desc="Omnipolar Hall switch, open drain, magnet in the BARO ring")
+C("C14", "100nF", 125, 215, "+3V3")
+text("hPa / inHg: Hall switch U7 on this board by the shaft, 3 mm magnet in the ring. Low = magnet in front.", 15, 240, 1.5)
+
 
 # ---- 3. inputs --------------------------------------------------------
 text("3 · INPUTS — 4 × 74HC165, MobiFlight input shift register, 10k pull-ups, every switch to GND", 150, 18)
