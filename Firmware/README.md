@@ -87,8 +87,37 @@ The board.json files carry the same map, so the Connector shows
 | GP28 | TCA9548A reset | owned by the firmware, not in the board.json |
 | GP29 | spare | — |
 
-TCA9548A channels: 0 SPD, 1 HDG, 2 HDG-V/S / TRK-FPA, 3 ALT, 4 V/S. They
-are defined in `GSV2_FCU.h`.
+### FCU displays: two strips of three
+
+Six 1.3" SH1106, all at 0x3C, butted glass to glass in two strips either
+side of the centre bar (see `docs/architecture.md`, "FCU displays: two
+strips of three").
+
+| TCA9548A channel | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Display | L1 | L2 | L3 | R1 | R2 | R3 |
+| Strip, x on the canvas | left, 0–127 | left, 128–255 | left, 256–383 | right, 0–127 | right, 128–255 | right, 256–383 |
+| Placeholder window | SPD | HDG | — | HDG-V/S / TRK-FPA | ALT | V/S |
+
+Each strip is drawn as one **384 × 64 canvas** (`GSV2_Strip.h`) whose three
+128 px blocks are the three displays, each with its own 1 KB buffer. The
+~5 mm of black glass between two active areas has no pixels, so x 127 and
+x 128 are 5 mm apart: the canvas is three blocks, not a continuous surface.
+
+The windows are V1's 128 × 64 drawings. Where each one goes is the
+`FCU_LAYOUT` table in `GSV2_FCU.h`: the strip, and the canvas position of
+the window's top left corner. **The positions are placeholders**, one
+window per display, until the knob positions are fixed in FreeCAD.
+
+**No digit across a seam.** At start the firmware measures how wide each
+window really draws, over the light test and every mode, then checks it
+against the seams at x = 128 and 256. A window that would cross one is
+moved to start on the next display (or to end on the previous one, at the
+end of the strip), and the Connector log says so. One wider than a display
+is not drawn. From the font metrics, V1's windows are roughly 75 px
+(indicators), 85 (SPD), 105 (HDG), 115 (V/S) and 125 (ALT, whose managed
+dot ends at x 127) wide, so ALT and V/S fill a display and the others can
+slide sideways within theirs to sit over their knob.
 
 ### TLC5927 as a MobiFlight output shift register
 
@@ -119,8 +148,9 @@ In the Connector, add the custom device to the board and set:
 * **Address**: the OLED's address on the EFIS (0x3C), the TCA9548A's on the
   FCU (0x70 on the board).
 * **Config**: the OLED controller, `SH1106` (the default, as V1) or
-  `SSD1306`. On the FCU one word sets all five displays; a list separated by
-  `|` sets them in channel order, e.g. `SH1106|SH1106|SSD1306|SH1106|SH1106`.
+  `SSD1306`. On the FCU one word sets all six displays; a list separated by
+  `|` sets them in channel order, e.g.
+  `SH1106|SH1106|SH1106|SSD1306|SH1106|SH1106`.
   `.` and `,` cannot be used.
 
 V1 told the controllers apart by the parity of the multiplexer address. The
@@ -166,7 +196,7 @@ power saving (−2), and come back with the next value.
 ### Periodic redraw
 
 As V1, `MF_CUSTOMDEVICE_HAS_UPDATE` is on and one display is repainted
-every 500 ms, so the FCU's five are all repainted every 2.5 s. That heals a
+every 500 ms, so the FCU's six are all repainted every 3 s. That heals a
 frame that was lost on the I2C bus. It does not heal a value that never
 reached the board.
 
@@ -236,10 +266,12 @@ No PCB is needed.
 
 **FCU on the bench** needs a TCA9548A breakout: SDA/SCL to GP0/GP1, A0–A2
 to GND (0x70), RESET to GP28 or left on the breakout's pull-up, and the
-OLED on any channel 0–4. Flash `SF_GSV2_FCU_zero`, add `SF GSV2 FCU` with
-address `0x70`. The OLED shows the window of the channel it is on.
-Without a multiplexer all five windows are drawn into the one OLED and
-only the last survives, so that is no test.
+OLED on any channel 0–5. Flash `SF_GSV2_FCU_zero`, add `SF GSV2 FCU` with
+address `0x70`. The OLED shows the slice of the strip on its channel: with
+the placeholder layout SPD on 0, HDG on 1, nothing on 2, the indicators on
+3, ALT on 4, V/S on 5. Two or three OLEDs side by side on 0–2 or 3–5 show
+a strip and its seams. Without a multiplexer all six slices are drawn into
+the one OLED and only the last survives, so that is no test.
 
 ## Not done yet
 

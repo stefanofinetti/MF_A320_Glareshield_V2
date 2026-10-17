@@ -11,7 +11,7 @@
 
 #define SCREEN_ADDRESS 0x3C // every OLED module sits at this address
 
-#define GSV2_MAX_OLEDS 5
+#define GSV2_MAX_OLEDS 6
 
 // Message IDs every section understands, the same on the EFIS and the FCU
 #define MSG_BRIGHTNESS  20 // L:A_FCU_LIGHTING_TEXT, 0..1
@@ -49,6 +49,8 @@ protected:
     virtual void select(uint8_t n) {}
     // how the section brings up its bus, e.g. the FCU resets its multiplexer
     virtual void beginBus() {}
+    // runs once the bus is up and before the first frame, e.g. to lay out the FCU fields
+    virtual void prepare() {}
     virtual void endBus() {}
     // fills display n's framebuffer; the caller clears it before and flushes it after
     virtual void draw(uint8_t n, Adafruit_GFX &g) = 0;

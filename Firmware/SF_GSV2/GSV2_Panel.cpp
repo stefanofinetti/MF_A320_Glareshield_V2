@@ -31,6 +31,7 @@ void GSV2_Panel::attach(uint8_t addrI2C, const char *config)
     Wire.setClock(GSV2_I2C_CLOCK);
     Wire.begin();
     beginBus();
+    prepare();
 
     char    buffer[64];
     char   *token, *rest = nullptr;

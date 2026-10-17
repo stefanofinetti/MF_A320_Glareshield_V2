@@ -1,9 +1,8 @@
 #include "GSV2_FCU.h"
+#include "commandmessenger.h"
 #include <Fonts/FreeSans18pt7b.h>
 #include "Fonts/FreeSans8pt7b.h"
 #include "Fonts/DSEG7Classic_Regular15pt7b.h" // https://github.com/keshikan/DSEG and https://rop.nl/truetype2gfx/
-
-#define MASK(n) (1 << (n))
 
 /* **********************************************************************************
     The multiplexer is reset once at start, so it comes up with every channel off
@@ -38,63 +37,181 @@ void GSV2_FCU::select(uint8_t n)
     Wire.endTransmission();
 }
 
+/* **********************************************************************************
+    Lays the windows out on the strips: measures how wide each one really draws,
+    then moves any that would cross a seam. Done once, before the first frame.
+********************************************************************************** */
+void GSV2_FCU::prepare()
+{
+    _strip.setTextSize(1);
+    _strip.setTextWrap(false);
+    for (uint8_t f = 0; f < FCU_FIELD_COUNT; f++)
+        placeField(f);
+}
+
+/* **********************************************************************************
+    The extent of a window, in its own coordinates, over every state that changes
+    what it draws: the light test, and every mix of the TRK-FPA / MACH and managed
+    flags. DSEG7 digits all have the same advance, so the values at hand stand for
+    any value of the same length.
+********************************************************************************** */
+void GSV2_FCU::measureField(uint8_t f, int16_t &minX, int16_t &maxX)
+{
+    const bool    test = _lightTest;
+    const uint8_t spdM = _spdManaged, mach = _spdMach, hdgM = _hdgManaged;
+    const uint8_t trk = _trkMode, altM = _altManaged, vsM = _vsManaged;
+
+    minX = INT16_MAX;
+    maxX = INT16_MIN;
+    for (uint8_t pass = 0; pass < 5; pass++) {
+        // pass 0: light test; passes 1-4: the mode and managed flags, 00 01 10 11
+        uint8_t mix = pass - 1;
+        _lightTest  = (pass == 0);
+        _trkMode    = _spdMach = mix & 0x01;
+        _spdManaged = _hdgManaged = _altManaged = _vsManaged = (mix >> 1) & 0x01;
+
+        _strip.measure();
+        _strip.setOrigin(0, 0);
+        drawField(f, _strip);
+        if (_strip.minX() < minX)
+            minX = _strip.minX();
+        if (_strip.maxX() > maxX)
+            maxX = _strip.maxX();
+    }
+
+    _lightTest  = test;
+    _spdManaged = spdM;
+    _spdMach    = mach;
+    _hdgManaged = hdgM;
+    _trkMode    = trk;
+    _altManaged = altM;
+    _vsManaged  = vsM;
+}
+
+/* **********************************************************************************
+    The seam rule: a window must lie inside one 128 px block of its strip. One that
+    crosses x = 128 or 256 is moved right until it starts on the next display or,
+    when that would run off the strip, left until it ends on the previous one.
+    One wider than a display cannot be placed and is not drawn.
+********************************************************************************** */
+void GSV2_FCU::placeField(uint8_t f)
+{
+    const FcuPlace &p = FCU_LAYOUT[f];
+    int16_t         minX, maxX;
+    int16_t         x = p.x;
+
+    _fieldOled[f] = FCU_FIELD_HIDDEN;
+    measureField(f, minX, maxX);
+    if (minX > maxX)
+        return; // draws nothing
+    if (maxX - minX + 1 > SCREEN_WIDTH) {
+        cmdMessenger.sendCmd(kStatus, F("SF_GSV2: an FCU window is wider than a display, not drawn"));
+        return;
+    }
+
+    // keep it on the strip
+    if (x + minX < 0)
+        x = -minX;
+    else if (x + maxX >= GSV2_STRIP_WIDTH)
+        x = GSV2_STRIP_WIDTH - 1 - maxX;
+
+    int16_t left  = x + minX;
+    int16_t right = x + maxX;
+    if (left / SCREEN_WIDTH != right / SCREEN_WIDTH) {
+        int16_t seam = (right / SCREEN_WIDTH) * SCREEN_WIDTH;
+        if (seam + (maxX - minX) < GSV2_STRIP_WIDTH)
+            x += seam - left;            // start on the next display
+        else
+            x -= right - (seam - 1);     // end on the previous one
+        cmdMessenger.sendCmd(kStatus, F("SF_GSV2: an FCU window crossed a seam and was moved"));
+    }
+
+    _fieldX[f]    = x;
+    _fieldY[f]    = p.y;
+    _fieldOled[f] = p.canvas * GSV2_STRIP_BLOCKS + (x + minX) / SCREEN_WIDTH;
+}
+
+uint8_t GSV2_FCU::fieldMask(uint8_t f) const
+{
+    return _fieldOled[f] == FCU_FIELD_HIDDEN ? 0 : (1 << _fieldOled[f]);
+}
+
 uint8_t GSV2_FCU::setValue(int16_t messageID, const char *message)
 {
     switch (messageID) {
     case MSG_FCU_SPD_VALUE:
         copyValue(_spdValue, message);
-        return MASK(FCU_OLED_SPD);
+        return fieldMask(FCU_FIELD_SPD);
     case MSG_FCU_SPD_MANAGED:
         _spdManaged = atoi(message);
-        return MASK(FCU_OLED_SPD);
+        return fieldMask(FCU_FIELD_SPD);
     case MSG_FCU_SPD_MACH:
         _spdMach = atoi(message);
-        return MASK(FCU_OLED_SPD);
+        return fieldMask(FCU_FIELD_SPD);
     case MSG_FCU_HDG_VALUE:
         copyValue(_hdgValue, message);
-        return MASK(FCU_OLED_HDG);
+        return fieldMask(FCU_FIELD_HDG);
     case MSG_FCU_HDG_MANAGED:
         _hdgManaged = atoi(message);
-        return MASK(FCU_OLED_HDG);
+        return fieldMask(FCU_FIELD_HDG);
     case MSG_FCU_TRK_MODE:
         _trkMode = atoi(message);
-        return MASK(FCU_OLED_HDG) | MASK(FCU_OLED_LBL) | MASK(FCU_OLED_VS);
+        return fieldMask(FCU_FIELD_HDG) | fieldMask(FCU_FIELD_LBL) | fieldMask(FCU_FIELD_VS);
     case MSG_FCU_ALT_VALUE:
         copyValue(_altValue, message);
-        return MASK(FCU_OLED_ALT);
+        return fieldMask(FCU_FIELD_ALT);
     case MSG_FCU_ALT_MANAGED:
         _altManaged = atoi(message);
-        return MASK(FCU_OLED_ALT);
+        return fieldMask(FCU_FIELD_ALT);
     case MSG_FCU_VS_VALUE:
         copyValue(_vsValue, message);
-        return MASK(FCU_OLED_VS);
+        return fieldMask(FCU_FIELD_VS);
     case MSG_FCU_FPA_VALUE:
         copyValue(_fpaValue, message);
-        return MASK(FCU_OLED_VS);
+        return fieldMask(FCU_FIELD_VS);
     case MSG_FCU_VS_MANAGED:
         _vsManaged = atoi(message);
-        return MASK(FCU_OLED_VS);
+        return fieldMask(FCU_FIELD_VS);
     default:
         return 0;
     }
 }
 
+/* **********************************************************************************
+    Display n is block n % 3 of strip n / 3. Every window placed on it is drawn
+    through the strip canvas, which keeps only this display's pixels. A display
+    with no window stays blank.
+********************************************************************************** */
 void GSV2_FCU::draw(uint8_t n, Adafruit_GFX &g)
 {
-    switch (n) {
-    case FCU_OLED_SPD:
+    _strip.target(&g, n % GSV2_STRIP_BLOCKS);
+    _strip.setTextColor(1);
+    _strip.setTextSize(1);
+    _strip.setTextWrap(false);
+    for (uint8_t f = 0; f < FCU_FIELD_COUNT; f++) {
+        if (_fieldOled[f] != n)
+            continue;
+        _strip.setOrigin(_fieldX[f], _fieldY[f]);
+        drawField(f, _strip);
+    }
+}
+
+void GSV2_FCU::drawField(uint8_t f, Adafruit_GFX &g)
+{
+    switch (f) {
+    case FCU_FIELD_SPD:
         drawSpd(g);
         break;
-    case FCU_OLED_HDG:
+    case FCU_FIELD_HDG:
         drawHdg(g);
         break;
-    case FCU_OLED_LBL:
+    case FCU_FIELD_LBL:
         drawLbl(g);
         break;
-    case FCU_OLED_ALT:
+    case FCU_FIELD_ALT:
         drawAlt(g);
         break;
-    case FCU_OLED_VS:
+    case FCU_FIELD_VS:
         drawVs(g);
         break;
     }
