@@ -1,0 +1,174 @@
+# Architecture
+
+Working draft, started 2026-10-17. Nothing here is built or tested yet.
+
+## Fixed points
+
+* KiCad 10+, FreeCAD 1.1+ (no SketchUp).
+* MobiFlight custom firmware, a custom device per section like `SF_FCU`.
+* Same OLED modules as today: Tenstar Robot 128 x 64, I2C, SSD1306/SH1106,
+  all at 0x3C.
+* Three printed panels (EFIS L, FCU, EFIS R) joined by a frame, as today.
+  EFIS L and R are mirror images, in the 3D and in the PCB.
+* Everything is hand soldered: generous spacing, no fine-pitch QFN.
+
+## Architecture
+
+```
+            12 V adapter          PC
+                 │                 │ USB
+          ┌──────▼─────────────────▼──────┐
+          │  HUB / POWER board (rear)      │
+          │  DC jack · USB-B · FE1.1s hub  │
+          │  buck 12→5 V LED · 5 V logic   │
+          │  TPS2115A: ext 5 V, else VBUS  │
+          └──┬────────┬────────┬───────┬──┘
+     USB-A→C │  USB   │  USB   │       │ spare port
+             │        │        │
+   power ────┼────────┼────────┼──── harness: 12 V, 5 V_LED, GND
+             ▼        ▼        ▼
+         EFIS L      FCU     EFIS R      vertical PCBs behind each panel
+        RP2040-Zero  RP2040-Zero  RP2040-Zero
+```
+
+* **Each Zero is fed and enumerated through its own USB-C**, by a short
+  USB-A → USB-C cable from the hub. Its 5V pin is used only as an output
+  (OLED supply). It is never tied to the LED rail, so nothing can back-feed
+  VBUS.
+* **LED power travels on a separate harness**, and only GND is shared with
+  logic.
+* **Downstream ports are USB-A** on the hub board: through-hole, easy to
+  hand solder, and the A→C cable carries its own CC pull-up. A USB-C source
+  receptacle would need the 16-pin fine-pitch part plus CC resistors.
+
+## Supply
+
+12 V in. Today's FCU uses 9 V. 12 V lets the flood strip run at 12 V with
+a third of the current, and adapters are everywhere.
+
+| Rail | From | Feeds |
+|---|---|---|
+| 12 V | adapter | flood strip |
+| 5 V_LED | buck on the hub board | Korry backlight, panel SMD backlight, annunciators |
+| 5 V logic | separate regulator, TPS2115A fallback to PC VBUS (as today) | hub chip, downstream VBUS → Zeros → OLEDs |
+
+Current budget: TBD once the backlight LEDs are placed on the legends.
+
+## Lighting channels and Fenix LVars
+
+Source: the aircraft's own `Cockpit_Behavior.xml`
+(`fnx-aircraft-320\SimObjects\Airplanes\FNX_32X\attachments\fnx\Part_Interior_Cockpit\model`).
+Fenix points to this file as the reference for its variables. **Not yet
+tested in the sim.**
+
+| Channel | Pot writes (knob position) | Hardware follows (lit level) | Driven on |
+|---|---|---|---|
+| Integral (panel + Korry legends) | `L:A_FCU_LIGHTING` 0..1 (`MainPanel_FCU_Lighting_Knob`) | `L:N_FCU_LIGHTING`, which lights `Integral_FCU_Glareshield` and the EFIS knobs | every section |
+| Flood (one strip, full unit width) | `L:A_MIP_LIGHTING_FLOOD_MAIN` 0..1 (`PedestalMisc_Main_Panel_Flood_Light_Knob`) | `A:LIGHT POTENTIOMETER:2` / `:22` (inner, under the glareshield) or `:3` / `:4` (outer). There is no `N_` variable | one EFIS board |
+| Annunciators | — | `L:N_BRIGHTNESS_ANNUNCIATORS`; the switch is `L:S_OH_IN_LT_ANN_LT` 0 DIM / 1 BRT / 2 TEST | every section |
+| OLED brightness | sim only (or a third pot, TBD) | `L:A_FCU_LIGHTING_TEXT` 0..1 → OLED contrast | every section, via custom device |
+
+* **`A_` is the knob position, `N_` is the lit level.** The RMP already
+  dims on `L:N_PED_LIGHTING_PEDESTAL`.
+* **Fenix squares the level**: its emissive code is `(L:N_...) 2.0 pow`.
+  The PWM should use the same curve, so the hardware matches the virtual
+  cockpit.
+* **Still to check in the sim:**
+  * which `LIGHT POTENTIOMETER` index the MAIN PNL FLOOD knob moves;
+  * whether the `N_` values drop to 0 with the aircraft cold & dark;
+  * whether ANN LT TEST raises the annunciator `I_` variables itself, or the
+    firmware has to light everything.
+* **Pots**: two, on the case side flank (integral, flood). They are read by
+  the ADC of the nearest EFIS board; the footprint is on both mirrored
+  boards and populated on one.
+
+## Per-section I/O
+
+Only the 20 **edge** GPIOs of the Zero are usable: GP0–GP15 and GP26–GP29.
+The 9 pads underneath cannot be hand soldered with the module flat on the
+board. Verify against the real module before layout.
+
+Inputs go through **74HC165** (MobiFlight input shift register, 3 pins for
+any count). The CD74HC4067 mux would cost 4 select pins + 1 per mux, and
+the FCU would not fit in 20 pins.
+
+Annunciators go through a **TLC5927**, as on OVHD v2:
+* VDD at **3.3 V**, so the 3.3 V logic meets VIH = 0.7·VDD;
+* OE tied to GND, dimming on the anode rail;
+* **no capacitor on R-EXT**, which is the OVHD v1 fault.
+
+### EFIS (×2, mirrored)
+
+| Group | Count |
+|---|---|
+| Korry FD, LS, CSTR, WPT, VOR.D, NDB, ARPT | 7 in, 7 annunciators |
+| BARO push / pull | 2 in |
+| hPa / inHg ring | 1 in |
+| ND mode rotary | 7 in |
+| ND range rotary | 6 in |
+| ADF-OFF-VOR 1, 2 | 4 in |
+| BARO encoder | 2 GPIO |
+| OLED | 1, I2C |
+| **Inputs via 165** | **27 → 4 × 74HC165** |
+
+| GPIO | Function |
+|---|---|
+| GP0 / GP1 | I2C0 SDA / SCL (OLED) |
+| GP2 / GP3 | BARO encoder A / B |
+| GP4 / GP5 / GP6 | 165 latch / clock / data |
+| GP7 / GP8 / GP9 | TLC5927 SDI / CLK / LE |
+| GP10 | PWM integral |
+| GP11 | PWM annunciators |
+| GP12 | PWM flood (populated on one side) |
+| GP26 / GP27 | ADC pot integral / pot flood (one side) |
+| GP13–15, GP28–29 | spare |
+
+### FCU
+
+| Group | Count |
+|---|---|
+| Korry LOC, AP1, AP2, A/THR, EXPED, APPR | 6 in, 6 annunciators |
+| SPD/MACH, HDG-V/S/TRK-FPA, METRIC ALT (tactile) | 3 in |
+| SPD, HDG, ALT, V/S push / pull | 8 in |
+| ALT 100 / 1000 ring | 1 in |
+| Encoders SPD, HDG, ALT, V/S | 8 GPIO |
+| OLEDs SPD, HDG, HDG-V/S/TRK-FPA, ALT, V/S | 5, behind a TCA9548A |
+| **Inputs via 165** | **18 → 3 × 74HC165** |
+
+| GPIO | Function |
+|---|---|
+| GP0 / GP1 | I2C0 SDA / SCL (TCA9548A) |
+| GP2–GP9 | encoders SPD, HDG, ALT, V/S (A/B pairs) |
+| GP10 / GP11 / GP12 | 165 latch / clock / data |
+| GP13 / GP14 / GP15 | TLC5927 SDI / CLK / LE |
+| GP26 | PWM integral |
+| GP27 | PWM annunciators |
+| GP28 | TCA9548A reset (optional) |
+| GP29 | spare |
+
+The FCU uses 19 of the 20 pins. Each push/pull stack (encoder board and
+switch board) reaches its section board through one connector: A, B, PUSH,
+PULL, GND.
+
+## Firmware notes
+
+* A framebuffer per OLED (264 KB RAM). The Mega had to share one 1 KB
+  buffer among all seven displays.
+* OLED contrast follows `A_FCU_LIGHTING_TEXT`.
+* ANN TEST handling.
+* One firmware for both EFIS. Left and right are told apart by the
+  MobiFlight serial.
+
+## Open items
+
+| Item | Who |
+|---|---|
+| Do `N_FCU_LIGHTING` / `N_MIP_LIGHTING_FLOOD_MAIN` exist? Check in sim, aircraft cold & dark then powered | Stefano |
+| OLED brightness: sim only, or a third pot? | Stefano |
+| Edge GPIO list and 3V3 regulator of the RP2040-Zero, checked on the real module | Stefano |
+| Panel, frame and vertical-board outlines in FreeCAD (`FCU V6\FCU_V6.FCStd` is a 250 × 90 mm start from Dec 2025: is it the base?) | Stefano |
+| Name and location of the new repository | Stefano |
+| Hub / power board schematic (needs no outline) | Claude |
+| EFIS and FCU schematics (need no outline) | Claude |
+| Push/pull boards: reuse `FCU_Push_Pull` or redo | together |
+| Backlight LED placement, after the legends | after the panel design |
