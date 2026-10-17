@@ -195,3 +195,19 @@ that has been proven in service, or follows the FE1.1s datasheet.
   LEDs are counted.
 * Values go on the silkscreen, outside each part's outline, so they stay
   readable with the board populated.
+
+## Shared library — `Libraries/`
+
+Projects reference it as `${KIPRJMOD}/../Libraries`, nickname **GSV2**.
+
+| Part | Source |
+|---|---|
+| `RP2040-Zero` symbol + footprint | Drawn from the Waveshare STEP model and schematic: 18 × 23.5 mm, 23 plated holes on 2.54 mm, rows 15.24 mm apart. Pin 1 = GP0 at the corner by the USB-C, the 5 holes on the far short side are GP9–GP13, 21 = 3V3, 22 = GND, 23 = 5V. **5V is VBUS itself** (no diode): output only. Pin names on silk outside the module |
+| `Rotary_1x8`, `Toggle_SPDT` + footprints | Copied from OVHD v2 (`OverHead_Panel/Libraries`): EFIS MODE / RANGE rotaries, ADF-OFF-VOR levers (E-Switch 100, ON-OFF-ON) |
+| 3D models | `RP2040-Zero.stpZ` (Waveshare STEP, gzipped), E-Switch 100, USB-B UJ2-BH, MF-RHT200 |
+
+Korry, as on V1: small ones on an **APEM MJTP1243** (6 × 3.5 mm,
+`Button_Switch_THT:SW_PUSH_1P1T_6x3.5mm_H4.3_APEM_MJTP1243`). AP1, AP2 and
+A/THR on a **TE 1825910-6** 6 × 6 mm (`Button_Switch_THT:SW_PUSH_6mm`). Each
+has a 1206 green annunciator LED and a 1206 white backlight LED. The
+G-Switch of the OVHD does not fit the small Korry.
