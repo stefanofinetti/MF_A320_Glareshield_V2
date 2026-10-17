@@ -33,3 +33,6 @@ __pycache__/
 *.swp
 *.log
 autosave*
+
+# KiCad reports
+*.rpt

@@ -172,3 +172,26 @@ PULL, GND.
 | EFIS and FCU schematics (need no outline) | Claude |
 | Push/pull boards: reuse `FCU_Push_Pull` or redo | together |
 | Backlight LED placement, after the legends | after the panel design |
+
+## Hub_Power — schematic 0.1 (2026-10-17)
+
+`Hub_Power/Hub_Power.kicad_sch`, ERC clean. Each block reuses a V1 circuit
+that has been proven in service, or follows the FE1.1s datasheet.
+
+| Block | Parts | Origin |
+|---|---|---|
+| 12 V input | J1 barrel jack, D1 SB560 (reverse protection), F1 2 A buck / F2 1 A flood / F3 0.5 A logic | V1 PSU, 1N5822 → SB560 for 5 A |
+| LED 5 V | U1 LM2596S-5, D2 SB560 catch diode, L1 33 µH, C3 + C4 220 µF | V1 PSU after its rework |
+| Logic 5 V | U2 P78A05-1000 → U3 TPS2115A (IN1 external, IN2 PC VBUS, ILIM 0.8 A) | V1 PSU + V1 mainboard |
+| Upstream USB | J2 USB-B, U4 USBLC6-2SC6, VBUSM divider | V1 mainboard connector |
+| Hub | U5 FE1.1s, 12 MHz crystal, REXT 2.7k 1 %, 10 µF on VD33/VD18, self-powered | datasheet |
+| Downstream | J3–J6 USB-A, 0.5 A polyfuse + 10 µF per port | — |
+| Section power | J7–J9 JST VH 4-pin: +12V_FLOOD, GND, +5V_LED, GND | — |
+
+* **External USB connector: USB-B** (through hole, as V1) until a
+  hand-solderable USB-C receptacle turns up. The footprint is the only
+  change needed.
+* F1 and the LM2596 limit the LED rail to ~3 A. Confirm once the backlight
+  LEDs are counted.
+* Values go on the silkscreen, outside each part's outline, so they stay
+  readable with the board populated.
