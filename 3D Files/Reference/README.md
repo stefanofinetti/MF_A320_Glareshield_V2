@@ -1,6 +1,27 @@
-# Reference photos
+# Reference images
 
-Front views of a real glareshield, for use as scaled guides in FreeCAD.
+Front views of the glareshield, for use as scaled guides in FreeCAD.
+
+## A320 renders (FlyByWire)
+
+| File | Content |
+|---|---|
+| `EFIS-Left.jpg` | Captain EFIS control panel, A320 labels |
+| `FCU.jpg` | FCU, A320 labels; the display is two windows split at the centre, as V2's two OLED strips |
+| `EFIS-Right-mirrored.jpg` | `EFIS-Left.jpg` mirrored left to right. The geometry is that of the first officer's panel; the lettering reads backwards |
+
+Source: the FlyByWire A32NX documentation
+([EFIS control](https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/),
+[FCU](https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/)).
+These are renders of the A32NX, which FlyByWire publishes under
+[GPL-3.0](https://github.com/flybywiresim/aircraft), the same licence as
+this project. The `flybywiresim/docs` repository does not state a licence
+of its own.
+
+They are orthographic and use A320 labels, but are low resolution:
+676 and 1120 px wide.
+
+## A340 photo (Wikimedia Commons)
 
 | File | Content |
 |---|---|
