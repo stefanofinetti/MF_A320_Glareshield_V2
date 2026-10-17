@@ -242,7 +242,7 @@ outlived the MCU, cannot happen here.
 | Block | Parts |
 |---|---|
 | MCU | RP2040-Zero, GPIO map as above, GP28 = TCA9548A reset |
-| OLEDs | TCA9548A at 0x70, channels 0–4 = SPD, HDG, HDG-V/S / TRK-FPA, ALT, V/S. 4.7k pull-ups on the main bus and on every channel, as V1. 4-pin module headers (VCC GND SCL SDA) |
+| OLEDs | **six** 1.3" SH1106 in two butted strips of three (L1–L3, R1–R3) either side of the centre bar; TCA9548A at 0x70, channels 0–5. 4.7k pull-ups on the main bus and on every channel, as V1. 4-pin module headers (VCC GND SCL SDA) for now |
 | Push/pull stacks | per knob: 3-pin 2.54 header to the encoder board, 2-pin to the push board, PULL pair (two G-Switch in parallel) on this board. 10k pull-ups on A/B |
 | ALT 100/1000 | DRV5033FA Hall switch (TO-92) on this board by the ALT shaft, magnet in the ring |
 | Inputs | 3 × 74HC165 (18 used, 6 spare). V1's LVL_OFF was the V/S push, now VS_PUSH |
@@ -382,3 +382,32 @@ cut:
   on the ports, ~170 µF in all.
 
 Each input has 100 µF + 10 µF, following the datasheet.
+
+## FCU displays: two strips of three (2026-10-17)
+
+V1 put five OLEDs behind a black mask. Only SPD and HDG touched, because
+butting all five would have left the windows too small for the push/pull
+knobs under them. V2 uses **six 1.3" SH1106 in two strips of three**,
+butted glass to glass, either side of the centre support bar.
+
+* **Firmware:** each strip is one **384 × 64 canvas**, split across three
+  displays. SPD, HDG, HDG-V/S/TRK-FPA, ALT and V/S are drawn above their
+  knobs, wherever that falls. The only rule is never to put a digit across
+  a seam.
+* **Seams:** each glass is 34.5 mm wide with 2.54 mm of black border per
+  side, so ~5 mm separates neighbouring active areas. That is the same
+  gap V1 already shows between SPD and HDG.
+* **Size:** 2 × 103.5 mm plus the bar, inside a ~256–260 mm FCU. The bar
+  falls where the real FCU has AP1, AP2 and A/THR.
+
+**Bare glass, to save height.** Sold without the breakout PCB, the same
+display is 34.5 × 23.0 mm, against roughly 33 mm of height as a module
+([Waveshare/Allvision drawing](https://www.waveshare.com/w/upload/e/e3/1.3inch-SH1106-OLED.pdf)):
+* active area 29.42 × 14.7 mm;
+* 30-pin, 0.7 mm FPC on the long bottom edge, folded behind the glass;
+* internal charge pump, so the module's few passives move onto the
+  section board.
+
+The schematic keeps the 4-pin module headers until a sample of the bare
+glass has been checked. A 2.08" 256×64 panel was rejected: its wider
+glass and side FPC would leave gaps between displays.

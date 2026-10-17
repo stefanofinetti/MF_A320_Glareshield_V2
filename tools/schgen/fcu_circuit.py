@@ -21,7 +21,7 @@ KORRY = [("LOC", MJTP, "small"), ("AP1", TE6, "large"), ("AP2", TE6, "large"),
          ("ATHR", TE6, "large"), ("EXPED", MJTP, "small"), ("APPR", MJTP, "small")]
 BUTTONS = ["SPD_MACH", "HDG_TRK", "METRIC_ALT"]
 KNOBS = ["SPD", "HDG", "ALT", "VS"]
-OLEDS = ["SPD", "HDG", "LBL", "ALT", "VS"]          # LBL = HDG-V/S / TRK-FPA window
+OLEDS = ["L1", "L2", "L3", "R1", "R2", "R3"]       # two strips of three, left / right of the centre bar
 
 # ---- 1. MCU -----------------------------------------------------------
 text("1 · RP2040-ZERO", 15, 18)
@@ -101,25 +101,25 @@ text("ALT 100/1000: Hall U7 by the ALT shaft, magnet in the ring.", 505, 145, 1.
 
 
 # ---- 5. TCA9548A + OLEDs ----------------------------------------------
-text("5 · OLEDs — TCA9548A at 0x70 (A0-A2 to GND), one channel per window, all modules at 0x3C (as V1)", 15, 265)
+text("5 · OLEDs — two strips of three 1.3\" SH1106 butted together (L1-L3, R1-R3), TCA9548A at 0x70, channels 0-5, all at 0x3C", 15, 265)
 tca = {"1": "GND", "2": "GND", "21": "GND", "3": "TCA_RST", "12": "GND", "22": "SCL", "23": "SDA", "24": "+3V3"}
 for i in range(8):
     sd, sc = str(4 + 2 * i if i < 4 else 13 + 2 * (i - 4)), str(5 + 2 * i if i < 4 else 14 + 2 * (i - 4))
-    tca[sd] = f"{OLEDS[i]}_SDA" if i < 5 else "NC"
-    tca[sc] = f"{OLEDS[i]}_SCL" if i < 5 else "NC"
+    tca[sd] = f"{OLEDS[i]}_SDA" if i < 6 else "NC"
+    tca[sc] = f"{OLEDS[i]}_SCL" if i < 6 else "NC"
 place("Interface_Expansion:TCA9548APWR", "U5", "TCA9548A", "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm", 45, 320, tca)
 R("R30", "4.7k", 15, 375, "+3V3", "SDA")
 R("R31", "4.7k", 32, 375, "+3V3", "SCL")
 R("R32", "10k", 49, 375, "+3V3", "TCA_RST")
 C("C6", "100nF", 66, 375, "+3V3")
 for i, o in enumerate(OLEDS):
-    x = 120 + i * 42
-    place("Connector_Generic:Conn_01x04", f"J{5 + i}", f"OLED {o}", HDR4, x, 290,
+    x = 115 + i * 37
+    place("Connector_Generic:Conn_01x04", f"J{15 + i}", f"OLED {o}", HDR4, x, 290,
           {"1": "+3V3", "2": "GND", "3": f"{o}_SCL", "4": f"{o}_SDA"}, desc="Pin order as V1: VCC GND SCL SDA")
     R(f"R{33 + 2 * i}", "4.7k", x + 8, 330, "+3V3", f"{o}_SDA")
     R(f"R{34 + 2 * i}", "4.7k", x + 24, 330, "+3V3", f"{o}_SCL")
 C("C7", "10uF", 120, 365, "+3V3")
-text("LBL = the HDG-V/S / TRK-FPA window.", 120, 375, 1.5)
+text("Each strip is one 384 x 64 canvas for the firmware: SPD, HDG, HDG-V/S/TRK-FPA, ALT, V/S are drawn where the knobs are, never on a seam.", 120, 375, 1.5)
 
 # ---- 6. annunciators --------------------------------------------------
 text("6 · ANNUNCIATORS — TLC5927 at 3.3 V, OE to GND, NO capacitor on R-EXT · anode rail dimmed as OVHD v2", 345, 265)
