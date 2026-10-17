@@ -48,8 +48,8 @@ a third of the current, and adapters are everywhere.
 
 | Rail | From | Feeds |
 |---|---|---|
-| 12 V | adapter | flood strip |
-| 5 V_LED | buck on the hub board | Korry backlight, panel SMD backlight, annunciators |
+| 12 V (`+12V_SEC`) | adapter, F2 2 A | panel backlight strings + flood strip |
+| 5 V_LED | buck on the hub board | annunciators only |
 | 5 V logic | separate regulator, TPS2115A fallback to PC VBUS (as today) | hub chip, downstream VBUS → Zeros → OLEDs |
 
 Current budget: TBD once the backlight LEDs are placed on the legends.
@@ -186,7 +186,7 @@ that has been proven in service, or follows the FE1.1s datasheet.
 | Upstream USB | J2 USB-B, U4 USBLC6-2SC6, VBUSM divider | V1 mainboard connector |
 | Hub | U5 FE1.1s, 12 MHz crystal, REXT 2.7k 1 %, 10 µF on VD33/VD18, self-powered | datasheet |
 | Downstream | J3–J6 USB-A, 0.5 A polyfuse + 10 µF per port | — |
-| Section power | J7–J9 JST VH 4-pin: +12V_FLOOD, GND, +5V_LED, GND | — |
+| Section power | J7–J9 JST VH 4-pin: +12V_SEC, GND, +5V_LED, GND | — |
 
 * **External USB connector: USB-B** (through hole, as V1) until a
   hand-solderable USB-C receptacle turns up. The footprint is the only
@@ -234,3 +234,75 @@ layout.
 Because the TLC5927 runs from the Zero's own 3V3, it powers up and down
 with the MCU. The OVHD hot-plug lock-up, where the TLC sat on a rail that
 outlived the MCU, cannot happen here.
+
+## FCU — schematic 0.1 (2026-10-17)
+
+`FCU/FCU.kicad_sch`, A2, ERC clean.
+
+| Block | Parts |
+|---|---|
+| MCU | RP2040-Zero, GPIO map as above, GP28 = TCA9548A reset |
+| OLEDs | TCA9548A at 0x70, channels 0–4 = SPD, HDG, HDG-V/S / TRK-FPA, ALT, V/S. 4.7k pull-ups on the main bus and on every channel, as V1. 4-pin module headers (VCC GND SCL SDA) |
+| Push/pull stacks | 4 × 6-pin JST XH, same pinout as the EFIS: ENC A, ENC B, PUSH, PULL, RING, GND. Only ALT uses RING (100/1000). 10k pull-ups on A/B |
+| Inputs | 3 × 74HC165 (21 used, 3 spare). V1's LVL_OFF was the V/S push, now VS_PUSH |
+| Switches | LOC, EXPED, APPR on APEM MJTP1243; AP1, AP2, A/THR on TE 1825910-6 (`SW_PUSH_6mm`); SPD/MACH, HDG/TRK, METRIC ALT on 12 mm tactiles, as V1 |
+| Annunciators | TLC5927 + 6 green 1206 LEDs, anode rail dimmer as the EFIS |
+| Integral | 6 white 1206 LEDs with 91R, AO3400A on GP26. Panel and 12 mm button LEDs to be added |
+| Power | 4-pin JST VH from the hub (pin 1, flood 12 V, unused) |
+
+One push/pull board design serves all five knobs (BARO included), since
+every stack header has the same pinout.
+
+## Panel backlight (2026-10-17)
+
+**The decision:** orange 1206 LEDs in **strings of 5 with 75 Ω on +12V_SEC**,
+the RMP V5 recipe (orange 0805 there, chosen to match Airbus panel
+brightness). On each board they sit in a hierarchical sheet,
+`backlight.kicad_sch`, that connects to the main sheet only through
+`+12V_SEC` and `BL_RET`. 
+
+* **Why strings and not one LED per resistor:** a fifth of the resistors and
+  a fifth of the current. The LM2596 now feeds only the Korry and the
+  annunciators.
+* **The count is a placeholder:** 3 strings on the EFIS, 4 on the FCU, until
+  the legends are drawn and counted. Regenerate with the real `NSTR`.
+* **The resistor is not final:** the hub's reverse-protection Schottky takes
+  ~0.35 V that the RMP does not lose, and the 1206 part differs from the
+  RMP's 0805. Measure Vf and brightness on the bench before fixing 75 Ω.
+* **Harness pin 1** is now `+12V_SEC` on all three boards, fused at 2 A
+  (F2).
+
+### Korry legends join the strings
+
+The Korry legend LEDs are orange too, one per Korry, in strings on
++12V_SEC in the same backlight sheet:
+
+| Board | Strings | Resistor |
+|---|---|---|
+| EFIS | FD-LS-CSTR-WPT and VORD-NDB-ARPT | 180R and 330R |
+| FCU | LOC-AP1-AP2 and ATHR-EXPED-APPR | 330R and 330R |
+
+The values assume Vf 2.1 V at about 16 mA from 11.6 V. **Recalculate them
+after the bench test.** Every backlight LED on a board, Korry or panel,
+returns through BL_RET to the one integral MOSFET. `+5V_LED` now feeds the
+annunciator rail only.
+
+### What colour the real panel is
+
+There is no wavelength to copy, because the real panels are lit by
+filament lamps, not LEDs. A sim-panel builder reports **MS24367-715
+(5 V, 0.12 A, 0.6 W)** printed under original A320 panels. He also finds
+them bright enough at 2.5–3 V, which pushes a filament well towards
+orange. This is one source, not an Airbus document
+([sim-on-a320.com, "Panel burns!"](https://sim-on-a320.com/blog/2018/02/20/panel-burns/)).
+
+A filament gives a continuous spectrum that shifts from warm yellow to
+orange and red as it is dimmed. That fits photos of the same panel
+looking yellow in some shots and deep orange in others
+([pilotsofamerica thread](https://www.pilotsofamerica.com/community/threads/question-about-the-cockpit-illumination-colour-of-the-airbus-320.142360/)).
+No LED follows that shift. Choose the colour by comparing samples on the
+bench against photos of real aircraft. Candidates:
+
+* **Orange.** The RMP V5 part, already in hand.
+* **Yellow/amber.** Same Vf class, so the strings of 5 stay.
+* **Extra-warm white (≈2200 K).** Vf ≈ 3 V, so the strings drop to 3.

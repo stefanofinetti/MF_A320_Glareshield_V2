@@ -113,19 +113,15 @@ R("R8", "100k", 368, 335, "ANN_G", "GND")
 text("ANN LT dimmer on the anode rail, as OVHD v2 (BS170 → AO3400A for 3.3 V logic). GP11 high = annunciators on.", 290, 365, 1.5)
 
 # ---- 6. backlight -----------------------------------------------------
-text("6 · INTEGRAL BACKLIGHT — Korry white LEDs (91R as V1)", 420, 18)
-text("Panel SMD backlight LEDs are added once the legends are drawn.", 420, 23, 1.5)
-for i, k in enumerate(KORRY):
-    bx, by = 430 + (i % 4) * 38, 40 + (i // 4) * 48
-    R(f"R{10 + i}", "91", bx, by, "+5V_LED", f"BL_{k}")
-    place("Device:LED", f"D{8 + i}", f"white {k}", LED1206, bx, by + 22, {"2": f"BL_{k}", "1": "BL_RET"})
+text("6 · INTEGRAL BACKLIGHT — all orange LED strings on +12V_SEC, one low-side MOSFET", 420, 18)
+text("Korry and panel legend LEDs: sheet Backlight. +5V_LED now feeds the annunciators only.", 420, 23, 1.5)
 place("Transistor_FET:AO3400A", "Q3", "AO3400A", SOT23, 560, 120, {"1": "BL_G", "2": "GND", "3": "BL_RET"})
 R("R20", "100", 540, 115, "PWM_INTEG", "BL_G")
 R("R21", "100k", 575, 130, "BL_G", "GND")
 
 # ---- 7. flood + pots + power ------------------------------------------
 text("7 · FLOOD STRIP and SIDE POTS — one EFIS only", 420, 145)
-place("Connector_Generic:Conn_01x02", "J3", "FLOOD STRIP", VH2, 430, 170, {"1": "+12V_FLOOD", "2": "FLOOD_RET"},
+place("Connector_Generic:Conn_01x02", "J3", "FLOOD STRIP", VH2, 430, 170, {"1": "+12V_SEC", "2": "FLOOD_RET"},
       desc="Fit on one EFIS only")
 place("Transistor_FET:AO3400A", "Q4", "AO3400A", SOT23, 480, 180, {"1": "FL_G", "2": "GND", "3": "FLOOD_RET"})
 R("R22", "100", 450, 200, "PWM_FLOOD", "FL_G")
@@ -135,14 +131,36 @@ place("Connector_Generic:Conn_01x03", "J5", "POT FLOOD", XH3, 490, 225, {"1": "+
 C("C10", "100nF", 450, 230, "POT_INTEG")
 C("C11", "100nF", 510, 230, "POT_FLOOD")
 place("Connector_Generic:Conn_01x04", "J6", "PWR FROM HUB", VH4, 430, 300,
-      {"1": "+12V_FLOOD", "2": "GND", "3": "+5V_LED", "4": "GND"}, desc="Hub J7 / J9, straight through")
+      {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED", "4": "GND"}, desc="Hub J7 / J9, straight through")
 CP("C12", "100uF/16V", 460, 300, "+5V_LED")
-CP("C13", "100uF/25V", 480, 300, "+12V_FLOOD")
+CP("C13", "100uF/25V", 480, 300, "+12V_SEC")
 flag("+5V_LED", 495, 295)
-flag("+12V_FLOOD", 512, 295)
+flag("+12V_SEC", 512, 295)
 flag("GND", 530, 295)
 for i in range(4):
     place("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_DIN965", 430 + i * 12, 340, {})
 text("Fit J3, Q4, R22, R23, C13 and J4, J5, C10, C11 on the EFIS by the side pots only.", 420, 250, 1.5)
 
-g.write(OUT, "MF A320 Glareshield V2 — EFIS section", paper="A2")
+TITLE = "MF A320 Glareshield V2 — EFIS section"
+NSTR = 3
+
+# ---- backlight sub-sheet ----------------------------------------------
+su = g.sheet("Backlight", "backlight.kicad_sch", 440, 45, 60, 25, ["+12V_SEC", "BL_RET"])
+g.write(OUT, TITLE, paper="A2")
+g.start_sub(su, {"+12V_SEC", "BL_RET"})
+KSTR = [["FD", "LS", "CSTR", "WPT"], ["VORD", "NDB", "ARPT"]]
+g.text("KORRY LEGENDS — orange 1206 LEDs in strings on +12V_SEC, one LED per Korry", 15, 18)
+g.text("Resistors for Vf 2.1 V at ~16 mA from 11.6 V: 3 LEDs 330R, 4 LEDs 180R, 5 LEDs 75R. Recalculate after the bench Vf test.", 15, 23, 1.5)
+RV = {3: "330", 4: "180", 5: "75"}
+d, r, y = 101, 101, 40
+for si, grp in enumerate(KSTR):
+    g.led_string(si + 1, 45, y, len(grp), d, f"R{r}", RV[len(grp)], names=grp, tag=f"K{si + 1}")
+    d += len(grp); r += 1; y += 22
+y += 10
+g.text("PANEL LEGENDS — orange 1206 LEDs, strings of 5, 75R (RMP V5 values)", 15, y); y += 5
+g.text("PLACEHOLDER: %d strings until the legends are drawn and counted." % NSTR, 15, y, 1.5); y += 15
+for s in range(NSTR):
+    g.led_string(s + 1, 45, y, 5, d, f"R{r}", "75", tag=f"P{s + 1}")
+    d += 5; r += 1; y += 22
+g.write(OUT.replace(OUT.split("/")[-1], "backlight.kicad_sch"), TITLE + " — backlight", paper="A3", sub=True)
+

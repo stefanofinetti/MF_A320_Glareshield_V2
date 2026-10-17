@@ -15,12 +15,12 @@ place("Connector:Barrel_Jack_Switch", "J1", "12V IN", "Connector_BarrelJack:Barr
 place("Device:D_Schottky", "D1", "SB560", DIODE, 68, 42.5, {"2": "12V_IN", "1": "+12V"},
       desc="5 A 60 V Schottky, reverse protection")
 PF("F1", "MF-RHT200", "Fuse:Fuse_Bourns_MF-RHT200", 105, 40, "+12V", "12V_BUCK")
-PF("F2", "MF-RHT100", "Fuse:Fuse_Bourns_MF-RHT100", 128, 40, "+12V", "+12V_FLOOD")
+PF("F2", "MF-RHT200", "Fuse:Fuse_Bourns_MF-RHT200", 128, 40, "+12V", "+12V_SEC")
 PF("F3", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 151, 40, "+12V", "12V_LOGIC")
 LEDR("R1", "LED1", "2k2", 175, 40, "+12V", "12V")
 flag("12V_IN", 30, 62)
 flag("+12V", 45, 62)
-text("F1 LED buck · F2 flood strip · F3 logic", 100, 62, 1.5)
+text("F1 LED buck · F2 sections 12 V (backlight + flood) · F3 logic", 100, 62, 1.5)
 
 # ---- 2. LED buck 12 -> 5 V --------------------------------------------
 text("2 · LED SUPPLY 12 V → 5 V, 3 A (same design as V1 PSU, with D2 and the 220 uF pair)", 20, 82)
@@ -108,11 +108,11 @@ for i, (ref, name, n) in enumerate(ports):
     flag(f"VBUS_P{n}", x + 65, y - 5)
 
 # ---- 7. section power -------------------------------------------------
-text("7 · SECTION POWER — JST VH 3.96 mm: 1 +12V_FLOOD · 2 GND · 3 +5V_LED · 4 GND", 20, 205)
+text("7 · SECTION POWER — JST VH 3.96 mm: 1 +12V_SEC · 2 GND · 3 +5V_LED · 4 GND", 20, 205)
 for i, (ref, name) in enumerate([("J7", "PWR EFIS L"), ("J8", "PWR FCU"), ("J9", "PWR EFIS R")]):
     place("Connector_Generic:Conn_01x04", ref, name, "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical",
-          35 + i * 45, 225, {"1": "+12V_FLOOD", "2": "GND", "3": "+5V_LED", "4": "GND"})
-text("Same harness to all three: the FCU ignores pin 1.", 20, 245, 1.5)
+          35 + i * 45, 225, {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED", "4": "GND"})
+text("Same harness to all three. +12V_SEC = panel backlight strings + flood strip; +5V_LED = annunciators only.", 20, 245, 1.5)
 
 # ---- mechanics --------------------------------------------------------
 for i in range(4):

@@ -8,10 +8,12 @@ or a no-connect flag, so connectivity is explicit and ERC can check it.
 |---|---|
 | `hub_circuit.py` | `Hub_Power/Hub_Power.kicad_sch` |
 | `efis_circuit.py` | `EFIS_Left/EFIS_Left.kicad_sch` |
+| `fcu_circuit.py` | `FCU/FCU.kicad_sch` |
 
 ```
 python hub_circuit.py  ../../Hub_Power/Hub_Power.kicad_sch ../../Hub_Power/TPS2115A.kicad_sym
 python efis_circuit.py ../../EFIS_Left/EFIS_Left.kicad_sch ../../Libraries/GSV2.kicad_sym EFIS_Left
+python fcu_circuit.py  ../../FCU/FCU.kicad_sch ../../Libraries/GSV2.kicad_sym
 ```
 
 Run from this folder. **Regenerating overwrites the schematic**, including

@@ -90,6 +90,7 @@ items = []
 refcount = {}
 REPORT = []
 PTS = []
+CUR = {"path": None, "hier": set(), "used": set(), "sheets": []}
 
 
 def eff(size=1.27, justify=None, hide=False):
@@ -104,6 +105,10 @@ def wire(x1, y1, x2, y2):
 
 def label(net, x, y, d):
     ang, just = {0: (0, "left bottom"), 180: (180, "right bottom"), 90: (90, "left bottom"), 270: (270, "right bottom")}[d]
+    if net in CUR["hier"]:
+        hj = {0: "left", 180: "right", 90: "left", 270: "right"}[d]
+        items.append(f'(hierarchical_label "{net}" (shape passive) (at {x:.2f} {y:.2f} {ang}) {eff(justify=hj)} (uuid "{U()}"))')
+        return
     items.append(f'(label "{net}" (at {x:.2f} {y:.2f} {ang}) {eff(justify=just)} (uuid "{U()}"))')
 
 
@@ -119,6 +124,8 @@ def symbol_instance(libid, ref, value, fp, x, y, pins, hide_ref=False, hide_val=
     if libid not in lib_cache:
         lib_cache[libid] = flat_symbol(lib, name)
     pin_s = "".join(f'(pin "{n}" (uuid "{U()}"))' for n in pins)
+    CUR["used"].add(libid)
+    path = CUR["path"] or f"/{ROOT_UUID}"
     items.append(f'''(symbol (lib_id "{libid}") (at {x:.2f} {y:.2f} {rot}) (unit 1) (body_style 1)
   (exclude_from_sim no) (in_bom {"no" if ref.startswith("#") else "yes"}) (on_board {"no" if ref.startswith("#") else "yes"}) (in_pos_files yes) (dnp no)
   (uuid "{U()}")
@@ -128,7 +135,7 @@ def symbol_instance(libid, ref, value, fp, x, y, pins, hide_ref=False, hide_val=
   (property "Datasheet" "" (at {x:.2f} {y:.2f} 0) {eff(hide=True)})
   (property "Description" "{desc}" (at {x:.2f} {y:.2f} 0) {eff(hide=True)})
   {pin_s}
-  (instances (project "{PROJ}" (path "/{ROOT_UUID}" (reference "{ref}") (unit 1))))
+  (instances (project "{PROJ}" (path "{path}" (reference "{ref}") (unit 1))))
 )''')
 
 
@@ -253,27 +260,57 @@ def LEDR(rref, lref, rv, x, y, net, colour):
 
 
 
+# ================================================================ sheets
+def sheet(name, fname, x, y, w, h, pins, page=2):
+    """Sheet symbol with its pins on the left edge, each wired to a local label."""
+    x, y = snap(x), snap(y)
+    su = U()
+    ps = []
+    for i, net in enumerate(pins):
+        py = y + 5.08 * (i + 1)
+        ps.append(f'(pin "{net}" passive (at {x:.2f} {py:.2f} 180) (uuid "{U()}") {eff(justify="left")})')
+        wire(x, py, x - 5.08, py)
+        label(net, x - 5.08, py, 180)
+    items.append(f'''(sheet (at {x:.2f} {y:.2f}) (size {w:.2f} {h:.2f}) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+  (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "{su}")
+  (property "Sheetname" "{name}" (at {x:.2f} {y - 0.7:.2f} 0) {eff(justify="left bottom")})
+  (property "Sheetfile" "{fname}" (at {x:.2f} {y + h + 0.6:.2f} 0) {eff(justify="left top")})
+  {" ".join(ps)}
+  (instances (project "{PROJ}" (path "/{ROOT_UUID}" (page "{page}"))))
+)''')
+    return su
+
+
+def start_sub(sheet_uuid, hier):
+    """Begin a sub-sheet: fresh item list, symbols instanced under the sheet."""
+    items.clear(); PTS.clear(); REPORT.clear()
+    CUR["path"] = f"/{ROOT_UUID}/{sheet_uuid}"
+    CUR["hier"] = set(hier)
+    CUR["used"] = set()
+
+
 # ================================================================ write
-def write(OUT, title, rev="0.1", paper="A3"):
-    global PROJ
-    libs = "\n".join(lib_cache[k] for k in sorted(lib_cache))
-    body = "\n".join(items).replace('(project "X"', f'(project "{PROJ}"').replace(ROOT_UUID, ROOT_UUID)
+def write(OUT, title, rev="0.1", paper="A3", sub=False):
+    libs = chr(10).join(lib_cache[k] for k in sorted(CUR["used"]))
+    body = chr(10).join(items)
+    file_uuid = U() if sub else ROOT_UUID
+    tail = "" if sub else '(sheet_instances (path "/" (page "1")))'
     doc = f'''(kicad_sch
 (version 20260306)
 (generator "eeschema")
 (generator_version "10.0")
-(uuid "{ROOT_UUID}")
+(uuid "{file_uuid}")
 (paper "{paper}")
 (title_block (title "{title}") (rev "{rev}") (company "Stefano Finetti"))
 (lib_symbols
 {libs}
 )
 {body}
-(sheet_instances (path "/" (page "1")))
+{tail}
 (embedded_fonts no)
 )
 '''
-    open(OUT, "w", encoding="utf-8", newline="\n").write(doc)
+    open(OUT, "w", encoding="utf-8", newline=chr(10)).write(doc)
     print("written", OUT, len(items), "items")
     print(chr(10).join(REPORT))
     check()
@@ -305,3 +342,30 @@ def check():
         for x, y, r, n, k in PTS:
             if abs(gx-x) < .01 and abs(gy-y) < .01 and k != "GND":
                 print("GND AT", r, n, k, (x, y))
+
+
+LEDBL = "LED_SMD:LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder"
+
+
+def led_string(n, x, y, leds, first_d, rref, rval, top="+12V_SEC", ret="BL_RET", colour="orange", names=None, tag=None):
+    """leds LEDs in series, anode end on the right to `top`, cathode end through rref to `ret`."""
+    x, y = snap(x), snap(y)
+    step = 15.24 if names else 10.16
+    for i in range(leds):
+        cx = x + i * step
+        val = f"{colour} {names[i]}" if names else colour
+        symbol_instance("Device:LED", f"D{first_d + i}", val, LEDBL, cx, y, ["1", "2"],
+                        rp=(cx, y - 3.5), vp=(cx, y + 4.2), rj="left")
+        if i > 0:
+            wire(cx - 3.81, y, cx - step + 3.81, y)
+    ax = x + (leds - 1) * step + 3.81
+    wire(ax, y, ax + 5.08, y)
+    label(top, ax + 5.08, y, 0)
+    kx = x - 3.81
+    rx = kx - 5.08
+    wire(kx, y, rx, y)
+    symbol_instance("Device:R", rref, rval, R1206, rx, y + 3.81, ["1", "2"],
+                    rp=(rx - 2.0, y + 3.2), vp=(rx - 2.0, y + 5.7), rj="right")
+    wire(rx, y + 7.62, rx, y + 12.7)
+    label(ret, rx, y + 12.7, 0)
+    text(tag or f"S{n}", x - 14, y - 2, 1.5)
