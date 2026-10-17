@@ -1,0 +1,851 @@
+(kicad_sch
+(version 20260306)
+(generator "eeschema")
+(generator_version "10.0")
+(uuid "c81b188a-5aee-489d-a243-e14f6bbb259a")
+(paper "A4")
+(title_block (title "MF A320 Glareshield V2 — push/pull push board") (rev "0.1") (company "Stefano Finetti"))
+(lib_symbols
+(symbol "Connector_Generic:Conn_01x02"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x02"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x02_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "GSV2:G-Switch_PS-7054DVB-6PN"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Korry_PS-7054DVB-6PN"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "GSV2:G-Switch_PS-7054DVB-6PN"
+			(at 1.27 -10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "G-Switch PS-7054DVB-6PN push button (push/pull stacks). Pin 1 contact, pin 2 common, as on the OVHD Korry."
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "G-Switch_PS-7054DVB-6PN_0_1"
+			(rectangle
+				(start -3.81 0)
+				(end 3.81 -7.62)
+				(stroke
+					(width 0)
+					(type solid)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -2.54) (xy 1.27 -2.54) (xy 1.27 -5.08) (xy -1.27 -5.08) (xy -1.27 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type solid)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "G-Switch_PS-7054DVB-6PN_1_1"
+			(pin passive line
+				(at 6.35 -6.35 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 6.35 -3.81 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 6.35 -1.27 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 -1.27 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 -3.81 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 -6.35 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Mechanical:MountingHole"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "H"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "mounting hole"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "MountingHole*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MountingHole_0_1"
+			(circle
+				(center 0 0)
+				(radius 1.27)
+				(stroke
+					(width 1.27)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(text "PUSH/PULL STACK — PUSH BOARD (one per knob)" (exclude_from_sim no) (at 15.00 18.00 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "32e32daa-915c-4b2e-8e23-f85c53875d5e"))
+(text "Two G-Switch either side of the shaft, in parallel, for a level push. The PULL pair sits on the section board." (exclude_from_sim no) (at 15.00 24.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "510ea7ac-dea5-4928-816e-a4095daed877"))
+(symbol (lib_id "GSV2:G-Switch_PS-7054DVB-6PN") (at 50.80 60.96 0) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "48b8640d-ce85-411f-a623-b882fbce21fb")
+  (property "Reference" "SW1" (at 44.45 51.96 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "PUSH" (at 44.45 54.46 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "GSV2:G-Switch_PS-7054DVB-6PN" (at 50.80 60.96 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 50.80 60.96 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 50.80 60.96 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (pin "1" (uuid "737acf2b-6004-4a1e-820e-b42f70a169bb"))(pin "2" (uuid "140d2894-fe94-433c-ac21-7ac886046da9"))(pin "3" (uuid "8d4447b2-70e7-4428-8af8-a2c14d2e1ac6"))(pin "4" (uuid "919ba753-a85c-4e85-9b23-e9ac5a75201c"))(pin "5" (uuid "059de746-9cee-4f5a-8967-eb031aba4d3e"))(pin "6" (uuid "3ac385a5-5c69-48c1-8e8e-0f1707095dfd"))
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "SW1") (unit 1))))
+)
+(wire (pts (xy 57.15 67.31) (xy 62.23 67.31)) (stroke (width 0) (type default)) (uuid "add1b7a1-421f-4bcc-b087-1da5518b4513"))
+(label "PUSH" (at 62.23 67.31 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "97e25873-7dc2-46c3-a76d-56f1c1e2a9d8"))
+(wire (pts (xy 57.15 64.77) (xy 62.23 64.77)) (stroke (width 0) (type default)) (uuid "9a12ba03-896c-4491-863d-dbf06896d615"))
+(symbol (lib_id "power:GND") (at 62.23 64.77 90) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom no) (on_board no) (in_pos_files yes) (dnp no)
+  (uuid "b339fd83-566e-4738-9e76-8afc6af7be56")
+  (property "Reference" "#PWR001" (at 65.23 63.77 0) (hide yes)(effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "GND" (at 65.23 66.27 0) (hide yes)(effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 62.23 64.77 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 62.23 64.77 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 62.23 64.77 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (pin "1" (uuid "b0054b35-f5d8-4071-a573-5bfc157b5207"))
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "#PWR001") (unit 1))))
+)
+(no_connect (at 57.15 62.23) (uuid "bd50fd30-626a-4f7f-92de-abaca5721785"))
+(no_connect (at 44.45 62.23) (uuid "2db740bd-186e-4a8f-a636-e5edb578211f"))
+(no_connect (at 44.45 64.77) (uuid "66cc4d0a-6070-4177-93e1-08cd4d98b75d"))
+(no_connect (at 44.45 67.31) (uuid "dcecbc6e-19b1-4b44-bd16-86de78286185"))
+(symbol (lib_id "GSV2:G-Switch_PS-7054DVB-6PN") (at 93.98 60.96 0) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "36e481ae-725f-4beb-b213-57125ad47714")
+  (property "Reference" "SW2" (at 87.63 51.96 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "PUSH" (at 87.63 54.46 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "GSV2:G-Switch_PS-7054DVB-6PN" (at 93.98 60.96 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 93.98 60.96 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 93.98 60.96 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (pin "1" (uuid "ea2895c3-692d-4a95-b3c2-446e559c3272"))(pin "2" (uuid "fade6590-cd2e-4e94-ab16-79c107c02a96"))(pin "3" (uuid "9b19adee-0fba-4cef-8558-7fd4f329fcea"))(pin "4" (uuid "40419969-c6a3-4fee-8998-faa2eaee19f0"))(pin "5" (uuid "c765f092-5288-4acf-b0f4-d8a284a80d54"))(pin "6" (uuid "b30244e8-a038-4e40-a794-0cc716f64b96"))
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "SW2") (unit 1))))
+)
+(wire (pts (xy 100.33 67.31) (xy 105.41 67.31)) (stroke (width 0) (type default)) (uuid "22371c70-d263-42e1-abba-d0f81df02fdc"))
+(label "PUSH" (at 105.41 67.31 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e46ac7fd-fa36-4836-a0ea-ae7041374b1e"))
+(wire (pts (xy 100.33 64.77) (xy 105.41 64.77)) (stroke (width 0) (type default)) (uuid "652afc12-489e-4d86-a5f7-5183a2f3745d"))
+(symbol (lib_id "power:GND") (at 105.41 64.77 90) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom no) (on_board no) (in_pos_files yes) (dnp no)
+  (uuid "1b4473b7-4955-4e8a-9f47-58b7fdce169b")
+  (property "Reference" "#PWR002" (at 108.41 63.77 0) (hide yes)(effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "GND" (at 108.41 66.27 0) (hide yes)(effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 105.41 64.77 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 105.41 64.77 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 105.41 64.77 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (pin "1" (uuid "b6517941-d87a-4456-978c-806ab6957d48"))
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "#PWR002") (unit 1))))
+)
+(no_connect (at 100.33 62.23) (uuid "f7cb2859-abf0-4f44-a289-aa84e7163974"))
+(no_connect (at 87.63 62.23) (uuid "6b95f6f0-8c02-4e65-8d5c-e6606ac33af8"))
+(no_connect (at 87.63 64.77) (uuid "ecf3e27a-c3d7-4c8b-97b8-1374c1a43107"))
+(no_connect (at 87.63 67.31) (uuid "68b19d44-7a98-4a49-9d72-59294049bf67"))
+(symbol (lib_id "Connector_Generic:Conn_01x02") (at 149.86 60.96 0) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "f1e95b27-f21e-408b-9a00-f612e1db8a14")
+  (property "Reference" "J1" (at 144.78 51.96 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "TO SECTION" (at 144.78 54.46 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 149.86 60.96 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 149.86 60.96 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "Straight-through Dupont to the section board PUSH header: 1 PUSH, 2 GND" (at 149.86 60.96 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (pin "1" (uuid "7a76bdd9-512c-4eb2-aae3-61961a36ffe6"))(pin "2" (uuid "50ed3991-5248-4bcc-8a13-bd2b0ec506a4"))
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "J1") (unit 1))))
+)
+(wire (pts (xy 144.78 60.96) (xy 139.70 60.96)) (stroke (width 0) (type default)) (uuid "c3890258-e32d-468f-be95-612e610863c8"))
+(label "PUSH" (at 139.70 60.96 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f73423c8-9578-4240-8e51-c419e4a87078"))
+(wire (pts (xy 144.78 63.50) (xy 139.70 63.50)) (stroke (width 0) (type default)) (uuid "7c17b498-f07a-4da1-a88a-c0c31e7315cf"))
+(symbol (lib_id "power:GND") (at 139.70 63.50 270) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom no) (on_board no) (in_pos_files yes) (dnp no)
+  (uuid "3b3b8e99-890b-4590-bda6-2d46701c5b4c")
+  (property "Reference" "#PWR003" (at 142.70 62.50 0) (hide yes)(effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "GND" (at 142.70 65.00 0) (hide yes)(effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 139.70 63.50 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 139.70 63.50 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 139.70 63.50 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (pin "1" (uuid "bfb20d70-631d-4df3-b4a0-d59aa6273869"))
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "#PWR003") (unit 1))))
+)
+(symbol (lib_id "power:PWR_FLAG") (at 149.86 83.82 0) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom no) (on_board no) (in_pos_files yes) (dnp no)
+  (uuid "8928d013-9ec1-4dd0-8031-16214144d733")
+  (property "Reference" "#FLG004" (at 147.86 83.22 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Value" "PWR_FLAG" (at 147.86 85.72 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Footprint" "" (at 149.86 83.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 149.86 83.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 149.86 83.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (pin "1" (uuid "7e795ece-3dab-47f2-ab2d-457ce90ad72c"))
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "#FLG004") (unit 1))))
+)
+(wire (pts (xy 149.86 83.82) (xy 149.86 88.90)) (stroke (width 0) (type default)) (uuid "cef7b67e-7263-45d8-9185-95f8277776a7"))
+(symbol (lib_id "power:GND") (at 149.86 88.90 0) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom no) (on_board no) (in_pos_files yes) (dnp no)
+  (uuid "9a5c9584-364f-45ea-be22-ee3f86f5cf74")
+  (property "Reference" "#PWR005" (at 152.86 87.90 0) (hide yes)(effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "GND" (at 152.86 90.40 0) (hide yes)(effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 149.86 88.90 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 149.86 88.90 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 149.86 88.90 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (pin "1" (uuid "f3b489bf-a329-408f-a509-64e6ca58a140"))
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "#PWR005") (unit 1))))
+)
+(symbol (lib_id "Mechanical:MountingHole") (at 40.64 99.06 0) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "1b46b498-480f-4dac-beb8-df5b2d1ef15c")
+  (property "Reference" "H1" (at 38.64 98.46 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Value" "M2.5" (at 38.64 100.96 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_DIN965" (at 40.64 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 40.64 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 40.64 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "H1") (unit 1))))
+)
+(symbol (lib_id "Mechanical:MountingHole") (at 50.80 99.06 0) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "023fa601-664a-4bee-973c-069f66013b3a")
+  (property "Reference" "H2" (at 48.80 98.46 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Value" "M2.5" (at 48.80 100.96 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_DIN965" (at 50.80 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 50.80 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 50.80 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "H2") (unit 1))))
+)
+(symbol (lib_id "Mechanical:MountingHole") (at 63.50 99.06 0) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "3cd64889-a1b8-4c28-bf16-0a6ebf7a3549")
+  (property "Reference" "H3" (at 61.50 98.46 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Value" "M2.5" (at 61.50 100.96 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_DIN965" (at 63.50 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 63.50 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 63.50 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "H3") (unit 1))))
+)
+(symbol (lib_id "Mechanical:MountingHole") (at 76.20 99.06 0) (unit 1) (body_style 1)
+  (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+  (uuid "b9cba3ae-f656-4b85-860e-c603c81416d3")
+  (property "Reference" "H4" (at 74.20 98.46 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Value" "M2.5" (at 74.20 100.96 0) (effects (font (size 1.27 1.27)) (justify right)))
+  (property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_DIN965" (at 76.20 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Datasheet" "" (at 76.20 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "" (at 76.20 99.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  
+  (instances (project "PushPull_Buttons" (path "/c81b188a-5aee-489d-a243-e14f6bbb259a" (reference "H4") (unit 1))))
+)
+(text "Outline, shaft hole and standoff positions come from FreeCAD." (exclude_from_sim no) (at 15.00 115.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "9401e3ca-45f5-4c63-a674-e57f770ed015"))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no)
+)

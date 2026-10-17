@@ -222,7 +222,7 @@ layout.
 |---|---|
 | MCU | RP2040-Zero, fed by its USB-C. 3V3 feeds the OLED, the 74HC165s, the TLC5927 and the pots |
 | OLED | 4-pin module header as V1 (VCC GND SCL SDA), 4.7k I2C pull-ups |
-| BARO stack | 5-pin JST XH: ENC A, ENC B, PUSH, PULL, GND. 10k pull-ups on A/B |
+| BARO stack | 3-pin 2.54 header to the encoder board (A, B, GND), 2-pin to the push board (PUSH, GND); PULL = two G-Switch on this board, in parallel. 10k pull-ups on A/B |
 | hPa/inHg | DRV5033FA Hall switch (TO-92) on this board by the shaft, magnet in the BARO ring |
 | Inputs | 4 × 74HC165 (27 used, 5 spare), 4 × 10k SIP-9 bussed networks |
 | Switches | 7 Korry on APEM MJTP1243, MODE and RANGE on the 1P8T, 2 × E-Switch 100 ON-OFF-ON |
@@ -244,7 +244,7 @@ outlived the MCU, cannot happen here.
 |---|---|
 | MCU | RP2040-Zero, GPIO map as above, GP28 = TCA9548A reset |
 | OLEDs | TCA9548A at 0x70, channels 0–4 = SPD, HDG, HDG-V/S / TRK-FPA, ALT, V/S. 4.7k pull-ups on the main bus and on every channel, as V1. 4-pin module headers (VCC GND SCL SDA) |
-| Push/pull stacks | 4 × 5-pin JST XH, same pinout as the EFIS: ENC A, ENC B, PUSH, PULL, GND. 10k pull-ups on A/B |
+| Push/pull stacks | per knob: 3-pin 2.54 header to the encoder board, 2-pin to the push board, PULL pair (two G-Switch in parallel) on this board. 10k pull-ups on A/B |
 | ALT 100/1000 | DRV5033FA Hall switch (TO-92) on this board by the ALT shaft, magnet in the ring |
 | Inputs | 3 × 74HC165 (18 used, 6 spare). V1's LVL_OFF was the V/S push, now VS_PUSH |
 | Switches | LOC, EXPED, APPR on APEM MJTP1243; AP1, AP2, A/THR on TE 1825910-6 (`SW_PUSH_6mm`); SPD/MACH, HDG/TRK, METRIC ALT on 12 mm tactiles, as V1 |
@@ -252,8 +252,6 @@ outlived the MCU, cannot happen here.
 | Integral | 6 white 1206 LEDs with 91R, AO3400A on GP26. Panel and 12 mm button LEDs to be added |
 | Power | 4-pin JST VH from the hub (pin 1, flood 12 V, unused) |
 
-One push/pull board design serves all five knobs (BARO included), since
-every stack header has the same pinout.
 
 ## Panel backlight (2026-10-17)
 
@@ -317,8 +315,8 @@ bench against photos of real aircraft. Candidates:
 The rings sit in front of the panel, around the shaft. Their sensor
 therefore belongs on the **section board**, by the shaft hole, not on the
 push/pull stack behind it. An earlier draft carried a RING pin on every
-stack header. That was wrong, and it is gone: the stack header is 5 pins
-everywhere, and one push/pull board serves all five knobs.
+stack header. That was wrong, and it is gone: the stack wiring is described
+in *Push/pull stacks* below.
 
 **Sensor: DRV5033FA in TO-92**, an omnipolar Hall switch (2.5–38 V,
 open-drain). A 3 mm magnet is embedded in the printed ring, and the output
@@ -334,3 +332,20 @@ input reads low when the magnet faces the sensor.
 * **To confirm in the 3D design:** magnet size and the air gap, so the field
   at the sensor clears the DRV5033FA threshold in one position and drops
   below release in the other.
+
+## Push/pull stacks (2026-10-17)
+
+The stacks are mechanically the user's prototype. Each knob has four
+G-Switch PS-7054DVB-6PN, two per direction, so the disc presses level:
+
+| Where | What | Connection |
+|---|---|---|
+| Section board, back | **PULL** pair, either side of the shaft | in parallel on the knob's PULL input |
+| `PushPull_Buttons` | **PUSH** pair, either side of the shaft | 2-pin 2.54 header: 1 PUSH, 2 GND |
+| `PushPull_Encoder` | EC11, half-D 25 mm shaft, no push switch | 3-pin 2.54 header: 1 A, 2 B, 3 GND |
+
+* Each small board has its own Dupont cable to the section board. The
+  headers have different pin counts, so the two cables cannot be swapped.
+* The same two small boards serve all six knobs: BARO × 2, SPD, HDG,
+  ALT and V/S.
+* Outlines, shaft holes and standoff positions come from FreeCAD.

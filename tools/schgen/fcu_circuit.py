@@ -78,17 +78,26 @@ for i, (k, fp, size) in enumerate(KORRY):
 for i, b in enumerate(BUTTONS):
     place("Switch:SW_Push", f"SW{7 + i}", b.replace("_", "/", 1) if b != "METRIC_ALT" else "METRIC ALT", B12,
           160 + (6 + i) * 40, 172, {"1": f"BTN_{b}", "2": "GND"}, desc="12 mm tactile, as V1")
-text("Push/pull stacks — one 5-pin JST XH each, same as the EFIS: 1 ENC A · 2 ENC B · 3 PUSH · 4 PULL · 5 GND", 150, 195, 1.5)
+HDR3 = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+HDR2 = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+GSW = "GSV2:G-Switch_PS-7054DVB-6PN"
+text("PULL pairs — two G-Switch PS-7054DVB-6PN per knob on the back of this board, either side of the shaft, in parallel", 150, 188, 1.5)
 for i, k in enumerate(KNOBS):
-    x = 175 + i * 85
-    place("Connector_Generic:Conn_01x05", f"J{i + 1}", f"{k} STACK", XH5, x, 225, {
-        "1": f"{k}_ENC_A", "2": f"{k}_ENC_B", "3": f"{k}_PUSH", "4": f"{k}_PULL", "5": "GND"})
-    R(f"R{1 + 2 * i}", "10k", x + 22, 222, "+3V3", f"{k}_ENC_A")
-    R(f"R{2 + 2 * i}", "10k", x + 40, 222, "+3V3", f"{k}_ENC_B")
-place("Sensor_Magnetic:DRV5033FAxLPG", "U7", "DRV5033FA", "Package_TO_SOT_THT:TO-92_Inline", 520, 165,
+    for j in range(2):
+        place(GSW, f"SW{10 + 2 * i + j}", f"{k} PULL", GSW, 165 + (2 * i + j) * 40, 205,
+              {"1": f"{k}_PULL", "2": "GND", "3": "NC", "4": "NC", "5": "NC", "6": "NC"})
+text("Stacks — encoder board on 3-pin 2.54 header (A, B, GND), push board on 2-pin 2.54 header (PUSH, GND)", 150, 222, 1.5)
+for i, k in enumerate(KNOBS):
+    x = 170 + i * 85
+    place("Connector_Generic:Conn_01x03", f"J{1 + i}", f"{k} ENC", HDR3, x, 240,
+          {"1": f"{k}_ENC_A", "2": f"{k}_ENC_B", "3": "GND"})
+    place("Connector_Generic:Conn_01x02", f"J{11 + i}", f"{k} PUSH", HDR2, x, 256, {"1": f"{k}_PUSH", "2": "GND"})
+    R(f"R{1 + 2 * i}", "10k", x + 22, 238, "+3V3", f"{k}_ENC_A")
+    R(f"R{2 + 2 * i}", "10k", x + 40, 238, "+3V3", f"{k}_ENC_B")
+place("Sensor_Magnetic:DRV5033FAxLPG", "U7", "DRV5033FA", "Package_TO_SOT_THT:TO-92_Inline", 520, 160,
       {"1": "+3V3", "2": "GND", "3": "ALT_100_1000"}, desc="Omnipolar Hall switch, open drain, magnet in the ALT ring")
-C("C12", "100nF", 562, 165, "+3V3")
-text("ALT 100 / 1000: Hall switch U7 on this board by the shaft, 3 mm magnet in the ring. Low = magnet in front.", 150, 250, 1.5)
+C("C12", "100nF", 562, 160, "+3V3")
+text("ALT 100/1000: Hall U7 by the ALT shaft, magnet in the ring.", 505, 145, 1.5)
 
 
 # ---- 5. TCA9548A + OLEDs ----------------------------------------------

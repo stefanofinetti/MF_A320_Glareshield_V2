@@ -45,21 +45,30 @@ for i, s in enumerate(["GP0 SDA · GP1 SCL (OLED)", "GP2/GP3 BARO encoder A/B", 
     text(s, 15, 105 + i * 4, 1.5)
 
 # ---- 2. OLED + BARO stack ---------------------------------------------
-text("2 · QNH OLED (module on the board) · BARO stack · hPa/inHg selector", 15, 145)
+text("2 · QNH OLED · BARO encoder, push, pull · hPa/inHg", 15, 145)
 place("Connector_Generic:Conn_01x04", "J1", "OLED QNH", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
       25, 170, {"1": "+3V3", "2": "GND", "3": "SCL", "4": "SDA"}, desc="Pin order as V1: VCC GND SCL SDA")
 R("R1", "4.7k", 45, 165, "+3V3", "SDA")
 R("R2", "4.7k", 62, 165, "+3V3", "SCL")
 C("C3", "10uF", 80, 170, "+3V3")
-place("Connector_Generic:Conn_01x05", "J2", "BARO STACK", XH5, 25, 215, {
-    "1": "BARO_ENC_A", "2": "BARO_ENC_B", "3": "BARO_PUSH", "4": "BARO_PULL", "5": "GND"},
-    desc="To the encoder and push/pull boards")
-R("R3", "10k", 45, 210, "+3V3", "BARO_ENC_A")
-R("R4", "10k", 62, 210, "+3V3", "BARO_ENC_B")
-place("Sensor_Magnetic:DRV5033FAxLPG", "U7", "DRV5033FA", "Package_TO_SOT_THT:TO-92_Inline", 90, 215,
+HDR3 = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+HDR2 = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+GSW = "GSV2:G-Switch_PS-7054DVB-6PN"
+place("Connector_Generic:Conn_01x03", "J2", "BARO ENC", HDR3, 25, 200, {"1": "BARO_ENC_A", "2": "BARO_ENC_B", "3": "GND"},
+      desc="To the encoder board: A, B, GND")
+R("R3", "10k", 45, 196, "+3V3", "BARO_ENC_A")
+R("R4", "10k", 62, 196, "+3V3", "BARO_ENC_B")
+place("Connector_Generic:Conn_01x02", "J7", "BARO PUSH", HDR2, 25, 222, {"1": "BARO_PUSH", "2": "GND"},
+      desc="To the push board: PUSH, GND")
+for k, x in (("SW12", 40), ("SW13", 85)):
+    place(GSW, k, "BARO PULL", GSW, x, 250, {"1": "BARO_PULL", "2": "GND", "3": "NC", "4": "NC", "5": "NC", "6": "NC"},
+          desc="PULL pair on the back of this board, either side of the shaft, wired in parallel")
+place("Sensor_Magnetic:DRV5033FAxLPG", "U7", "DRV5033FA", "Package_TO_SOT_THT:TO-92_Inline", 95, 205,
       {"1": "+3V3", "2": "GND", "3": "BARO_UNIT"}, desc="Omnipolar Hall switch, open drain, magnet in the BARO ring")
-C("C14", "100nF", 125, 215, "+3V3")
-text("hPa / inHg: Hall switch U7 on this board by the shaft, 3 mm magnet in the ring. Low = magnet in front.", 15, 240, 1.5)
+C("C14", "100nF", 125, 205, "+3V3")
+text("U7: hPa/inHg Hall switch by the", 88, 226, 1.5)
+text("shaft, magnet in the ring.", 88, 230, 1.5)
+text("PULL: SW12 + SW13 on this board, in parallel. PUSH: push board via J7.", 15, 262, 1.5)
 
 
 # ---- 3. inputs --------------------------------------------------------

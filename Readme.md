@@ -31,7 +31,10 @@ not a revision.
 | `EFIS_Left/` | KiCad: left EFIS section board |
 | `EFIS_Right/` | KiCad: right EFIS, mirror image of the left |
 | `FCU/` | KiCad: FCU section board |
-| `PushPull/` | KiCad: encoder and push/pull switch boards |
+| `PushPull_Encoder/` | KiCad: encoder board of the push/pull stack |
+| `PushPull_Buttons/` | KiCad: push-button board of the push/pull stack |
+| `Libraries/` | Shared KiCad parts (GSV2) and 3D models |
+| `tools/schgen/` | Generator of the first-draft schematics |
 | `3D Files/` | FreeCAD sources |
 | `STL Files/` | STL / 3MF for printing |
 | `docs/` | design notes |
