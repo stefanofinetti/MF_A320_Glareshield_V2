@@ -1,0 +1,61 @@
+{
+  "$schema": "./mfdevice.schema.json",
+  "Info": {
+    "Label": "SF GSV2 EFIS",
+    "Type": "SF_GSV2_EFIS",
+    "Author": "Stefano Finetti, based on Gagagu/elral",
+    "URL": "https://github.com/stefanofinetti/MF_A320_Glareshield_V2",
+    "Version": "0.1.0"
+  },
+  "Config": {
+    "Pins": [],
+    "I2C": {
+      "Enabled": true,
+      "Addresses": [
+        "0x3C",
+        "0x3D"
+      ]
+    },
+    "Custom": {
+      "Enabled": true,
+      "Value": "SH1106"
+    }
+  },
+  "MessageTypes": [
+    {
+      "Id": 0,
+      "Label": "Baro Select",
+      "Description": "$ inHg = 0, hPa = 1"
+    },
+    {
+      "Id": 1,
+      "Label": "Baro Value hPa",
+      "Description": "$ value"
+    },
+    {
+      "Id": 2,
+      "Label": "Baro Value inHg",
+      "Description": "$ value without dot"
+    },
+    {
+      "Id": 3,
+      "Label": "Baro Mode",
+      "Description": "$ 0 = QFE; 1 = QNH; 2 = STD"
+    },
+    {
+      "Id": 20,
+      "Label": "OLED Brightness",
+      "Description": "$ = L:A_FCU_LIGHTING_TEXT, 0..1 (values above 1 are taken as raw contrast 0..255)"
+    },
+    {
+      "Id": 21,
+      "Label": "Display Power",
+      "Description": "$ = L:B_FCU_POWER: 0 = displays off, 1 = on"
+    },
+    {
+      "Id": 22,
+      "Label": "Light Test",
+      "Description": "$ = L:S_OH_IN_LT_ANN_LT: 2 = TEST (all segments lit), 0 or 1 = normal"
+    }
+  ]
+}

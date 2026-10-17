@@ -1,0 +1,187 @@
+{
+  "$schema": "./mfboard.schema.json",
+  "UsbDriveSettings": {
+    "VolumeLabel": "RPI-RP2",
+    "VerificationFileName": "INFO_UF2.TXT"
+  },
+  "Connection": {
+    "ConnectionDelay": 1250,
+    "DelayAfterFirmwareUpdate": 1250,
+    "DtrEnable": true,
+    "EEPROMSize": 1496,
+    "ExtraConnectionRetry": false,
+    "ForceResetOnFirmwareUpdate": true,
+    "MessageSize": 90
+  },
+  "HardwareIds": [
+    "^VID_2E8A&PID_0003"
+  ],
+  "Info": {
+    "CanInstallFirmware": true,
+    "CanResetBoard": true,
+    "FirmwareBaseName": "SF_GSV2_FCU_zero",
+    "FirmwareExtension": "uf2",
+    "FriendlyName": "SF GSV2 FCU",
+    "LatestFirmwareVersion": "0.0.1",
+    "MobiFlightType": "SF GSV2 FCU Zero",
+    "ResetFirmwareFile": "reset.raspberry_pico_flash_nuke.uf2",
+    "CustomDeviceTypes": [
+      "SF_GSV2_FCU"
+    ],
+    "Community": {
+      "Project": "SF_GSV2",
+      "Website": "https://github.com/stefanofinetti/MF_A320_Glareshield_V2",
+      "Docs": "https://github.com/stefanofinetti/MF_A320_Glareshield_V2",
+      "Support": "https://github.com/stefanofinetti/MF_A320_Glareshield_V2"
+    }
+  },
+  "ModuleLimits": {
+    "MaxAnalogInputs": 1,
+    "MaxInputShifters": 2,
+    "MaxButtons": 20,
+    "MaxEncoders": 4,
+    "MaxLcdI2C": 0,
+    "MaxLedSegments": 0,
+    "MaxOutputs": 20,
+    "MaxServos": 0,
+    "MaxShifters": 2,
+    "MaxSteppers": 0,
+    "MaxInputMultiplexer": 0,
+    "MaxCustomDevices": 1
+  },
+  "Pins": [
+    {
+      "isAnalog": false,
+      "isI2C": true,
+      "isPWM": true,
+      "Pin": 0,
+      "Name": "GP0 SDA"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": true,
+      "isPWM": true,
+      "Pin": 1,
+      "Name": "GP1 SCL"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 2,
+      "Name": "GP2 SPD A"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 3,
+      "Name": "GP3 SPD B"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 4,
+      "Name": "GP4 HDG A"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 5,
+      "Name": "GP5 HDG B"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 6,
+      "Name": "GP6 ALT A"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 7,
+      "Name": "GP7 ALT B"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 8,
+      "Name": "GP8 VS A"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 9,
+      "Name": "GP9 VS B"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 10,
+      "Name": "GP10 165 LATCH"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 11,
+      "Name": "GP11 165 CLK"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 12,
+      "Name": "GP12 165 DATA"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 13,
+      "Name": "GP13 TLC SDI"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 14,
+      "Name": "GP14 TLC CLK"
+    },
+    {
+      "isAnalog": false,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 15,
+      "Name": "GP15 TLC LE"
+    },
+    {
+      "isAnalog": true,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 26,
+      "Name": "GP26 PWM INTEG"
+    },
+    {
+      "isAnalog": true,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 27,
+      "Name": "GP27 PWM ANN"
+    },
+    {
+      "isAnalog": true,
+      "isI2C": false,
+      "isPWM": true,
+      "Pin": 29,
+      "Name": "GP29"
+    }
+  ]
+}

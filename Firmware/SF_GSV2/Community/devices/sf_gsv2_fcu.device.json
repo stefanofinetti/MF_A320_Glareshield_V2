@@ -1,0 +1,102 @@
+{
+  "$schema": "./mfdevice.schema.json",
+  "Info": {
+    "Label": "SF GSV2 FCU",
+    "Type": "SF_GSV2_FCU",
+    "Author": "Stefano Finetti, based on Gagagu/elral",
+    "URL": "https://github.com/stefanofinetti/MF_A320_Glareshield_V2",
+    "Version": "0.1.0"
+  },
+  "Config": {
+    "Pins": [],
+    "I2C": {
+      "Enabled": true,
+      "Addresses": [
+        "0x70",
+        "0x71",
+        "0x72",
+        "0x73",
+        "0x74",
+        "0x75",
+        "0x76",
+        "0x77"
+      ]
+    },
+    "Custom": {
+      "Enabled": true,
+      "Value": "SH1106"
+    }
+  },
+  "MessageTypes": [
+    {
+      "Id": 0,
+      "Label": "Speed Value",
+      "Description": "$"
+    },
+    {
+      "Id": 1,
+      "Label": "Speed Managed",
+      "Description": "$ 0 = No; 1 = Yes"
+    },
+    {
+      "Id": 2,
+      "Label": "Speed/Mach Mode",
+      "Description": "$ 0 = Speed; 1 = Mach"
+    },
+    {
+      "Id": 3,
+      "Label": "Hdg Value",
+      "Description": "$"
+    },
+    {
+      "Id": 4,
+      "Label": "Hdg Managed",
+      "Description": "$ 0 = No; 1 = Yes"
+    },
+    {
+      "Id": 5,
+      "Label": "Trk Mode",
+      "Description": "$ 0 = HDG-V/S; 1 = TRK-FPA"
+    },
+    {
+      "Id": 6,
+      "Label": "Alt Value",
+      "Description": "$"
+    },
+    {
+      "Id": 7,
+      "Label": "Alt Managed",
+      "Description": "$ 0 = No; 1 = Yes"
+    },
+    {
+      "Id": 8,
+      "Label": "VS Value",
+      "Description": "$ feet per minute"
+    },
+    {
+      "Id": 9,
+      "Label": "FPA Value",
+      "Description": "$ degrees"
+    },
+    {
+      "Id": 10,
+      "Label": "VS Managed",
+      "Description": "$ 0 = No; 1 = Yes"
+    },
+    {
+      "Id": 20,
+      "Label": "OLED Brightness",
+      "Description": "$ = L:A_FCU_LIGHTING_TEXT, 0..1 (values above 1 are taken as raw contrast 0..255)"
+    },
+    {
+      "Id": 21,
+      "Label": "Display Power",
+      "Description": "$ = L:B_FCU_POWER: 0 = displays off, 1 = on"
+    },
+    {
+      "Id": 22,
+      "Label": "Light Test",
+      "Description": "$ = L:S_OH_IN_LT_ANN_LT: 2 = TEST (all segments lit), 0 or 1 = normal"
+    }
+  ]
+}
