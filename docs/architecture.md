@@ -66,7 +66,7 @@ tested in the sim.**
 | Integral (panel + Korry legends) | `L:A_FCU_LIGHTING` 0..1 (`MainPanel_FCU_Lighting_Knob`) | `L:N_FCU_LIGHTING`, which lights `Integral_FCU_Glareshield` and the EFIS knobs | every section |
 | Flood (one strip, full unit width) | `L:A_MIP_LIGHTING_FLOOD_MAIN` 0..1 (`PedestalMisc_Main_Panel_Flood_Light_Knob`) | `A:LIGHT POTENTIOMETER:2` / `:22` (inner, under the glareshield) or `:3` / `:4` (outer). There is no `N_` variable | one EFIS board |
 | Annunciators | — | `L:N_BRIGHTNESS_ANNUNCIATORS`; the switch is `L:S_OH_IN_LT_ANN_LT` 0 DIM / 1 BRT / 2 TEST | every section |
-| OLED brightness | sim only (or a third pot, TBD) | `L:A_FCU_LIGHTING_TEXT` 0..1 → OLED contrast | every section, via custom device |
+| OLED brightness | sim only | `L:A_FCU_LIGHTING_TEXT` 0..1 → SSD1306/SH1106 contrast (cmd 0x81), displays off when `L:B_FCU_POWER` = 0. Fenix keeps a floor (`VAR_MIN` 0.03–0.1) while powered. **Not** the integral light | every section, via custom device |
 
 * **`A_` is the knob position, `N_` is the lit level.** The RMP already
   dims on `L:N_PED_LIGHTING_PEDESTAL`.
@@ -211,3 +211,26 @@ Korry, as on V1: small ones on an **APEM MJTP1243** (6 × 3.5 mm,
 A/THR on a **TE 1825910-6** 6 × 6 mm (`Button_Switch_THT:SW_PUSH_6mm`). Each
 has a 1206 green annunciator LED and a 1206 white backlight LED. The
 G-Switch of the OVHD does not fit the small Korry.
+
+## EFIS — schematic 0.1 (2026-10-17)
+
+`EFIS_Left/EFIS_Left.kicad_sch`, A2, ERC clean. EFIS_Right gets the same
+schematic. Its PCB is the mirror image of the left one, made after the left
+layout.
+
+| Block | Parts |
+|---|---|
+| MCU | RP2040-Zero, fed by its USB-C. 3V3 feeds the OLED, the 74HC165s, the TLC5927 and the pots |
+| OLED | 4-pin module header as V1 (VCC GND SCL SDA), 4.7k I2C pull-ups |
+| BARO stack | 6-pin JST XH: ENC A, ENC B, PUSH, PULL, hPa/inHg, GND. 10k pull-ups on A/B |
+| Inputs | 4 × 74HC165 (27 used, 5 spare), 4 × 10k SIP-9 bussed networks |
+| Switches | 7 Korry on APEM MJTP1243, MODE and RANGE on the 1P8T, 2 × E-Switch 100 ON-OFF-ON |
+| Annunciators | TLC5927, VDD 3.3 V, R-EXT 1k (no capacitor), 7 green 1206 LEDs. Anode rail dimmed by AO3401A + AO3400A as OVHD v2 (BS170 → AO3400A for 3.3 V gate drive) |
+| Integral | 7 white 1206 LEDs with 91R, low side AO3400A on GP10. Panel LEDs to be added |
+| Flood | 2-pin JST VH to the strip, AO3400A on GP12, fitted on one EFIS only |
+| Pots | 2 × 3-pin JST XH to GP26/GP27 with 100 nF, fitted on one EFIS only |
+| Power | 4-pin JST VH from the hub, 100 µF on each rail |
+
+Because the TLC5927 runs from the Zero's own 3V3, it powers up and down
+with the MCU. The OVHD hot-plug lock-up, where the TLC sat on a rail that
+outlived the MCU, cannot happen here.

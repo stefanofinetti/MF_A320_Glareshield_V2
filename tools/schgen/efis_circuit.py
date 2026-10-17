@@ -1,0 +1,148 @@
+"""EFIS section board (left; the right one is the mirror image, same netlist)."""
+import sys
+import schgen as g
+from schgen import place, text, R, C, CP, flag, R1206, C1206, LED1206
+
+OUT, LIB = sys.argv[1], sys.argv[2]
+g.PROJ = sys.argv[3] if len(sys.argv) > 3 else "EFIS_Left"
+g.LOCAL_LIBS["GSV2"] = LIB
+
+MJTP = "Button_Switch_THT:SW_PUSH_1P1T_6x3.5mm_H4.3_APEM_MJTP1243"
+SOT23 = "Package_TO_SOT_SMD:SOT-23"
+SOIC16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
+VH4 = "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
+VH2 = "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical"
+XH3 = "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+XH6 = "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
+SIP9 = "Resistor_THT:R_Array_SIP9"
+
+KORRY = ["FD", "LS", "CSTR", "WPT", "VORD", "NDB", "ARPT"]
+
+
+def nfet(ref, x, y, drain, pwm, gate):
+    """AO3400A low side, 100R series, 100k pull-down: logic level at 3.3 V."""
+    place("Transistor_FET:AO3400A", ref, "AO3400A", SOT23, x, y, {"1": gate, "2": "GND", "3": drain})
+    R(f"R{ref[1:]}A", "100", x - 15, y - 4, pwm, gate)
+    R(f"R{ref[1:]}B", "100k", x - 6, y + 10, gate, "GND")
+
+
+# ---- 1. MCU -----------------------------------------------------------
+text("1 · RP2040-ZERO", 15, 18)
+text("Fed by its own USB-C from the hub. 5V pin = VBUS: unused.", 15, 23, 1.5)
+place("GSV2:RP2040-Zero", "U1", "RP2040-Zero", "GSV2:RP2040-Zero", 50, 62, {
+    "1": "SDA", "2": "SCL", "3": "BARO_ENC_A", "4": "BARO_ENC_B",
+    "5": "SR_LATCH", "6": "SR_CLK", "7": "SR_DATA",
+    "8": "TLC_SDI", "9": "TLC_CLK", "10": "TLC_LE",
+    "11": "PWM_INTEG", "12": "PWM_ANN", "13": "PWM_FLOOD",
+    "14": "NC", "15": "NC", "16": "NC",
+    "17": "POT_INTEG", "18": "POT_FLOOD", "19": "NC", "20": "NC",
+    "21": "+3V3", "22": "GND", "23": "NC"})
+C("C1", "10uF", 15, 70, "+3V3")
+C("C2", "100nF", 32, 70, "+3V3")
+for i, s in enumerate(["GP0 SDA · GP1 SCL (OLED)", "GP2/GP3 BARO encoder A/B", "GP4/5/6 74HC165 latch/clock/data",
+                       "GP7/8/9 TLC5927 SDI/CLK/LE", "GP10 PWM integral · GP11 PWM annunciators", "GP12 PWM flood · GP26/27 pots",
+                       "GP13-15, GP28-29 spare"]):
+    text(s, 15, 105 + i * 4, 1.5)
+
+# ---- 2. OLED + BARO stack ---------------------------------------------
+text("2 · QNH OLED (module on the board) · BARO push/pull stack", 15, 145)
+place("Connector_Generic:Conn_01x04", "J1", "OLED QNH", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+      25, 170, {"1": "+3V3", "2": "GND", "3": "SCL", "4": "SDA"}, desc="Pin order as V1: VCC GND SCL SDA")
+R("R1", "4.7k", 45, 165, "+3V3", "SDA")
+R("R2", "4.7k", 62, 165, "+3V3", "SCL")
+C("C3", "10uF", 80, 170, "+3V3")
+place("Connector_Generic:Conn_01x06", "J2", "BARO STACK", XH6, 25, 215, {
+    "1": "BARO_ENC_A", "2": "BARO_ENC_B", "3": "BARO_PUSH", "4": "BARO_PULL", "5": "BARO_UNIT", "6": "GND"},
+    desc="To the encoder and push/pull boards")
+R("R3", "10k", 45, 210, "+3V3", "BARO_ENC_A")
+R("R4", "10k", 62, 210, "+3V3", "BARO_ENC_B")
+text("BARO_UNIT = hPa / inHg ring", 15, 235, 1.5)
+
+# ---- 3. inputs --------------------------------------------------------
+text("3 · INPUTS — 4 × 74HC165, MobiFlight input shift register, 10k pull-ups, every switch to GND", 150, 18)
+chips = [
+    ("U2", ["KORRY_FD", "KORRY_LS", "KORRY_CSTR", "KORRY_WPT", "KORRY_VORD", "KORRY_NDB", "KORRY_ARPT", "BARO_PUSH"]),
+    ("U3", ["BARO_PULL", "BARO_UNIT", "ADF1_ADF", "ADF1_VOR", "ADF2_ADF", "ADF2_VOR", "IN_SPARE1", "IN_SPARE2"]),
+    ("U4", [f"MODE_{i}" for i in range(1, 8)] + ["IN_SPARE3"]),
+    ("U5", [f"RANGE_{i}" for i in range(1, 7)] + ["IN_SPARE4", "IN_SPARE5"]),
+]
+for i, (ref, ins) in enumerate(chips):
+    x, y = 150 + i * 70, 62
+    ds = f"SR_CHAIN{i + 1}" if i < 3 else "GND"
+    q7 = "SR_DATA" if i == 0 else f"SR_CHAIN{i}"
+    nets = {"1": "SR_LATCH", "2": "SR_CLK", "7": "NC", "8": "GND", "9": q7, "10": ds, "15": "GND", "16": "+3V3"}
+    for k, pin in enumerate(["11", "12", "13", "14", "3", "4", "5", "6"]):
+        nets[pin] = ins[k]
+    place("74xx:74HC165", ref, "74HC165", SOIC16, x, y, nets)
+    rn = {"1": "+3V3"}
+    for k in range(8):
+        rn[str(k + 2)] = ins[k]
+    place("Device:R_Network08", f"RN{i + 1}", "10k", SIP9, x, y + 48, rn, desc="8 x 10k bussed, SIP-9")
+    C(f"C{4 + i}", "100nF", x + 25, y + 10, "+3V3")
+text("Chain: U2 Q7 → GP6. U5 is the last, DS to GND. Bit order: U2 D0 first.", 150, 133, 1.5)
+
+# ---- 4. switches ------------------------------------------------------
+text("4 · SWITCHES — Korry: APEM MJTP1243 (as V1 small Korry) · MODE/RANGE: 1P8T as OVHD ADIRS · ADF-OFF-VOR: E-Switch 100 ON-OFF-ON", 150, 145)
+for i, k in enumerate(KORRY):
+    place("Switch:SW_Push", f"SW{i + 1}", f"KORRY {k}", MJTP, 125 + i * 38, 165, {"1": f"KORRY_{k}", "2": "GND"})
+place("GSV2:Rotary_1x8", "SW8", "MODE", "GSV2:Rotary_SW_8x1_SF", 145, 215,
+      {**{str(i): f"MODE_{i}" for i in range(1, 8)}, "8": "NC", "9": "GND"}, desc="7 positions used")
+place("GSV2:Rotary_1x8", "SW9", "RANGE", "GSV2:Rotary_SW_8x1_SF", 215, 215,
+      {**{str(i): f"RANGE_{i}" for i in range(1, 7)}, "7": "NC", "8": "NC", "9": "GND"}, desc="6 positions used")
+place("GSV2:Toggle_SPDT", "SW10", "ADF-OFF-VOR 1", "GSV2:Toggle_Switch_100SP1T1B4M2QE", 290, 210,
+      {"1": "ADF1_ADF", "2": "GND", "3": "ADF1_VOR"}, desc="E-Switch 100SP3T1B4M2QE, ON-OFF-ON")
+place("GSV2:Toggle_SPDT", "SW11", "ADF-OFF-VOR 2", "GSV2:Toggle_Switch_100SP1T1B4M2QE", 350, 210,
+      {"1": "ADF2_ADF", "2": "GND", "3": "ADF2_VOR"}, desc="E-Switch 100SP3T1B4M2QE, ON-OFF-ON")
+
+# ---- 5. annunciators --------------------------------------------------
+text("5 · ANNUNCIATORS — TLC5927 at 3.3 V (VDD from the Zero), OE to GND, NO capacitor on R-EXT (OVHD v1 fault)", 15, 270)
+outs = {str(5 + i): (f"ANN_{KORRY[i]}" if i < len(KORRY) else "NC") for i in range(16)}
+place("GSV2:TLC5927IDWR", "U6", "TLC5927", "GSV2:TLC5927_DW24-M", 45, 320, {
+    "1": "GND", "2": "TLC_SDI", "3": "TLC_CLK", "4": "TLC_LE", "21": "GND", "22": "NC", "23": "R_EXT", "24": "+3V3", **outs})
+R("R5", "1k", 60, 370, "R_EXT", "GND")
+C("C8", "100nF", 78, 370, "+3V3")
+C("C9", "10uF", 95, 370, "+3V3")
+for i, k in enumerate(KORRY):
+    place("Device:LED", f"D{i + 1}", f"green {k}", LED1206, 150 + (i % 4) * 42, 300 + (i // 4) * 25, {"2": "ANN_RAIL", "1": f"ANN_{k}"})
+text("R-EXT 1k ≈ 19 mA per output, as OVHD v2", 15, 392, 1.5)
+place("Transistor_FET:AO3401A", "Q1", "AO3401A", SOT23, 310, 300, {"1": "ANN_PG", "2": "+5V_LED", "3": "ANN_RAIL"})
+R("R6", "10k", 330, 296, "+5V_LED", "ANN_PG")
+place("Transistor_FET:AO3400A", "Q2", "AO3400A", SOT23, 355, 320, {"1": "ANN_G", "2": "GND", "3": "ANN_PG"})
+R("R7", "100", 322, 330, "PWM_ANN", "ANN_G")
+R("R8", "100k", 368, 335, "ANN_G", "GND")
+text("ANN LT dimmer on the anode rail, as OVHD v2 (BS170 → AO3400A for 3.3 V logic). GP11 high = annunciators on.", 290, 365, 1.5)
+
+# ---- 6. backlight -----------------------------------------------------
+text("6 · INTEGRAL BACKLIGHT — Korry white LEDs (91R as V1)", 420, 18)
+text("Panel SMD backlight LEDs are added once the legends are drawn.", 420, 23, 1.5)
+for i, k in enumerate(KORRY):
+    bx, by = 430 + (i % 4) * 38, 40 + (i // 4) * 48
+    R(f"R{10 + i}", "91", bx, by, "+5V_LED", f"BL_{k}")
+    place("Device:LED", f"D{8 + i}", f"white {k}", LED1206, bx, by + 22, {"2": f"BL_{k}", "1": "BL_RET"})
+place("Transistor_FET:AO3400A", "Q3", "AO3400A", SOT23, 560, 120, {"1": "BL_G", "2": "GND", "3": "BL_RET"})
+R("R20", "100", 540, 115, "PWM_INTEG", "BL_G")
+R("R21", "100k", 575, 130, "BL_G", "GND")
+
+# ---- 7. flood + pots + power ------------------------------------------
+text("7 · FLOOD STRIP and SIDE POTS — one EFIS only", 420, 145)
+place("Connector_Generic:Conn_01x02", "J3", "FLOOD STRIP", VH2, 430, 170, {"1": "+12V_FLOOD", "2": "FLOOD_RET"},
+      desc="Fit on one EFIS only")
+place("Transistor_FET:AO3400A", "Q4", "AO3400A", SOT23, 480, 180, {"1": "FL_G", "2": "GND", "3": "FLOOD_RET"})
+R("R22", "100", 450, 200, "PWM_FLOOD", "FL_G")
+R("R23", "100k", 495, 195, "FL_G", "GND")
+place("Connector_Generic:Conn_01x03", "J4", "POT INTEG", XH3, 430, 225, {"1": "+3V3", "2": "POT_INTEG", "3": "GND"})
+place("Connector_Generic:Conn_01x03", "J5", "POT FLOOD", XH3, 490, 225, {"1": "+3V3", "2": "POT_FLOOD", "3": "GND"})
+C("C10", "100nF", 450, 230, "POT_INTEG")
+C("C11", "100nF", 510, 230, "POT_FLOOD")
+place("Connector_Generic:Conn_01x04", "J6", "PWR FROM HUB", VH4, 430, 300,
+      {"1": "+12V_FLOOD", "2": "GND", "3": "+5V_LED", "4": "GND"}, desc="Hub J7 / J9, straight through")
+CP("C12", "100uF/16V", 460, 300, "+5V_LED")
+CP("C13", "100uF/25V", 480, 300, "+12V_FLOOD")
+flag("+5V_LED", 495, 295)
+flag("+12V_FLOOD", 512, 295)
+flag("GND", 530, 295)
+for i in range(4):
+    place("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_DIN965", 430 + i * 12, 340, {})
+text("Fit J3, Q4, R22, R23, C13 and J4, J5, C10, C11 on the EFIS by the side pots only.", 420, 250, 1.5)
+
+g.write(OUT, "MF A320 Glareshield V2 — EFIS section", paper="A2")
