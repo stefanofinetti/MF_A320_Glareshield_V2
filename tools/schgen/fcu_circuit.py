@@ -151,7 +151,7 @@ for i in range(4):
     place("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_DIN965", 520 + i * 12, 250, {})
 
 TITLE = "MF A320 Glareshield V2 — FCU section"
-NSTR = 5
+NSTR = 11
 
 # ---- backlight sub-sheet ----------------------------------------------
 su = g.sheet("Backlight", "backlight.kicad_sch", 440, 45, 60, 25, ["+12V_SEC", "BL_RET"])
@@ -167,9 +167,10 @@ for si, grp in enumerate(KSTR):
     d += len(grp); r += 1; y += 22
 y += 10
 g.text("PANEL LEGENDS — orange 1206 LEDs, strings of 4, 180R: ~3.2 V of headroom, tune R for base brightness", 15, y); y += 5
-g.text("PLACEHOLDER: %d strings until the legends are drawn and counted." % NSTR, 15, y, 1.5); y += 15
+g.text("%d strings = %d LEDs, from the user's estimate of 42-44 legend LEDs (Korry LEDs excluded). Final count after the legends are drawn." % (NSTR, NSTR * 4), 15, y, 1.5); y += 15
+y0 = y
 for s in range(NSTR):
-    g.led_string(s + 1, 45, y, 4, d, f"R{r}", "180", tag=f"P{s + 1}")
-    d += 4; r += 1; y += 22
+    g.led_string(s + 1, 45 + (s // 6) * 130, y0 + (s % 6) * 22, 4, d, f"R{r}", "180", tag=f"P{s + 1}")
+    d += 4; r += 1
 g.write(OUT.replace(OUT.split("/")[-1], "backlight.kicad_sch"), TITLE + " — backlight", paper="A3", sub=True)
 

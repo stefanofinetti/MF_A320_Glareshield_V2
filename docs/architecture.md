@@ -267,9 +267,11 @@ outlived the MCU, cannot happen here.
   10–15 %. That leaves room to raise or lower R for the base brightness.
 * **Why strings and not one LED per resistor:** a quarter of the resistors
   and a quarter of the current. The 5 V LED rail now feeds only the annunciators.
-* **The count is a placeholder:** 4 strings on the EFIS, 5 on the FCU (the
-  same LED count as before, in shorter strings), until the legends are
-  drawn and counted. Regenerate with the real `NSTR`.
+* **Count:** the user estimates 38–40 LEDs per EFIS and 42–44 on the FCU,
+  for the legends and the rings around the encoders, Korry excluded. The sheets use the top of each range: **10 strings (40 LEDs) per
+  EFIS, 11 (44) on the FCU**, plus the Korry strings. That makes 47 LEDs
+  and 12 strings per EFIS, 50 LEDs and 13 strings on the FCU. Trim
+  `NSTR` once the legends are drawn.
 * **The resistor is not final:** measure Vf and brightness on the bench
   first.
 * **Harness pin 1** is `+12V_SEC` on all three boards, fused at 2 A (F2).
@@ -365,8 +367,8 @@ G-Switch PS-7054DVB-6PN, two per direction, so the disc presses level:
 | 12 V → R-78E logic (F3) | logic | ~140 mA | 0.5 A |
 | 5V_LED | 20 annunciators at 19 mA, all on in ANN TEST | ~380 mA | R-78E 1 A |
 | 12 V → R-78E LED (F1) | annunciators | ~200 mA | 0.7 A |
-| +12V_SEC (F2) | 13 strings at 16 mA + flood | ~800 mA | 2 A |
-| Adapter | everything | **~1.15 A** | a 12 V 2 A adapter works; 3 A leaves room for the real LED count |
+| +12V_SEC (F2) | 37 strings at 16 mA + flood | ~1.1 A | 2 A |
+| Adapter | everything | **~1.45 A** | use a **12 V 3 A** adapter; 2 A would run at ~75 % |
 
 **Regulators:** both 5 V rails come from a **RECOM R-78E5.0-1.0**. It has
 an 8–28 V input, gives 1 A, and fits the same SIP3 footprint as the 0.5 A
