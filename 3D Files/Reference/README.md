@@ -8,7 +8,7 @@ Front views of the glareshield, for use as scaled guides in FreeCAD.
 |---|---|
 | `EFIS-Left.jpg` | Captain EFIS control panel, A320 labels |
 | `FCU.jpg` | FCU, A320 labels; the display is two windows split at the centre, as V2's two OLED strips |
-| `EFIS-Right-mirrored.jpg` | `EFIS-Left.jpg` mirrored left to right. The geometry is that of the first officer's panel; the lettering reads backwards |
+| `EFIS-Right-rebuilt.jpg` | First officer EFIS rebuilt from `EFIS-Left.jpg`: every block (buttons, selectors, levers, QNH, baro, LS/FD) copied **unmirrored** to its mirrored position. The ADF/VOR levers keep 1 on the left and 2 on the right. Checked against the A340 photo: ARPT…CSTR, RANGE left of MODE, QNH and baro on the right, LS then FD. Faint seams around the pasted blocks are an artefact, not panel detail |
 
 Source: the FlyByWire A32NX documentation
 ([EFIS control](https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/efis_control/),
