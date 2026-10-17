@@ -33,6 +33,7 @@ not a revision.
 | `FCU/` | KiCad: FCU section board |
 | `PushPull_Encoder/` | KiCad: encoder board of the push/pull stack |
 | `PushPull_Buttons/` | KiCad: push-button board of the push/pull stack |
+| `Firmware/` | MobiFlight custom firmware for the section boards (`SF_GSV2`), see its [README](Firmware/README.md) |
 | `Libraries/` | Shared KiCad parts (GSV2) and 3D models |
 | `tools/schgen/` | Generator of the first-draft schematics |
 | `3D Files/` | FreeCAD sources |
