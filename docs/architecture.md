@@ -255,22 +255,25 @@ every stack header has the same pinout.
 
 ## Panel backlight (2026-10-17)
 
-**The decision:** orange 1206 LEDs in **strings of 5 with 75 Ω on +12V_SEC**,
-the RMP V5 recipe (orange 0805 there, chosen to match Airbus panel
-brightness). On each board they sit in a hierarchical sheet,
+**The decision:** orange 1206 LEDs in **strings of 4 with 180 Ω on
++12V_SEC**. On each board they sit in a hierarchical sheet,
 `backlight.kicad_sch`, that connects to the main sheet only through
-`+12V_SEC` and `BL_RET`. 
+`+12V_SEC` and `BL_RET`.
 
-* **Why strings and not one LED per resistor:** a fifth of the resistors and
-  a fifth of the current. The LM2596 now feeds only the Korry and the
-  annunciators.
-* **The count is a placeholder:** 3 strings on the EFIS, 4 on the FCU, until
-  the legends are drawn and counted. Regenerate with the real `NSTR`.
-* **The resistor is not final:** the hub's reverse-protection Schottky takes
-  ~0.35 V that the RMP does not lose, and the 1206 part differs from the
-  RMP's 0805. Measure Vf and brightness on the bench before fixing 75 Ω.
-* **Harness pin 1** is now `+12V_SEC` on all three boards, fused at 2 A
-  (F2).
+* **Why 4 and not the RMP's 5:** a string of 5 at about 2.1 V each leaves
+  only ~1.1 V across the resistor once the hub's Schottky has taken its
+  0.35 V. A 0.1 V spread in Vf per LED then doubles or halves the
+  current, and strings side by side would show it. With 4 there are
+  ~3.2 V across 180 Ω, and the same spread moves the current by only
+  10–15 %. That leaves room to raise or lower R for the base brightness.
+* **Why strings and not one LED per resistor:** a quarter of the resistors
+  and a quarter of the current. The LM2596 now feeds only the annunciators.
+* **The count is a placeholder:** 4 strings on the EFIS, 5 on the FCU (the
+  same LED count as before, in shorter strings), until the legends are
+  drawn and counted. Regenerate with the real `NSTR`.
+* **The resistor is not final:** measure Vf and brightness on the bench
+  first.
+* **Harness pin 1** is `+12V_SEC` on all three boards, fused at 2 A (F2).
 
 ### Korry legends join the strings
 
@@ -304,5 +307,5 @@ No LED follows that shift. Choose the colour by comparing samples on the
 bench against photos of real aircraft. Candidates:
 
 * **Orange.** The RMP V5 part, already in hand.
-* **Yellow/amber.** Same Vf class, so the strings of 5 stay.
+* **Yellow/amber.** Same Vf class, so the strings of 4 stay.
 * **Extra-warm white (≈2200 K).** Vf ≈ 3 V, so the strings drop to 3.

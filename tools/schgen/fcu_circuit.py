@@ -139,7 +139,7 @@ for i in range(4):
     place("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_DIN965", 520 + i * 12, 250, {})
 
 TITLE = "MF A320 Glareshield V2 — FCU section"
-NSTR = 4
+NSTR = 5
 
 # ---- backlight sub-sheet ----------------------------------------------
 su = g.sheet("Backlight", "backlight.kicad_sch", 440, 45, 60, 25, ["+12V_SEC", "BL_RET"])
@@ -147,17 +147,17 @@ g.write(OUT, TITLE, paper="A2")
 g.start_sub(su, {"+12V_SEC", "BL_RET"})
 KSTR = [["LOC", "AP1", "AP2"], ["ATHR", "EXPED", "APPR"]]
 g.text("KORRY LEGENDS — orange 1206 LEDs in strings on +12V_SEC, one LED per Korry", 15, 18)
-g.text("Resistors for Vf 2.1 V at ~16 mA from 11.6 V: 3 LEDs 330R, 4 LEDs 180R, 5 LEDs 75R. Recalculate after the bench Vf test.", 15, 23, 1.5)
-RV = {3: "330", 4: "180", 5: "75"}
+g.text("Resistors for Vf 2.1 V at ~16 mA from 11.6 V: 3 LEDs 330R, 4 LEDs 180R. Recalculate after the bench Vf test.", 15, 23, 1.5)
+RV = {3: "330", 4: "180"}
 d, r, y = 101, 101, 40
 for si, grp in enumerate(KSTR):
     g.led_string(si + 1, 45, y, len(grp), d, f"R{r}", RV[len(grp)], names=grp, tag=f"K{si + 1}")
     d += len(grp); r += 1; y += 22
 y += 10
-g.text("PANEL LEGENDS — orange 1206 LEDs, strings of 5, 75R (RMP V5 values)", 15, y); y += 5
+g.text("PANEL LEGENDS — orange 1206 LEDs, strings of 4, 180R: ~3.2 V of headroom, tune R for base brightness", 15, y); y += 5
 g.text("PLACEHOLDER: %d strings until the legends are drawn and counted." % NSTR, 15, y, 1.5); y += 15
 for s in range(NSTR):
-    g.led_string(s + 1, 45, y, 5, d, f"R{r}", "75", tag=f"P{s + 1}")
-    d += 5; r += 1; y += 22
+    g.led_string(s + 1, 45, y, 4, d, f"R{r}", "180", tag=f"P{s + 1}")
+    d += 4; r += 1; y += 22
 g.write(OUT.replace(OUT.split("/")[-1], "backlight.kicad_sch"), TITLE + " — backlight", paper="A3", sub=True)
 
