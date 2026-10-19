@@ -404,12 +404,14 @@ butted glass to glass, either side of the centre support bar.
 display is 34.5 × 23.0 mm, against roughly 33 mm of height as a module
 ([Waveshare/Allvision drawing](https://www.waveshare.com/w/upload/e/e3/1.3inch-SH1106-OLED.pdf)):
 * active area 29.42 × 14.7 mm;
-* 30-pin, 0.7 mm FPC on the long bottom edge, folded behind the glass;
+* 30-pin FPC on the long bottom edge: 12 mm wide at the glass, fanning out
+  to a 22 mm end with contacts at P0.70 (W0.40, 2 mm long). The tail is
+  12 mm past the glass edge;
 * internal charge pump, so the module's few passives move onto the
   section board.
 
-The schematic keeps the 4-pin module headers until a sample of the bare
-glass has been checked. A 2.08" 256×64 panel was rejected: its wider
+The FCU now uses the bare glass on two carrier boards; see *OLED carriers*
+below. A 2.08" 256×64 panel was rejected: its wider
 glass and side FPC would leave gaps between displays.
 
 ## Panel stack-up and Korry cases (2026-10-19)
@@ -453,3 +455,75 @@ the back is negative.
   DRV5033 and a 3 mm magnet. Either a channel brings the sensor up to the
   ring, or a pin in the ring brings the magnet down. This is decided with
   the ring design.
+
+## OLED carriers (2026-10-19)
+
+The FPC tail is 12 mm long, but the PCB is about 8.6 mm behind the glass,
+so the FPC cannot reach the section board and still leave room to solder
+it. Each strip of three glasses therefore sits on its own **carrier**:
+`OLED_Carrier/`, one design for both strips.
+
+* **Size:** 103.5 × 23 mm, the size of the strip, so it adds no height. It
+  lies right behind the glasses, inside the diffuser pocket. The user
+  extends the pocket down to y 14.8 for the FPC bend.
+* **Sides:** each FPC folds round the bottom edge and is soldered to pads on
+  the back. All the parts are on the back (KiCad top). The front touches the
+  glasses and has nothing on it.
+* **Parts per display,** from datasheet section 3.3.5.2: 1 µF flying caps
+  on C1P/C1N and C2P/C2N, 4.7 µF on VCC, 2.2 µF on VCOMH, 1 µF on VDD and on
+  VBAT, and 560k on IREF.
+  * The datasheet text lists C3 2.2 µF and C4 4.7 µF/16 V without saying
+    which pin each one goes on. 4.7 µF is put on VCC, the pump output. All
+    of them are 25 V parts.
+* **I2C setup:**
+  * BS0/BS1/BS2 = 0/1/0 selects I2C;
+  * D/C# (SA0) to GND sets address 0x3C;
+  * D1 and D2 tied together are SDA, D0 is SCL;
+  * unused interface pins go to GND;
+  * pins 7 and 29 are labelled NC/VSS in one table and VSS/VLSS in
+    another. Both go to GND, which is right either way.
+* **Two SMD 1×6 headers to the section board,** on the glass seams, in the
+  gaps between the FPC ends, 17.25 mm either side of the strip centre:
+  * J1: +3V8, GND, SCL/SDA of displays A and B;
+  * J2: +3V3, GND, OLED_RST, SCL/SDA of display C.
+  * On the FCU they land at x −72.25, −37.75, 37.75 and 72.25, y 27.85.
+  * The header pins must span about 7 mm, from the carrier back to the
+    section board. Check the pin length before ordering.
+* **To check on a sample:** which way pin 1 lands once the FPC is folded,
+  and the solder pad length. The footprint is
+  `GSV2:FPC_SH1106_1.3in_30P_P0.70mm_Solder`: 0.45 × 3.0 mm pads at 0.7 mm.
+
+**VDDB, the charge pump supply, must be 3.5–4.2 V.** The 3.3 V rail is
+below that. A TI **TLV758P** in SOT-23-5 on the section board makes
+3.80 V from +5V_LED, with 59k/10k on FB (VFB 0.55 V) and EN tied to IN.
+* It is rated 500 mA.
+* At 0.15 A it dissipates 0.18 W. With RθJA 177 °C/W that is a rise of
+  about 32 °C.
+
+**Display reset:** an RC on the section board (10k, 1 µF). GP29 stays
+spare.
+
+## First board drafts (2026-10-19)
+
+`tools/pcbgen/` writes `FCU/FCU.kicad_pcb` and
+`OLED_Carrier/OLED_Carrier.kicad_pcb` from the netlists and from the
+FreeCAD panel. Schematic parity is 0 on both. The remaining DRC items are
+unrouted nets and silkscreen overlaps.
+
+**Placed on the FCU, because the panel fixes them:**
+* the outline, which is the diffuser outline, with Ø12 cut-outs for the
+  four shafts;
+* H1–H6 on the panel bosses and H7–H22 on the stack pillars;
+* each Korry switch at its cavity centre, with the orange legend LED above
+  it and the green annunciator below;
+* the three 6 × 6 tactiles;
+* the PULL G-Switch pair 10 mm above and below each shaft, on the back;
+* the stack headers 18.5 mm above each shaft, on the back;
+* the four carrier headers.
+
+**Not placed yet:** the 44 panel LEDs wait below the board, until the
+legends are drawn. The logic waits to the right, on the back. The Hall
+sensor waits there too, because its position depends on the ring design.
+
+**Assumption to confirm:** in each Korry the legend is the upper half and
+the annunciator bar the lower half.

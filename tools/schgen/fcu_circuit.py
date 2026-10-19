@@ -14,7 +14,6 @@ SOIC16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 VH4 = "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
 XH5 = "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
 SIP9 = "Resistor_THT:R_Array_SIP9"
-HDR4 = "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 
 KORRY = [("LOC", MJTP, "small"), ("AP1", TE6, "large"), ("AP2", TE6, "large"),
          ("ATHR", TE6, "large"), ("EXPED", MJTP, "small"), ("APPR", MJTP, "small")]
@@ -96,11 +95,12 @@ for i, k in enumerate(KNOBS):
 place("Sensor_Magnetic:DRV5033FAxLPG", "U7", "DRV5033FA", "Package_TO_SOT_THT:TO-92_Inline", 520, 160,
       {"1": "+3V3", "2": "GND", "3": "ALT_100_1000"}, desc="Omnipolar Hall switch, open drain, magnet in the ALT ring")
 C("C12", "100nF", 562, 160, "+3V3")
-text("ALT 100/1000: Hall U7 by the ALT shaft, magnet in the ring.", 505, 145, 1.5)
+text("ALT 100/1000: Hall U7 by the ALT shaft,", 440, 152, 1.5)
+text("magnet in the ring.", 440, 156, 1.5)
 
 
 # ---- 5. TCA9548A + OLEDs ----------------------------------------------
-text("5 · OLEDs — two strips of three 1.3\" SH1106 butted together (L1-L3, R1-R3), TCA9548A at 0x70, channels 0-5, all at 0x3C", 15, 265)
+text("5 · OLEDs — two strips of three bare 1.3\" SH1106 glasses on carriers (L1-L3, R1-R3), TCA9548A at 0x70, channels 0-5, all at 0x3C", 15, 265)
 tca = {"1": "GND", "2": "GND", "21": "GND", "3": "TCA_RST", "12": "GND", "22": "SCL", "23": "SDA", "24": "+3V3"}
 for i in range(8):
     sd, sc = str(4 + 2 * i if i < 4 else 13 + 2 * (i - 4)), str(5 + 2 * i if i < 4 else 14 + 2 * (i - 4))
@@ -111,14 +111,34 @@ R("R30", "4.7k", 15, 375, "+3V3", "SDA")
 R("R31", "4.7k", 32, 375, "+3V3", "SCL")
 R("R32", "10k", 49, 375, "+3V3", "TCA_RST")
 C("C6", "100nF", 66, 375, "+3V3")
+HDR6 = "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
 for i, o in enumerate(OLEDS):
     x = 115 + i * 37
-    place("Connector_Generic:Conn_01x04", f"J{15 + i}", f"OLED {o}", HDR4, x, 290,
-          {"1": "+3V3", "2": "GND", "3": f"{o}_SCL", "4": f"{o}_SDA"}, desc="Pin order as V1: VCC GND SCL SDA")
     R(f"R{33 + 2 * i}", "4.7k", x + 8, 330, "+3V3", f"{o}_SDA")
     R(f"R{34 + 2 * i}", "4.7k", x + 24, 330, "+3V3", f"{o}_SCL")
+text("Two OLED carriers (OLED_Carrier board), one per strip. Each carrier has two 6-pin headers, on the glass seams.", 115, 272, 1.5)
+for k, side in enumerate("LR"):
+    a, b, c = (f"{side}{n}" for n in (1, 2, 3))
+    x = 115 + k * 111
+    place("Connector_Generic:Conn_01x06", f"J{15 + 2 * k}", f"STRIP {side} END A", HDR6, x, 290,
+          {"1": "+3V8", "2": "GND", "3": f"{a}_SCL", "4": f"{a}_SDA", "5": f"{b}_SCL", "6": f"{b}_SDA"},
+          desc="To OLED carrier J1: +3V8, GND, SCL/SDA of displays A and B")
+    place("Connector_Generic:Conn_01x06", f"J{16 + 2 * k}", f"STRIP {side} END B", HDR6, x + 55, 290,
+          {"1": "+3V3", "2": "GND", "3": "OLED_RST", "4": f"{c}_SCL", "5": f"{c}_SDA", "6": "GND"},
+          desc="To OLED carrier J2: +3V3, GND, OLED_RST, SCL/SDA of display C")
 C("C7", "10uF", 120, 365, "+3V3")
-text("Each strip is one 384 x 64 canvas for the firmware: SPD, HDG, HDG-V/S/TRK-FPA, ALT, V/S are drawn where the knobs are, never on a seam.", 120, 375, 1.5)
+text("OLED charge pump supply: VDDB wants 3.5-4.2 V.", 225, 346, 1.5)
+text("TLV758P: VOUT = 0.55 x (1 + 59k/10k) = 3.80 V, EN tied to IN.", 225, 350, 1.5)
+place("Regulator_Linear:TLV75801PDBV", "U8", "TLV758P", "Package_TO_SOT_SMD:SOT-23-5", 260, 375,
+      {"1": "+5V_LED", "2": "GND", "3": "+5V_LED", "4": "OLED_FB", "5": "+3V8"}, desc="500 mA adjustable LDO, 3.8 V for the OLED charge pumps")
+R("R45", "59k 1%", 300, 370, "+3V8", "OLED_FB")
+R("R46", "10k 1%", 317, 370, "OLED_FB", "GND")
+C("C13", "10uF", 225, 380, "+5V_LED")
+C("C14", "10uF", 334, 370, "+3V8")
+text("Display reset: RC on power-up. GP29 stays spare.", 160, 350, 1.5)
+R("R47", "10k", 165, 370, "+3V3", "OLED_RST")
+C("C15", "1uF", 182, 370, "OLED_RST")
+text("Each strip is one 384 x 64 canvas for the firmware: SPD, HDG, HDG-V/S/TRK-FPA, ALT, V/S are drawn where the knobs are, never on a seam.", 115, 398, 1.5)
 
 # ---- 6. annunciators --------------------------------------------------
 text("6 · ANNUNCIATORS — TLC5927 at 3.3 V, OE to GND, NO capacitor on R-EXT · anode rail dimmed as OVHD v2", 345, 265)
@@ -146,8 +166,11 @@ CP("C11", "100uF/25V", 555, 225, "+12V_SEC")
 flag("+5V_LED", 568, 210)
 flag("+12V_SEC", 580, 210)
 flag("GND", 580, 235)
-for i in range(4):
-    place("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_DIN965", 520 + i * 12, 250, {})
+text("MOUNTING HOLES — H1-H6 fix the board to the panel bosses,", 425, 80, 1.5)
+text("H7-H22 take the push/pull stack pillars (4 per knob, 25 x 25 square).", 425, 84, 1.5)
+for i in range(22):
+    place("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_DIN965",
+          435 + (i % 6) * 13, 95 + (i // 6) * 12, {})
 
 TITLE = "MF A320 Glareshield V2 — FCU section"
 NSTR = 11

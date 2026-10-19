@@ -127,7 +127,7 @@ def symbol_instance(libid, ref, value, fp, x, y, pins, hide_ref=False, hide_val=
     CUR["used"].add(libid)
     path = CUR["path"] or f"/{ROOT_UUID}"
     items.append(f'''(symbol (lib_id "{libid}") (at {x:.2f} {y:.2f} {rot}) (unit 1) (body_style 1)
-  (exclude_from_sim no) (in_bom {"no" if ref.startswith("#") else "yes"}) (on_board {"no" if ref.startswith("#") else "yes"}) (in_pos_files yes) (dnp no)
+  (exclude_from_sim no) (in_bom {"no" if ref.startswith("#") or libid == "Mechanical:MountingHole" else "yes"}) (on_board {"no" if ref.startswith("#") else "yes"}) (in_pos_files yes) (dnp no)
   (uuid "{U()}")
   (property "Reference" "{ref}" (at {rp[0]:.2f} {rp[1]:.2f} 0) {eff(justify=rj, hide=hide_ref)})
   (property "Value" "{value}" (at {vp[0]:.2f} {vp[1]:.2f} 0) {eff(justify=rj, hide=hide_val)})
