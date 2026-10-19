@@ -514,8 +514,8 @@ unrouted nets and silkscreen overlaps.
 * the outline, which is the diffuser outline, with Ø12 cut-outs for the
   four shafts;
 * H1–H6 on the panel bosses and H7–H22 on the stack pillars;
-* each Korry switch at its cavity centre, with the orange legend LED above
-  it and the green annunciator below;
+* each Korry switch at its cavity centre, with the green annunciator LED
+  above it and the orange legend LED below, as on the real glareshield;
 * the three 6 × 6 tactiles;
 * the PULL G-Switch pair 10 mm above and below each shaft, on the back;
 * the stack headers 18.5 mm above each shaft, on the back;
@@ -525,5 +525,5 @@ unrouted nets and silkscreen overlaps.
 legends are drawn. The logic waits to the right, on the back. The Hall
 sensor waits there too, because its position depends on the ring design.
 
-**Assumption to confirm:** in each Korry the legend is the upper half and
-the annunciator bar the lower half.
+On the real glareshield the green annunciator bar is the upper half of each
+Korry and the legend the lower half (confirmed by the user, 2026-10-19).

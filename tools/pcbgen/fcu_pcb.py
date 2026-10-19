@@ -48,13 +48,13 @@ pillars.sort(key=lambda b: (min(range(4), key=lambda i: abs(b[0] - knobs[i][0]))
 for i, (X, Y, _) in enumerate(bosses + pillars):
     k.put(f"H{i + 1}", X, Y)
 
-# Korry: switch under the septum, legend LED above, annunciator LED below
+# Korry: switch under the septum, green annunciator above, legend LED below (as on the real unit)
 KORRY = {"LOC": (-45.5, -35.5, 3.9), "AP1": (-11.55, -13.25, 5.6), "AP2": (11.55, -13.25, 5.6),
          "ATHR": (0.0, -33.25, 5.6), "EXPED": (46.0, -35.5, 3.9), "APPR": (99.0, -35.5, 3.9)}
 for name, (X, Y, d) in KORRY.items():
     k.put(k.one(f"KORRY {name}"), X, Y)
-    k.put(k.one(f"orange {name}"), X, Y + d)
-    k.put(k.one(f"green {name}"), X, Y - d)
+    k.put(k.one(f"green {name}"), X, Y + d)
+    k.put(k.one(f"orange {name}"), X, Y - d)
 
 # 6 x 6 tactiles in the button holes
 for v, (X, Y, _) in zip(["SPD/MACH", "HDG/TRK", "METRIC ALT"], sorted(geo["button_holes"])):
