@@ -246,9 +246,9 @@ outlived the MCU, cannot happen here.
 | Push/pull stacks | per knob: 3-pin 2.54 header to the encoder board, 2-pin to the push board, PULL pair (two G-Switch in parallel) on this board. 10k pull-ups on A/B |
 | ALT 100/1000 | DRV5033FA Hall switch (TO-92) on this board by the ALT shaft, magnet in the ring |
 | Inputs | 3 × 74HC165 (18 used, 6 spare). V1's LVL_OFF was the V/S push, now VS_PUSH |
-| Switches | LOC, EXPED, APPR on APEM MJTP1243; AP1, AP2, A/THR on TE 1825910-6 (`SW_PUSH_6mm`); SPD/MACH, HDG/TRK, METRIC ALT on 12 mm tactiles, as V1 |
+| Switches | LOC, EXPED, APPR on APEM MJTP1243; AP1, AP2, A/THR on TE 1825910-6 (`SW_PUSH_6mm`); SPD/MACH, HDG/TRK, METRIC ALT on the same 6 × 6 mm tactile (`SW_PUSH_6mm`), not V1's 12 mm (see *Panel stack-up*) |
 | Annunciators | TLC5927 + 6 green 1206 LEDs, anode rail dimmer as the EFIS |
-| Integral | 6 white 1206 LEDs with 91R, AO3400A on GP26. Panel and 12 mm button LEDs to be added |
+| Integral | 6 white 1206 LEDs with 91R, AO3400A on GP26. Panel and button LEDs to be added |
 | Power | 4-pin JST VH from the hub (pin 1, flood 12 V, unused) |
 
 
@@ -411,3 +411,45 @@ display is 34.5 × 23.0 mm, against roughly 33 mm of height as a module
 The schematic keeps the 4-pin module headers until a sample of the bare
 glass has been checked. A 2.08" 256×64 panel was rejected: its wider
 glass and side FPC would leave gaps between displays.
+
+## Panel stack-up and Korry cases (2026-10-19)
+
+Read from `3D Files/FCU.FCStd` (the user's model). Z = 0 is the panel face;
+the back is negative.
+
+| Layer | Z (mm) | What |
+|---|---|---|
+| Navy face | 0 … about −2 | Opaque, 100 % infill. Legends and lines are holes filled with clear PLA, capped by two 0.12 mm white layers at the face |
+| Clear diffuser | to −8 | Spreads the panel backlight to the legends |
+| Gap | −8 … −13 | 5 mm of air for the parts on the panel side of the PCB |
+| PCB | **−13** | Rests on the Korry cases and six Ø6 bosses, all printed in the panel |
+
+* **Korry cases are printed into the panel**, black, from −3 to −13, with
+  1.5 mm walls. The PCB is their floor, and nothing else closes them. The
+  cap is V1's: a long black body with a clear PLA block at the top, and
+  a divider shaped to come down around the switch.
+* **PCB fixing:** M2.5 through the board into heat-set inserts in the six
+  bosses (Ø2.7 holes) at (±122.5, −38), (±122.5, 31) and (±20, −38).
+* **Korry outlines on the PCB:**
+  * LOC, EXPED, APPR are 19 × 15 outside and 16 × 12 inside, centred at
+    (−45.5, −35.5), (46, −35.5) and (99, −35.5).
+  * AP1, AP2 and A/THR are one T-shaped case with three 16.5 × 16.5
+    cavities, centred at (−11.55, −13.25), (11.55, −13.25) and
+    (0, −33.25).
+* **Under each case wall:** copper on both layers and a row of vias, so no
+  light crosses the FR4 between a cavity and the gap. No pads there.
+* **Panel side of the PCB, inside the 5 mm gap:** backlight LEDs only,
+  plus the stubs of THT leads. Everything else goes on the back:
+  * the Zero, the ICs, the SIP-9 networks, the electrolytics, the
+    headers, the JST connector and the PULL G-Switches.
+* **SPD/MACH, HDG/TRK and METRIC ALT** use the 6 × 6 mm tactile. A 12 × 12
+  body has a 17 mm diagonal, and its corners would sit under the
+  diffuser, beside the Ø13.5 hole. A 6 × 6 body fits inside the hole. The
+  printed cap needs a guide long enough that it cannot tilt.
+* **KiCad:** with the parts facing the panel, the KiCad top view is the
+  front view. X is the same; Y is inverted.
+* **The Hall sensors are not solved by this.** The ring magnet sits in
+  front of the face, more than 13 mm from the PCB. That is too far for a
+  DRV5033 and a 3 mm magnet. Either a channel brings the sensor up to the
+  ring, or a pin in the ring brings the magnet down. This is decided with
+  the ring design.

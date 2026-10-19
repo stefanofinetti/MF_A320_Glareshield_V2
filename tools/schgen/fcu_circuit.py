@@ -9,7 +9,6 @@ g.LOCAL_LIBS["GSV2"] = LIB
 
 MJTP = "Button_Switch_THT:SW_PUSH_1P1T_6x3.5mm_H4.3_APEM_MJTP1243"
 TE6 = "Button_Switch_THT:SW_PUSH_6mm"
-B12 = "Button_Switch_THT:SW_PUSH-12mm"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 SOIC16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 VH4 = "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
@@ -65,19 +64,19 @@ text("Chain: U2 Q7 → GP12. U4 is the last, DS to GND. Bit order: U2 D0 first."
 
 # ---- 3. backlight -----------------------------------------------------
 text("3 · INTEGRAL BACKLIGHT — all orange LED strings on +12V_SEC, one low-side MOSFET", 420, 18)
-text("Korry, panel legend and 12 mm button LEDs: sheet Backlight. +5V_LED now feeds the annunciators only.", 420, 23, 1.5)
+text("Korry, panel legend and button LEDs: sheet Backlight. +5V_LED now feeds the annunciators only.", 420, 23, 1.5)
 place("Transistor_FET:AO3400A", "Q3", "AO3400A", SOT23, 560, 120, {"1": "BL_G", "2": "GND", "3": "BL_RET"})
 R("R20", "100", 540, 115, "PWM_INTEG", "BL_G")
 R("R21", "100k", 575, 130, "BL_G", "GND")
 
 # ---- 4. switches + push/pull stacks -----------------------------------
-text("4 · SWITCHES — small Korry APEM MJTP1243, large Korry (AP1/AP2/A-THR) TE 1825910-6, buttons 12 mm tactile (as V1)", 150, 153)
+text("4 · SWITCHES — small Korry APEM MJTP1243, large Korry (AP1/AP2/A-THR) TE 1825910-6, buttons 6 x 6 mm tactile", 150, 153)
 for i, (k, fp, size) in enumerate(KORRY):
     place("Switch:SW_Push", f"SW{i + 1}", f"KORRY {k}", fp, 160 + i * 40, 172, {"1": f"KORRY_{k}", "2": "GND"},
           desc=f"{size} Korry")
 for i, b in enumerate(BUTTONS):
-    place("Switch:SW_Push", f"SW{7 + i}", b.replace("_", "/", 1) if b != "METRIC_ALT" else "METRIC ALT", B12,
-          160 + (6 + i) * 40, 172, {"1": f"BTN_{b}", "2": "GND"}, desc="12 mm tactile, as V1")
+    place("Switch:SW_Push", f"SW{7 + i}", b.replace("_", "/", 1) if b != "METRIC_ALT" else "METRIC ALT", TE6,
+          160 + (6 + i) * 40, 172, {"1": f"BTN_{b}", "2": "GND"}, desc="6 x 6 mm tactile")
 HDR3 = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 HDR2 = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 GSW = "GSV2:G-Switch_PS-7054DVB-6PN"
