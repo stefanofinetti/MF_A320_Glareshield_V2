@@ -12,7 +12,7 @@ import json, sys
 from pcbkit import Kit, refkey, EDGE, LEG, KOR, OLED, STK
 
 NET, GEO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-k = Kit(NET)
+k = Kit(NET, OUT)
 geo = json.load(open(GEO))
 
 # outline = the clear diffuser, shaft holes as cut-outs
@@ -81,4 +81,4 @@ for i, r in enumerate(leds):
 for r in sorted(k.comps, key=refkey):
     if r not in k.placed:
         k.park(r, 140, 260, 44)
-k.save(OUT)
+k.save()

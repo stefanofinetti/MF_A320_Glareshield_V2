@@ -11,7 +11,7 @@ import sys
 from pcbkit import Kit, EDGE, OLED
 
 NET, OUT = sys.argv[1], sys.argv[2]
-k = Kit(NET, x0=100.0, y0=100.0)
+k = Kit(NET, OUT, x0=100.0, y0=100.0)
 W, H = 103.5, 23.0                                       # three 34.5 x 23 glasses butted
 k.rect(-W / 2, -H / 2, W / 2, H / 2, EDGE)
 for n in (-1, 1):
@@ -34,4 +34,4 @@ for i, d in enumerate("ABC"):
     parts = [f"C{base + n}" for n in range(6)] + [f"R{i + 1}"]
     for j, r in enumerate(parts):
         k.put(r, X - 9.0 + 6.0 * (j % 4), 4.0 + 4.5 * (j // 4))
-k.save(OUT)
+k.save()

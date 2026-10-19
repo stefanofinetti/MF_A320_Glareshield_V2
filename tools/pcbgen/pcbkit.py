@@ -44,8 +44,8 @@ def refkey(s):
 
 
 class Kit:
-    def __init__(self, netlist, x0=150.0, y0=110.0):
-        self.X0, self.Y0 = x0, y0
+    def __init__(self, netlist, out, x0=150.0, y0=110.0):
+        self.X0, self.Y0, self.out = x0, y0, out
         root = sexpr(open(netlist, encoding="utf-8").read())
         self.comps = {}
         for c in find(find(root, "components")[0], "comp"):
@@ -57,7 +57,8 @@ class Kit:
         for n in find(find(root, "nets")[0], "net"):
             for nd in find(n, "node"):
                 self.pinnet[(val(nd, "ref"), val(nd, "pin"))] = val(n, "name")
-        self.board = pcbnew.BOARD()
+        # NewBoard ties the board to the existing .kicad_pro, so saving keeps its design rules
+        self.board = pcbnew.NewBoard(os.path.abspath(out))
         self.nets = {}
         for name in sorted(set(self.pinnet.values())):
             ni = pcbnew.NETINFO_ITEM(self.board, name)
@@ -156,7 +157,8 @@ class Kit:
         self.put(ref, x + w / 2, y - h / 2, back=back)
         self.park_at = [x + w, y, max(rh, h), (x_from, x_to)]
 
-    def save(self, out):
+    def save(self):
+        out = os.path.abspath(self.out)
         missing = set(self.comps) - set(self.placed)
         if missing:
             raise SystemExit(f"not placed: {sorted(missing)}")
