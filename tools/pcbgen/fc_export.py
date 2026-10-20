@@ -28,7 +28,19 @@ geo["korry"] = polys(sk("Sketch010"))
 white = doc.getObject("Body002").Shape
 sec = white.slice(FreeCAD.Vector(0, 0, 1), -0.12)
 geo["legends"] = [[(round(p.x, 3), round(p.y, 3)) for p in w.discretize(Distance=0.15)] for w in sec]
-# clear legend channels in the navy layer (they carry the light to the white)
+# the same legends as weighted samples (triangle centroids and areas of the top faces),
+# for placing the backlight LEDs
+samples = []
+for f in white.Faces:
+    if abs(f.BoundBox.ZMin) > 1e-3 or abs(f.BoundBox.ZMax) > 1e-3:
+        continue
+    pts, tris = f.tessellate(0.05)
+    for a, b, c in tris:
+        A, B, C = pts[a], pts[b], pts[c]
+        area = abs((B - A).cross(C - A).z) / 2
+        if area > 1e-6:
+            samples.append((round((A.x + B.x + C.x) / 3, 3), round((A.y + B.y + C.y) / 3, 3), round(area, 5)))
+geo["legend_samples"] = samples
 geo["bosses"] = [(round(e.Curve.Center.x, 3), round(e.Curve.Center.y, 3), round(e.Curve.Radius, 3)) for e in sk("Sketch013").Edges]
 circ = [(round(e.Curve.Center.x, 3), round(e.Curve.Center.y, 3), round(e.Curve.Radius, 3)) for e in sk("Sketch009").Edges
         if e.Curve.TypeId == "Part::GeomCircle" and e.isClosed()]

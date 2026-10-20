@@ -74,10 +74,97 @@ for name, (X, Y, _) in zip(["SPD", "HDG", "ALT", "VS"], knobs):
 for r, X in zip(["J15", "J16", "J17", "J18"], [-72.25, -37.75, 37.75, 72.25]):
     k.put(r, X, 27.85)
 
-# everything else waits off the board: panel-side LEDs below it, back-side parts to the right
-leds = [r for r in sorted(k.comps, key=refkey) if r not in k.placed and r.startswith("D")]
-for i, r in enumerate(leds):
-    k.put(r, -125 + (i % 25) * 10, -62 - (i // 25) * 6)
+# ---- panel backlight LEDs under the legends ----------------------------------------
+# Weighted k-means on the white legend area (1 mm bins), one cluster per LED, then each
+# centre moves to the nearest free spot: clear of THT pads, Korry walls, holes, bosses,
+# the OLED zone and the edge, and at least 5.5 mm from the other LEDs.
+import math, random
+panel = sorted((r for r in k.comps if r.startswith("D") and k.comps[r]["value"] == "orange"), key=refkey)
+bins = {}
+for x, y, a in geo["legend_samples"]:
+    key = (round(x), round(y))
+    bx, by, ba = bins.get(key, (0.0, 0.0, 0.0))
+    bins[key] = (bx + x * a, by + y * a, ba + a)
+pts = [(bx / ba, by / ba, ba) for bx, by, ba in bins.values() if ba > 0]
+def kmeans(seed):
+    """Weighted k-means, k-means++ seeding; returns (cost, centres)."""
+    rnd = random.Random(seed)
+    cent = [rnd.choices(pts, weights=[a for *_, a in pts])[0][:2]]
+    while len(cent) < len(panel):
+        d2 = [a * min((x - cx) ** 2 + (y - cy) ** 2 for cx, cy in cent) for x, y, a in pts]
+        cent.append(rnd.choices(pts, weights=d2)[0][:2])
+    for _ in range(40):
+        acc = [[0.0, 0.0, 0.0] for _ in cent]
+        for x, y, a in pts:
+            i = min(range(len(cent)), key=lambda j: (x - cent[j][0]) ** 2 + (y - cent[j][1]) ** 2)
+            acc[i][0] += x * a; acc[i][1] += y * a; acc[i][2] += a
+        cent = [(ax / aa, ay / aa) if aa else c for (ax, ay, aa), c in zip(acc, cent)]
+    cost = sum(a * min((x - cx) ** 2 + (y - cy) ** 2 for cx, cy in cent) for x, y, a in pts)
+    return cost, cent
+
+
+cent = min((kmeans(seed) for seed in range(6)), key=lambda r: r[0])[1]
+
+thts = []                                    # every through-hole pad already on the board
+for fp in k.placed.values():
+    for pad in fp.Pads():
+        if pad.HasHole():
+            pos = pad.GetPosition()
+            thts.append((pos.x / 1e6 - k.X0, k.Y0 - pos.y / 1e6))
+walls = [p for p in geo["korry"]]
+xs = [x for x, _ in geo["outline"][0]]
+def in_poly(x, y, poly):
+    c = False
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            c = not c
+    return c
+def edge_dist(x, y, poly):
+    best = 1e9
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        dx, dy = x2 - x1, y2 - y1
+        t = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy or 1)))
+        best = min(best, math.hypot(x - x1 - t * dx, y - y1 - t * dy))
+    return best
+outline = [tuple(p) for p in geo["outline"][0]]
+def free(x, y, taken):
+    if not in_poly(x, y, outline) or edge_dist(x, y, outline) < 3.5:
+        return False
+    if any(math.hypot(x - px, y - py) < 3.5 for px, py in thts):
+        return False
+    for wp in walls:                               # inside a Korry or within 3.5 mm of its walls
+        if in_poly(x, y, [tuple(q) for q in wp]) or edge_dist(x, y, [tuple(q) for q in wp]) < 3.5:
+            return False
+    if any(math.hypot(x - X, y - Y) < r + 2.5 for X, Y, r in geo["knob_holes"]):      # shaft cut-out
+        return False
+    if any(math.hypot(x - X, y - Y) < r + 1.5 for X, Y, r in geo["button_holes"]):    # cap hole in the diffuser
+        return False
+    if any(math.hypot(x - X, y - Y) < r + 3.0 for X, Y, r in geo["bosses"]):
+        return False
+    if 14.8 - 2.5 < y < 39.9 + 2.5 and 1.5 - 2.5 < abs(x) < 108.5 + 2.5:     # OLED zone
+        return False
+    return all(math.hypot(x - tx, y - ty) >= 5.5 for tx, ty in taken)
+spots = []
+order = sorted(range(len(cent)), key=lambda i: -sum(a for x, y, a in pts
+                                                    if math.hypot(x - cent[i][0], y - cent[i][1]) < 5))
+for i in order:
+    cx, cy = cent[i]
+    cands = sorted(((cx + dx * 0.5, cy + dy * 0.5) for dx in range(-30, 31) for dy in range(-30, 31)),
+                   key=lambda q: math.hypot(q[0] - cx, q[1] - cy))
+    spot = next((q for q in cands if free(q[0], q[1], spots)), None)
+    if spot is None:
+        raise SystemExit(f"no free spot within 15 mm of legend cluster at {cent[i]}")
+    spots.append(spot)
+# strings of 4 LEDs (consecutive refs): chunks of spots ordered left to right
+spots.sort(key=lambda q: (q[0], q[1]))
+for s in range(0, len(spots), 4):
+    grp = sorted(spots[s:s + 4], key=lambda q: -q[1])
+    for r, (x, y) in zip(panel[s:s + 4], grp):
+        k.put(r, x, y)
+moved = [math.hypot(a[0] - b[0], a[1] - b[1]) for a, b in zip(sorted(cent), sorted(spots))]
+print(f"{len(spots)} panel LEDs placed under the legends")
+
+# everything else waits off the board, on the back, to the right
 for r in sorted(k.comps, key=refkey):
     if r not in k.placed:
         k.park(r, 140, 260, 44)

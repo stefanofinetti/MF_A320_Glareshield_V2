@@ -521,9 +521,26 @@ unrouted nets and silkscreen overlaps.
 * the stack headers 18.5 mm above each shaft, on the back;
 * the four carrier headers.
 
-**Not placed yet:** the 44 panel LEDs wait below the board, until the
-legends are drawn. The logic waits to the right, on the back. The Hall
-sensor waits there too, because its position depends on the ring design.
+**Panel LEDs (2026-10-20):** the 44 panel LEDs are placed from the white
+legends in the FreeCAD model.
+* `fc_export.py` samples the legend faces. `fcu_pcb.py` runs a
+  weighted k-means, one cluster per LED, with k-means++ seeding and the
+  best of 6 runs.
+* Each LED then moves to the nearest free spot, at most 15 mm away.
+  A free spot keeps:
+  * 3.5 mm from THT pads, Korry walls and the board edge;
+  * clear of the shaft cut-outs (radius + 2.5 mm), the button holes
+    (radius + 1.5 mm) and the bosses (radius + 3 mm);
+  * out of the OLED zone;
+  * at least 5.5 mm from the other LEDs.
+* Strings of 4 are made left to right, so each string is local.
+* Count within 16 mm: knobs SPD 4, HDG 5, ALT 6, V/S 6; buttons SPD/MACH 3,
+  HDG/TRK 5, METRIC ALT 6. The SPD/MACH corner is tight, against the board
+  edge.
+
+**Not placed yet:** the logic waits to the right of the board, on the back.
+The Hall sensor waits there too, because its position depends on the ring
+design.
 
 On the real glareshield the green annunciator bar is the upper half of each
 Korry and the legend the lower half (confirmed by the user, 2026-10-19).
