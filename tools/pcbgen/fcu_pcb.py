@@ -231,7 +231,22 @@ def target(ref):
     return sum(x for x, _ in xs) / len(xs), sum(y for _, y in xs) / len(xs)
 
 
-FIXED = {"U1": (0.0, 27.7, (180,)),          # RP2040-Zero, USB-C to the top edge (the flip turns it over)
+# RP2040-Zero (castellated, SMD) at the top centre, its USB-C pointing left at a clear
+# zone for the head of a 90-degree USB-C plug: the cable leaves straight back to the hub.
+for rot in (90, 270):
+    zero = k.put("U1", 0.0, 27.0, rot=rot, back=True)
+    pads = {p.GetNumber(): p.GetPosition() for p in zero.Pads()}
+    usb_x = (pads["1"].x + pads["23"].x) / 2 / 1e6 - k.X0
+    if usb_x < 0:
+        break
+occupied.append(k.rect_of(zero, pcbnew.B_CrtYd))
+usb_y = k.Y0 - (pads["1"].y + pads["23"].y) / 2 / 1e6
+edge = usb_x - 1.6                                          # module edge: pads 1/23 sit 1.6 mm inside it
+USB_ZONE = (edge - 16.0, usb_y - 7.0, edge, usb_y + 7.0)    # 16 mm past the module edge, 14 mm wide
+occupied.append(USB_ZONE)
+k.rect(*USB_ZONE, STK, 0.15)
+k.note("USB-C plug zone (back): 90-degree cable to the hub", USB_ZONE[0], USB_ZONE[3] + 1.5, STK, 1.0)
+FIXED = {
          "J10": (100.0, 37.0, (0, 90)),      # power from the hub, top right
          "U7": (66.0, -12.0, (0, 90)),       # Hall placeholder by the ALT stack: real place comes with the ring
          "U8": (-55.0, 30.0, (0, 90)),       # 3.8 V LDO between the left-strip headers

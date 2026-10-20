@@ -201,7 +201,7 @@ Projects reference it as `${KIPRJMOD}/../Libraries`, nickname **GSV2**.
 
 | Part | Source |
 |---|---|
-| `RP2040-Zero` symbol + footprint | Drawn from the Waveshare STEP model and schematic: 18 × 23.5 mm, 23 plated holes on 2.54 mm, rows 15.24 mm apart. Pin 1 = GP0 at the corner by the USB-C, the 5 holes on the far short side are GP9–GP13, 21 = 3V3, 22 = GND, 23 = 5V. **5V is VBUS itself** (no diode): output only. Pin names on silk outside the module |
+| `RP2040-Zero` symbol + footprint | Drawn from the Waveshare STEP model and schematic: 18 × 23.5 mm, 23 contacts on 2.54 mm, rows 15.24 mm apart. The bare castellated module is **soldered flat, SMD** (user's choice, 2026-10-20): the pads run 1.6 mm past the module edge for the iron. No vias or bare copper under the module, which has solder points on its underside. Pin 1 = GP0 at the corner by the USB-C, the 5 holes on the far short side are GP9–GP13, 21 = 3V3, 22 = GND, 23 = 5V. **5V is VBUS itself** (no diode): output only. Pin names on silk outside the module |
 | `Rotary_1x8`, `Toggle_SPDT` + footprints | Copied from OVHD v2 (`OverHead_Panel/Libraries`): EFIS MODE / RANGE rotaries, ADF-OFF-VOR levers (E-Switch 100, ON-OFF-ON) |
 | 3D models | `RP2040-Zero.stpZ` (Waveshare STEP, gzipped), E-Switch 100, USB-B UJ2-BH, MF-RHT200 |
 
@@ -542,7 +542,10 @@ legends in the FreeCAD model.
 `pcbkit.Kit.pack`. Each part goes to the free spot nearest its target, with
 courtyards 1.5 mm apart for hand soldering.
 * **Fixed targets:**
-  * the Zero at the top centre, with its USB-C toward the top edge;
+  * the Zero at the top centre, turned so its USB-C points left. Pointing
+    up, the plug would hit the unit cover. A 16 × 14 mm zone past the
+    USB-C (Eco2.User) stays empty for the head of a **90° USB-C cable**,
+    which leaves straight back to the hub;
   * J10 at the top right;
   * the LDO between the left-strip headers;
   * the TCA next to the Zero;
