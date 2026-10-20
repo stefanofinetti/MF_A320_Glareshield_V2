@@ -8,16 +8,16 @@ g.PROJ = "OLED_Carrier"
 g.LOCAL_LIBS["GSV2"] = LIB
 
 FPC = "GSV2:FPC_SH1106_1.3in_30P_P0.70mm_Solder"
-HDR6 = "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical_SMD_Pin1Left"
+HDR6 = "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
 C25 = g.C1206
 
 text("OLED CARRIER — one strip of three bare 1.3\" SH1106 glasses, I2C at 0x3C, internal charge pump", 15, 18)
 text("The board sits right behind the glasses, the same size as the strip. Each FPC folds round its bottom edge and is soldered on the back.", 15, 23, 1.5)
-text("All parts on the back (KiCad top). The front touches the glasses: no parts, no THT. Same board for both strips.", 15, 27, 1.5)
+text("All parts on the back (KiCad top). The front touches the glasses: no parts. Same board for both strips.", 15, 27, 1.5)
 
 # header pins -> carrier nets; the section board decides which TCA channel each display gets
 text("Headers to the section board,", 15, 40)
-text("on the glass seams, SMD on the back", 15, 44)
+text("on the glass seams: plated holes only", 15, 44)
 place("Connector_Generic:Conn_01x06", "J1", "TO SECTION A", HDR6, 30, 60,
       {"1": "+3V8", "2": "GND", "3": "SCL_A", "4": "SDA_A", "5": "SCL_B", "6": "SDA_B"},
       desc="1 +3V8, 2 GND, 3 SCL_A, 4 SDA_A, 5 SCL_B, 6 SDA_B")
@@ -30,6 +30,7 @@ flag("+3V8", 15, 145)
 flag("+3V3", 32, 145)
 flag("GND", 49, 145)
 
+text("J1/J2: the section board header sits on the section board; its long pins enter these holes, trimmed to stop inside the board, soldered from the back.", 15, 32, 1.5)
 text("Per display (datasheet 3.3.5.2): C1P/C1N and C2P/C2N 1 uF flying caps, VCC 4.7 uF, VCOMH 2.2 uF, VDD and VBAT 1 uF, IREF 560k.", 95, 40, 1.5)
 text("BS0/BS1/BS2 = 0/1/0 (I2C). D/C# = SA0 to GND: 0x3C. D1 and D2 together are SDA, D0 is SCL. Unused interface pins to GND.", 95, 44, 1.5)
 text("Pins 7 and 29: one table says NC/VSS, another VSS/VLSS. Both go to GND, right in either reading.", 95, 48, 1.5)

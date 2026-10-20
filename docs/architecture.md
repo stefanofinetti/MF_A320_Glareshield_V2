@@ -482,13 +482,29 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
   * unused interface pins go to GND;
   * pins 7 and 29 are labelled NC/VSS in one table and VSS/VLSS in
     another. Both go to GND, which is right either way.
-* **Two SMD 1×6 headers to the section board,** on the glass seams, in the
-  gaps between the FPC ends, 17.25 mm either side of the strip centre:
+* **Two 1×6 links to the section board,** on the glass seams, in the gaps
+  between the FPC ends, 17.25 mm either side of the strip centre:
   * J1: +3V8, GND, SCL/SDA of displays A and B;
   * J2: +3V3, GND, OLED_RST, SCL/SDA of display C.
   * On the FCU they land at x −72.25, −37.75, 37.75 and 72.25, y 27.85.
-  * The header pins must span about 7 mm, from the carrier back to the
-    section board. Check the pin length before ordering.
+* **Header, decided 2026-10-20:** a standard THT 2.54 header sits on the
+  section board, body on the panel side, from Z −13 to −10.5. Its long pins
+  enter plated holes in the carrier (no header body there). They are
+  trimmed about 0.5 mm, so they stop inside the board and do not touch the
+  glass, and are soldered from the carrier back.
+  * Solder can wick through the hole to the glass side. Use a 0.2 mm foam
+    tape between glass and carrier.
+  * A standard SMD header was too short: about 6 mm of pin past the body,
+    against the roughly 7 mm needed to cross a 6.9 mm gap and a 1.6 mm
+    board.
+* **3D placement in FreeCAD:** `3D Files/OLED_Carrier.step` is exported
+  with `--drill-origin`, so it is centred on the strip. Each strip takes
+  one link:
+  * rotate it 180° about Y;
+  * move it to (∓55, 27.85, −4.5).
+
+  The carrier front then sits at Z −4.5 against the glass, and its back at
+  −6.1.
 * **To check on a sample:** which way pin 1 lands once the FPC is folded,
   and the solder pad length. The footprint is
   `GSV2:FPC_SH1106_1.3in_30P_P0.70mm_Solder`: 0.45 × 3.0 mm pads at 0.7 mm.
