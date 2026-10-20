@@ -105,10 +105,11 @@ def kmeans(seed):
 
 cent = min((kmeans(seed) for seed in range(6)), key=lambda r: r[0])[1]
 
-# ALT 100/1000 Hall switch, panel side, under the rotor magnet. PROVISIONAL: radius 10 mm
-# at 135 deg from the ALT shaft (towards "100") until the ring rotor is drawn.
+# ALT 100/1000 Hall switch, panel side, under the rotor magnet when the ring points at "100":
+# the magnet rides at radius 12 at the pointer's angle, and the "100" legend is centred at 117 deg
+# ("1000" at 58 deg, so the magnet moves 11.8 mm between the detents).
 AX, AY = sorted(geo["knob_holes"])[2][:2]
-k.put("U7", AX + 10.0 * math.cos(math.radians(135)), AY + 10.0 * math.sin(math.radians(135)))
+k.put("U7", AX + 12.0 * math.cos(math.radians(117)), AY + 12.0 * math.sin(math.radians(117)))
 
 thts = []                                    # every through-hole pad already on the board
 for fp in k.placed.values():

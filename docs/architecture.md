@@ -365,9 +365,15 @@ parts, all on the ALT axis:
   * Rotor travel: **10–12 mm at the magnet**, for example a 10 mm radius
     over 70°.
   * Confirm on the bench.
-* **On the board for now:** U7 sits 10 mm from the ALT axis at 135°, towards
-  "100". This is PROVISIONAL until the rotor radius and angles are drawn.
-  The panel LEDs keep 3.5 mm from it.
+* **Pointer and magnet (2026-10-20):** the legends are measured from the
+  ALT axis, with 0° to the right and angles counter-clockwise:
+  * "100" is centred at 117° and "1000" at 58°, so the ring travels 59°;
+  * the text starts at r 14.7, so the pointer tip ends at r 14–14.5, past
+    the white ring (r 13), with its underside 0.3–0.5 mm above the face;
+  * the magnet rides at **r 12, at the pointer's angle**, which gives
+    11.8 mm of travel;
+  * **U7 sits at r 12, 117°**, under the magnet when the ring points at
+    "100". In panel coordinates that is (41.64, 3.19).
 
 The EFIS BARO ring (hPa/inHg) has the same problem, and can take the same
 design when the EFIS panel is drawn.
