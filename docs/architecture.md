@@ -334,6 +334,44 @@ input reads low when the magnet faces the sensor.
   at the sensor clears the DRV5033FA threshold in one position and drops
   below release in the other.
 
+### FCU ALT 100/1000: ring, hub and rotor (2026-10-20)
+
+On the FCU the ring is in front of the panel face, more than 13 mm from the
+PCB, which is too far for a Hall switch. **So the magnet comes back to the
+board instead of the sensor going forward.** The ring has three printed
+parts, all on the ALT axis:
+
+1. **The ring:** the only visible part. Its lever runs from "100" to
+   "1000", about 60–90°.
+2. **A tubular hub** through the panel. It is the pivot and holds the ring
+   axially, and the knob shaft runs inside it. The panel hole grows from
+   Ø12 to about Ø14 for it.
+3. **A rotor** in the 5 mm gap behind the diffuser, from Z −8 to about
+   −10.5. It is keyed and clipped to the hub from behind, before the PCB
+   goes on. It carries the magnet about 2 mm above the sensor, and clears
+   the LEDs, which stop at −11.9.
+
+* **Detent:** ball and spring in the back of the diffuser, against two
+  notches in the rotor. The detent alone must stop the rotor on the two
+  positions, because the sensor gives no feel.
+* **Sensor:** U7 is now a **DRV5033FA in SOT-23 (DBZ)** on the panel side of
+  the PCB. In that package it reads the field perpendicular to its top face.
+  * Pins: 1 VCC, 2 OUT, 3 GND. The TO-92 order is different.
+  * FA thresholds: BOP 1.8 / 3.5 / 6.8 mT (min/typ/max), BRP down to
+    0.5 mT. The Hall element is 0.7 mm above the package base.
+* **Magnet, small:** about **Ø2 × 1 mm N52**. The ideal-cylinder estimate
+  is about 40 mT at 2 mm and about 0.4 mT at 11–12 mm. A Ø3 × 2 mm magnet
+  would still give 1–2 mT at 11 mm, which may never release the sensor.
+  * Rotor travel: **10–12 mm at the magnet**, for example a 10 mm radius
+    over 70°.
+  * Confirm on the bench.
+* **On the board for now:** U7 sits 10 mm from the ALT axis at 135°, towards
+  "100". This is PROVISIONAL until the rotor radius and angles are drawn.
+  The panel LEDs keep 3.5 mm from it.
+
+The EFIS BARO ring (hPa/inHg) has the same problem, and can take the same
+design when the EFIS panel is drawn.
+
 ## Push/pull stacks (2026-10-17)
 
 The stacks are mechanically the user's prototype. Each knob has four
@@ -575,8 +613,8 @@ courtyards 1.5 mm apart for hand soldering.
   the Korry cases.
 * **Result:** DRC shows no clearance or courtyard errors. What remains is
   silkscreen overlaps and unrouted nets.
-* **U7, the Hall sensor,** is a placeholder by the ALT stack. Its real
-  place comes with the ring design.
+* **U7, the Hall sensor,** is now on the panel side. See *FCU ALT 100/1000*
+  above.
 
 On the real glareshield the green annunciator bar is the upper half of each
 Korry and the legend the lower half (confirmed by the user, 2026-10-19).

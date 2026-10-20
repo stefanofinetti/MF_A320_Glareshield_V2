@@ -92,11 +92,12 @@ for i, k in enumerate(KNOBS):
     place("Connector_Generic:Conn_01x02", f"J{11 + i}", f"{k} PUSH", HDR2, x, 256, {"1": f"{k}_PUSH", "2": "GND"})
     R(f"R{1 + 2 * i}", "10k", x + 22, 238, "+3V3", f"{k}_ENC_A")
     R(f"R{2 + 2 * i}", "10k", x + 40, 238, "+3V3", f"{k}_ENC_B")
-place("Sensor_Magnetic:DRV5033FAxLPG", "U7", "DRV5033FA", "Package_TO_SOT_THT:TO-92_Inline", 520, 160,
-      {"1": "+3V3", "2": "GND", "3": "ALT_100_1000"}, desc="Omnipolar Hall switch, open drain, magnet in the ALT ring")
+place("Sensor_Magnetic:DRV5033FAxDBZ", "U7", "DRV5033FA", "Package_TO_SOT_SMD:SOT-23", 520, 160,
+      {"1": "+3V3", "2": "ALT_100_1000", "3": "GND"},
+      desc="Omnipolar Hall switch, SOT-23 on the panel side, under the magnet of the ALT ring rotor")
 C("C12", "100nF", 562, 160, "+3V3")
-text("ALT 100/1000: Hall U7 by the ALT shaft,", 440, 152, 1.5)
-text("magnet in the ring.", 440, 156, 1.5)
+text("ALT 100/1000: Hall U7 (SOT-23, panel side) under", 440, 152, 1.5)
+text("the magnet on the ring rotor, about 2 mm air gap.", 440, 156, 1.5)
 
 
 # ---- 5. TCA9548A + OLEDs ----------------------------------------------

@@ -105,12 +105,20 @@ def kmeans(seed):
 
 cent = min((kmeans(seed) for seed in range(6)), key=lambda r: r[0])[1]
 
+# ALT 100/1000 Hall switch, panel side, under the rotor magnet. PROVISIONAL: radius 10 mm
+# at 135 deg from the ALT shaft (towards "100") until the ring rotor is drawn.
+AX, AY = sorted(geo["knob_holes"])[2][:2]
+k.put("U7", AX + 10.0 * math.cos(math.radians(135)), AY + 10.0 * math.sin(math.radians(135)))
+
 thts = []                                    # every through-hole pad already on the board
 for fp in k.placed.values():
     for pad in fp.Pads():
         if pad.HasHole():
             pos = pad.GetPosition()
             thts.append((pos.x / 1e6 - k.X0, k.Y0 - pos.y / 1e6))
+for pad in k.placed["U7"].Pads():             # and the Hall switch
+    pos = pad.GetPosition()
+    thts.append((pos.x / 1e6 - k.X0, k.Y0 - pos.y / 1e6))
 walls = [p for p in geo["korry"]]
 xs = [x for x, _ in geo["outline"][0]]
 def in_poly(x, y, poly):
@@ -248,7 +256,6 @@ k.rect(*USB_ZONE, STK, 0.15)
 k.note("USB-C plug zone (back): 90-degree cable to the hub", USB_ZONE[0], USB_ZONE[3] + 1.5, STK, 1.0)
 FIXED = {
          "J10": (100.0, 37.0, (0, 90)),      # power from the hub, top right
-         "U7": (66.0, -12.0, (0, 90)),       # Hall placeholder by the ALT stack: real place comes with the ring
          "U8": (-55.0, 30.0, (0, 90)),       # 3.8 V LDO between the left-strip headers
          "U5": (-20.0, 30.0, (0, 90)),       # TCA9548A next to the Zero
          "U6": (-24.0, -32.0, (0, 90))}      # TLC5927 behind the Korry row
