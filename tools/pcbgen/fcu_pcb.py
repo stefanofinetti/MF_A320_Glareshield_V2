@@ -164,8 +164,95 @@ for s in range(0, len(spots), 4):
 moved = [math.hypot(a[0] - b[0], a[1] - b[1]) for a, b in zip(sorted(cent), sorted(spots))]
 print(f"{len(spots)} panel LEDs placed under the legends")
 
-# everything else waits off the board, on the back, to the right
-for r in sorted(k.comps, key=refkey):
-    if r not in k.placed:
-        k.park(r, 140, 260, 44)
+# ---- back side: the logic ------------------------------------------------------------
+# Each part goes to the free spot nearest its target: fixed for the big parts, else the
+# centre of the pads it shares a signal net with. Courtyards keep 1.5 mm apart (hand
+# soldering). The 32 x 32 mm square behind each shaft is left to the push/pull stack.
+import pcbnew
+occupied = []
+for X, Y, _ in geo["knob_holes"]:
+    occupied.append((X - 16, Y - 16, X + 16, Y + 16))
+for X, Y, _ in geo["bosses"]:
+    occupied.append((X - 3.5, Y - 3.5, X + 3.5, Y + 3.5))          # screw heads and pillars
+for ref, fp in k.placed.items():
+    if fp.IsFlipped():
+        occupied.append(k.rect_of(fp, pcbnew.B_CrtYd))
+    for pad in fp.Pads():
+        if pad.HasHole():                                           # pins come through
+            bb = pad.GetBoundingBox()
+            occupied.append((bb.GetX() / 1e6 - k.X0 - 0.3, k.Y0 - (bb.GetY() + bb.GetHeight()) / 1e6 - 0.3,
+                             (bb.GetX() + bb.GetWidth()) / 1e6 - k.X0 + 0.3, k.Y0 - bb.GetY() / 1e6 + 0.3))
+
+
+# board mask on a 0.5 mm grid: True where a courtyard may be (inside, 1 mm from the edge)
+GX0, GY0, GS = -130.0, -46.0, 0.5
+mask = [[in_poly(GX0 + i * GS, GY0 + j * GS, outline) and edge_dist(GX0 + i * GS, GY0 + j * GS, outline) >= 1.0
+         for j in range(int(92 / GS) + 1)] for i in range(int(260 / GS) + 1)]
+
+
+# what THT pins must also avoid on the panel side: SMD pads there and the Korry cases
+front = []
+for ref, fp in k.placed.items():
+    if not fp.IsFlipped():
+        for pad in fp.Pads():
+            if not pad.HasHole():
+                bb = pad.GetBoundingBox()
+                front.append((bb.GetX() / 1e6 - k.X0 - 1.0, k.Y0 - (bb.GetY() + bb.GetHeight()) / 1e6 - 1.0,
+                              (bb.GetX() + bb.GetWidth()) / 1e6 - k.X0 + 1.0, k.Y0 - bb.GetY() / 1e6 + 1.0))
+for p in geo["korry"]:
+    front.append((min(x for x, _ in p) - 1.0, min(y for _, y in p) - 1.0, max(x for x, _ in p) + 1.0, max(y for _, y in p) + 1.0))
+
+
+def inside(x1, y1, x2, y2):
+    i1, i2 = int((x1 - GX0) / GS), int((x2 - GX0) / GS) + 1
+    j1, j2 = int((y1 - GY0) / GS), int((y2 - GY0) / GS) + 1
+    if i1 < 0 or j1 < 0 or i2 >= len(mask) or j2 >= len(mask[0]):
+        return False
+    return all(mask[i][j] for i in range(i1, i2 + 1) for j in (j1, j2)) and         all(mask[i][j] for i in (i1, i2) for j in range(j1, j2 + 1))
+
+
+POWER = {"GND", "/+3V3", "/+5V_LED", "/+12V_SEC", "/+3V8", "/BL_RET"}
+
+
+def target(ref):
+    xs = []
+    for pad in k.load(ref).Pads() if ref not in k.placed else k.placed[ref].Pads():
+        n = pad.GetNetname()
+        if not n or n in POWER:
+            continue
+        for r, fp in k.placed.items():
+            if r == ref:
+                continue
+            for q in fp.Pads():
+                if q.GetNetname() == n:
+                    xs.append((q.GetPosition().x / 1e6 - k.X0, k.Y0 - q.GetPosition().y / 1e6))
+    if not xs:
+        return None
+    return sum(x for x, _ in xs) / len(xs), sum(y for _, y in xs) / len(xs)
+
+
+FIXED = {"U1": (0.0, 27.7, (180,)),          # RP2040-Zero, USB-C to the top edge (the flip turns it over)
+         "J10": (100.0, 37.0, (0, 90)),      # power from the hub, top right
+         "U7": (66.0, -12.0, (0, 90)),       # Hall placeholder by the ALT stack: real place comes with the ring
+         "U8": (-55.0, 30.0, (0, 90)),       # 3.8 V LDO between the left-strip headers
+         "U5": (-20.0, 30.0, (0, 90)),       # TCA9548A next to the Zero
+         "U6": (-24.0, -32.0, (0, 90))}      # TLC5927 behind the Korry row
+NEAR = {"C1": "U1", "C2": "U1", "C3": "U2", "C4": "U3", "C5": "U4", "C6": "U5", "C7": "U5",
+        "C8": "U6", "C9": "U6", "C12": "U7", "C13": "U8", "C14": "U8", "C10": "J10", "C11": "J10"}
+for ref, (X, Y, rots) in FIXED.items():
+    k.pack(ref, X, Y, occupied + k.packed, inside, rots=rots, tht_extra=front)
+for ref in ["U2", "U3", "U4", "RN1", "RN2", "RN3"]:
+    t = target(ref) or (30.0, 30.0)
+    k.pack(ref, *t, occupied + k.packed, inside, tht_extra=front)
+rest = sorted((r for r in k.comps if r not in k.placed or (r in NEAR and r not in k.placed)), key=refkey)
+for ref in rest:
+    if ref in k.placed:
+        continue
+    if ref in NEAR:
+        fp = k.placed[NEAR[ref]]
+        t = (fp.GetPosition().x / 1e6 - k.X0, k.Y0 - fp.GetPosition().y / 1e6)
+    else:
+        t = target(ref) or (0.0, 0.0)
+    k.pack(ref, *t, occupied + k.packed, inside, tht_extra=front)
+print(f"{len(k.placed)} parts placed, none parked")
 k.save()

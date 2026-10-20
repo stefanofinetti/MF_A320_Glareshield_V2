@@ -43,6 +43,18 @@ def refkey(s):
     return re.sub(r"\d", "", s), int(re.sub(r"\D", "", s) or 0)
 
 
+_OFFS = {}
+
+
+def _offsets(reach, step=0.5):
+    """Grid offsets within reach, nearest first (cached)."""
+    if reach not in _OFFS:
+        n = int(reach / step)
+        _OFFS[reach] = sorted(((i * step, j * step) for i in range(-n, n + 1) for j in range(-n, n + 1)
+                               if i * i + j * j <= n * n), key=lambda q: q[0] ** 2 + q[1] ** 2)
+    return _OFFS[reach]
+
+
 class Kit:
     def __init__(self, netlist, out, x0=150.0, y0=110.0):
         self.X0, self.Y0, self.out = x0, y0, out
@@ -69,6 +81,7 @@ class Kit:
         for r, c in self.comps.items():
             self.by_value.setdefault(c["value"], []).append(r)
         self.park_at = None
+        self.packed = []
 
     def P(self, X, Y):
         return self.X0 + X, self.Y0 - Y
@@ -156,6 +169,51 @@ class Kit:
             x, y, rh = x_from, y - rh, 0.0
         self.put(ref, x + w / 2, y - h / 2, back=back)
         self.park_at = [x + w, y, max(rh, h), (x_from, x_to)]
+
+    # -------------------------------------------------------- packing on one side
+    def rect_of(self, fp, side_layer):
+        """Courtyard bounding box in panel coordinates (x1, y1, x2, y2)."""
+        cy = fp.GetCourtyard(side_layer)
+        bb = cy.BBox() if cy.OutlineCount() else fp.GetBoundingBox(False)
+        x1, x2 = bb.GetX() / 1e6 - self.X0, (bb.GetX() + bb.GetWidth()) / 1e6 - self.X0
+        y2, y1 = self.Y0 - bb.GetY() / 1e6, self.Y0 - (bb.GetY() + bb.GetHeight()) / 1e6
+        return x1, y1, x2, y2
+
+    def pack(self, ref, X, Y, occupied, inside, rots=(0, 90), back=True, margin=1.5, reach=60.0, tht_extra=()):
+        """Put ref at the free spot nearest (X, Y): its courtyard plus margin must not touch
+        any rect in `occupied`, and inside(x1, y1, x2, y2) must hold. Adds its rect."""
+        layer = pcbnew.B_CrtYd if back else pcbnew.F_CrtYd
+        best = None
+        for rot in rots:
+            fp = self.put(ref, 0.0, 0.0, rot=rot, back=back)
+            x1, y1, x2, y2 = self.rect_of(fp, layer)       # relative to the pad centre at (0, 0)
+            holes = []                                     # THT pins also come out on the other side
+            for p in fp.Pads():
+                if p.HasHole():
+                    bb = p.GetBoundingBox()
+                    holes.append((bb.GetX() / 1e6 - self.X0, self.Y0 - (bb.GetY() + bb.GetHeight()) / 1e6,
+                                  (bb.GetX() + bb.GetWidth()) / 1e6 - self.X0, self.Y0 - bb.GetY() / 1e6))
+            for dx, dy in _offsets(reach):
+                d = dx * dx + dy * dy
+                if best and d >= best[0]:
+                    break
+                r = (X + dx + x1 - margin, Y + dy + y1 - margin, X + dx + x2 + margin, Y + dy + y2 + margin)
+                if any(r[0] < o[2] and o[0] < r[2] and r[1] < o[3] and o[1] < r[3] for o in occupied):
+                    continue
+                if tht_extra and any(h[0] + X + dx < o[2] and o[0] < h[2] + X + dx and
+                                     h[1] + Y + dy < o[3] and o[1] < h[3] + Y + dy
+                                     for h in holes for o in tht_extra):
+                    continue
+                if not inside(*r):
+                    continue
+                best = (d, rot, X + dx, Y + dy)
+                break
+        if best is None:
+            raise SystemExit(f"{ref}: no room within {reach} mm of ({X:.1f}, {Y:.1f})")
+        _, rot, x, y = best
+        fp = self.put(ref, x, y, rot=rot, back=back)
+        self.packed.append(self.rect_of(fp, layer))
+        return fp
 
     def save(self):
         out = os.path.abspath(self.out)

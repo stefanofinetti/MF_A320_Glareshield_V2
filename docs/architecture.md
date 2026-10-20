@@ -538,9 +538,26 @@ legends in the FreeCAD model.
   HDG/TRK 5, METRIC ALT 6. The SPD/MACH corner is tight, against the board
   edge.
 
-**Not placed yet:** the logic waits to the right of the board, on the back.
-The Hall sensor waits there too, because its position depends on the ring
-design.
+**Back side (2026-10-20):** the logic is placed by a packer in
+`pcbkit.Kit.pack`. Each part goes to the free spot nearest its target, with
+courtyards 1.5 mm apart for hand soldering.
+* **Fixed targets:**
+  * the Zero at the top centre, with its USB-C toward the top edge;
+  * J10 at the top right;
+  * the LDO between the left-strip headers;
+  * the TCA next to the Zero;
+  * the TLC behind the Korry row.
+* **Other targets:** decoupling caps sit by their IC. Everything else goes
+  to the centre of the pads it shares a signal net with.
+* **Kept free:**
+  * a 32 × 32 mm square behind each shaft, left to the push/pull stack;
+  * the screw heads and pillars.
+* **THT pins** must also clear the SMD pads on the panel side by 1 mm, and
+  the Korry cases.
+* **Result:** DRC shows no clearance or courtyard errors. What remains is
+  silkscreen overlaps and unrouted nets.
+* **U7, the Hall sensor,** is a placeholder by the ALT stack. Its real
+  place comes with the ring design.
 
 On the real glareshield the green annunciator bar is the upper half of each
 Korry and the legend the lower half (confirmed by the user, 2026-10-19).
