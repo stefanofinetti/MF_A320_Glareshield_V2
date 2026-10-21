@@ -667,14 +667,16 @@ One design of each serves every knob.
   | Section board back | −14.6 |
   | Disc | about −27.2 … −29.2 |
   | PUSH board front / back | −41.8 / −43.4 |
-  | Encoder board front / back (EC11 body 6.5 + 0.5, to measure) | −50.4 / −52.0 |
-  | Bottom of the stack, with right-angle header and cable | about −55 |
+  | Encoder board front / back (moved 6 mm back on 2026-10-21) | −56.4 / −58.0 |
+  | Bottom of the stack, with right-angle header and cable | about −61 |
 
   * Pillars: 27.2 mm from the section board to the PUSH board (for
-    example 15 + 12), and 7 mm from the PUSH board to the encoder board.
-  * STEP link Z: −43.4 for the PUSH board, −52.0 for the encoder board.
-  * The case cavity ends at −62 (12 mm of panel plus 50 mm of case), which
-    leaves about 7 mm.
+    example 15 + 12), and 13 mm from the PUSH board to the encoder board.
+  * STEP link Z: −43.4 for the PUSH board, −58.0 for the encoder board.
+  * The case cavity must reach about −66, which is 12 mm of panel plus
+    about 54 mm of case: 4 mm more than the first estimate, by the user's
+    choice, so that the shaft does not run right up to the section
+    board.
   * **Encoder: Bourns PEC11R-4230F-N0024** (the user's part, DigiKey):
     * vertical, rear-facing PC pins;
     * 24 detents, no switch;
@@ -685,10 +687,9 @@ One design of each serves every knob.
       not 11.2. The footprint `GSV2:RotaryEncoder_Bourns_PEC11R-4xxxF-Nxxxx`
       and a simple 3D model `Libraries/3dmodels/PEC11R-4230F-N.step` are
       drawn from the datasheet, with the origin on the shaft.
-  * With the encoder board front at −50.4:
-    * the body top is at −43.9, 0.5 mm under the PUSH board;
-    * the bushing passes through the PUSH board's Ø12 hole, up to −36.9;
-    * **the shaft tip reaches −13.9**, just through the section board's
-      Ø12 cut-out, with the flat from −25.9 to −13.9.
+  * With the encoder board front at −56.4:
+    * the body top is at −49.9, 6.5 mm under the PUSH board;
+    * the bushing ends at −42.9, just inside the PUSH board's Ø12 hole;
+    * **the shaft tip reaches −19.9**, with the flat from −31.9 to −19.9.
     * The knob stem slides over that flat, carrying the disc at −27.2 …
       −29.2, with 2 mm of travel each way.
