@@ -654,3 +654,27 @@ One design of each serves every knob.
     PUSH board;
   * the EC11 body, for the encoder board.
   * These are measured on the user's prototype.
+* **Stack heights (2026-10-21):**
+  * the G-Switch PS-7054 stands 12.6 mm off its board, plunger released.
+    Its 2 mm travel *is* the push and pull stroke: no click, a real-feeling
+    2 mm push or pull, as on the aircraft. That is why the tall switches
+    stay;
+  * the disc is 2 mm thick and touches both plungers at rest, so the two
+    spring pairs centre it.
+
+  | Item | Z |
+  |---|---|
+  | Section board back | −14.6 |
+  | Disc | about −27.2 … −29.2 |
+  | PUSH board front / back | −41.8 / −43.4 |
+  | Encoder board front / back (EC11 body 6.5 + 0.5, to measure) | −50.4 / −52.0 |
+  | Bottom of the stack, with right-angle header and cable | about −55 |
+
+  * Pillars: 27.2 mm from the section board to the PUSH board (for
+    example 15 + 12), and 7 mm from the PUSH board to the encoder board.
+  * STEP link Z: −43.4 for the PUSH board, −52.0 for the encoder board.
+  * The case cavity ends at −62 (12 mm of panel plus 50 mm of case), which
+    leaves about 7 mm.
+  * The EC11 shaft (25 mm) reaches about −25. The knob stem must come
+    down to the disc at about −28 and slide over the last millimetres of
+    the shaft, with 2 mm of travel each way.
