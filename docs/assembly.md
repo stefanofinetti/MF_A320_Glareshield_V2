@@ -32,7 +32,8 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 - [ ] **ALT rotor:** clear PLA, flat on the bed. Clear, so it does not
   shadow the white ring around the ALT knob.
 - [ ] **Korry caps** (`Korry.FCStd`): black cap plus clear lens, lens down on
-  the bed. 6 small for the FCU, 7 more for each EFIS, and 3 large.
+  the bed. Small: 3 for the FCU and 7 for each EFIS. Large: 3, all on the
+  FCU.
 - [ ] **Knobs:** the lower pieces of SPD, V/S and ALT and the one-piece HDG,
   base down on the bed. Use the 0.2 nozzle: the HDG lobes and the cap knurls
   are fine detail.
