@@ -15,7 +15,7 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 | Neodymium disc magnet Ø2 × 1 mm, N52 | ALT ring rotor | polarity does not matter: the DRV5033 is omnipolar |
 | M2.5 heat-set inserts | panel bosses (6) and stack bosses (16) | |
 | M2.5 screws | PCB to panel, 6 | |
-| M2.5 hex standoffs, male–female | push/pull stacks, 16 | length from the stack design |
+| M2.5 threaded rod and nuts with washers | push/pull stacks, 16 pillars | rods about 50–52 mm, with printed spacers of 27.2 and 13.0 mm |
 | 2.54 mm single-row pin header, 4 × 6 pins | section board ↔ OLED carriers | pins trimmed to length, see step 4 |
 | Double-sided foam tape, 0.2 mm | glass ↔ carrier | |
 | USB-C cable with a 90° plug | Zero ↔ hub | the plug zone on the back is 16 × 14 mm |
@@ -114,7 +114,36 @@ spring, magnet. The full design is in `architecture.md`, *FCU ALT 100/1000*.
 
 ## 7. Push/pull stacks
 
-To be written when the stack boards and the knobs are designed.
+The PUSH board front is at Z −41.8 and the encoder board front at −56.4
+(`architecture.md`, *Stack heights*). Each stack has four pillars, at the
+corners of the 25 × 25 square around the shaft.
+
+Each pillar is an **M2.5 threaded rod**:
+- screwed into the heat-set insert in the boss;
+- **printed spacers** carry the compression, so the rod only works in
+  tension and M2.5 is enough. M3 would need Ø6–7 bosses, and on the ALT
+  those hit the ring rotor;
+- a nut closes the pack at the back.
+
+- [ ] Cut the rods to about **50–52 mm**: about 4 mm in the insert, up to
+  the nut plus a couple of threads. Check the length on the first stack.
+- [ ] Print the spacers: bore Ø2.8, **outside Ø6 max** (the G-Switch bodies
+  come to 3.5 mm from the axis in x):
+  - **27.2 mm**: from the section board back (−14.6) to the PUSH board
+    front;
+  - **13.0 mm**: from the PUSH board back (−43.4) to the encoder board
+    front.
+- [ ] Rods into the inserts, through the section board holes H7–H22.
+- [ ] The 27.2 mm spacers on, then the **PUSH board**, its G-Switches facing
+  the section board.
+- [ ] Before closing, put the **knob stem with its disc** in place between
+  the PULL and PUSH pairs.
+- [ ] The 13 mm spacers, then the **encoder board**, washers and nuts. The
+  first spacer also clamps the section board onto the bosses.
+- [ ] Dupont cables: encoder board ENC header to the section board ENC
+  header (x −5), PUSH board header to the PUSH header (x +5).
+- [ ] Check the knob: 2 mm push and 2 mm pull, centred at rest by the
+  G-Switch springs.
 
 ## 8. Wiring
 
