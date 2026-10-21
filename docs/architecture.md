@@ -471,15 +471,33 @@ the back is negative.
 | PCB | **−13** | Rests on the Korry cases and six Ø6 bosses, all printed in the panel |
 
 * **Korry cases are printed into the panel**, black, from −3 to −13, with
-  1.5 mm walls. The PCB is their floor, and nothing else closes them. The
-  cap is V1's: a long black body with a clear PLA block at the top, and
-  a divider shaped to come down around the switch.
+  0.9 mm walls (2026-10-21, were 1.5). The PCB is their floor, and nothing
+  else closes them.
+  * The cavity is 0.6 per side wider than the face opening, which stays
+    16 × 12 or 16.5 × 16.5 with corner radius 1. That 0.6 step at −3 is
+    the stop for the cap.
+  * The face opening has a 1 mm chamfer.
+* **Korry caps** are in `3D Files/Korry.FCStd`. Every dimension is in its
+  `KorryParams` sheet, with one column for small (FCU small and all EFIS)
+  and one for large (AP1, AP2, A/THR).
+  * The **head**, 0 … −3, goes through the face opening and sits flush at
+    rest.
+  * The **body**, −3 … −12.5, is 0.6 per side wider and stops against
+    the step at −3.
+  * The shell is 0.8 thick, with a clear lens 1.2 thick on top.
+  * A divider at y = 0 splits the green (top) and orange (bottom) LEDs.
+    The block around the switch presses the actuator, at −8.68 (small)
+    and −8.05 (large).
+  * The actuator tops come from bench heights of 4.32 and 4.95 mm. The
+    travel is 0.23–0.25.
+  * Light from a cavity crosses about 1.7 mm of black: the 0.8 cap shell
+    plus the 0.9 case wall.
 * **PCB fixing:** M2.5 through the board into heat-set inserts in the six
   bosses (Ø2.7 holes) at (±122.5, −38), (±122.5, 31) and (±20, −38).
 * **Korry outlines on the PCB:**
-  * LOC, EXPED, APPR are 19 × 15 outside and 16 × 12 inside, centred at
+  * LOC, EXPED, APPR are 19 × 15 outside and 17.2 × 13.2 inside, centred at
     (−45.5, −35.5), (46, −35.5) and (99, −35.5).
-  * AP1, AP2 and A/THR are one T-shaped case with three 16.5 × 16.5
+  * AP1, AP2 and A/THR are one T-shaped case with three 17.7 × 17.7
     cavities, centred at (−11.55, −13.25), (11.55, −13.25) and
     (0, −33.25).
 * **Under each case wall:** copper on both layers and a row of vias, so no

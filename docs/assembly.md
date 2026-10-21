@@ -31,6 +31,8 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
   so it is never seen.
 - [ ] **ALT rotor:** clear PLA, flat on the bed. Clear, so it does not
   shadow the white ring around the ALT knob.
+- [ ] **Korry caps** (`Korry.FCStd`): black cap plus clear lens, lens down on
+  the bed. 6 small for the FCU, 7 more for each EFIS, and 3 large.
 - [ ] **Knobs:** the lower pieces of SPD, V/S and ALT and the one-piece HDG,
   base down on the bed. Use the 0.2 nozzle: the HDG lobes and the cap knurls
   are fine detail.
@@ -108,8 +110,10 @@ spring, magnet. The full design is in `architecture.md`, *FCU ALT 100/1000*.
 
 ## 6. Section board into the panel
 
-- [ ] Korry caps into their cases first. Once the board is on, they cannot
-  be reached.
+- [ ] Korry caps into their cases first, from behind, head first. The wider
+  body stops against the step at −3, and the head comes flush with the
+  face. Once the board is on, they cannot be reached. The switch then
+  holds each cap against its stop.
 - [ ] Bring the board, with the OLED strips on it, onto the back of the
   panel:
   - the glasses go into the diffuser pocket;
