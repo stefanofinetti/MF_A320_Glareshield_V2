@@ -626,3 +626,31 @@ courtyards 1.5 mm apart for hand soldering.
 
 On the real glareshield the green annunciator bar is the upper half of each
 Korry and the legend the lower half (confirmed by the user, 2026-10-19).
+
+## Push/pull stack boards (2026-10-21)
+
+`tools/pcbgen/pp_pcb.py` writes `PushPull_Buttons` and `PushPull_Encoder`.
+One design of each serves every knob.
+
+* **Both boards:**
+  * 32 × 32 mm, the square the section board keeps free behind each
+    shaft;
+  * M2.5 holes for the pillars at the corners of a 25 × 25 square;
+  * KiCad top faces the panel. The drill/STEP origin is the knob axis.
+* **PUSH board:**
+  * a Ø12 hole for the knob stem;
+  * the two PUSH G-Switches on the front, 10 mm above and below the axis,
+    facing the PULL pair on the section board. The Ø26 disc runs between
+    the two pairs.
+* **Encoder board:** the EC11 on the front, with its shaft on the axis.
+* **Headers:** a right-angle header on the back of each board, along the
+  top edge, pointing up toward the stack headers on the section board:
+  * ENC at x −5;
+  * PUSH at x +6.5, clear of the G-Switch pins.
+* **3D placement:** `3D Files/PushPull_*.step` need no rotation. Each one
+  moves by (shaft X, shaft Y, Z), where Z is the board front minus 1.6.
+  The Z values come from the stack heights:
+  * PULL G-Switch height, disc and travel, PUSH G-Switch height, for the
+    PUSH board;
+  * the EC11 body, for the encoder board.
+  * These are measured on the user's prototype.

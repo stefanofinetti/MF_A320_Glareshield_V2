@@ -5,8 +5,8 @@ from schgen import place, text, flag
 
 OUT, LIB, KIND = sys.argv[1], sys.argv[2], sys.argv[3]
 g.LOCAL_LIBS["GSV2"] = LIB
-HDR3 = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-HDR2 = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+HDR3 = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal"
+HDR2 = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal"
 GSW = "GSV2:G-Switch_PS-7054DVB-6PN"
 HOLE = "MountingHole:MountingHole_2.7mm_M2.5_DIN965"
 
@@ -17,7 +17,7 @@ if KIND == "encoder":
     place("Device:RotaryEncoder", "SW1", "EC11", "Rotary_Encoder:RotaryEncoder_Alps_EC11E_Vertical_H20mm", 60, 60,
           {"A": "ENC_A", "B": "ENC_B", "C": "GND"}, desc="EC11 without switch, half-D shaft")
     place("Connector_Generic:Conn_01x03", "J1", "TO SECTION", HDR3, 120, 60, {"1": "ENC_A", "2": "ENC_B", "3": "GND"},
-          desc="Straight-through Dupont to the section board ENC header: 1 A, 2 B, 3 GND")
+          desc="Right-angle header on the back, pointing up. Dupont to the section board ENC header: 1 A, 2 B, 3 GND")
     title = "MF A320 Glareshield V2 — push/pull encoder board"
 else:
     g.PROJ = "PushPull_Buttons"
@@ -26,7 +26,7 @@ else:
     for ref, x in (("SW1", 50), ("SW2", 95)):
         place(GSW, ref, "PUSH", GSW, x, 60, {"1": "PUSH", "2": "GND", "3": "NC", "4": "NC", "5": "NC", "6": "NC"})
     place("Connector_Generic:Conn_01x02", "J1", "TO SECTION", HDR2, 150, 60, {"1": "PUSH", "2": "GND"},
-          desc="Straight-through Dupont to the section board PUSH header: 1 PUSH, 2 GND")
+          desc="Right-angle header on the back, pointing up. Dupont to the section board PUSH header: 1 PUSH, 2 GND")
     title = "MF A320 Glareshield V2 — push/pull push board"
 flag("GND", 150 if KIND != "encoder" else 120, 85)
 for i in range(4):
