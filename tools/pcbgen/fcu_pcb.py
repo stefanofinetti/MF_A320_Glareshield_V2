@@ -8,7 +8,7 @@ is the front view. Parts with no fixed place yet are parked off the board, on th
 they belong to. Regenerating overwrites the board: once it is edited by hand, the
 .kicad_pcb is the source.
 """
-import json, sys
+import json, math, sys
 from pcbkit import Kit, refkey, EDGE, LEG, KOR, OLED, STK
 
 NET, GEO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -41,9 +41,10 @@ k.note("Dwgs.User = panel legends and button holes · Cmts.User = Korry walls (c
        -128, -50, LEG, 1.5)
 
 # mounting holes: H1-H6 panel bosses, H7-H22 stack pillars
-bosses = sorted(b for b in geo["bosses"] if b[2] > 2.9)
-pillars = [b for b in geo["bosses"] if b[2] < 2.9]
 knobs = sorted(geo["knob_holes"])                          # SPD, HDG, ALT, V/S from left
+near_knob = lambda b: min(math.hypot(b[0] - X, b[1] - Y) for X, Y, _ in knobs) < 20
+bosses = sorted(b for b in geo["bosses"] if not near_knob(b))     # board fixing
+pillars = [b for b in geo["bosses"] if near_knob(b)]               # stack pillars
 pillars.sort(key=lambda b: (min(range(4), key=lambda i: abs(b[0] - knobs[i][0])), -b[1], b[0]))
 for i, (X, Y, _) in enumerate(bosses + pillars):
     k.put(f"H{i + 1}", X, Y)

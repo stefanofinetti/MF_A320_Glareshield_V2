@@ -41,10 +41,14 @@ for f in white.Faces:
         if area > 1e-6:
             samples.append((round((A.x + B.x + C.x) / 3, 3), round((A.y + B.y + C.y) / 3, 3), round(area, 5)))
 geo["legend_samples"] = samples
-geo["bosses"] = [(round(e.Curve.Center.x, 3), round(e.Curve.Center.y, 3), round(e.Curve.Radius, 3)) for e in sk("Sketch013").Edges]
+# bosses: board fixing and stack pillars (BossSketch since 2026-10-21, Sketch013 before)
+boss_sk = doc.getObject("BossSketch") or doc.getObject("Sketch013")
+geo["bosses"] = [(round(e.Curve.Center.x, 3), round(e.Curve.Center.y, 3), round(e.Curve.Radius, 3)) for e in boss_sk.Shape.Edges]
 circ = [(round(e.Curve.Center.x, 3), round(e.Curve.Center.y, 3), round(e.Curve.Radius, 3)) for e in sk("Sketch009").Edges
         if e.Curve.TypeId == "Part::GeomCircle" and e.isClosed()]
-geo["knob_holes"] = [c for c in circ if abs(c[2] - 6.0) < 0.01]
+# the four knob shafts: Ø12 holes on y -7.5 (the ALT one is Ø16 in the panel, for the ring hub);
+# the section board keeps a Ø12 cut-out on all four
+geo["knob_holes"] = [(x, y, 6.0) for x, y, r in circ if abs(y + 7.5) < 0.01 and (abs(r - 6.0) < 0.01 or abs(r - 8.0) < 0.01)]
 geo["button_holes"] = [c for c in circ if abs(c[2] - 6.75) < 0.01]
 geo["frame_holes"] = [(round(e.Curve.Center.x, 3), round(e.Curve.Center.y, 3), round(e.Curve.Radius, 3)) for e in sk("Sketch008").Edges]
 geo["oled_pocket"] = polys(sk("Sketch006"))
