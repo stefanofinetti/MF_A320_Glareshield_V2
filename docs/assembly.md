@@ -13,8 +13,8 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 | Steel ball Ø2 mm | ALT 100/1000 detent | bearing ball |
 | Compression spring, about Ø1.8 OD, 0.2 mm wire, 4.5–5 mm free length | ALT detent | works compressed to 3.0–3.5 mm |
 | Neodymium disc magnet Ø2 × 1 mm, N52 | ALT ring rotor | polarity does not matter: the DRV5033 is omnipolar |
-| M2.5 heat-set inserts | panel bosses (6) and stack bosses (16) | |
-| M2.5 screws | PCB to panel, 6 | |
+| M2.5 heat-set inserts, Ø3.5 × 3.0 (3.05 mm pilot) | all 22 bosses | boss holes Ø3.2 × 6 deep, bosses Ø6 |
+| M2.5 × 5 pan-head screws | section board to the panel, 6 (H1–H6) | through the board into the boss inserts |
 | M2.5 threaded rod and nuts with washers | push/pull stacks, 16 pillars | rods about 50–52 mm, with printed spacers of 27.2 and 13.0 mm |
 | 2.54 mm single-row pin header, 4 × 6 pins | section board ↔ OLED carriers | pins trimmed to length, see step 4 |
 | Double-sided foam tape, 0.2 mm | glass ↔ carrier | |
@@ -36,7 +36,7 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 
 ## 2. Panel preparation
 
-- [ ] Heat-set M2.5 inserts in the six panel bosses: (±122.5, −38),
+- [ ] Heat-set M2.5 inserts (Ø3.5 × 3) in the six panel bosses: (±122.5, −38),
   (±122.5, 31) and (±20, −38).
 - [ ] Heat-set M2.5 inserts in the 16 stack bosses, a 25 × 25 mm square
   around each shaft. Steady each boss while pressing, because it is tall

@@ -726,3 +726,19 @@ positions are at rest.
   ring, the section board, the G-Switches or the PUSH board. In the model
   each stem link is turned 180° about Z, so that its D matches the flat of
   the encoder model. On the bench, the D finds the flat by itself.
+
+## Bosses, inserts and hardware (2026-10-21)
+
+* **Bosses:** all 22 are Ø6, from Z −8 to −13, with holes Ø3.2 × 6 for
+  M2.5 heat-set inserts (Ø3.5 × 3.0, 3.05 mm pilot).
+  * In `FCU.FCStd` they are `BossSketch`/`BossPad` and
+    `InsertHoleSketch`/`InsertHole`, on XY_Plane. The old face-attached
+    Sketch013/Pad009 were corrupt and have been replaced.
+  * The ALT ring rotor shrank to Ø28.6 to clear the Ø6 pillar bosses.
+* **`3D Files/Hardware.FCStd`:** two Std Parts on their own axes, with Z = 0
+  on the panel face.
+  * **Pillar:** insert, M2.5 rod 51 mm (−10.5 … −61.5), spacers 27.2 and
+    13.0 mm (Ø6 / Ø2.8), washer and nut. Linked 16 times at
+    (axis ± 12.5, −7.5 ± 12.5, 0).
+  * **BoardScrew:** insert and M2.5 × 5 pan-head screw. Linked 6 times at
+    (±122.5, −38), (±122.5, 31), (±20, −38).
