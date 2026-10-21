@@ -31,6 +31,12 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
   so it is never seen.
 - [ ] **ALT rotor:** clear PLA, flat on the bed. Clear, so it does not
   shadow the white ring around the ALT knob.
+- [ ] **Knobs:** the lower pieces of SPD, V/S and ALT and the one-piece HDG,
+  base down on the bed. Use the 0.2 nozzle: the HDG lobes and the cap knurls
+  are fine detail.
+- [ ] **Knob caps:** upside down, with the top on the bed, so the top comes
+  out smooth and the glue hole needs no support. SPD and V/S use the same
+  cap (`SPD_KNOB.FCStd`, body *Head*), so print it twice.
 - [ ] **Orange acrylics:** two pieces, in the 2 mm step behind the first
   millimetre of navy, in front of the OLEDs.
 
@@ -144,7 +150,8 @@ Each pillar is an **M2.5 threaded rod**:
 - [ ] After the stack is closed, fit the **knob** from the front onto the D
   pin, down to the shoulder.
   - **SPD, HDG, V/S:** lock it with the M3 grub screw in the base, at
-    height +2.
+    height +4.35. It goes through the D flat, so it presses on the flat
+    of the pin.
   - **ALT: glue only.** The pin sits at +1 … +6, inside the 100/1000 ring,
     so a grub screw there could never be reached. This is permanent: the
     ALT knob and stem cannot come out of the panel again without breaking
@@ -160,6 +167,27 @@ Each pillar is an **M2.5 threaded rod**:
 - [ ] Check the knob: 2 mm push and 2 mm pull, centred at rest by the
   G-Switch springs.
 
+### Knobs
+
+All four knobs are drawn around their own axis. Their links in `FCU.FCStd` sit
+at (axis X, −7.5, 0) turned **90° about Z**, which lines up their D bore with
+the stem pin. The stem links are turned 180°, so the pin flat faces −Y.
+
+| Knob | Lower piece | Cap |
+|---|---|---|
+| SPD | base r11.5 from −2.5 to +3, neck r5.5 to +14, M3 grub | knurled, r8.5 from +14 to +21, 30 grooves |
+| V/S | as SPD, neck to +18 | the SPD cap, 4 mm higher: +18 to +25 |
+| HDG | one piece: base r11.5, 10 tapered lobes to +21, triangle outline 0.4 deep on top, M3 grub | none |
+| ALT | inside the ring, r10 from −0.5 to +8, neck r6 to +19, glued | 12 round lobes out to r10, from +19 to +26 |
+
+The bores are the same on all four:
+- **pin bore:** r3.6 from +1 to +6.5, with a D flat at 2.6;
+- **cap spigot:** r3.25, length 3.5;
+- **cap hole:** r3.35, length 3.6.
+
+Checked in 3D: no knob touches the panel, the ALT ring or its rotor anywhere
+over the ±2 mm push/pull travel.
+
 ## 8. Wiring
 
 - [ ] J10: power from the hub (+12V_SEC, GND, +5V_LED, GND).
@@ -169,4 +197,5 @@ Each pillar is an **M2.5 threaded rod**:
 
 - Pin 1 orientation of the OLED FPC once folded: check on a sample.
 - Spring and ball force: tune on the first print.
-- Knobs, push/pull stacks and the case: not designed yet.
+- Knob fits (pin bore, cap spigot, grub): check them on the first prints.
+- The case: not designed yet.
