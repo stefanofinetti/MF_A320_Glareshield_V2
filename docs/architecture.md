@@ -693,3 +693,36 @@ One design of each serves every knob.
     * **the shaft tip reaches −19.9**, with the flat from −31.9 to −19.9.
     * The knob stem slides over that flat, carrying the disc at −27.2 …
       −29.2, with 2 mm of travel each way.
+
+## Knob stems (2026-10-21)
+
+One stem serves all four knobs, linked four times. It is the user's file,
+built as a revolution plus two D features. Z = 0 is the panel face, and
+positions are at rest.
+
+| Part | Size |
+|---|---|
+| Pin for the knob cap | Ø7, from +1 to +6, flat at 2.5 mm from the axis |
+| Shoulder (the cap sits on it, which carries the push) | +1 |
+| Tube | **Ø11.6**, guided in the Ø12 panel hole (0.2 mm a side) and, on the ALT, in the ring's Ø12 bore |
+| Disc, part of the stem | Ø26, 2 mm, from −27.2 to −29.2, between the PULL and PUSH G-Switch pairs |
+| Tube bottom | −35 |
+| Bore | Ø6.2, from the bottom up to −17.4 |
+| D in the bore | flat at 1.6 mm from the axis, from −29.5 to −22 (0.3 mm chamfers) |
+
+* **Why Ø11.6:** at Ø10 only the encoder shaft located the stem, and the knob
+  wobbled. Now it is guided at the panel and at the encoder. Check the fit
+  with a test print, and go to 11.5 or 11.7 as needed.
+* **Assembly:** the disc cannot pass the Ø12 holes, so the stem goes in
+  **from behind**, before the PUSH board closes the stack. The knob cap
+  goes on from the front:
+  * the D pin carries rotation, and the shoulder carries the push;
+  * an **M3 grub screw** in an insert in the cap skirt holds the pull. Glue
+    would also do.
+* **Knob caps** (still to draw): skirt bore Ø ≥ 10.4 around the stem.
+  * ALT: Ø ≤ 20.4, underside at Z ≥ −0.5.
+  * SPD, HDG, V/S: Ø ≤ 24, underside at Z ≥ −2.5.
+* **Interference check on the saved model:** no overlap with the panel, the
+  ring, the section board, the G-Switches or the PUSH board. In the model
+  each stem link is turned 180° about Z, so that its D matches the flat of
+  the encoder model. On the bench, the D finds the flat by itself.

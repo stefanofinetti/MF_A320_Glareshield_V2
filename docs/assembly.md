@@ -136,8 +136,14 @@ Each pillar is an **M2.5 threaded rod**:
 - [ ] Rods into the inserts, through the section board holes H7–H22.
 - [ ] The 27.2 mm spacers on, then the **PUSH board**, its G-Switches facing
   the section board.
-- [ ] Before closing, put the **knob stem with its disc** in place between
-  the PULL and PUSH pairs.
+- [ ] Before closing, put the **knob stem** in place **from behind**: tube
+  through the section board and the panel (and on the ALT, through the
+  ring's tube), with its disc between the PULL and PUSH pairs. Its D bore
+  must line up with the flat of the encoder shaft when the encoder board
+  goes on.
+- [ ] After the stack is closed, fit the **knob cap** from the front onto
+  the D pin, down to the shoulder. Lock it with the M3 grub screw in the
+  cap skirt, or with glue.
 - [ ] The 13 mm spacers, then the **encoder board**, washers and nuts. The
   first spacer also clamps the section board onto the bosses.
 - [ ] Dupont cables: encoder board ENC header to the section board ENC
