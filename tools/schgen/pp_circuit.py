@@ -14,8 +14,8 @@ if KIND == "encoder":
     g.PROJ = "PushPull_Encoder"
     text("PUSH/PULL STACK — ENCODER BOARD (one per knob: BARO ×2, SPD, HDG, ALT, V/S)", 15, 18)
     text("EC11, D shaft 25 mm, no push switch: the shaft slides axially through it. Pull-ups are on the section board.", 15, 24, 1.5)
-    place("Device:RotaryEncoder", "SW1", "EC11", "Rotary_Encoder:RotaryEncoder_Alps_EC11E_Vertical_H20mm", 60, 60,
-          {"A": "ENC_A", "B": "ENC_B", "C": "GND"}, desc="EC11 without switch, half-D shaft")
+    place("Device:RotaryEncoder", "SW1", "PEC11R-4230F-N0024", "GSV2:RotaryEncoder_Bourns_PEC11R-4xxxF-Nxxxx", 60, 60,
+          {"A": "ENC_A", "B": "ENC_B", "C": "GND"}, desc="Bourns PEC11R-4230F-N0024: vertical, 24 detents, 30 mm flatted shaft, no switch")
     place("Connector_Generic:Conn_01x03", "J1", "TO SECTION", HDR3, 120, 60, {"1": "ENC_A", "2": "ENC_B", "3": "GND"},
           desc="Right-angle header on the back, pointing up. Dupont to the section board ENC header: 1 A, 2 B, 3 GND")
     title = "MF A320 Glareshield V2 — push/pull encoder board"

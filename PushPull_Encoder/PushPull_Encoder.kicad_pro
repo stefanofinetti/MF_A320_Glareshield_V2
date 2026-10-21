@@ -558,7 +558,7 @@
       "plot": "",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "PushPull_Encoder.step",
       "svg": "",
       "vrml": ""
     },
@@ -693,8 +693,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "9V_Distribution.kicad_sch",
-        "name": "9V_Distribution",
+        "filename": "PushPull_Encoder.kicad_sch",
+        "name": "PushPull_Encoder",
         "uuid": "1a585869-3bcb-4fdd-b673-43a6eea405f6"
       }
     ],
@@ -702,6 +702,7 @@
     "variants": []
   },
   "sheets": [],
+  "text_variables": {},
   "tuning_profiles": {
     "meta": {
       "version": 0

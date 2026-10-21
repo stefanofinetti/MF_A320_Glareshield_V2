@@ -675,6 +675,20 @@ One design of each serves every knob.
   * STEP link Z: −43.4 for the PUSH board, −52.0 for the encoder board.
   * The case cavity ends at −62 (12 mm of panel plus 50 mm of case), which
     leaves about 7 mm.
-  * The EC11 shaft (25 mm) reaches about −25. The knob stem must come
-    down to the disc at about −28 and slide over the last millimetres of
-    the shaft, with 2 mm of travel each way.
+  * **Encoder: Bourns PEC11R-4230F-N0024** (the user's part, DigiKey):
+    * vertical, rear-facing PC pins;
+    * 24 detents, no switch;
+    * **30 mm shaft**, flatted over the last 12 mm (4.5 across the flat);
+    * M7 bushing 7 mm long, body 12.5 × 13.4, 6.5 mm to the mounting
+      surface.
+    * Its pinout is not the Alps EC11E one: the lugs are 13.2 mm apart,
+      not 11.2. The footprint `GSV2:RotaryEncoder_Bourns_PEC11R-4xxxF-Nxxxx`
+      and a simple 3D model `Libraries/3dmodels/PEC11R-4230F-N.step` are
+      drawn from the datasheet, with the origin on the shaft.
+  * With the encoder board front at −50.4:
+    * the body top is at −43.9, 0.5 mm under the PUSH board;
+    * the bushing passes through the PUSH board's Ø12 hole, up to −36.9;
+    * **the shaft tip reaches −13.9**, just through the section board's
+      Ø12 cut-out, with the flat from −25.9 to −13.9.
+    * The knob stem slides over that flat, carrying the disc at −27.2 …
+      −29.2, with 2 mm of travel each way.
