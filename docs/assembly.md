@@ -51,6 +51,10 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
   next to it.
 - [ ] THT parts after that: Korry and button switches, the PULL G-Switches
   on the back, the headers.
+- [ ] **ALT only: trim the pins of the two PULL G-Switches** flush on the
+  panel side, no more than 2 mm proud of the board. Untrimmed, they reach
+  Z −9.9, and the ALT ring rotor turns just above them, down to −10.5. The
+  other three stacks have no rotor over them.
 - [ ] **OLED carrier headers J15–J18:** a standard 1×6 header, plastic body
   on the **panel side**, short pins through the board, soldered on the
   back. Do not trim the long pins yet.
