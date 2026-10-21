@@ -479,7 +479,7 @@
 			)
 		)
 	)
-	(footprint "Button_Switch_THT:SW_PUSH_6mm"
+	(footprint "Button_Switch_THT:SW_PUSH_6mm_H5mm"
 		(layer "F.Cu")
 		(uuid "11cb2196-666c-421e-8512-b5fb42da0daf")
 		(at 135.2 121)
@@ -805,7 +805,7 @@
 			(uuid "7e58ebf3-da12-4303-9388-c380fe8fe126")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm_H5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4295,7 +4295,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Button_Switch_THT:SW_PUSH_6mm"
+	(footprint "Button_Switch_THT:SW_PUSH_6mm_H5mm"
 		(layer "F.Cu")
 		(uuid "4edf9a97-744c-4831-8c89-802906c9958d")
 		(at 146.75 141)
@@ -4621,7 +4621,7 @@
 			(uuid "e4ccb092-2de9-460a-a463-190375d5a833")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm_H5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7178,7 +7178,7 @@
 			)
 		)
 	)
-	(footprint "Button_Switch_THT:SW_PUSH_6mm"
+	(footprint "Button_Switch_THT:SW_PUSH_6mm_H5mm"
 		(layer "F.Cu")
 		(uuid "6ad2ff55-cae3-4476-9e30-c9153afe0654")
 		(at 158.3 121)
@@ -7504,7 +7504,7 @@
 			(uuid "afe04348-1972-4a6e-b283-7f8384cb21c5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm_H5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7516,7 +7516,7 @@
 			)
 		)
 	)
-	(footprint "Button_Switch_THT:SW_PUSH_6mm"
+	(footprint "Button_Switch_THT:SW_PUSH_6mm_H5mm"
 		(layer "F.Cu")
 		(uuid "6ba8c210-b181-4ee4-b776-10e4cc88d5cc")
 		(at 27.75 102.16)
@@ -7842,7 +7842,7 @@
 			(uuid "8d76eb8f-c960-4e82-bdac-2fc90b6debdf")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm_H5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10530,7 +10530,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Button_Switch_THT:SW_PUSH_6mm"
+	(footprint "Button_Switch_THT:SW_PUSH_6mm_H5mm"
 		(layer "F.Cu")
 		(uuid "8dd3c732-3566-4cc1-8b9d-cd35013210fe")
 		(at 220.519999 101.96)
@@ -10856,7 +10856,7 @@
 			(uuid "c9f700c7-dc01-4260-9950-dc8751bfcb76")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm_H5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12843,7 +12843,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Button_Switch_THT:SW_PUSH_6mm"
+	(footprint "Button_Switch_THT:SW_PUSH_6mm_H5mm"
 		(layer "F.Cu")
 		(uuid "b7ab267e-235d-49b0-a4cd-b152c08a04a5")
 		(at 146.75 101.75)
@@ -13169,7 +13169,7 @@
 			(uuid "5c0e9fe4-b453-4204-94a0-4562ea15f225")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm_H5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)

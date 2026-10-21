@@ -207,7 +207,7 @@ Projects reference it as `${KIPRJMOD}/../Libraries`, nickname **GSV2**.
 
 Korry, as on V1: small ones on an **APEM MJTP1243** (6 × 3.5 mm,
 `Button_Switch_THT:SW_PUSH_1P1T_6x3.5mm_H4.3_APEM_MJTP1243`). AP1, AP2 and
-A/THR on a **TE 1825910-6** 6 × 6 mm (`Button_Switch_THT:SW_PUSH_6mm`). Each
+A/THR on a **TE 1825910-6** 6 × 6 mm (`Button_Switch_THT:SW_PUSH_6mm_H5mm`). Each
 has a 1206 green annunciator LED and a 1206 white backlight LED. The
 G-Switch of the OVHD does not fit the small Korry.
 
@@ -246,7 +246,7 @@ outlived the MCU, cannot happen here.
 | Push/pull stacks | per knob: 3-pin 2.54 header to the encoder board, 2-pin to the push board, PULL pair (two G-Switch in parallel) on this board. 10k pull-ups on A/B |
 | ALT 100/1000 | DRV5033FA Hall switch (TO-92) on this board by the ALT shaft, magnet in the ring |
 | Inputs | 3 × 74HC165 (18 used, 6 spare). V1's LVL_OFF was the V/S push, now VS_PUSH |
-| Switches | LOC, EXPED, APPR on APEM MJTP1243; AP1, AP2, A/THR on TE 1825910-6 (`SW_PUSH_6mm`); SPD/MACH, HDG/TRK, METRIC ALT on the same 6 × 6 mm tactile (`SW_PUSH_6mm`), not V1's 12 mm (see *Panel stack-up*) |
+| Switches | LOC, EXPED, APPR on APEM MJTP1243; AP1, AP2, A/THR on TE 1825910-6 (`SW_PUSH_6mm_H5mm`); SPD/MACH, HDG/TRK, METRIC ALT on the same 6 × 6 mm tactile (`SW_PUSH_6mm_H5mm`), not V1's 12 mm (see *Panel stack-up*) |
 | Annunciators | TLC5927 + 6 green 1206 LEDs, anode rail dimmer as the EFIS |
 | Integral | 6 white 1206 LEDs with 91R, AO3400A on GP26. Panel and button LEDs to be added |
 | Power | 4-pin JST VH from the hub (pin 1, flood 12 V, unused) |
