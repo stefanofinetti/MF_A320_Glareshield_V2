@@ -141,9 +141,18 @@ Each pillar is an **M2.5 threaded rod**:
   ring's tube), with its disc between the PULL and PUSH pairs. Its D bore
   must line up with the flat of the encoder shaft when the encoder board
   goes on.
-- [ ] After the stack is closed, fit the **knob cap** from the front onto
-  the D pin, down to the shoulder. Lock it with the M3 grub screw in the
-  cap skirt, or with glue.
+- [ ] After the stack is closed, fit the **knob** from the front onto the D
+  pin, down to the shoulder.
+  - **SPD, HDG, V/S:** lock it with the M3 grub screw in the base, at
+    height +2.
+  - **ALT: glue only.** The pin sits at +1 … +6, inside the 100/1000 ring,
+    so a grub screw there could never be reached. This is permanent: the
+    ALT knob and stem cannot come out of the panel again without breaking
+    the knob. The encoder and PUSH boards can still come off at the back.
+  - **Dry-fit and test** the whole ALT stack, push, pull and ring, before
+    you glue.
+- [ ] Caps of ALT, SPD and V/S: a separate print, glued onto the Ø6.5 spigot
+  at the top of the neck (0.1 mm clearance).
 - [ ] The 13 mm spacers, then the **encoder board**, washers and nuts. The
   first spacer also clamps the section board onto the bosses.
 - [ ] Dupont cables: encoder board ENC header to the section board ENC
