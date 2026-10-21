@@ -1,0 +1,124 @@
+# FCU assembly
+
+A living document. Steps are added while the parts are designed, and each one
+is checked when the unit is actually built. Unchecked steps are the plan,
+not experience. Coordinates are panel coordinates: origin at the panel
+centre, Y up, Z = 0 on the panel face, the back towards −Z (see
+`architecture.md`, *Panel stack-up*).
+
+## Parts that are not printed or on the BOMs
+
+| Part | For | Notes |
+|---|---|---|
+| Steel ball Ø2 mm | ALT 100/1000 detent | bearing ball |
+| Compression spring, about Ø1.8 OD, 0.2 mm wire, 4.5–5 mm free length | ALT detent | works compressed to 3.0–3.5 mm |
+| Neodymium disc magnet Ø2 × 1 mm, N52 | ALT ring rotor | polarity does not matter: the DRV5033 is omnipolar |
+| M2.5 heat-set inserts | panel bosses (6) and stack bosses (16) | |
+| M2.5 screws | PCB to panel, 6 | |
+| M2.5 hex standoffs, male–female | push/pull stacks, 16 | length from the stack design |
+| 2.54 mm single-row pin header, 4 × 6 pins | section board ↔ OLED carriers | pins trimmed to length, see step 4 |
+| Double-sided foam tape, 0.2 mm | glass ↔ carrier | |
+| USB-C cable with a 90° plug | Zero ↔ hub | the plug zone on the back is 16 × 14 mm |
+| Cyanoacrylate glue, a little grease | rotor, ball | |
+
+## 1. Printing
+
+- [ ] **Panel:** face down on the bed, multicolour: navy face, white legend
+  caps, clear diffuser, black Korry cases. It takes about two days with a
+  0.2 nozzle.
+- [ ] **ALT ring:** upside down, with the top of the knurls on the bed. A
+  small support goes under the pointer only. That face looks at the panel,
+  so it is never seen.
+- [ ] **ALT rotor:** clear PLA, flat on the bed. Clear, so it does not
+  shadow the white ring around the ALT knob.
+- [ ] **Orange acrylics:** two pieces, in the 2 mm step behind the first
+  millimetre of navy, in front of the OLEDs.
+
+## 2. Panel preparation
+
+- [ ] Heat-set M2.5 inserts in the six panel bosses: (±122.5, −38),
+  (±122.5, 31) and (±20, −38).
+- [ ] Heat-set M2.5 inserts in the 16 stack bosses, a 25 × 25 mm square
+  around each shaft. Steady each boss while pressing, because it is tall
+  and thin.
+
+## 3. Main PCB (FCU section board)
+
+- [ ] SMD parts first. The panel side carries only LEDs, the Hall switch
+  U7 and the Korry LEDs. The back carries everything else.
+- [ ] **RP2040-Zero:** castellated, soldered flat on the back, with its USB-C
+  pointing left (seen from the front). Nothing may sit in the plug zone
+  next to it.
+- [ ] THT parts after that: Korry and button switches, the PULL G-Switches
+  on the back, the headers.
+- [ ] **OLED carrier headers J15–J18:** a standard 1×6 header, plastic body
+  on the **panel side**, short pins through the board, soldered on the
+  back. Do not trim the long pins yet.
+
+## 4. OLED strips (two carriers)
+
+The carrier sits right behind the glasses, from Z −4.5 to −6.1. The section
+board is at −13.
+
+- [ ] Solder the carrier parts on its back, the side that faces the
+  section board.
+- [ ] For each of the three glasses, fold the FPC round the bottom edge of
+  the carrier and solder it to its pads on the back. Check pin 1 on the
+  first sample before soldering all of them.
+- [ ] **Trim the long header pins** on the section board so they stop
+  0.5 mm short of the carrier front. That is about **5.5 mm above the
+  header body**: the body is 2.5 mm, the gap 6.9 mm, the carrier 1.6 mm.
+- [ ] Fit the carrier over the pins and **solder them from the carrier
+  front**, the glass side, while the glasses still hang on their FPCs. Once
+  the boards are stacked, the carrier back is buried in the 6.9 mm gap and
+  cannot be reached.
+- [ ] 0.2 mm foam tape on the carrier front. It also absorbs any solder that
+  came through the holes. Then fold the glasses onto it, three side by
+  side with no gaps.
+
+## 5. ALT 100/1000 ring
+
+Parts: ring with hub (`ALT_KNOB_EXT.FCStd`, *Ring*), rotor (*Rotor*), ball,
+spring, magnet. The full design is in `architecture.md`, *FCU ALT 100/1000*.
+
+- [ ] Glue the **magnet** into its pocket on the underside of the rotor
+  (r 12, under the pointer).
+- [ ] Panel face down. Put the **spring** in the ball pocket at
+  (47.09, −21.3), then the **ball**, with a dab of **grease** so the spring
+  does not push it out.
+- [ ] Fit the **ring** from the front. Its tube goes through the Ø16 hole in
+  the floor of the ALT recess.
+- [ ] Turn the ring to **"100"**, then slide the **rotor** onto the flat of
+  the tube from behind, with **notch A under the ball**. The magnet is then
+  over U7.
+- [ ] Check it clicks at "100" and at "1000", 59° apart. Then a drop of
+  **cyanoacrylate** on the flat.
+- [ ] After the section board is fitted: check that GP input ALT_100_1000
+  reads low at "100" and high at "1000".
+
+## 6. Section board into the panel
+
+- [ ] Korry caps into their cases first. Once the board is on, they cannot
+  be reached.
+- [ ] Bring the board, with the OLED strips on it, onto the back of the
+  panel:
+  - the glasses go into the diffuser pocket;
+  - the board rests on the Korry cases and the six bosses, at Z −13.
+- [ ] Six M2.5 screws through H1–H6 into the panel bosses.
+- [ ] The stack pillars go through H7–H22 into the stack bosses, which
+  also clamps the board.
+
+## 7. Push/pull stacks
+
+To be written when the stack boards and the knobs are designed.
+
+## 8. Wiring
+
+- [ ] J10: power from the hub (+12V_SEC, GND, +5V_LED, GND).
+- [ ] USB-C, 90° cable from the Zero straight back to the hub.
+
+## Open points
+
+- Pin 1 orientation of the OLED FPC once folded: check on a sample.
+- Spring and ball force: tune on the first print.
+- Knobs, push/pull stacks and the case: not designed yet.

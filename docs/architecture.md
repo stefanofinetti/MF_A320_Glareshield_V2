@@ -534,10 +534,12 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
 * **Header, decided 2026-10-20:** a standard THT 2.54 header sits on the
   section board, body on the panel side, from Z −13 to −10.5. Its long pins
   enter plated holes in the carrier (no header body there). They are
-  trimmed about 0.5 mm, so they stop inside the board and do not touch the
-  glass, and are soldered from the carrier back.
-  * Solder can wick through the hole to the glass side. Use a 0.2 mm foam
-    tape between glass and carrier.
+  trimmed to stop 0.5 mm short of the carrier front, about 5.5 mm above
+  the header body, so they do not touch the glass.
+  * They are **soldered from the carrier front**, before the glasses are
+    folded onto it. Once stacked, the carrier back is buried in the 6.9 mm
+    gap and cannot be reached. Sequence in `assembly.md`, step 4.
+  * A 0.2 mm foam tape between glass and carrier absorbs any solder there.
   * A standard SMD header was too short: about 6 mm of pin past the body,
     against the roughly 7 mm needed to cross a 6.9 mm gap and a 1.6 mm
     board.
