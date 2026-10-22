@@ -11,11 +11,13 @@ or a no-connect flag, so connectivity is explicit and ERC can check it.
 | `fcu_circuit.py` | `FCU/FCU.kicad_sch` |
 | `pp_circuit.py` | `PushPull_Encoder/` (arg `encoder`) and `PushPull_Buttons/` (arg `buttons`) |
 | `carrier_circuit.py` | `OLED_Carrier/OLED_Carrier.kicad_sch` |
+| `efis_back_circuit.py` | `EFIS_Back/EFIS_Back.kicad_sch` (one design for both EFIS) |
 
 ```
 python hub_circuit.py  ../../Hub_Power/Hub_Power.kicad_sch ../../Hub_Power/TPS2115A.kicad_sym
 python efis_circuit.py ../../EFIS_Left/EFIS_Left.kicad_sch ../../Libraries/GSV2.kicad_sym EFIS_Left
 python fcu_circuit.py  ../../FCU/FCU.kicad_sch ../../Libraries/GSV2.kicad_sym
+python efis_back_circuit.py ../../EFIS_Back/EFIS_Back.kicad_sch
 ```
 
 Run from this folder. **Regenerating overwrites the schematic**, including

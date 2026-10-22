@@ -191,8 +191,8 @@ that has been proven in service, or follows the FE1.1s datasheet.
 | Logic 5 V | U2 RECOM R-78E5.0-1.0 → U3 TPS2115A (IN1 external, IN2 PC VBUS, ILIM 0.8 A) | V1 mainboard selector; R-78E replaces the P78A05, no longer available |
 | Upstream USB | J2 USB-B, U4 USBLC6-2SC6, VBUSM divider | V1 mainboard connector |
 | Hub | U5 FE1.1s, 12 MHz crystal, REXT 2.7k 1 %, 10 µF on VD33/VD18, self-powered | datasheet |
-| Downstream | J3–J6 USB-A, 0.5 A polyfuse + 10 µF per port | — |
-| Section power | J7–J9 JST VH 4-pin: +12V_SEC, GND, +5V_LED, GND | — |
+| Downstream (revised 2026-10-22) | P1: J3 USB-A to the FCU Zero, 0.5 A polyfuse + 10 µF. P2/P3: J4/J5 SATA to EFIS L/R (D+/D−, +12V_SEC through F5/F6 MF-RHT070), USBLC6 ESD on each. P4 unused | — |
+| Section power (revised 2026-10-22) | J7 JST VH 4-pin to the FCU only: +12V_SEC, GND, +5V_LED, GND | — |
 
 * **External USB connector: USB-B** (through hole, as V1) until a
   hand-solderable USB-C receptacle turns up. The footprint is the only
@@ -200,6 +200,27 @@ that has been proven in service, or follows the FE1.1s datasheet.
 * The LED rail is limited to 1 A by the R-78E; it feeds only the annunciators.
 * Values go on the silkscreen, outside each part's outline, so they stay
   readable with the board populated.
+
+## EFIS back board — schematic 0.1 (2026-10-22)
+
+`EFIS_Back/EFIS_Back.kicad_sch`, A4, ERC clean, from
+`tools/schgen/efis_back_circuit.py`. One design serves both EFIS units: the
+board lies on the case floor, and only its position along the back wall
+differs.
+
+| Block | Parts |
+|---|---|
+| Link in | J1 SATA 7-pin (placeholder footprint until the right-angle THT part is chosen), USBLC6-2SC6 ESD, 100 µF + 10 µF on +12V_SEC, 12 V LED |
+| Zero 5 V | R-78E5.0-1.0, MF-RHT050 polyfuse, J2 USB-A to the Zero (short A→C cable) |
+| LED 5 V | R-78E5.0-1.0 for the 7 annunciators, 10 + 47 µF (the section board adds 22 + 100: under the 220 µF limit), 5 V LED |
+| Section power | J3 JST VH 4-pin, the old hub pinout (+12V_SEC, GND, +5V_LED, GND), so the EFIS section board keeps its connector |
+| Mechanics | 4 × M2.5 holes |
+
+* **SATA pinout** on both ends: S1 GND, S2 D+, S3 D−, S4 GND, S5 and S6
+  +12 V, S7 GND.
+* **Receptacle:** right-angle (90°) THT, 7-pin, with the closed housing and
+  board posts. The user is choosing one on AliExpress: 2 for the hub, 1 per
+  EFIS, plus spares.
 
 ## Shared library — `Libraries/`
 

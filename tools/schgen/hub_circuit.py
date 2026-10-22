@@ -20,7 +20,7 @@ PF("F3", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 151, 40, "+12V", "12V_LOGIC"
 LEDR("R1", "LED1", "2k2", 175, 40, "+12V", "12V")
 flag("12V_IN", 30, 62)
 flag("+12V", 45, 62)
-text("F1 LED 5 V · F2 sections 12 V (backlight + flood) · F3 logic 5 V", 100, 62, 1.5)
+text("F1 LED 5 V · F2 sections 12 V (FCU backlight + both EFIS over SATA) · F3 logic 5 V", 100, 70, 1.5)
 
 # ---- 2. LED 5 V -------------------------------------------------------
 R78 = "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT"
@@ -68,10 +68,10 @@ R("R8", "100k", 335, 62, "VBUSM", "GND")
 text("VBUSM: hub detaches when the PC is off", 300, 76, 1.5)
 
 # ---- 5. hub -----------------------------------------------------------
-text("5 · USB HUB FE1.1s — 4 ports, self powered, ports always on", 220, 85)
+text("5 · USB HUB FE1.1s — 3 of 4 ports used, self powered, ports always on", 220, 85)
 place("Interface_USB:FE1.1s", "U5", "FE1.1s", "Package_SO:SSOP-28_3.9x9.9mm_P0.635mm", 265, 132, {
     "1": "GND", "2": "XOUT", "3": "XIN",
-    "4": "USB_P4_DM", "5": "USB_P4_DP", "6": "USB_P3_DM", "7": "USB_P3_DP",
+    "4": "NC", "5": "NC", "6": "USB_P3_DM", "7": "USB_P3_DP",
     "8": "USB_P2_DM", "9": "USB_P2_DP", "10": "USB_P1_DM", "11": "USB_P1_DP",
     "12": "VD18", "28": "VD18", "13": "VD33", "21": "VD33", "14": "REXT",
     "15": "USB_UP_DM", "16": "USB_UP_DP", "17": "XRSTJ", "18": "VBUSM", "19": "VD33",
@@ -94,23 +94,34 @@ text("REXT 2.7k 1% · 10 uF on VD33_O and VD18_O (datasheet) · BUSJ high = self
 text("LED/EEPROM pins unused: no LEDs, no EEPROM (TESTJ has its own pull-up). PWRJ unused: ports always powered.", 225, 172, 1.5)
 
 # ---- 6. downstream ports ----------------------------------------------
-text("6 · DOWNSTREAM USB-A → USB-C cable to each RP2040-Zero", 220, 180)
-ports = [("J3", "EFIS L", 1), ("J4", "FCU", 2), ("J5", "EFIS R", 3), ("J6", "SPARE", 4)]
-for i, (ref, name, n) in enumerate(ports):
-    x = 225 + (i % 2) * 90
-    y = 200 + (i // 2) * 36
-    place("Connector:USB_A", ref, f"P{n} {name}", "Connector_USB:USB_A_Molex_67643_Horizontal", x, y,
-          {"1": f"VBUS_P{n}", "2": f"USB_P{n}_DM", "3": f"USB_P{n}_DP", "4": "GND", "SH": "GND"})
-    PF(f"F{3 + n}", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", x + 35, y - 5, "+5V", f"VBUS_P{n}")
-    C(f"C{19 + n}", "10uF", x + 50, y - 5, f"VBUS_P{n}")
-    flag(f"VBUS_P{n}", x + 65, y - 5)
+text("6 · DOWNSTREAM — P1 USB-A to the FCU Zero, P2/P3 SATA to the EFIS units, P4 unused (DM/DP open)", 220, 180)
+place("Connector:USB_A", "J3", "P1 FCU", "Connector_USB:USB_A_Molex_67643_Horizontal", 225, 200,
+      {"1": "VBUS_P1", "2": "USB_P1_DM", "3": "USB_P1_DP", "4": "GND", "SH": "GND"})
+PF("F4", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 260, 195, "+5V", "VBUS_P1")
+C("C20", "10uF", 275, 195, "VBUS_P1")
+flag("VBUS_P1", 290, 195)
+text("J4/J5: SATA data cable, used as the link to an EFIS unit. Right-angle THT receptacle on the rear edge.", 20, 258, 1.5)
+text("S1 GND · S2 A+ = D+ · S3 A- = D- · S4 GND · S5 B- = +12 V · S6 B+ = +12 V · S7 GND", 20, 262, 1.5)
+text("NEVER plug a PC or a drive into these: two data pins carry 12 V. Footprint is a placeholder.", 20, 266, 1.5)
+SATA_FP = "Connector_PinHeader_1.27mm:PinHeader_1x07_P1.27mm_Vertical"
+for i, (ref, side, n) in enumerate([("J4", "L", 2), ("J5", "R", 3)]):
+    x = 225 + i * 95
+    place("Connector_Generic:Conn_01x07", ref, f"SATA EFIS {side}", SATA_FP, x, 236,
+          {"1": "GND", "2": f"USB_P{n}_DP", "3": f"USB_P{n}_DM", "4": "GND",
+           "5": f"12V_EFIS_{side}", "6": f"12V_EFIS_{side}", "7": "GND"},
+          desc="SATA 7-pin data receptacle, right angle, THT (part to be chosen)")
+    PF(f"F{3 + n}", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", x + 28, 224, "+12V_SEC", f"12V_EFIS_{side}")
+    place("Power_Protection:USBLC6-2SC6", f"U{4 + n}", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", x + 48, 244,
+          {"1": f"USB_P{n}_DM", "6": f"USB_P{n}_DM", "3": f"USB_P{n}_DP", "4": f"USB_P{n}_DP", "2": "GND", "5": "+5V"},
+          desc="ESD: this port leaves the case")
+    flag(f"12V_EFIS_{side}", 100 + i * 30, 225)
 
 # ---- 7. section power -------------------------------------------------
-text("7 · SECTION POWER — JST VH 3.96 mm: 1 +12V_SEC · 2 GND · 3 +5V_LED · 4 GND", 20, 205)
-for i, (ref, name) in enumerate([("J7", "PWR EFIS L"), ("J8", "PWR FCU"), ("J9", "PWR EFIS R")]):
-    place("Connector_Generic:Conn_01x04", ref, name, "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical",
-          35 + i * 45, 225, {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED", "4": "GND"})
-text("Same harness to all three. +12V_SEC = panel backlight strings + flood strip; +5V_LED = annunciators only.", 20, 245, 1.5)
+text("7 · FCU SECTION POWER — JST VH 3.96 mm: 1 +12V_SEC · 2 GND · 3 +5V_LED · 4 GND", 20, 205)
+place("Connector_Generic:Conn_01x04", "J7", "PWR FCU", "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical",
+      35, 225, {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED", "4": "GND"})
+text("+12V_SEC = FCU backlight strings, and the EFIS units through F5/F6. +5V_LED = FCU annunciators only.", 20, 245, 1.5)
+text("Each EFIS makes its own 5 V on its back board.", 20, 249, 1.5)
 
 # ---- mechanics --------------------------------------------------------
 for i in range(4):
