@@ -12,7 +12,7 @@ g.LOCAL_LIBS["TPS2115A"] = sys.argv[2]
 text("1 · 12 V INPUT — reverse protection, one fuse per branch", 20, 22)
 place("Connector:Barrel_Jack_Switch", "J1", "12V IN", "Connector_BarrelJack:BarrelJack_Horizontal",
       30, 45, {"1": "12V_IN", "2": "GND", "3": "GND"}, desc="2.1/5.5 mm, centre positive")
-place("Device:D_Schottky", "D1", "SB560", DIODE, 68, 42.5, {"2": "12V_IN", "1": "+12V"},
+place("Device:D_Schottky", "D1", "SB560", DIODE, 73, 42.5, {"2": "12V_IN", "1": "+12V_RAW"},
       desc="5 A 60 V Schottky, reverse protection")
 PF("F1", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", 105, 40, "+12V", "12V_LEDREG")
 PF("F2", "MF-RHT200", "Fuse:Fuse_Bourns_MF-RHT200", 128, 40, "+12V", "+12V_SEC")
@@ -47,7 +47,7 @@ C("C8", "100nF", 101, 165, "5V_EXT")
 R("R3", "100k", 116, 162, "5V_EXT", "SEL")
 R("R4", "100k", 116, 185, "SEL", "GND")
 place("TPS2115A:TPS2115A", "U3", "TPS2115A", "Package_SO:TSSOP-8_4.4x3mm_P0.65mm", 145, 162,
-      {"8": "5V_EXT", "6": "VBUS_UP", "7": "+5V", "2": "GND", "3": "SEL", "4": "ILIM", "5": "GND", "1": "NC"},
+      {"8": "5V_EXT", "6": "VBUS_UP", "7": "+5V", "2": "OFF_X", "3": "SEL", "4": "ILIM", "5": "GND", "1": "NC"},
       desc="IN1 = external 5 V whenever above ~4 V, else IN2 = USB VBUS")
 R("R5", "620", 165, 172, "ILIM", "GND")
 C("C9", "100nF", 178, 160, "VBUS_UP")
@@ -100,7 +100,7 @@ place("Connector:USB_A", "J3", "P1 FCU", "Connector_USB:USB_A_Molex_67643_Horizo
 PF("F4", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 260, 195, "+5V", "VBUS_P1")
 C("C20", "10uF", 275, 195, "VBUS_P1")
 flag("VBUS_P1", 290, 195)
-text("J4/J5: SATA data cable, used as the link to an EFIS unit. Right-angle THT receptacle on the rear edge.", 20, 258, 1.5)
+text("J4/J5: SATA data cable, used as the link to an EFIS unit. Straight male THT under the board, mouth down into the case floor.", 20, 258, 1.5)
 text("S1 GND · S2 A+ = D+ · S3 A- = D- · S4 GND · S5 B- = +12 V · S6 B+ = +12 V · S7 GND", 20, 262, 1.5)
 text("NEVER plug a PC or a drive into these: two data pins carry 12 V. Footprint is a placeholder.", 20, 266, 1.5)
 SATA_FP = "Connector_PinHeader_1.27mm:PinHeader_1x07_P1.27mm_Vertical"
@@ -109,7 +109,7 @@ for i, (ref, side, n) in enumerate([("J4", "L", 2), ("J5", "R", 3)]):
     place("Connector_Generic:Conn_01x07", ref, f"SATA EFIS {side}", SATA_FP, x, 236,
           {"1": "GND", "2": f"USB_P{n}_DP", "3": f"USB_P{n}_DM", "4": "GND",
            "5": f"12V_EFIS_{side}", "6": f"12V_EFIS_{side}", "7": "GND"},
-          desc="SATA 7-pin data receptacle, right angle, THT (part to be chosen)")
+          desc="SATA 7-pin male, straight (180°), THT, under the board (part to be chosen)")
     PF(f"F{3 + n}", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", x + 28, 224, "+12V_SEC", f"12V_EFIS_{side}")
     place("Power_Protection:USBLC6-2SC6", f"U{4 + n}", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", x + 48, 244,
           {"1": f"USB_P{n}_DM", "6": f"USB_P{n}_DM", "3": f"USB_P{n}_DP", "4": f"USB_P{n}_DP", "2": "GND", "5": "+5V"},
@@ -129,4 +129,23 @@ for i in range(4):
           160 + i * 10, 240, {})
 
 
-g.write(OUT, "MF A320 Glareshield V2 — Hub and power")
+# ---- 8. master switch -------------------------------------------------
+text("8 · MASTER SWITCH — slide DPDT on the rear edge: ON = everything on, OFF = everything off", 20, 290)
+text("Pole 1 switches the 12 V input through Q1 (the slide only carries the gate current).", 20, 295, 1.5)
+text("Pole 2 forces TPS2115A D0 = D1 = 1 when OFF: OUT goes Hi-Z, so the hub cannot run on PC VBUS either (datasheet Table 1).", 20, 299, 1.5)
+text("When ON, OFF_X is pulled down by R15: D0 = 0 and D1 = SEL as before (external 5 V first, else VBUS).", 20, 303, 1.5)
+place("Transistor_FET:AO3401A", "Q1", "AO3401A", "Package_TO_SOT_SMD:SOT-23", 70, 330,
+      {"1": "MGATE", "2": "+12V_RAW", "3": "+12V"}, desc="P-MOSFET high side, -30 V 4 A")
+R("R12", "100k", 40, 320, "+12V_RAW", "MGATE")
+R("R13", "100k", 40, 345, "MGATE", "MSW")
+text("R12/R13: Vgs = -6 V when ON, inside the AO3401A +-12 V limit.", 20, 362, 1.5)
+place("Switch:SW_Slide_DPDT", "SW1", "MASTER", "Button_Switch_THT:SW_CK_JS202011AQN_DPDT_Angled", 120, 335,
+      {"1": "GND", "2": "MSW", "3": "NC", "4": "NC", "5": "PU_OFF", "6": "OFF_X"},
+      desc="Slide DPDT, right angle: A side = ON, C side = OFF. Part to be confirmed.")
+R("R14", "10k", 165, 320, "VBUS_UP", "PU_OFF")
+R("R15", "100k", 165, 345, "OFF_X", "GND")
+place("Device:D_Schottky", "D2", "BAT43W", "Diode_SMD:D_SOD-123", 200, 335, {"2": "OFF_X", "1": "SEL"},
+      desc="Lifts D1 when OFF")
+flag("+12V_RAW", 95, 320)
+
+g.write(OUT, "MF A320 Glareshield V2 — Hub and power", paper="A2")
