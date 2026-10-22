@@ -848,7 +848,9 @@ One SATA data cable from the FCU to each EFIS:
   * The user also considered a dovetail sliding in from above. It was not
     chosen: it needs tight tolerances over the full height, room above to
     lift a unit off, and if loose it lets the faces step.
-* **The FCU case is printed in two halves:** it is 308 mm wide and the P1S
-  bed is 256. The halves join with the same plates and pins.
+* **The FCU case prints in one piece.** The panel is 260 × 91 mm, not
+  308: that was V1's size. Turned 45° on the P1S bed, a 260 × 91 footprint
+  needs 248 × 248 mm, inside the 256 × 256 bed. The panel prints the same
+  way.
 * The FCU case cavity must reach about Z −66 (see *Push/pull stack boards*).
 
