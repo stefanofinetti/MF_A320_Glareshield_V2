@@ -800,43 +800,51 @@ One SATA data cable from the FCU to each EFIS:
   about 0.25 A per 12 V conductor. **Check the contact rating of the chosen
   board connector**: SATA data contacts are not specified as power
   contacts.
-* **Board connector:** KiCad has `Connector_SATA_SAS:SATA_Amphenol_10029364-001LF`
-  (horizontal, SMD, 1.27 mm pitch, hand-solderable with care). A
-  through-hole part is still to be looked for.
+* **Board connector:** vertical, on the back boards (see below).
 * **Do not plug these ports into a PC or a drive:** they carry 12 V on two
   data pins. Mark them on the case.
 * **Buy the cables before drawing the case.** Right-angle plugs exit in one
-  of four directions. Measure the real plug (size, exit, bend) and the
-  shortest length on sale (often 10–15 cm), as the user did for the
-  switches.
+  of four directions, and the listing the user found sells 10, 15, 20, 30
+  and 50 cm. Measure the real plug (size, exit, how far it stands out), as
+  the user did for the switches.
 
 ### What changes on the boards
 
-* **EFIS:**
-  * a SATA receptacle on the board edge replaces the 4-pin power harness
-    and the USB cable from the hub;
-  * a **local 5 V regulator**, the same R-78E5.0-1.0, feeds the annunciator
-    rail and the logic;
-  * a USB receptacle on the board, with a short cable to the Zero's USB-C.
-    The Zero footprint has no USB pads, so data still enters through its
-    own connector;
-  * the 12 V backlight strings stay as they are.
-* **Hub (in the FCU case):**
-  * two downstream ports become the two SATA receptacles, one towards each
-    side, carrying D+/D− and +12V_SEC;
-  * the EFIS no longer take 5 V from the hub, so the hub's 5 V load drops.
-  * The Hub_Power schematic must be revised.
+The user's layout (2026-10-22). Every unit has a **small board on the
+inside of its back wall**, with its connectors flush with the back face.
+
+* **FCU back board = the hub.** It takes the DC power and the external USB,
+  and has **two SATA outputs**, one towards the left and one towards the
+  right. Inside the case it feeds the FCU section board: the Zero's USB
+  cable and the power harness (today J10).
+* **EFIS back board.** It takes only the SATA cable. Inside the case it
+  feeds the EFIS section board:
+  * a short USB cable to the Zero's USB-C (the Zero footprint has no USB
+    pads);
+  * the power harness. A **local 5 V regulator** (R-78E5.0-1.0) sits on
+    this board for the annunciator rail.
+
+  The 12 V backlight strings on the section board stay as they are.
+* **Hub schematic:** two of its downstream ports become the SATA outputs
+  (D+/D− plus +12V_SEC). The EFIS no longer take 5 V from the hub, so its
+  5 V load drops. Hub_Power must be revised, and it gets a PCB outline that
+  fits the back wall between the HDG and ALT stacks (about 65 mm free).
+* **SATA receptacles:** they mate straight out of the back face, so they
+  must be **vertical** (perpendicular to a board parallel to the back wall).
+  The KiCad library only has a horizontal SMD part; a through-hole
+  vertical 7-pin part is still to be chosen.
+
 * **Flood strip and side pots: dropped** (see *Lighting channels*). The
   EFIS schematic loses J3–J5, Q4, R22, R23, C10, C11 and C13 in the SATA
   revision, and the hub notes lose the flood.
 
 ### Cases
 
-* **SATA cable, hidden:** the receptacles sit low, close to the joining
-  flank of each unit. The cable runs in a channel recessed into the case
-  floor, held by printed clips, with a pocket for spare length. The floor
-  is thicker only along that channel, about 3 mm deep for a 8–9 × 2 mm flat
-  cable.
+* **SATA cable, hidden:** right-angle plugs into the back-face receptacles.
+  The cable runs **straight** in a channel recessed into the back faces,
+  from the FCU outlet to the EFIS inlet. It is stiff, so it is never coiled
+  or folded. The receptacles are placed so that their spacing matches the
+  cable length, measured on the real cable.
 * **Joining the units:**
   * **Flush plates** in recesses across each joint, screwed with M3 into
     heat-set inserts on both sides. They can be printed or flat steel
