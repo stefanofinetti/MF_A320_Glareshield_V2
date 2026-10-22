@@ -218,9 +218,12 @@ differs.
 
 * **SATA pinout** on both ends: S1 GND, S2 D+, S3 D−, S4 GND, S5 and S6
   +12 V, S7 GND.
-* **Receptacle:** right-angle (90°) THT, 7-pin, with the closed housing and
-  board posts. The user is choosing one on AliExpress: 2 for the hub, 1 per
-  EFIS, plus spares.
+* **Board connector: male**, the L-shaped tongue with exposed contacts
+  found on motherboards and drives. It is right-angle (90°) THT with 7 pins.
+  Standard SATA data cables have female ends on both sides. Search for
+  "SATA 7P male 90° DIP". Buy 2 for the hub and 1 per EFIS, plus spares.
+  The closed female socket is for extensions and does not mate with the
+  cable.
 
 ## Shared library — `Libraries/`
 
