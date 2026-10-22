@@ -222,8 +222,9 @@ differs.
   found on motherboards and drives. It is right-angle (90°) THT with 7 pins.
   Standard SATA data cables have female ends on both sides. Search for
   "SATA 7P male 90° DIP". Buy 2 for the hub and 1 per EFIS, plus spares.
-  The closed female socket is for extensions and does not mate with the
-  cable.
+  **Prefer the shrouded male**: the tongue sits inside a closed housing,
+  and the two windows on top catch the metal latch of latching cables. The
+  user's second listing is this type.
 
 ## Shared library — `Libraries/`
 
