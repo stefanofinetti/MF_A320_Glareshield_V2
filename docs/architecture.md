@@ -178,8 +178,6 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | OLED sample: pitch 0.7 mm, pin 1 once the FPC is folded, pad length, BS0–BS2 for I2C | on arrival |
 | SATA receptacles, cables, KCD1 rockers, relay: measure the real parts, then draw their footprints and the case pockets | on arrival |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
-| FCU: route the last connection, U5 pin 24 (+3V3), with KiCad's interactive router (shove) | Stefano |
-| Silkscreen clean-up on the FCU (58 silk-over-copper, 30 overlaps from the generated labels) | together |
 | Hub and EFIS back board PCBs, after the parts are measured | Claude |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
 | EFIS: panel in FreeCAD, then section board layout and its backlight LEDs | together |
@@ -949,10 +947,15 @@ on 2 layers. **From now on each `.kicad_pcb` is the source:** rerunning
 * **Light barrier:** after routing, GND vias at 1.5 mm pitch along each
   case wall (155 placed; skipped where a back-side track crosses), and GND
   pours on both layers. Under the walls the front copper is solid GND.
-* **Result:** every connection routed except **U5 pin 24 (+3V3)**. The
-  TCA9548A corner is boxed in by the I2C lines on both layers, so that one
-  is left for the interactive router. DRC: no electrical errors, only
-  silkscreen warnings.
+* **Result:** Freerouting routed everything except **U5 pin 24 (+3V3)**,
+  boxed in by the I2C lines on both layers. The user routed it with the
+  interactive router and cleaned up the silkscreen. The RP2040-Zero
+  footprint's silk outline crossed its castellated pads, so it now keeps
+  only the USB edge. **FCU DRC: 0 violations, 0 unconnected, schematic
+  parity clean.**
+* **STEPs re-exported:** `FCU/FCU.step` with the default origin (the FCU
+  link moves it by −150, 110, −14.6), and the stack boards with
+  `--drill-origin`, copied to `3D Files/`.
 * **Push and encoder boards:** routed and poured, no errors. The push board
   has a 0.6 mm keepout ring round its Ø12 shaft hole for the same reason.
 * Lesson: never feed Freerouting a DSN exported from a partly routed board.
