@@ -858,7 +858,15 @@ inside of its back wall**, with its connectors flush with the back face.
     lift a unit off, and if loose it lets the faces step.
 * **The FCU case prints in one piece.** The panel is 260 × 91 mm, not
   308: that was V1's size. Turned 45° on the P1S bed, a 260 × 91 footprint
-  needs 248 × 248 mm, inside the 256 × 256 bed. The panel prints the same
-  way.
+  needs 248 × 248 mm, inside the 256 × 256 bed.
+* **The panel is printed in two halves.** The section board joins them, through
+  its 6 board screws and 16 stack pillars. The 4 M3 screws only hold the
+  panel to the case.
+* **Panel to case:** 4 M3 × 16 countersunk screws (DIN 7991) from the face,
+  into bosses that rise to the panel back (−12) through the board notches.
+  * Top corners: boss Ø6, which is the most the notch allows (3.3 mm around
+    the screw). Insert M3 OD 4.2 × 3.0, hole Ø3.8 × 5.
+  * Bottom: boss Ø8. Insert M3 OD 4.6 × 5.7, hole Ø4.2 × 7.
+  * Hole sizes are OD − 0.4. Use the seller's pilot size if there is one.
 * The FCU case cavity must reach about Z −66 (see *Push/pull stack boards*).
 
