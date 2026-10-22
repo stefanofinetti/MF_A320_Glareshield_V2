@@ -492,6 +492,15 @@ display is 34.5 × 23.0 mm, against roughly 33 mm of height as a module
   12 mm past the glass edge;
 * internal charge pump, so the module's few passives move onto the
   section board.
+* **Colour: white, always.** The orange acrylic in front of the glasses
+  makes the digits orange; it filters white light, and would only dim or
+  block a coloured OLED (the user's rule, 2026-10-22).
+* **Part ordered (2026-10-22):** AliExpress "EC Buying" 1.3" OLED bare
+  screen, white, 30P welded type, SH1106, SPI/I2C, logic 1.65–3.3 V.
+  The glass is marked L2864KSWX. 10 pieces: 6 FCU, 2 EFIS, 2 spare. On
+  the first sample, check that the pitch is 0.7 mm (the first to the last
+  contact should be about 20.3 mm), where pin 1 lands once the FPC is
+  folded, and the BS0–BS2 strapping for I2C.
 
 The FCU now uses the bare glass on two carrier boards; see *OLED carriers*
 below. A 2.08" 256×64 panel was rejected: its wider
