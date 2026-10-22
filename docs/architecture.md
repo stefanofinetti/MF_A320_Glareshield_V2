@@ -31,6 +31,10 @@ Working draft, started 2026-10-17. Nothing here is built or tested yet.
         RP2040-Zero  RP2040-Zero  RP2040-Zero
 ```
 
+* **Since 2026-10-22 the three sections are separate units.** The hub sits
+  in the FCU, and each EFIS hangs off it on a SATA cable. See *Modular units
+  and the SATA link*. The diagram above still shows the data and power
+  paths; only the EFIS links leave the FCU case now.
 * **Each Zero is fed and enumerated through its own USB-C**, by a short
   USB-A → USB-C cable from the hub. Its 5V pin is used only as an output
   (OLED supply). It is never tied to the LED rail, so nothing can back-feed
@@ -760,3 +764,89 @@ positions are at rest.
     (axis ± 12.5, −7.5 ± 12.5, 0).
   * **BoardScrew:** insert and M2.5 × 5 pan-head screw. Linked 6 times at
     (±122.5, −38), (±122.5, 31), (±20, −38).
+
+## Modular units and the SATA link (2026-10-22)
+
+The user's decision. V1 and its revamp were one monolithic unit. V2 is
+**three separate units, EFIS L, FCU and EFIS R**, as on commercial sets
+such as MOZA or WinCtrl. They are designed to butt together flush, so that
+once joined they look like the single unit of the real aircraft.
+
+Why:
+* Each section already has its own Zero, board and supply, so only the hub
+  → EFIS links leave the case.
+* A one-piece case about 700 mm long would have to be printed in 3–4 parts
+  anyway and kept straight. An EFIS case (200 mm) prints in one piece.
+* Each unit can be built, tested and serviced alone.
+* The units can sit apart, around a monitor.
+
+### Link: a SATA data cable
+
+One SATA data cable from the FCU to each EFIS:
+
+| SATA pin | Use |
+|---|---|
+| A+ / A− (pair) | USB D+ / D− (full speed, 12 Mbit/s) |
+| B+ / B− (pair) | +12 V, both conductors in parallel |
+| 3 × GND | ground and return |
+
+* The pairs are shielded and 100 Ω. USB full speed does not mind the
+  difference from 90 Ω over a metre.
+* **Current:** an EFIS draws about 0.4–0.5 A at 12 V (backlight strings,
+  plus Zero, OLED and annunciators through a local regulator). That is
+  about 0.25 A per 12 V conductor. **Check the contact rating of the chosen
+  board connector**: SATA data contacts are not specified as power
+  contacts.
+* **Board connector:** KiCad has `Connector_SATA_SAS:SATA_Amphenol_10029364-001LF`
+  (horizontal, SMD, 1.27 mm pitch, hand-solderable with care). A
+  through-hole part is still to be looked for.
+* **Do not plug these ports into a PC or a drive:** they carry 12 V on two
+  data pins. Mark them on the case.
+* **Buy the cables before drawing the case.** Right-angle plugs exit in one
+  of four directions. Measure the real plug (size, exit, bend) and the
+  shortest length on sale (often 10–15 cm), as the user did for the
+  switches.
+
+### What changes on the boards
+
+* **EFIS:**
+  * a SATA receptacle on the board edge replaces the 4-pin power harness
+    and the USB cable from the hub;
+  * a **local 5 V regulator**, the same R-78E5.0-1.0, feeds the annunciator
+    rail and the logic;
+  * a USB receptacle on the board, with a short cable to the Zero's USB-C.
+    The Zero footprint has no USB pads, so data still enters through its
+    own connector;
+  * the 12 V backlight strings stay as they are.
+* **Hub (in the FCU case):**
+  * two downstream ports become the two SATA receptacles, one towards each
+    side, carrying D+/D− and +12V_SEC;
+  * the EFIS no longer take 5 V from the hub, so the hub's 5 V load drops.
+  * The Hub_Power schematic must be revised.
+* **Flood strip:** no longer one strip along the whole unit. Either one strip
+  per unit, or the FCU only. Still to decide.
+* **Side pots** (integral and flood): on the outer flank of one EFIS or on
+  the FCU flanks. Still to decide.
+
+### Cases
+
+* **SATA cable, hidden:** the receptacles sit low, close to the joining
+  flank of each unit. The cable runs in a channel recessed into the case
+  floor, held by printed clips, with a pocket for spare length. The floor
+  is thicker only along that channel, about 3 mm deep for a 8–9 × 2 mm flat
+  cable.
+* **Joining the units:**
+  * **Flush plates** in recesses across each joint, screwed with M3 into
+    heat-set inserts on both sides. They can be printed or flat steel
+    mending plates. They go at the **back** and **bottom**, which are
+    hidden, and at the top only if the top cover hides it.
+  * **Two Ø4 locating pins** in the touching flanks, with matching holes.
+    They keep the front panels exactly flush, which the screw clearance
+    alone would not.
+  * The user also considered a dovetail sliding in from above. It was not
+    chosen: it needs tight tolerances over the full height, room above to
+    lift a unit off, and if loose it lets the faces step.
+* **The FCU case is printed in two halves:** it is 308 mm wide and the P1S
+  bed is 256. The halves join with the same plates and pins.
+* The FCU case cavity must reach about Z −66 (see *Push/pull stack boards*).
+
