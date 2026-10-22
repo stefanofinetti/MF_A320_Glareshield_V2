@@ -258,7 +258,7 @@ layout.
 
 | Block | Parts |
 |---|---|
-| MCU | RP2040-Zero, fed by its USB-C. 3V3 feeds the OLED, the 74HC165s, the TLC5927 and the pots |
+| MCU | RP2040-Zero, fed by its USB-C from the EFIS back board. 3V3 feeds the OLED, the 74HC165s and the TLC5927 |
 | OLED | 4-pin module header as V1 (VCC GND SCL SDA), 4.7k I2C pull-ups |
 | BARO stack | 3-pin 2.54 header to the encoder board (A, B, GND), 2-pin to the push board (PUSH, GND); PULL = two G-Switch on this board, in parallel. 10k pull-ups on A/B |
 | hPa/inHg | DRV5033FA Hall switch (TO-92) on this board by the shaft, magnet in the BARO ring |
@@ -266,9 +266,8 @@ layout.
 | Switches | 7 Korry on APEM MJTP1243, MODE and RANGE on the 1P8T, 2 × E-Switch 100 ON-OFF-ON |
 | Annunciators | TLC5927, VDD 3.3 V, R-EXT 1k (no capacitor), 7 green 1206 LEDs. Anode rail dimmed by AO3401A + AO3400A as OVHD v2 (BS170 → AO3400A for 3.3 V gate drive) |
 | Integral | 7 white 1206 LEDs with 91R, low side AO3400A on GP10. Panel LEDs to be added |
-| Flood | ~~2-pin JST VH to the strip, AO3400A on GP12~~ dropped 2026-10-22, to be removed from the schematic |
-| Pots | ~~2 × 3-pin JST XH to GP26/GP27 with 100 nF~~ dropped 2026-10-22, to be removed from the schematic |
-| Power | 4-pin JST VH from the hub, 100 µF on each rail |
+| Flood, pots | Dropped 2026-10-22 and removed from the schematic: GP12 and GP26/27 are spare |
+| Power | J6 4-pin JST VH from the EFIS back board (EFIS_Back J3), 22 µF on +5V_LED, 100 µF on +12V_SEC |
 
 Because the TLC5927 runs from the Zero's own 3V3, it powers up and down
 with the MCU. The OVHD hot-plug lock-up, where the TLC sat on a rail that
@@ -877,8 +876,7 @@ in channels recessed into the case floors.
   fits the back wall between the HDG and ALT stacks (about 65 mm free).
 
 * **Flood strip and side pots: dropped** (see *Lighting channels*). The
-  EFIS schematic loses J3–J5, Q4, R22, R23, C10, C11 and C13 in the SATA
-  revision, and the hub notes lose the flood.
+  EFIS schematic no longer has them (removed 2026-10-22).
 
 ### Cases
 

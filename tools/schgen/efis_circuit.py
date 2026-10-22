@@ -11,8 +11,6 @@ MJTP = "Button_Switch_THT:SW_PUSH_1P1T_6x3.5mm_H4.3_APEM_MJTP1243"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 SOIC16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 VH4 = "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
-VH2 = "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical"
-XH3 = "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
 XH5 = "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
 SIP9 = "Resistor_THT:R_Array_SIP9"
 
@@ -28,20 +26,20 @@ def nfet(ref, x, y, drain, pwm, gate):
 
 # ---- 1. MCU -----------------------------------------------------------
 text("1 · RP2040-ZERO", 15, 18)
-text("Fed by its own USB-C from the hub. 5V pin = VBUS: unused.", 15, 23, 1.5)
+text("Fed by its own USB-C from the EFIS back board (short A to C cable). 5V pin = VBUS: unused.", 15, 23, 1.5)
 place("GSV2:RP2040-Zero", "U1", "RP2040-Zero", "GSV2:RP2040-Zero", 50, 62, {
     "1": "SDA", "2": "SCL", "3": "BARO_ENC_A", "4": "BARO_ENC_B",
     "5": "SR_LATCH", "6": "SR_CLK", "7": "SR_DATA",
     "8": "TLC_SDI", "9": "TLC_CLK", "10": "TLC_LE",
-    "11": "PWM_INTEG", "12": "PWM_ANN", "13": "PWM_FLOOD",
+    "11": "PWM_INTEG", "12": "PWM_ANN", "13": "NC",
     "14": "NC", "15": "NC", "16": "NC",
-    "17": "POT_INTEG", "18": "POT_FLOOD", "19": "NC", "20": "NC",
+    "17": "NC", "18": "NC", "19": "NC", "20": "NC",
     "21": "+3V3", "22": "GND", "23": "NC"})
 C("C1", "10uF", 15, 70, "+3V3")
 C("C2", "100nF", 32, 70, "+3V3")
 for i, s in enumerate(["GP0 SDA · GP1 SCL (OLED)", "GP2/GP3 BARO encoder A/B", "GP4/5/6 74HC165 latch/clock/data",
-                       "GP7/8/9 TLC5927 SDI/CLK/LE", "GP10 PWM integral · GP11 PWM annunciators", "GP12 PWM flood · GP26/27 pots",
-                       "GP13-15, GP28-29 spare"]):
+                       "GP7/8/9 TLC5927 SDI/CLK/LE", "GP10 PWM integral · GP11 PWM annunciators",
+                       "GP12-15, GP26-29 spare (flood and pots dropped 2026-10-22)"]):
     text(s, 15, 105 + i * 4, 1.5)
 
 # ---- 2. OLED + BARO stack ---------------------------------------------
@@ -132,27 +130,18 @@ place("Transistor_FET:AO3400A", "Q3", "AO3400A", SOT23, 560, 120, {"1": "BL_G", 
 R("R20", "100", 540, 115, "PWM_INTEG", "BL_G")
 R("R21", "100k", 575, 130, "BL_G", "GND")
 
-# ---- 7. flood + pots + power ------------------------------------------
-text("7 · FLOOD STRIP and SIDE POTS — one EFIS only", 420, 145)
-place("Connector_Generic:Conn_01x02", "J3", "FLOOD STRIP", VH2, 430, 170, {"1": "+12V_SEC", "2": "FLOOD_RET"},
-      desc="Fit on one EFIS only")
-place("Transistor_FET:AO3400A", "Q4", "AO3400A", SOT23, 480, 180, {"1": "FL_G", "2": "GND", "3": "FLOOD_RET"})
-R("R22", "100", 450, 200, "PWM_FLOOD", "FL_G")
-R("R23", "100k", 495, 195, "FL_G", "GND")
-place("Connector_Generic:Conn_01x03", "J4", "POT INTEG", XH3, 430, 225, {"1": "+3V3", "2": "POT_INTEG", "3": "GND"})
-place("Connector_Generic:Conn_01x03", "J5", "POT FLOOD", XH3, 490, 225, {"1": "+3V3", "2": "POT_FLOOD", "3": "GND"})
-C("C10", "100nF", 450, 230, "POT_INTEG")
-C("C11", "100nF", 510, 230, "POT_FLOOD")
-place("Connector_Generic:Conn_01x04", "J6", "PWR FROM HUB", VH4, 430, 300,
-      {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED", "4": "GND"}, desc="Hub J7 / J9, straight through")
-CP("C12", "22uF/16V", 460, 300, "+5V_LED")
-CP("C13", "100uF/25V", 480, 300, "+12V_SEC")
-flag("+5V_LED", 495, 295)
-flag("+12V_SEC", 512, 295)
-flag("GND", 530, 295)
+# ---- 7. power ---------------------------------------------------------
+text("7 · POWER from the EFIS back board (EFIS_Back J3)", 420, 145)
+text("No flood strip and no side pots (dropped 2026-10-22): brightness is set in the sim only.", 420, 150, 1.5)
+place("Connector_Generic:Conn_01x04", "J6", "PWR FROM BACK BOARD", VH4, 430, 175,
+      {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED", "4": "GND"}, desc="EFIS_Back J3, straight through")
+CP("C12", "22uF/16V", 460, 175, "+5V_LED")
+CP("C13", "100uF/25V", 480, 175, "+12V_SEC")
+flag("+5V_LED", 495, 170)
+flag("+12V_SEC", 512, 170)
+flag("GND", 530, 170)
 for i in range(4):
-    place("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_DIN965", 430 + i * 12, 340, {})
-text("Fit J3, Q4, R22, R23, C13 and J4, J5, C10, C11 on the EFIS by the side pots only.", 420, 250, 1.5)
+    place("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_DIN965", 430 + i * 12, 210, {})
 
 TITLE = "MF A320 Glareshield V2 — EFIS section"
 NSTR = 10
