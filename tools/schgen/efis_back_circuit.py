@@ -40,7 +40,7 @@ place("Device:D_Schottky", "D2", "SS34", "Diode_SMD:D_SMA", 190, 112.5, {"2": "1
 flag("12V_JACK", 120, 135)
 
 # ---- 3. source selector ----------------------------------------------
-text("3 · SOURCE — rocker DPDT ON-OFF-ON (KCD4 6-pin) on the back wall: LOCAL · OFF · FCU, wired to J6", 220, 18)
+text("3 · SOURCE — rocker KCD1 DPDT ON-OFF-ON (6-pin) in the back wall: LOCAL · OFF · FCU, wired to J6", 220, 18)
 text("Pole 1: common T3 = +12V_SEC, LOCAL T1 = local 12 V, FCU T2 = SATA 12 V. Centre = off.", 220, 23, 1.5)
 text("Pole 2: common T4 = relay coil, LOCAL T5 = local 12 V, FCU unused. K1 moves the Zero's D+/D- to the local USB.", 220, 27, 1.5)
 place("Connector_Generic:Conn_01x05", "J6", "SOURCE ROCKER",

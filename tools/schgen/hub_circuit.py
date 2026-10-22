@@ -130,7 +130,7 @@ for i in range(4):
 
 
 # ---- 8. master switch -------------------------------------------------
-text("8 · MASTER SWITCH — rocker DPST ON-OFF (KCD4 4-pin) on the back wall, wired to J8", 20, 290)
+text("8 · MASTER SWITCH — rocker KCD1 DPDT ON-ON (6-pin, common + ON contact of each pole) in the back wall, wired to J8", 20, 290)
 text("Pole 1 (T1-T2) switches the 12 V input directly. Pole 2 (T3-T4) holds OFF_X at GND while ON.", 20, 295, 1.5)
 text("OFF: R14 pulls OFF_X high, so TPS2115A D0 = 1 and, through D2, D1 = 1: OUT goes Hi-Z (datasheet Table 1).", 20, 299, 1.5)
 text("The hub cannot run on PC VBUS either, so OFF means everything off, both EFIS units included.", 20, 303, 1.5)

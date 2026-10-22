@@ -193,7 +193,7 @@ that has been proven in service, or follows the FE1.1s datasheet.
 | Hub | U5 FE1.1s, 12 MHz crystal, REXT 2.7k 1 %, 10 µF on VD33/VD18, self-powered | datasheet |
 | Downstream (revised 2026-10-22) | P1: J3 USB-A to the FCU Zero, 0.5 A polyfuse + 10 µF. P2/P3: J4/J5 SATA to EFIS L/R (D+/D−, +12V_SEC through F5/F6 MF-RHT070), USBLC6 ESD on each. P4 unused | — |
 | Section power (revised 2026-10-22) | J7 JST VH 4-pin to the FCU only: +12V_SEC, GND, +5V_LED, GND | — |
-| Master switch (2026-10-22) | Rocker DPST ON-OFF (KCD4 4-pin, black, no lamp) in the back wall, wired to J8 (screw terminal, 5.08 mm). Pole 1 (T1–T2) switches the 12 V input directly. Pole 2 (T3–T4) holds OFF_X at GND while ON. In OFF, R14 pulls it up: TPS2115A D0 = 1 and, through D2, D1 = 1, so its output goes Hi-Z and the hub cannot run on PC VBUS either (TI datasheet, Table 1). OFF means everything off, including both EFIS units in FCU mode | TPS2115A datasheet |
+| Master switch (2026-10-22) | Rocker KCD1 (15 × 21 mm snap-in, 3 A) DPDT ON-ON, 6-pin, using the common and the ON contact of each pole, in the back wall, wired to J8 (screw terminal, 5.08 mm). Pole 1 (T1–T2) switches the 12 V input directly. Pole 2 (T3–T4) holds OFF_X at GND while ON. In OFF, R14 pulls it up: TPS2115A D0 = 1 and, through D2, D1 = 1, so its output goes Hi-Z and the hub cannot run on PC VBUS either (TI datasheet, Table 1). OFF means everything off, including both EFIS units in FCU mode | TPS2115A datasheet |
 
 * **External USB connector: USB-B** (through hole, as V1) until a
   hand-solderable USB-C receptacle turns up. The footprint is the only
@@ -213,7 +213,7 @@ differs.
 |---|---|
 | Link in | J1 SATA 7-pin, straight, on the underside (placeholder footprint until the part is chosen), USBLC6-2SC6 ESD |
 | Local inputs | J4 USB-B with USBLC6 ESD, J5 12 V jack with an MF-RHT070 polyfuse and D2 SS34 reverse protection. The EFIS works alone, without the FCU |
-| Source switch | Rocker DPDT ON-OFF-ON (KCD4 6-pin, black, no lamp) in the back wall, **LOCAL · OFF · FCU**, wired to J6 (5-way screw terminal). Pole 1 picks the 12 V: local or SATA, nothing in the centre. Pole 2 feeds the coil of K1 (G5V-2 class DPDT signal relay, 12 V coil, 1N4148 flyback) in LOCAL only. K1 moves the Zero's D+/D− from the SATA (at rest) to the local USB-B |
+| Source switch | Rocker KCD1 (15 × 21 mm snap-in, 3 A) DPDT ON-OFF-ON, 6-pin, in the back wall, **LOCAL · OFF · FCU**, wired to J6 (5-way screw terminal). Pole 1 picks the 12 V: local or SATA, nothing in the centre. Pole 2 feeds the coil of K1 (G5V-2 class DPDT signal relay, 12 V coil, 1N4148 flyback) in LOCAL only. K1 moves the Zero's D+/D− from the SATA (at rest) to the local USB-B |
 | Zero 5 V | R-78E5.0-1.0, MF-RHT050 polyfuse, J2 USB-A to the Zero (short A→C cable) |
 | LED 5 V | R-78E5.0-1.0 for the 7 annunciators, 10 + 47 µF (the section board adds 22 + 100: under the 220 µF limit), 5 V LED |
 | Section power | J3 JST VH 4-pin, the old hub pinout (+12V_SEC, GND, +5V_LED, GND), so the EFIS section board keeps its connector |
