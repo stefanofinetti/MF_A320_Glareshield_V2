@@ -47,12 +47,13 @@ Working draft, started 2026-10-17. Nothing here is built or tested yet.
 
 ## Supply
 
-12 V in. Today's FCU uses 9 V. 12 V lets the flood strip run at 12 V with
-a third of the current, and adapters are everywhere.
+12 V in. Today's FCU uses 9 V. 12 V lets the backlight run in strings of
+four, and adapters are everywhere. (The flood strip, the first reason for
+12 V, was dropped on 2026-10-22.)
 
 | Rail | From | Feeds |
 |---|---|---|
-| 12 V (`+12V_SEC`) | adapter, F2 2 A | panel backlight strings + flood strip |
+| 12 V (`+12V_SEC`) | adapter, F2 2 A | panel backlight strings |
 | 5 V_LED | R-78E5.0-1.0 on the hub board | annunciators only |
 | 5 V logic | separate regulator, TPS2115A fallback to PC VBUS (as today) | hub chip, downstream VBUS → Zeros → OLEDs |
 
@@ -68,7 +69,6 @@ tested in the sim.**
 | Channel | Pot writes (knob position) | Hardware follows (lit level) | Driven on |
 |---|---|---|---|
 | Integral (panel + Korry legends) | `L:A_FCU_LIGHTING` 0..1 (`MainPanel_FCU_Lighting_Knob`) | `L:N_FCU_LIGHTING`, which lights `Integral_FCU_Glareshield` and the EFIS knobs | every section |
-| Flood (one strip, full unit width) | `L:A_MIP_LIGHTING_FLOOD_MAIN` 0..1 (`PedestalMisc_Main_Panel_Flood_Light_Knob`) | `A:LIGHT POTENTIOMETER:2` / `:22` (inner, under the glareshield) or `:3` / `:4` (outer). There is no `N_` variable | one EFIS board |
 | Annunciators | — | `L:N_BRIGHTNESS_ANNUNCIATORS`; the switch is `L:S_OH_IN_LT_ANN_LT` 0 DIM / 1 BRT / 2 TEST | every section |
 | OLED brightness | sim only | `L:A_FCU_LIGHTING_TEXT` 0..1 → SSD1306/SH1106 contrast (cmd 0x81), displays off when `L:B_FCU_POWER` = 0. Fenix keeps a floor (`VAR_MIN` 0.03–0.1) while powered. **Not** the integral light | every section, via custom device |
 
@@ -78,13 +78,17 @@ tested in the sim.**
   The PWM should use the same curve, so the hardware matches the virtual
   cockpit.
 * **Still to check in the sim:**
-  * which `LIGHT POTENTIOMETER` index the MAIN PNL FLOOD knob moves;
   * whether the `N_` values drop to 0 with the aircraft cold & dark;
   * whether ANN LT TEST raises the annunciator `I_` variables itself, or the
     firmware has to light everything.
-* **Pots**: two, on the case side flank (integral, flood). They are read by
-  the ADC of the nearest EFIS board; the footprint is on both mirrored
-  boards and populated on one.
+* **No flood strip and no pots (2026-10-22, the user's decision).**
+  * On a desk unit, the desk lamp is the flood. V1's strip was only ever
+    switched on to test it, and neither MOZA nor WinCtrl has one.
+  * Integral brightness is set **in the sim only**, as on WinCtrl. The
+    hardware follows `L:N_FCU_LIGHTING`; the `A_` column above is just the
+    sim's own knob.
+  * A dedicated brightness panel, or a future overhead, may add a knob
+    later.
 
 ## Per-section I/O
 
@@ -123,9 +127,7 @@ Annunciators go through a **TLC5927**, as on OVHD v2:
 | GP7 / GP8 / GP9 | TLC5927 SDI / CLK / LE |
 | GP10 | PWM integral |
 | GP11 | PWM annunciators |
-| GP12 | PWM flood (populated on one side) |
-| GP26 / GP27 | ADC pot integral / pot flood (one side) |
-| GP13–15, GP28–29 | spare |
+| GP12–15, GP26–29 | spare (GP12 was the flood PWM and GP26/27 the pots, dropped 2026-10-22) |
 
 ### FCU
 
@@ -167,8 +169,8 @@ PULL, GND.
 
 | Item | Who |
 |---|---|
-| Do `N_FCU_LIGHTING` / `N_MIP_LIGHTING_FLOOD_MAIN` exist? Check in sim, aircraft cold & dark then powered | Stefano |
-| OLED brightness: sim only, or a third pot? | Stefano |
+| Does `N_FCU_LIGHTING` exist? Check in sim, aircraft cold & dark then powered | Stefano |
+| ~~OLED brightness: sim only, or a third pot?~~ Sim only: all pots dropped 2026-10-22 | — |
 | Edge GPIO list and 3V3 regulator of the RP2040-Zero, checked on the real module | Stefano |
 | Panel, frame and vertical-board outlines in FreeCAD (`FCU V6\FCU_V6.FCStd` is a 250 × 90 mm start from Dec 2025: is it the base?) | Stefano |
 | Name and location of the new repository | Stefano |
@@ -231,8 +233,8 @@ layout.
 | Switches | 7 Korry on APEM MJTP1243, MODE and RANGE on the 1P8T, 2 × E-Switch 100 ON-OFF-ON |
 | Annunciators | TLC5927, VDD 3.3 V, R-EXT 1k (no capacitor), 7 green 1206 LEDs. Anode rail dimmed by AO3401A + AO3400A as OVHD v2 (BS170 → AO3400A for 3.3 V gate drive) |
 | Integral | 7 white 1206 LEDs with 91R, low side AO3400A on GP10. Panel LEDs to be added |
-| Flood | 2-pin JST VH to the strip, AO3400A on GP12, fitted on one EFIS only |
-| Pots | 2 × 3-pin JST XH to GP26/GP27 with 100 nF, fitted on one EFIS only |
+| Flood | ~~2-pin JST VH to the strip, AO3400A on GP12~~ dropped 2026-10-22, to be removed from the schematic |
+| Pots | ~~2 × 3-pin JST XH to GP26/GP27 with 100 nF~~ dropped 2026-10-22, to be removed from the schematic |
 | Power | 4-pin JST VH from the hub, 100 µF on each rail |
 
 Because the TLC5927 runs from the Zero's own 3V3, it powers up and down
@@ -405,7 +407,8 @@ G-Switch PS-7054DVB-6PN, two per direction, so the disc presses level:
   library or in GSV2. Every symbol's pin numbers match its footprint's pads
   on all six boards, so *Update PCB from Schematic* has nothing missing.
 * **Current budget.** Typical datasheet values, placeholder LED counts and a
-  ~0.5 A guess for the flood strip. None of it is measured yet.
+  ~0.5 A guess for the flood strip (dropped on 2026-10-22, so F2 now has
+  more margin). None of it is measured yet.
 
 | Rail | Load | Estimate | Limit |
 |---|---|---|---|
@@ -415,7 +418,7 @@ G-Switch PS-7054DVB-6PN, two per direction, so the disc presses level:
 | 12 V → R-78E logic (F3) | logic | ~140 mA | 0.5 A |
 | 5V_LED | 20 annunciators at 19 mA, all on in ANN TEST | ~380 mA | R-78E 1 A |
 | 12 V → R-78E LED (F1) | annunciators | ~200 mA | 0.7 A |
-| +12V_SEC (F2) | 37 strings at 16 mA + flood | ~1.1 A | 2 A |
+| +12V_SEC (F2) | 37 strings at 16 mA (flood dropped) | ~0.6 A | 2 A |
 | Adapter | everything | **~1.45 A** | use a **12 V 3 A** adapter; 2 A would run at ~75 % |
 
 **Regulators:** both 5 V rails come from a **RECOM R-78E5.0-1.0**. It has
@@ -823,10 +826,9 @@ One SATA data cable from the FCU to each EFIS:
     side, carrying D+/D− and +12V_SEC;
   * the EFIS no longer take 5 V from the hub, so the hub's 5 V load drops.
   * The Hub_Power schematic must be revised.
-* **Flood strip:** no longer one strip along the whole unit. Either one strip
-  per unit, or the FCU only. Still to decide.
-* **Side pots** (integral and flood): on the outer flank of one EFIS or on
-  the FCU flanks. Still to decide.
+* **Flood strip and side pots: dropped** (see *Lighting channels*). The
+  EFIS schematic loses J3–J5, Q4, R22, R23, C10, C11 and C13 in the SATA
+  revision, and the hub notes lose the flood.
 
 ### Cases
 
