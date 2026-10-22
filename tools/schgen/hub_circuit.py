@@ -130,22 +130,17 @@ for i in range(4):
 
 
 # ---- 8. master switch -------------------------------------------------
-text("8 · MASTER SWITCH — slide DPDT on the rear edge: ON = everything on, OFF = everything off", 20, 290)
-text("Pole 1 switches the 12 V input through Q1 (the slide only carries the gate current).", 20, 295, 1.5)
-text("Pole 2 forces TPS2115A D0 = D1 = 1 when OFF: OUT goes Hi-Z, so the hub cannot run on PC VBUS either (datasheet Table 1).", 20, 299, 1.5)
-text("When ON, OFF_X is pulled down by R15: D0 = 0 and D1 = SEL as before (external 5 V first, else VBUS).", 20, 303, 1.5)
-place("Transistor_FET:AO3401A", "Q1", "AO3401A", "Package_TO_SOT_SMD:SOT-23", 70, 330,
-      {"1": "MGATE", "2": "+12V_RAW", "3": "+12V"}, desc="P-MOSFET high side, -30 V 4 A")
-R("R12", "100k", 40, 320, "+12V_RAW", "MGATE")
-R("R13", "100k", 40, 345, "MGATE", "MSW")
-text("R12/R13: Vgs = -6 V when ON, inside the AO3401A +-12 V limit.", 20, 362, 1.5)
-place("Switch:SW_Slide_DPDT", "SW1", "MASTER", "Button_Switch_THT:SW_CK_JS202011AQN_DPDT_Angled", 120, 335,
-      {"1": "GND", "2": "MSW", "3": "NC", "4": "NC", "5": "PU_OFF", "6": "OFF_X"},
-      desc="Slide DPDT, right angle: A side = ON, C side = OFF. Part to be confirmed.")
-R("R14", "10k", 165, 320, "VBUS_UP", "PU_OFF")
-R("R15", "100k", 165, 345, "OFF_X", "GND")
-place("Device:D_Schottky", "D2", "BAT43W", "Diode_SMD:D_SOD-123", 200, 335, {"2": "OFF_X", "1": "SEL"},
+text("8 · MASTER SWITCH — rocker DPST ON-OFF (KCD4 4-pin) on the back wall, wired to J8", 20, 290)
+text("Pole 1 (T1-T2) switches the 12 V input directly. Pole 2 (T3-T4) holds OFF_X at GND while ON.", 20, 295, 1.5)
+text("OFF: R14 pulls OFF_X high, so TPS2115A D0 = 1 and, through D2, D1 = 1: OUT goes Hi-Z (datasheet Table 1).", 20, 299, 1.5)
+text("The hub cannot run on PC VBUS either, so OFF means everything off, both EFIS units included.", 20, 303, 1.5)
+place("Connector_Generic:Conn_01x04", "J8", "MASTER ROCKER",
+      "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal", 40, 330,
+      {"1": "+12V_RAW", "2": "+12V", "3": "OFF_X", "4": "GND"},
+      desc="Screw terminal 5.08 mm. T1-T2 rocker pole 1, T3-T4 rocker pole 2")
+R("R14", "10k", 100, 325, "VBUS_UP", "OFF_X")
+place("Device:D_Schottky", "D2", "BAT43W", "Diode_SMD:D_SOD-123", 135, 335, {"2": "OFF_X", "1": "SEL"},
       desc="Lifts D1 when OFF")
-flag("+12V_RAW", 95, 320)
+flag("+12V_RAW", 70, 345)
 
 g.write(OUT, "MF A320 Glareshield V2 — Hub and power", paper="A2")
