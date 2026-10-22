@@ -11,7 +11,7 @@
 	(property "Description" "Waveshare RP2040-Zero module" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "b8374520-3d83-455e-95c2-e52fc9a391fe") (effects (font (size 1 1) (thickness 0.15))))
 	(attr smd)
 	(fp_rect (start -9.0 -11.76) (end 9.0 11.76) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "44fcc5ad-9bdf-4f1e-bd84-f6adc2a36565"))
-	(fp_rect (start -9.15 -11.91) (end 9.15 11.91) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "cfaa0b2c-3e25-47f1-9958-ef848bbc79f0"))
+	(fp_line (start -9.15 -11.91) (end 9.15 -11.91) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "cfaa0b2c-3e25-47f1-9958-ef848bbc79f0"))
 	(fp_rect (start -4.6 -12.97) (end 4.6 -11.76) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "c047d7c9-8ae0-4e1f-a6dc-baa67aadd71f"))
 	(fp_text user "USB-C" (at 0 -10.3 0) (layer "F.Fab") (uuid "4a73cc23-6d9d-47d5-a886-5b0a121559eb") (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(fp_rect (start -13.5 -13.3) (end 13.5 17.2) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "0c799ee4-79a4-43e0-b016-cabd8cfcca18"))
