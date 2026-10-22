@@ -30,6 +30,10 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
   - Plate: Biqu Glacier. The textured plate gives a matte face like the
     real panel; the smooth plate gives a glossy one.
   - Print the FCU case first, in the same position, to check the fit.
+  - Edges: R0.8 on the four vertical corners, then a 0.5 mm 45° chamfer
+    round the face. The chamfer is on the bed side, and a fillet there
+    would sag on the first layers. The FCU case has the same R0.8 corners,
+    so panel and case stay flush; its back edge stays sharp.
 - [ ] **ALT ring:** upside down, with the top of the knurls on the bed. A
   small support goes under the pointer only. That face looks at the panel,
   so it is never seen.
