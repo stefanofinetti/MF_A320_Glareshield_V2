@@ -1,49 +1,53 @@
 # Architecture
 
 Working draft, started 2026-10-17. Nothing here is built or tested yet.
+The sections below are dated: a later section overrides an earlier one where
+they differ, and the summary at the top is kept current.
 
 ## Fixed points
 
 * KiCad 10+, FreeCAD 1.1+ (no SketchUp).
 * MobiFlight custom firmware, a custom device per section like `SF_FCU`.
-* Same OLED modules as today: Tenstar Robot 128 x 64, I2C, SSD1306/SH1106,
-  all at 0x3C.
-* Three printed panels (EFIS L, FCU, EFIS R) joined by a frame, as today.
-  EFIS L and R are mirror images, in the 3D and in the PCB.
+* OLEDs: bare 1.3" SH1106 glasses, 128 × 64, I2C at 0x3C, **white** (the
+  orange acrylic in front gives the colour). The FCU has six on two carrier
+  boards. The EFIS QNH display is still a 4-pin module header in the
+  schematic.
+* **Three separate units** (EFIS L, FCU, EFIS R), each with its own case.
+  They butt together flush, joined by plates and locating pins, and the
+  EFIS hang off the FCU on SATA cables. EFIS L and R are mirror images, in
+  the 3D and in the PCB.
 * Everything is hand soldered: generous spacing, no fine-pitch QFN.
 
 ## Architecture
 
 ```
-            12 V adapter          PC
-                 │                 │ USB
-          ┌──────▼─────────────────▼──────┐
-          │  HUB / POWER board (rear)      │
-          │  DC jack · USB-B · FE1.1s hub  │
-          │  2 × R-78E 12→5 V: LED, logic  │
-          │  TPS2115A: ext 5 V, else VBUS  │
-          └──┬────────┬────────┬───────┬──┘
-     USB-A→C │  USB   │  USB   │       │ spare port
-             │        │        │
-   power ────┼────────┼────────┼──── harness: 12 V, 5 V_LED, GND
-             ▼        ▼        ▼
-         EFIS L      FCU     EFIS R      vertical PCBs behind each panel
-        RP2040-Zero  RP2040-Zero  RP2040-Zero
+     12 V adapter      PC (USB-B)
+          │                │
+   ┌──────▼────────────────▼──────────────── FCU unit ──┐
+   │ HUB board (floor, rear): DC jack · USB-B · FE1.1s  │
+   │ 2 × R-78E 12→5 V (LED, logic) · TPS2115A           │
+   │ master rocker (12 V + TPS2115A off)                │
+   │   P1 USB-A ─→ FCU Zero        J7 ─→ FCU power      │
+   │   P2 SATA ─┐                  P3 SATA ─┐           │
+   └────────────┼───────────────────────────┼───────────┘
+     floor      │ D+/D− + 12 V              │ floor channel
+     channel    ▼                           ▼
+   EFIS L back board                  EFIS R back board
+   SATA in · own USB-B + 12 V jack · LOCAL/OFF/FCU rocker
+   relay for D+/D− · R-78E 12→5 V · USB-A ─→ EFIS Zero
 ```
 
-* **Since 2026-10-22 the three sections are separate units.** The hub sits
-  in the FCU, and each EFIS hangs off it on a SATA cable. See *Modular units
-  and the SATA link*. The diagram above still shows the data and power
-  paths; only the EFIS links leave the FCU case now.
+* Details in *Modular units and the SATA link*, *Hub_Power* and *EFIS back
+  board*.
 * **Each Zero is fed and enumerated through its own USB-C**, by a short
-  USB-A → USB-C cable from the hub. Its 5V pin is used only as an output
+  USB-A → USB-C cable from the hub (FCU) or from the back board (EFIS). Its 5V pin is used only as an output
   (OLED supply). It is never tied to the LED rail, so nothing can back-feed
   VBUS.
 * **LED power travels on a separate harness**, and only GND is shared with
   logic.
-* **Downstream ports are USB-A** on the hub board: through-hole, easy to
-  hand solder, and the A→C cable carries its own CC pull-up. A USB-C source
-  receptacle would need the 16-pin fine-pitch part plus CC resistors.
+* **The Zero's port is a USB-A** on the hub or back board: through-hole,
+  easy to hand solder, and the A→C cable carries its own CC pull-up. A USB-C
+  source receptacle would need the 16-pin fine-pitch part plus CC resistors.
 
 ## Supply
 
@@ -53,9 +57,9 @@ four, and adapters are everywhere. (The flood strip, the first reason for
 
 | Rail | From | Feeds |
 |---|---|---|
-| 12 V (`+12V_SEC`) | adapter, F2 2 A | panel backlight strings |
-| 5 V_LED | R-78E5.0-1.0 on the hub board | annunciators only |
-| 5 V logic | separate regulator, TPS2115A fallback to PC VBUS (as today) | hub chip, downstream VBUS → Zeros → OLEDs |
+| 12 V (`+12V_SEC`) | adapter, F2 2 A on the hub; F5/F6 0.7 A per EFIS | panel and Korry backlight strings, both EFIS units |
+| 5 V_LED | R-78E5.0-1.0 on the hub (FCU) and on each EFIS back board | annunciators only |
+| 5 V logic | R-78E5.0-1.0 on the hub, TPS2115A fallback to PC VBUS (FCU); R-78E on each EFIS back board | hub chip, Zero VBUS, OLEDs |
 
 Current budget: TBD once the backlight LEDs are placed on the legends.
 
@@ -138,7 +142,7 @@ Annunciators go through a **TLC5927**, as on OVHD v2:
 | SPD, HDG, ALT, V/S push / pull | 8 in |
 | ALT 100 / 1000 ring | 1 in |
 | Encoders SPD, HDG, ALT, V/S | 8 GPIO |
-| OLEDs SPD, HDG, HDG-V/S/TRK-FPA, ALT, V/S | 5, behind a TCA9548A |
+| OLEDs: six glasses, one 384 × 64 canvas per strip of three | 6, behind a TCA9548A |
 | **Inputs via 165** | **18 → 3 × 74HC165** |
 
 | GPIO | Function |
@@ -152,9 +156,9 @@ Annunciators go through a **TLC5927**, as on OVHD v2:
 | GP28 | TCA9548A reset (optional) |
 | GP29 | spare |
 
-The FCU uses 19 of the 20 pins. Each push/pull stack (encoder board and
-switch board) reaches its section board through one connector: A, B, PUSH,
-PULL, GND.
+The FCU uses 19 of the 20 pins. Each push/pull stack reaches its section
+board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
+(PUSH, GND) from the push board. The PULL pair sits on the section board.
 
 ## Firmware notes
 
@@ -170,14 +174,14 @@ PULL, GND.
 | Item | Who |
 |---|---|
 | Does `N_FCU_LIGHTING` exist? Check in sim, aircraft cold & dark then powered | Stefano |
-| ~~OLED brightness: sim only, or a third pot?~~ Sim only: all pots dropped 2026-10-22 | — |
 | Edge GPIO list and 3V3 regulator of the RP2040-Zero, checked on the real module | Stefano |
-| Panel, frame and vertical-board outlines in FreeCAD (`FCU V6\FCU_V6.FCStd` is a 250 × 90 mm start from Dec 2025: is it the base?) | Stefano |
-| Name and location of the new repository | Stefano |
-| Hub / power board schematic (needs no outline) | Claude |
-| EFIS and FCU schematics (need no outline) | Claude |
-| Push/pull boards: reuse `FCU_Push_Pull` or redo | together |
-| Backlight LED placement, after the legends | after the panel design |
+| OLED sample: pitch 0.7 mm, pin 1 once the FPC is folded, pad length, BS0–BS2 for I2C | on arrival |
+| SATA receptacles, cables, KCD1 rockers, relay: measure the real parts, then draw their footprints and the case pockets | on arrival |
+| LED colour and Vf on the bench, then the string resistors | Stefano |
+| FCU, push and encoder boards: routing and GND pours (in progress 2026-10-22) | Claude |
+| Hub and EFIS back board PCBs, after the parts are measured | Claude |
+| FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
+| EFIS: panel in FreeCAD, then section board layout and its backlight LEDs | together |
 
 ## Hub_Power — schematic 0.1 (2026-10-17)
 
@@ -247,7 +251,8 @@ Projects reference it as `${KIPRJMOD}/../Libraries`, nickname **GSV2**.
 Korry, as on V1: small ones on an **APEM MJTP1243** (6 × 3.5 mm,
 `Button_Switch_THT:SW_PUSH_1P1T_6x3.5mm_H4.3_APEM_MJTP1243`). AP1, AP2 and
 A/THR on a **TE 1825910-6** 6 × 6 mm (`Button_Switch_THT:SW_PUSH_6mm_H5mm`). Each
-has a 1206 green annunciator LED and a 1206 white backlight LED. The
+has a 1206 green annunciator LED and a 1206 orange legend LED (in the
+backlight strings, see *Korry legends join the strings*). The
 G-Switch of the OVHD does not fit the small Korry.
 
 ## EFIS — schematic 0.1 (2026-10-17)
@@ -265,7 +270,7 @@ layout.
 | Inputs | 4 × 74HC165 (27 used, 5 spare), 4 × 10k SIP-9 bussed networks |
 | Switches | 7 Korry on APEM MJTP1243, MODE and RANGE on the 1P8T, 2 × E-Switch 100 ON-OFF-ON |
 | Annunciators | TLC5927, VDD 3.3 V, R-EXT 1k (no capacitor), 7 green 1206 LEDs. Anode rail dimmed by AO3401A + AO3400A as OVHD v2 (BS170 → AO3400A for 3.3 V gate drive) |
-| Integral | 7 white 1206 LEDs with 91R, low side AO3400A on GP10. Panel LEDs to be added |
+| Integral | Korry legend and panel LEDs: orange 1206 strings on +12V_SEC (sheet `backlight`), low side AO3400A on GP10 |
 | Flood, pots | Dropped 2026-10-22 and removed from the schematic: GP12 and GP26/27 are spare |
 | Power | J6 4-pin JST VH from the EFIS back board (EFIS_Back J3), 22 µF on +5V_LED, 100 µF on +12V_SEC |
 
@@ -280,14 +285,14 @@ outlived the MCU, cannot happen here.
 | Block | Parts |
 |---|---|
 | MCU | RP2040-Zero, GPIO map as above, GP28 = TCA9548A reset |
-| OLEDs | **six** 1.3" SH1106 in two butted strips of three (L1–L3, R1–R3) either side of the centre bar; TCA9548A at 0x70, channels 0–5. 4.7k pull-ups on the main bus and on every channel, as V1. 4-pin module headers (VCC GND SCL SDA) for now |
+| OLEDs | **six** 1.3" SH1106 in two butted strips of three (L1–L3, R1–R3) either side of the centre bar; TCA9548A at 0x70, channels 0–5. 4.7k pull-ups on the main bus and on every channel, as V1. Each strip's glasses sit on an `OLED_Carrier`, linked by two 1×6 headers (see *OLED carriers*) |
 | Push/pull stacks | per knob: 3-pin 2.54 header to the encoder board, 2-pin to the push board, PULL pair (two G-Switch in parallel) on this board. 10k pull-ups on A/B |
 | ALT 100/1000 | DRV5033FA Hall switch (TO-92) on this board by the ALT shaft, magnet in the ring |
 | Inputs | 3 × 74HC165 (18 used, 6 spare). V1's LVL_OFF was the V/S push, now VS_PUSH |
 | Switches | LOC, EXPED, APPR on APEM MJTP1243; AP1, AP2, A/THR on TE 1825910-6 (`SW_PUSH_6mm_H5mm`); SPD/MACH, HDG/TRK, METRIC ALT on the same 6 × 6 mm tactile (`SW_PUSH_6mm_H5mm`), not V1's 12 mm (see *Panel stack-up*) |
 | Annunciators | TLC5927 + 6 green 1206 LEDs, anode rail dimmer as the EFIS |
-| Integral | 6 white 1206 LEDs with 91R, AO3400A on GP26. Panel and button LEDs to be added |
-| Power | 4-pin JST VH from the hub (pin 1, flood 12 V, unused) |
+| Integral | Korry legend and panel LEDs: orange 1206 strings on +12V_SEC (sheet `backlight`), low side AO3400A on GP26 |
+| Power | J10 4-pin JST VH from the hub J7: +12V_SEC, GND, +5V_LED, GND |
 
 
 ## Panel backlight (2026-10-17)
@@ -312,7 +317,7 @@ outlived the MCU, cannot happen here.
   `NSTR` once the legends are drawn.
 * **The resistor is not final:** measure Vf and brightness on the bench
   first.
-* **Harness pin 1** is `+12V_SEC` on all three boards, fused at 2 A (F2).
+* **Harness pin 1** is `+12V_SEC` on the FCU and on both EFIS harnesses (hub J7, EFIS back board J3), fused at 2 A on the hub (F2) and 0.7 A per EFIS (F5/F6).
 
 ### Korry legends join the strings
 
