@@ -23,9 +23,13 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 
 ## 1. Printing
 
-- [ ] **Panel:** face down on the bed, multicolour: navy face, white legend
-  caps, clear diffuser, black Korry cases. It takes about two days with a
-  0.2 nozzle.
+- [ ] **Panel:** one piece, face down on the bed, turned 45° on the
+  front-right to back-left diagonal. It needs 248 × 248 of the 256 × 256 bed.
+  Multicolour: navy face, white legend caps, clear diffuser, black Korry
+  cases. It takes about two days with a 0.2 nozzle.
+  - Plate: Biqu Glacier. The textured plate gives a matte face like the
+    real panel; the smooth plate gives a glossy one.
+  - Print the FCU case first, in the same position, to check the fit.
 - [ ] **ALT ring:** upside down, with the top of the knurls on the bed. A
   small support goes under the pointer only. That face looks at the panel,
   so it is never seen.
