@@ -243,7 +243,7 @@ Projects reference it as `${KIPRJMOD}/../Libraries`, nickname **GSV2**.
 
 | Part | Source |
 |---|---|
-| `RP2040-Zero` symbol + footprint | Drawn from the Waveshare STEP model and schematic: 18 × 23.5 mm, 23 contacts on 2.54 mm, rows 15.24 mm apart. The bare castellated module is **soldered flat, SMD** (user's choice, 2026-10-20): the pads run 1.6 mm past the module edge for the iron. No vias or bare copper under the module, which has solder points on its underside. Pin 1 = GP0 at the corner by the USB-C, the 5 holes on the far short side are GP9–GP13, 21 = 3V3, 22 = GND, 23 = 5V. **5V is VBUS itself** (no diode): output only. Pin names on silk outside the module |
+| `RP2040-Zero` symbol + footprint | Drawn from the Waveshare STEP model and schematic: 18 × 23.5 mm, 23 contacts on 2.54 mm, rows 15.24 mm apart. The bare castellated module is **soldered flat, SMD** (user's choice, 2026-10-20): the pads run 1.6 mm past the module edge for the iron. Its underside carries the RP2040, flash and crystal (up to 1.0 mm), so the footprint has an **11 × 19.4 mm board window** under them (2026-10-22). No vias or bare copper under the rest of the module, which has solder points on its underside. Pin 1 = GP0 at the corner by the USB-C, the 5 holes on the far short side are GP9–GP13, 21 = 3V3, 22 = GND, 23 = 5V. **5V is VBUS itself** (no diode): output only. Pin names on silk outside the module |
 | `Rotary_1x8`, `Toggle_SPDT` + footprints | Copied from OVHD v2 (`OverHead_Panel/Libraries`): EFIS MODE / RANGE rotaries, ADF-OFF-VOR levers (E-Switch 100, ON-OFF-ON) |
 | 3D models | `RP2040-Zero.stpZ` (Waveshare STEP, gzipped), E-Switch 100, USB-B UJ2-BH, MF-RHT200 |
 
@@ -905,6 +905,14 @@ in channels recessed into the case floors.
   * **Two Ø4 locating pins** in the touching flanks, with matching holes.
     They keep the front panels exactly flush, which the screw clearance
     alone would not.
+    * Drawn on the FCU case (2026-10-22): holes Ø4.1 × 6 at Y ±30, Z −25
+      on both flanks, ending in inner bosses Ø8 × 4 (x ±123.5…±127.5).
+      The bosses are teardrops pointing to −Z, so they print without
+      support with the back on the bed.
+    * Loose steel dowels Ø4 × 10 bridge the joint. The EFIS gets the same
+      holes on its FCU-side flank, so neither unit has pins sticking out
+      when used alone. **The EFIS case must be 91 high, with its X axis at
+      the same height as the FCU's.**
   * The user also considered a dovetail sliding in from above. It was not
     chosen: it needs tight tolerances over the full height, room above to
     lift a unit off, and if loose it lets the faces step.
@@ -953,6 +961,13 @@ on 2 layers. **From now on each `.kicad_pcb` is the source:** rerunning
   footprint's silk outline crossed its castellated pads, so it now keeps
   only the USB edge. **FCU DRC: 0 violations, 0 unconnected, schematic
   parity clean.**
+* **RP2040-Zero window (2026-10-22):** the Zero has the RP2040, the flash
+  and the crystal on its underside, up to 1.0 mm proud, so it cannot sit
+  flat on a solid board. The footprint now carries an 11 × 19.4 mm
+  Edge.Cuts window between the contact rows, with a 0.7 mm keepout round it
+  for the router. The FCU was re-routed from scratch around it. The user
+  routed the last two connections (U5 pin 24 +3V3, ALT_PULL) by hand.
+  **DRC 0 / 0.**
 * **STEPs re-exported:** `FCU/FCU.step` with the default origin (the FCU
   link moves it by −150, 110, −14.6), and the stack boards with
   `--drill-origin`, copied to `3D Files/`.
