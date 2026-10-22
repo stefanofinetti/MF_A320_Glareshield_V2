@@ -210,7 +210,7 @@ differs.
 
 | Block | Parts |
 |---|---|
-| Link in | J1 SATA 7-pin (placeholder footprint until the right-angle THT part is chosen), USBLC6-2SC6 ESD, 100 µF + 10 µF on +12V_SEC, 12 V LED |
+| Link in | J1 SATA 7-pin, straight, on the underside (placeholder footprint until the part is chosen), USBLC6-2SC6 ESD, 100 µF + 10 µF on +12V_SEC, 12 V LED |
 | Zero 5 V | R-78E5.0-1.0, MF-RHT050 polyfuse, J2 USB-A to the Zero (short A→C cable) |
 | LED 5 V | R-78E5.0-1.0 for the 7 annunciators, 10 + 47 µF (the section board adds 22 + 100: under the 220 µF limit), 5 V LED |
 | Section power | J3 JST VH 4-pin, the old hub pinout (+12V_SEC, GND, +5V_LED, GND), so the EFIS section board keeps its connector |
@@ -218,10 +218,11 @@ differs.
 
 * **SATA pinout** on both ends: S1 GND, S2 D+, S3 D−, S4 GND, S5 and S6
   +12 V, S7 GND.
-* **Board connector: male**, the L-shaped tongue with exposed contacts
-  found on motherboards and drives. It is right-angle (90°) THT with 7 pins.
+* **Board connector: male**, the L-shaped tongue found on motherboards and
+  drives. It is **straight (180°)** THT with 7 pins, mounted on the
+  underside of the board (see *What changes on the boards*).
   Standard SATA data cables have female ends on both sides. Search for
-  "SATA 7P male 90° DIP". Buy 2 for the hub and 1 per EFIS, plus spares.
+  "SATA 7P male 180° DIP". Buy 2 for the hub and 1 per EFIS, plus spares.
   **Prefer the shrouded male**: the tongue sits inside a closed housing,
   and the two windows on top catch the metal latch of latching cables. The
   user's second listing is this type.
@@ -835,29 +836,38 @@ One SATA data cable from the FCU to each EFIS:
 
 ### What changes on the boards
 
-The user's layout (2026-10-22). Every unit has a **small board on the
-inside of its back wall**, with its connectors flush with the back face.
+The user's layout (2026-10-22, revised the same day). The SATA link runs
+**under** the units, as on Thrustmaster's TCA Airbus modules: the cables lie
+in channels recessed into the case floors.
 
-* **FCU back board = the hub.** It takes the DC power and the external USB,
-  and has **two SATA outputs**, one towards the left and one towards the
-  right. Inside the case it feeds the FCU section board: the Zero's USB
-  cable and the power harness (today J10).
-* **EFIS back board.** It takes only the SATA cable. Inside the case it
-  feeds the EFIS section board:
+* **FCU: the hub board lies flat**, raised above the floor, in the free
+  space between the HDG and ALT stacks (about 65 mm wide).
+  * USB-B and the DC jack are right-angle parts on its rear edge. They
+    open through the back wall.
+  * The two SATA outputs are **straight (180°) male receptacles mounted on
+    the underside of the board**. They point down into pockets in the
+    floor, one towards the left and one towards the right.
+  * Inside the case the hub feeds the FCU section board: the Zero's USB
+    cable and the power harness (today J10).
+* **EFIS back board:** the same idea. A straight male SATA on the underside,
+  near the flank that faces the FCU. Inside, it feeds the EFIS section
+  board:
   * a short USB cable to the Zero's USB-C (the Zero footprint has no USB
     pads);
   * the power harness. A **local 5 V regulator** (R-78E5.0-1.0) sits on
     this board for the annunciator rail.
 
   The 12 V backlight strings on the section board stay as they are.
+* **Cable:** right-angle **UP-DOWN** plugs. The receptacles are turned 90°
+  on the footprint, so that the plug bends the cable sideways and the flat
+  cable lies **flat** in a 2–3 mm channel in the floor. The pocket around
+  each plug and the height of the board are taken from the real parts.
+  * The LEFT/RIGHT plugs were rejected: with them the flat cable would run
+    edge-on, about 9 mm deep.
 * **Hub schematic:** two of its downstream ports become the SATA outputs
   (D+/D− plus +12V_SEC). The EFIS no longer take 5 V from the hub, so its
   5 V load drops. Hub_Power must be revised, and it gets a PCB outline that
   fits the back wall between the HDG and ALT stacks (about 65 mm free).
-* **SATA receptacles:** they mate straight out of the back face, so they
-  must be **vertical** (perpendicular to a board parallel to the back wall).
-  The KiCad library only has a horizontal SMD part; a through-hole
-  vertical 7-pin part is still to be chosen.
 
 * **Flood strip and side pots: dropped** (see *Lighting channels*). The
   EFIS schematic loses J3–J5, Q4, R22, R23, C10, C11 and C13 in the SATA
@@ -865,11 +875,10 @@ inside of its back wall**, with its connectors flush with the back face.
 
 ### Cases
 
-* **SATA cable, hidden:** right-angle plugs into the back-face receptacles.
-  The cable runs **straight** in a channel recessed into the back faces,
-  from the FCU outlet to the EFIS inlet. It is stiff, so it is never coiled
-  or folded. The receptacles are placed so that their spacing matches the
-  cable length, measured on the real cable.
+* **SATA cable, hidden:** in a channel recessed into the case floor, from
+  the FCU outlet to the EFIS inlet, as on the TCA modules. It is stiff, so
+  it is never coiled or folded. The floor is thicker only where the
+  channel and the plug pockets are.
 * **Joining the units:**
   * **Flush plates** in recesses across each joint, screwed with M3 into
     heat-set inserts on both sides. They can be printed or flat steel
