@@ -178,7 +178,8 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | OLED sample: pitch 0.7 mm, pin 1 once the FPC is folded, pad length, BS0–BS2 for I2C | on arrival |
 | SATA receptacles, cables, KCD1 rockers, relay: measure the real parts, then draw their footprints and the case pockets | on arrival |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
-| FCU, push and encoder boards: routing and GND pours (in progress 2026-10-22) | Claude |
+| FCU: route the last connection, U5 pin 24 (+3V3), with KiCad's interactive router (shove) | Stefano |
+| Silkscreen clean-up on the FCU (58 silk-over-copper, 30 overlaps from the generated labels) | together |
 | Hub and EFIS back board PCBs, after the parts are measured | Claude |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
 | EFIS: panel in FreeCAD, then section board layout and its backlight LEDs | together |
@@ -929,3 +930,31 @@ in channels recessed into the case floors.
   * Hole sizes are OD − 0.4. Use the seller's pilot size if there is one.
 * The FCU case cavity must reach about Z −66 (see *Push/pull stack boards*).
 
+## Routing (2026-10-22)
+
+Routed with Freerouting 2.4.1 (the KiCad plugin's jar) from the command line,
+on 2 layers. **From now on each `.kicad_pcb` is the source:** rerunning
+`tools/pcbgen` would wipe the routing.
+
+* **Net classes:** Default 0.25 mm, clearance 0.2, via 0.6/0.3. Power
+  (+12V_SEC, BL_RET, +5V_LED, ANN_RAIL, +3V3, +3V8, GND) 0.5 mm, clearance
+  0.25, via 0.8/0.4. A few tracks neck down to 0.187 mm between SOIC pads,
+  so the minimum track rule is 0.15 mm.
+* **FCU keepouts given to the router:**
+  * no front-copper tracks under the Korry case walls (0.9 mm ring round
+    each cavity), drawn as four rectangles per case: Freerouting fills a
+    keepout polygon's hole, which first locked the Korry LEDs in;
+  * no copper within 0.7 mm of the four Ø12 shaft holes. The router
+    ignores the board-edge clearance on inner cut-outs.
+* **Light barrier:** after routing, GND vias at 1.5 mm pitch along each
+  case wall (155 placed; skipped where a back-side track crosses), and GND
+  pours on both layers. Under the walls the front copper is solid GND.
+* **Result:** every connection routed except **U5 pin 24 (+3V3)**. The
+  TCA9548A corner is boxed in by the I2C lines on both layers, so that one
+  is left for the interactive router. DRC: no electrical errors, only
+  silkscreen warnings.
+* **Push and encoder boards:** routed and poured, no errors. The push board
+  has a 0.6 mm keepout ring round its Ø12 shaft hole for the same reason.
+* Lesson: never feed Freerouting a DSN exported from a partly routed board.
+  It loses the existing connectivity and gets worse each pass. Always route
+  from the unrouted board.
