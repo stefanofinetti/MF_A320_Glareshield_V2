@@ -34,6 +34,9 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 - [ ] **Korry caps** (`Korry.FCStd`): black cap plus clear lens, lens down on
   the bed. Small: 3 for the FCU and 7 for each EFIS. Large: 3, all on the
   FCU.
+- [ ] **Round buttons** (`Button.FCStd`, 3 for SPD/MACH, HDG/TRK and METRIC
+  ALT): one multicolour piece, the clear base on the bed and the black top
+  above it. The Ø9 recess underneath bridges without support.
 - [ ] **Knobs:** the lower pieces of SPD, V/S and ALT and the one-piece HDG,
   base down on the bed. Use the 0.2 nozzle: the HDG lobes and the cap knurls
   are fine detail.
@@ -111,6 +114,10 @@ spring, magnet. The full design is in `architecture.md`, *FCU ALT 100/1000*.
 
 ## 6. Section board into the panel
 
+- [ ] Round buttons into their holes from behind, before the board. The holes
+  are Ø13.5 inside the clear ring. The clear flange (Ø15.1) stops against
+  the back of the diffuser at −8, so the light still reaches the ring. The
+  6 × 6 tactile then holds each button against its stop.
 - [ ] Korry caps into their cases first, from behind, head first. The wider
   body stops against the step at −3, and the head comes flush with the
   face. Once the board is on, they cannot be reached. The switch then
