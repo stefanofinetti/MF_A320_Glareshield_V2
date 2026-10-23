@@ -195,8 +195,8 @@ the stem pin. The stem links are turned 180°, so the pin flat faces −Y.
 
 | Knob | Lower piece | Cap |
 |---|---|---|
-| SPD | base r11.5 from −2.5 to +3, neck r5.5 to +14, M3 grub | knurled, r8.5 from +14 to +21, 30 grooves |
-| V/S | as SPD, neck to +18 | r8.5 from +18 to +25, 36 V teeth 0.5 deep, R1.25 edges, ring groove r5.5–6.75 0.75 deep on top |
+| SPD | base r11.5 from −2.5 to +3, neck r5.5 to +14, M3 grub | r8.5 from +14 to +21, 36 V teeth 0.5 deep, R1.25 edges, ring groove r5.5–6.75 0.75 deep on top |
+| V/S | as SPD, neck to +18 | the SPD cap, 4 mm higher: +18 to +25 |
 | HDG | one piece: base r11.5, 8 lobes flaring to +15 then straight to +21, rounded rim R1.2, triangle outline 0.4 deep on top, M3 grub | none |
 | ALT | inside the ring, r10 from −0.5 to +8, neck r6 to +19, glued | r10 with 8 concave flutes 0.75 deep and R0.5 edges, from +19 to +26 |
 
