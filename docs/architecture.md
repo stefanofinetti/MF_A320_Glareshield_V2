@@ -778,7 +778,7 @@ positions are at rest.
 | Disc, part of the stem | Ø26, 2 mm, from −27.2 to −29.2, between the PULL and PUSH G-Switch pairs |
 | Tube bottom | −35 |
 | Bore | **Ø6.4** (was 6.2: too tight on the first print, 2026-10-23), from the bottom up to −17.4 |
-| D in the bore | flat at **1.7 mm** from the axis (was 1.6), from −29.5 to −22 (0.3 mm chamfers). The PEC11R flat should be 1.5 from the axis (4.5 across the flat): measure it |
+| D in the bore | flat at **1.7 mm** from the axis (was 1.6), from −29.5 to −22 (0.3 mm chamfers). **Bench-tested 2026-10-23 with Ø6.4:** the encoder slides in freely, the push/pull stroke is unhindered and the D still drives the rotation with no play |
 
 * **Why Ø11.6:** at Ø10 only the encoder shaft located the stem, and the knob
   wobbled. Now it is guided at the panel and at the encoder. Check the fit
