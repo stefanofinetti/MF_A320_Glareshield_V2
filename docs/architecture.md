@@ -777,8 +777,8 @@ positions are at rest.
 | Tube | **Ø11.6**, guided in the Ø12 panel hole (0.2 mm a side) and, on the ALT, in the ring's Ø12 bore |
 | Disc, part of the stem | Ø26, 2 mm, from −27.2 to −29.2, between the PULL and PUSH G-Switch pairs |
 | Tube bottom | −35 |
-| Bore | Ø6.2, from the bottom up to −17.4 |
-| D in the bore | flat at 1.6 mm from the axis, from −29.5 to −22 (0.3 mm chamfers) |
+| Bore | **Ø6.4** (was 6.2: too tight on the first print, 2026-10-23), from the bottom up to −17.4 |
+| D in the bore | flat at **1.7 mm** from the axis (was 1.6), from −29.5 to −22 (0.3 mm chamfers). The PEC11R flat should be 1.5 from the axis (4.5 across the flat): measure it |
 
 * **Why Ø11.6:** at Ø10 only the encoder shaft located the stem, and the knob
   wobbled. Now it is guided at the panel and at the encoder. Check the fit
@@ -789,7 +789,7 @@ positions are at rest.
   * the D pin carries rotation, and the shoulder carries the push;
   * an **M3 grub screw** in an insert in the cap skirt holds the pull. Glue
     would also do.
-* **Knob caps** (still to draw): skirt bore Ø ≥ 10.4 around the stem.
+* **Knob caps:** drawn (see `assembly.md`, *Knobs*).
   * ALT: Ø ≤ 20.4, underside at Z ≥ −0.5.
   * SPD, HDG, V/S: Ø ≤ 24, underside at Z ≥ −2.5.
 * **Interference check on the saved model:** no overlap with the panel, the
