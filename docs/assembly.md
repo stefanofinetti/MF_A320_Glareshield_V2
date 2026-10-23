@@ -197,7 +197,7 @@ the stem pin. The stem links are turned 180°, so the pin flat faces −Y.
 |---|---|---|
 | SPD | base r11.5 from −2.5 to +3, neck r5.5 to +14, M3 grub | knurled, r8.5 from +14 to +21, 30 grooves |
 | V/S | as SPD, neck to +18 | the SPD cap, 4 mm higher: +18 to +25 |
-| HDG | one piece: base r11.5, 10 tapered lobes to +21, triangle outline 0.4 deep on top, M3 grub | none |
+| HDG | one piece: base r11.5, 8 lobes flaring to +15 then straight to +21, rounded rim R1.2, triangle outline 0.4 deep on top, M3 grub | none |
 | ALT | inside the ring, r10 from −0.5 to +8, neck r6 to +19, glued | 12 round lobes out to r10, from +19 to +26 |
 
 The bores are the same on all four:
