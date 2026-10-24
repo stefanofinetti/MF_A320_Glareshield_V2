@@ -539,10 +539,12 @@ the back is negative.
   * The shell is 0.8 thick, with a clear lens 1.2 thick on top.
   * A divider at y = 0 splits the green (top) and orange (bottom) LEDs.
     The block around the switch presses the actuator, at −8.68 (small)
-    and −8.05 (large). It stops `blk_top` (1 mm) above the actuator:
-    run up to the lens, it shaded the inner half of the legend and the
-    bars (seen on the first print, 2026-10-24). Above it only the
-    divider carries the push.
+    and −8.05 (large). Over the switch pocket it keeps a solid ceiling
+    `blk_top` (1 mm) thick, so the pocket stays closed to both halves.
+    From the pocket edges a 45° roof rises to the divider, so the cap
+    still prints face down without support. Run up to the lens, the
+    full block shaded the inner half of the legend and the bars (seen
+    on the first print, 2026-10-24).
   * Three annunciator bars, not four, as on the real panel.
   * The actuator tops come from bench heights of 4.32 and 4.95 mm. The
     travel is 0.23–0.25.
