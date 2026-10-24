@@ -539,7 +539,11 @@ the back is negative.
   * The shell is 0.8 thick, with a clear lens 1.2 thick on top.
   * A divider at y = 0 splits the green (top) and orange (bottom) LEDs.
     The block around the switch presses the actuator, at −8.68 (small)
-    and −8.05 (large).
+    and −8.05 (large). It stops `blk_top` (1 mm) above the actuator:
+    run up to the lens, it shaded the inner half of the legend and the
+    bars (seen on the first print, 2026-10-24). Above it only the
+    divider carries the push.
+  * Three annunciator bars, not four, as on the real panel.
   * The actuator tops come from bench heights of 4.32 and 4.95 mm. The
     travel is 0.23–0.25.
   * Light from a cavity crosses about 1.7 mm of black: the 0.8 cap shell

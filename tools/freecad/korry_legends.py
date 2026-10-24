@@ -21,7 +21,7 @@ LEGENDS = [  # name, type, text
     ("FD", "S", "FD"), ("LS", "S", "LS"), ("CSTR", "S", "CSTR"), ("WPT", "S", "WPT"),
     ("VORD", "S", "VOR.D"), ("NDB", "S", "NDB"), ("ARPT", "S", "ARPT"),
 ]
-BARS = 4
+BARS = 3
 
 doc = [d for d in App.listDocuments().values() if os.path.basename(d.FileName) == "Korry.FCStd"][0]
 sh = doc.getObject("Params")
