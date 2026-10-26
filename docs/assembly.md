@@ -27,8 +27,14 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
   front-right to back-left diagonal. It needs 248 × 248 of the 256 × 256 bed.
   Multicolour: navy face, white legend caps, clear diffuser, black Korry
   cases. It takes about two days with a 0.2 nozzle.
-  - Plate: Biqu Glacier. The textured plate gives a matte face like the
-    real panel; the smooth plate gives a glossy one.
+  - Plate: Biqu CryoGrip Glacier, no glue, no brim. **Run the bed
+    levelling first:** without it the corner by the door glass sat low,
+    and the small legend outlines and the brim there did not stick
+    (2026-10-26).
+  - **Bottom shell thickness 2 mm**, so the navy face is solid. A 2 mm
+    solid navy test piece let no light through from a green LED pressed
+    against it.
+  - First layer line width 0.25 (the profile default), not 0.22.
   - Print the FCU case first, in the same position, to check the fit.
   - Edges: R0.8 on the four vertical corners, then a 0.5 mm 45° chamfer
     round the face. The chamfer is on the bed side, and a fillet there
