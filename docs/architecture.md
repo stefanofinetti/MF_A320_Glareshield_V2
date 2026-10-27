@@ -805,12 +805,18 @@ positions are at rest.
 
 ## Bosses, inserts and hardware (2026-10-21)
 
-* **Bosses:** all 22 are Ø6, from Z −8 to −13, with holes Ø3.2 × 6 for
+* **Bosses:** all 22 are Ø6, from Z −8 to −13, with holes Ø3.35 × 6 for
   M2.5 heat-set inserts (Ø3.5 × 3.0, 3.05 mm pilot).
   * In `FCU.FCStd` they are `BossSketch`/`BossPad` and
     `InsertHoleSketch`/`InsertHole`, on XY_Plane. The old face-attached
     Sketch013/Pad009 were corrupt and have been replaced.
   * The ALT ring rotor shrank to Ø28.6 to clear the Ø6 pillar bosses.
+* **Printed hole sizes (2026-10-27):** on the P1S, small holes come out
+  about 0.15–0.20 mm under the model, so the model is drawn oversize:
+  * insert holes Ø3.35 (Ø3.2 printed 3.05–3.10; the insert needs 3.15);
+  * ALT ball pocket `Pocket019` Ø2.35 × 4.5 (Ø2.1 printed 1.91);
+  * rotor magnet pocket `Pocket002` Ø2.35 × 1, ball notches `Hole` Ø2.0 × 0.5
+    (the test rotor measured 2.08).
 * **`3D Files/Hardware.FCStd`:** two Std Parts on their own axes, with Z = 0
   on the panel face.
   * **Pillar:** insert, M2.5 rod 51 mm (−10.5 … −61.5), spacers 27.2 and
@@ -940,6 +946,8 @@ in channels recessed into the case floors.
     the screw). Insert M3 OD 4.2 × 3.0, hole Ø3.8 × 5.
   * Bottom: boss Ø8. Insert M3 OD 4.6 × 5.7, hole Ø4.2 × 7.
   * Hole sizes are OD − 0.4. Use the seller's pilot size if there is one.
+  * The face holes (`Hole`) are a Ø6 counterbore 3.1 deep: the screws on
+    hand have a 3 mm head, and the old 2.4 left them 1 mm proud.
 * The FCU case cavity must reach about Z −66 (see *Push/pull stack boards*).
 
 ## Routing (2026-10-22)
