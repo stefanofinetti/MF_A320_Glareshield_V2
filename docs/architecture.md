@@ -536,6 +536,9 @@ the back is negative.
     rest.
   * The **body**, −3 … −12.5, is 0.6 per side wider and stops against
     the step at −3.
+  * Both run `clr` = 0.3 per side inside the opening and the cavity
+    (2026-10-28, was 0.2: the first caps stuck even after sanding). The
+    body still overlaps the step by 0.3 per side.
   * The shell is 0.8 thick, with a clear lens 1.2 thick on top.
   * A divider at y = 0 splits the green (top) and orange (bottom) LEDs.
     The block around the switch presses the actuator, at −8.68 (small)
