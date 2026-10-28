@@ -13,6 +13,7 @@ or a no-connect flag, so connectivity is explicit and ERC can check it.
 | `carrier_circuit.py` | `OLED_Carrier/OLED_Carrier.kicad_sch` |
 | `carrier_circuit.py` (arg `single`) | `OLED_Carrier_1/OLED_Carrier_1.kicad_sch`, one glass for the EFIS |
 | `efis_back_circuit.py` | `EFIS_Back/EFIS_Back.kicad_sch` (one design for both EFIS) |
+| `mk_cy7c65632.py` | `Hub_Power/CY7C65632.kicad_sym`, the hub chip's symbol (KiCad has none). Run before `hub_circuit.py` |
 
 ```
 python hub_circuit.py  ../../Hub_Power/Hub_Power.kicad_sch ../../Hub_Power/TPS2115A.kicad_sym
