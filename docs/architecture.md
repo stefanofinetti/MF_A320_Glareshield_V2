@@ -176,7 +176,8 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | Does `N_FCU_LIGHTING` exist? Check in sim, aircraft cold & dark then powered | Stefano |
 | Edge GPIO list and 3V3 regulator of the RP2040-Zero, checked on the real module | Stefano |
 | OLED sample: pitch 0.7 mm, pin 1 once the FPC is folded, pad length, BS0–BS2 for I2C | on arrival |
-| SATA receptacles, cables, KCD1 rockers, relay: measure the real parts, then draw their footprints and the case pockets | on arrival |
+| SATA receptacles, cables, KCD1 rockers: measure the real parts, then draw their footprints and the case pockets | on arrival |
+| Relay: Omron G5V-2-DC12, LCSC C28089, bought with the LCSC order. The KiCad footprint follows the datasheet: nothing to measure | LCSC |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
 | Hub and EFIS back board PCBs, after the parts are measured | Claude |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |

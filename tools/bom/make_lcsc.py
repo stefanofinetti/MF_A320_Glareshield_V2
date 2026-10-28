@@ -47,7 +47,6 @@ LCSC = {
     ("LED 1206 indicator (12V)", "1206"): ("KT-1206G", "Hubei KENTO Elec", "C14641", "LED green 1206"),
     ("LED 1206 indicator (5V LED)", "1206"): ("KT-1206G", "Hubei KENTO Elec", "C14641", "LED green 1206"),
     ("LED 1206 indicator (5V LOGIC)", "1206"): ("KT-1206G", "Hubei KENTO Elec", "C14641", "LED green 1206"),
-    ("LED 1206 orange", "1206"): ("XL-3216UOC", "XINGLIGHT", "C965823", "LED orange 1206"),
     ("AO3401A", "SOT-23"): ("AO3401A", "AOS", "C15127", "P-MOSFET 30V 4A SOT-23"),
     ("AO3400A", "SOT-23"): ("AO3400A", "AOS", "C20917", "N-MOSFET 30V 5.7A SOT-23"),
     ("74HC165", "SOIC-16"): ("74HC165D,653", "Nexperia", "C5613", "8-bit PISO shift register SOIC-16"),
@@ -71,12 +70,14 @@ LCSC = {
     ("Screw terminal 4-way 5.08 mm", "THT"): ("1715734", "Phoenix Contact", "C480520", "MKDS 1,5/4-5,08"),
     ("Screw terminal 5-way 5.08 mm", "THT"): ("1715747", "Phoenix Contact", "C5443561", "MKDS 1,5/5-5,08"),
     ("Tactile 6 x 6 mm, H 5 mm (TE 1825910-6)", "THT"): ("1825910-6", "TE", "C428628", "Tactile 6x6 H5"),
+    ("G5V-2 12V", "DIP-8 THT"): ("G5V-2-DC12", "OMRON", "C28089", "Signal relay DPDT 12 V coil"),
 }
 # Out of stock at LCSC on 2026-10-28, or already bought: printed, not uploaded.
 ELSEWHERE = {"MF-RHT050": "out of stock at LCSC", "MF-RHT070": "out of stock at LCSC",
              "R-78E5.0-1.0": "RECOM out of stock at LCSC (only clones)",
              "APEM MJTP1243 (small Korry)": "out of stock at LCSC",
-             "PEC11R-4230F-N0024": "already bought"}
+             "PEC11R-4230F-N0024": "already bought",
+             "LED 1206 orange": "colour and count wait for the bench test; RMP V5 orange in hand"}
 # Pin headers are bought as 1 x 40 strips and cut.
 HEADERS = {"vertical": ("2.54-1*40P", "BOOMELE", "C2337", "Pin header 1x40 2.54 mm straight, cut to length"),
            "horizontal": ("2.54-1*40P", "BOOMELE", "C2334", "Pin header 1x40 2.54 mm right angle, cut to length")}

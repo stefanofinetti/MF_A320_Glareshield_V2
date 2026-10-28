@@ -23,7 +23,7 @@ OFF_BOARD = [
 ]
 NOTES = {
     "SATA 7P male 180 deg DIP (placeholder footprint)": "Measure on arrival, then draw the real footprint",
-    "G5V-2 12V": "G5V-2 class DPDT signal relay, 12 V coil; measure on arrival",
+    "G5V-2 12V": "Omron G5V-2-DC12, LCSC C28089",
     "DRV5033FA Hall switch (SOT-23)": "DRV5033AJQDBZR (marking +QLAJ / 1J72) also works",
 }
 
