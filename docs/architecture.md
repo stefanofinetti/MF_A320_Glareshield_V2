@@ -265,7 +265,7 @@ layout.
 | MCU | RP2040-Zero, fed by its USB-C from the EFIS back board. 3V3 feeds the OLED, the 74HC165s and the TLC5927 |
 | OLED | 4-pin module header as V1 (VCC GND SCL SDA), 4.7k I2C pull-ups |
 | BARO stack | 3-pin 2.54 header to the encoder board (A, B, GND), 2-pin to the push board (PUSH, GND); PULL = two G-Switch on this board, in parallel. 10k pull-ups on A/B |
-| hPa/inHg | DRV5033FA Hall switch (TO-92) on this board by the shaft, magnet in the BARO ring |
+| hPa/inHg | DRV5033FA Hall switch, SOT-23 on the panel side, under the magnet of the BARO ring rotor (same as the FCU ALT) |
 | Inputs | 4 × 74HC165 (27 used, 5 spare), 4 × 10k SIP-9 bussed networks |
 | Switches | 7 Korry on APEM MJTP1243, MODE and RANGE on the 1P8T, 2 × E-Switch 100 ON-OFF-ON |
 | Annunciators | TLC5927, VDD 3.3 V, R-EXT 1k (no capacitor), 7 green 1206 LEDs. Anode rail dimmed by AO3401A + AO3400A as OVHD v2 (BS170 → AO3400A for 3.3 V gate drive) |
@@ -286,7 +286,7 @@ outlived the MCU, cannot happen here.
 | MCU | RP2040-Zero, GPIO map as above, GP28 = TCA9548A reset |
 | OLEDs | **six** 1.3" SH1106 in two butted strips of three (L1–L3, R1–R3) either side of the centre bar; TCA9548A at 0x70, channels 0–5. 4.7k pull-ups on the main bus and on every channel, as V1. Each strip's glasses sit on an `OLED_Carrier`, linked by two 1×6 headers (see *OLED carriers*) |
 | Push/pull stacks | per knob: 3-pin 2.54 header to the encoder board, 2-pin to the push board, PULL pair (two G-Switch in parallel) on this board. 10k pull-ups on A/B |
-| ALT 100/1000 | DRV5033FA Hall switch (TO-92) on this board by the ALT shaft, magnet in the ring |
+| ALT 100/1000 | DRV5033FA Hall switch, SOT-23 on the panel side, under the magnet of the ALT ring rotor |
 | Inputs | 3 × 74HC165 (18 used, 6 spare). V1's LVL_OFF was the V/S push, now VS_PUSH |
 | Switches | LOC, EXPED, APPR on APEM MJTP1243; AP1, AP2, A/THR on TE 1825910-6 (`SW_PUSH_6mm_H5mm`); SPD/MACH, HDG/TRK, METRIC ALT on the same 6 × 6 mm tactile (`SW_PUSH_6mm_H5mm`), not V1's 12 mm (see *Panel stack-up*) |
 | Annunciators | TLC5927 + 6 green 1206 LEDs, anode rail dimmer as the EFIS |
@@ -361,7 +361,7 @@ push/pull stack behind it. An earlier draft carried a RING pin on every
 stack header. That was wrong, and it is gone: the stack wiring is described
 in *Push/pull stacks* below.
 
-**Sensor: DRV5033FA in TO-92**, an omnipolar Hall switch (2.5–38 V,
+**Sensor: DRV5033FA** (first drafted in TO-92, now SOT-23: see below), an omnipolar Hall switch (2.5–38 V,
 open-drain). A 3 mm magnet is embedded in the printed ring, and the output
 goes straight into a 74HC165 input, whose 10k pull-up it shares. The
 input reads low when the magnet faces the sensor.
@@ -417,8 +417,14 @@ parts, all on the ALT axis:
   * **U7 sits at r 12, 117°**, under the magnet when the ring points at
     "100". In panel coordinates that is (41.64, 3.19).
 
-The EFIS BARO ring (hPa/inHg) has the same problem, and can take the same
-design when the EFIS panel is drawn.
+The EFIS BARO ring (hPa/inHg) has the same problem and takes the same
+design: U7 on the EFIS board is the same SOT-23 DRV5033 on the panel side
+(2026-10-28). Its position is set when the EFIS panel is drawn.
+
+* **DRV5033AJ** (marking +QLAJ / 1J72) also fits: BOP up to 12 mT, BRP
+  down to 1 mT (TI datasheet). The ring field is about 40 mT over the
+  sensor and 0.2 mT (Ø2 × 1) or 0.43 mT (Ø3 × 1) away, so it switches
+  with margin either way.
 
 ## Push/pull stacks (2026-10-17)
 

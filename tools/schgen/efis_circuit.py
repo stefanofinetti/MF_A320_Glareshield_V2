@@ -61,11 +61,12 @@ place("Connector_Generic:Conn_01x02", "J7", "BARO PUSH", HDR2, 25, 222, {"1": "B
 for k, x in (("SW12", 40), ("SW13", 85)):
     place(GSW, k, "BARO PULL", GSW, x, 250, {"1": "BARO_PULL", "2": "GND", "3": "NC", "4": "NC", "5": "NC", "6": "NC"},
           desc="PULL pair on the back of this board, either side of the shaft, wired in parallel")
-place("Sensor_Magnetic:DRV5033FAxLPG", "U7", "DRV5033FA", "Package_TO_SOT_THT:TO-92_Inline", 95, 205,
-      {"1": "+3V3", "2": "GND", "3": "BARO_UNIT"}, desc="Omnipolar Hall switch, open drain, magnet in the BARO ring")
+place("Sensor_Magnetic:DRV5033FAxDBZ", "U7", "DRV5033FA", SOT23, 95, 205,
+      {"1": "+3V3", "2": "BARO_UNIT", "3": "GND"},
+      desc="Omnipolar Hall switch, SOT-23 on the panel side, under the magnet of the BARO ring rotor (as the FCU ALT)")
 C("C14", "100nF", 125, 205, "+3V3")
-text("U7: hPa/inHg Hall switch by the", 88, 226, 1.5)
-text("shaft, magnet in the ring.", 88, 230, 1.5)
+text("U7: hPa/inHg Hall switch (SOT-23, panel side)", 88, 226, 1.5)
+text("under the magnet on the ring rotor, as the FCU ALT.", 88, 230, 1.5)
 text("PULL: SW12 + SW13 on this board, in parallel. PUSH: push board via J7.", 15, 262, 1.5)
 
 

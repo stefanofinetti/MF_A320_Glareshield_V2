@@ -24,7 +24,6 @@ OFF_BOARD = [
 NOTES = {
     "SATA 7P male 180 deg DIP (placeholder footprint)": "Measure on arrival, then draw the real footprint",
     "G5V-2 12V": "G5V-2 class DPDT signal relay, 12 V coil; measure on arrival",
-    "DRV5033FA Hall switch (TO-92)": "EFIS schematic still has the TO-92 footprint; the FCU uses SOT-23. The AJ version also works",
     "DRV5033FA Hall switch (SOT-23)": "DRV5033AJQDBZR (marking +QLAJ / 1J72) also works",
 }
 
