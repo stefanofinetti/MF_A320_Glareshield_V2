@@ -21,18 +21,14 @@ Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Refe
 8,RC1206FR-07560KL,Yageo,,Resistor 560k 1% 1206
 1,RC1206FR-07620RL,Yageo,,Resistor 620R 1% 1206
 11,4609X-101-103LF,Bourns,,Resistor network 8 x 10k bussed SIP-9
-27,150120GS75000,Wurth,,"LED green 1206 (annunciators, status)"
 200,ASMD-CWG7-NX7G2,Broadcom,516-ASMD-CWG7-NX7G2CT-ND,LED warm white 3014 on the 1206 pads (backlight); 140 needed
 3,AO3401A,AOS,785-1001-1-ND,P-MOSFET 30V SOT-23
 6,AO3400A,AOS,785-1000-1-ND,N-MOSFET 30V SOT-23
 6,B4P-VH(LF)(SN),JST,455-B4P-VH-ND,JST VH 4-pin header
 6,1825910-6,TE,450-1650-ND,Tactile 6x6 H5
 11,"74HC165D,653",Nexperia,1727-2788-1-ND,74HC165 SOIC-16
-1,"PCA9548APW,118",NXP,568-10297-1-ND,"I2C mux, drop-in for TCA9548APWR (out of stock)"
-3,TLC5927IDWR,TI,296-24468-1-ND,16 ch LED sink driver SOIC-24W
 3,DRV5033FAQDBZR,TI,296-44589-1-ND,Omnipolar Hall switch SOT-23
 3,TLV75801PDBVT,TI,296-TLV75801PDBVTCT-ND,LDO 500 mA adjustable SOT-23-5
-1,TPS2115APWR,TI,296-16940-1-ND,Power mux TSSOP-8
 7,USBLC6-2SC6,ST,497-5235-1-ND,USB ESD SOT-23-6
 2,B340A-13-F,Diodes,B340A-FDICT-ND,Schottky 40V 3A SMA (for SS34)
 2,1N4148W-7-F,Diodes,1N4148W-FDICT-ND,1N4148W SOD-123
@@ -44,6 +40,4 @@ Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Refe
 2,1715747,Phoenix Contact,277-1265-ND,"MKDS 1,5/5-5,08"
 1,1715734,Phoenix Contact,277-1264-ND,"MKDS 1,5/4-5,08"
 2,G5V-2 DC12,Omron,39-G5V-2DC12-ND,Relay DPDT 12 V coil
-3,61304011121,Wurth,732-5334-ND,"Pin header 1x40 straight, cut to length"
-1,61304011021,Wurth,732-5350-ND,"Pin header 1x40 right angle, cut to length"
 1,ABMM-12.000MHZ-B2-T,Abracon,535-9152-1-ND,Crystal 12 MHz 18 pF 7.0x5.0 4-pad
