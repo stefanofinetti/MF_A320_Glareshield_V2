@@ -350,8 +350,9 @@ looking yellow in some shots and deep orange in others
 No LED follows that shift. Choose the colour by comparing samples on the
 bench against photos of real aircraft. Candidates:
 
-* **Orange.** The RMP V5 part, already in hand.
-* **Yellow/amber.** Same Vf class, so the strings of 4 stay.
+* **Orange/amber: ruled out (2026-10-28).** The RMP V5 LEDs are 592 nm
+  (0805, from DigiKey) and look too orange on the panel, so a 590 nm amber
+  would repeat them. The V2 stays on 1206 in any case.
 * **Extra-warm white (≈2200 K).** Vf ≈ 3 V, so the strings drop to 3.
 
 ## Ring selectors: hPa/inHg and ALT 100/1000 (2026-10-17)

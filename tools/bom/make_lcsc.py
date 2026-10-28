@@ -79,9 +79,9 @@ ELSEWHERE = {"MF-RHT050": "out of stock at LCSC", "MF-RHT070": "out of stock at 
              "DC jack 2.1/5.5 mm, PJ-102A footprint": "in hand, same jacks as V1, RMP and OVHD",
              "LED 1206 orange": "colour picked on the bench: see BACKLIGHT"}
 # Backlight colour is picked on the bench: 200 of each candidate covers the
-# 144 backlight LEDs (47 per EFIS, 50 on the FCU) whichever wins.
-BACKLIGHT = [("XL-3216WWC", "XINGLIGHT", "C965830", "LED warm white 2800-3400 K 1206, Vf 3.3 V (backlight candidate)"),
-             ("KP-3216SYC", "Kingbright", "C598300", "LED amber 590 nm 1206, Vf 2.0 V (backlight candidate)")]
+# 144 backlight LEDs (47 per EFIS, 50 on the FCU). Amber is out: the RMP V5
+# 592 nm LEDs already proved too orange.
+BACKLIGHT = [("XL-3216WWC", "XINGLIGHT", "C965830", "LED warm white 2800-3400 K 1206, Vf 3.3 V (backlight candidate)")]
 # Pin headers are bought as 1 x 40 strips and cut.
 HEADERS = {"vertical": ("2.54-1*40P", "BOOMELE", "C2337", "Pin header 1x40 2.54 mm straight, cut to length"),
            "horizontal": ("2.54-1*40P", "BOOMELE", "C2334", "Pin header 1x40 2.54 mm right angle, cut to length")}
