@@ -349,8 +349,10 @@ kept its place. Clearances checked against `3D Files/FCU.FCStd`:
 Then re-routed from scratch with the procedure in `tools/pcbgen/README.md`.
 Freerouting left U5 pin 24 and R8 (+3V3), and `astar_route.py` closed both.
 177 fence vias, GND pours, **DRC 0 violations, 0 unconnected, parity
-clean**. Component values are on Fab, references on the silkscreen, as
-before.
+clean**. Every value is now on the silkscreen, outside its part
+(`tools/pcbgen/silk_values.py`); until then the FCU had them only on Fab,
+against the user's rule. LEDs show their colour code: G green, WW warm
+white.
 
 ### What colour the real panel is
 

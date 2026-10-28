@@ -52,6 +52,7 @@ KiCad plugin:
 | `astar_route.py` | Routes one leftover pad by a clearance-aware grid search: `board ref pad width clearance` |
 | `fence.py` | GND vias every 1.5 mm along the Korry case walls (light barrier), after routing |
 | `pour.py` | GND pours on both layers, after the fence |
+| `silk_values.py` | Every value on the silkscreen of its side, outside the body, clear of pads, holes and other silk; LEDs show their colour (G, WW). Run after placement, before the DRC |
 
 1. **Netlist:** `KCLI sch export netlist --format kicadsexpr -o fcu.net FCU/FCU.kicad_sch`.
 2. **Geometry:** copy `3D Files/FCU.FCStd`, then
@@ -71,10 +72,11 @@ KiCad plugin:
    Try `astar_route.py`. If it finds no path, the user routes them in KiCad
    with the interactive router (shove).
 8. **Light barrier and pours:** `KPY fence.py FCU/FCU.kicad_pcb`, then `KPY pour.py FCU/FCU.kicad_pcb`.
-9. **Check:** `KCLI pcb drc --format json --schematic-parity --refill-zones --save-board -o drc.json FCU/FCU.kicad_pcb`.
+9. **Values on the silkscreen:** `KPY silk_values.py FCU/FCU.kicad_pcb`. The user solders from the silkscreen.
+10. **Check:** `KCLI pcb drc --format json --schematic-parity --refill-zones --save-board -o drc.json FCU/FCU.kicad_pcb`.
    The target is 0 violations, 0 unconnected and 0 parity issues;
    silkscreen warnings are cleaned up by hand.
-10. **STEP:** `KCLI pcb export step --force -o FCU/FCU.step FCU/FCU.kicad_pcb`.
+11. **STEP:** `KCLI pcb export step --force -o FCU/FCU.step FCU/FCU.kicad_pcb`.
 
 Net classes and rules are in `FCU/FCU.kicad_pro`:
 * Default track 0.25, clearance 0.2, via 0.6/0.3.
