@@ -64,12 +64,10 @@ LCSC = {
     ("1N4148W", "SOD-123"): ("1N4148W-7-F", "Diodes", "C83528", "Diode 1N4148W SOD-123"),
     ("BAT43W", "SOD-123"): ("BAT43W-7-F", "Diodes", "C134398", "Schottky BAT43W SOD-123"),
     ("SB560", "DO-201AD"): ("SB560", "Good-Ark", "C180188", "Schottky 60V 5A DO-201AD"),
-    ("MF-RHT200", "radial THT"): ("MF-RHT200-0", "BOURNS", "C3762533", "PTC fuse 2 A"),
     ("JST VH B4P-VH 4-pin 3.96 mm", "THT"): ("B4P-VH(LF)(SN)", "JST", "C160317", "JST VH 4-pin header"),
     ("USB-A receptacle, vertical THT (Molex 105057)", "THT"): ("1050570001", "MOLEX", "", "USB-A receptacle vertical THT"),
     ("Screw terminal 4-way 5.08 mm", "THT"): ("1715734", "Phoenix Contact", "C480520", "MKDS 1,5/4-5,08"),
     ("Screw terminal 5-way 5.08 mm", "THT"): ("1715747", "Phoenix Contact", "C5443561", "MKDS 1,5/5-5,08"),
-    ("Tactile 6 x 6 mm, H 5 mm (TE 1825910-6)", "THT"): ("1825910-6", "TE", "C428628", "Tactile 6x6 H5"),
     ("G5V-2 12V", "DIP-8 THT"): ("G5V-2-DC12", "OMRON", "C28089", "Signal relay DPDT 12 V coil"),
 }
 # Out of stock at LCSC on 2026-10-28, or already bought: printed, not uploaded.
@@ -77,6 +75,7 @@ ELSEWHERE = {"MF-RHT050": "in hand", "MF-RHT070": "out of stock at LCSC: the use
              "R-78E5.0-1.0": "in hand: 2 RECOM R-78E5.0-1.0 + 4 CUI P78A05-1000 (same pinout, 8-28 V in)",
              "APEM MJTP1243 (small Korry)": "in hand",
              "PEC11R-4230F-N0024": "already bought",
+             "MF-RHT200": "in hand", "Tactile 6 x 6 mm, H 5 mm (TE 1825910-6)": "in hand",
              "USB-B receptacle, horizontal THT": "in hand",
              "DC jack 2.1/5.5 mm, PJ-102A footprint": "in hand, same jacks as V1, RMP and OVHD"}
 # Backlight LEDs: at least 200, enough for every board and for mistakes
