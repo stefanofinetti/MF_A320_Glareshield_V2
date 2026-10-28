@@ -32,8 +32,8 @@ place("Power_Protection:USBLC6-2SC6", "U4", "USBLC6-2SC6", SOT236, 80, 115,
       {"1": "LOC_DM", "6": "LOC_DM", "3": "LOC_DP", "4": "LOC_DP", "2": "GND", "5": "VBUS_LOC"},
       desc="ESD on the local USB")
 text("VBUS_LOC only biases the ESD part: the Zero is always fed by U2.", 15, 135, 1.5)
-place("Connector:Barrel_Jack_Switch", "J5", "12V IN", "Connector_BarrelJack:BarrelJack_Horizontal",
-      120, 115, {"1": "12V_JACK", "2": "GND", "3": "GND"}, desc="2.1/5.5 mm, centre positive")
+place("Connector:Barrel_Jack_Switch", "J5", "12V IN", "GSV2:Barrel_Jack_5.5mmODx2.1mmID_PJ-102A",
+      120, 115, {"1": "12V_JACK", "2": "GND", "3": "GND"}, desc="CUI PJ-102A footprint, 2.1/5.5 mm, centre positive (jacks in hand)")
 PF("F2", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", 162, 112, "12V_JACK", "12V_JACKF")
 place("Device:D_Schottky", "D2", "SS34", "Diode_SMD:D_SMA", 190, 112.5, {"2": "12V_JACKF", "1": "12V_LOC"},
       desc="Reverse protection: local 12 V")

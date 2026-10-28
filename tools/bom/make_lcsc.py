@@ -65,8 +65,6 @@ LCSC = {
     ("MF-RHT200", "radial THT"): ("MF-RHT200-0", "BOURNS", "C3762533", "PTC fuse 2 A"),
     ("JST VH B4P-VH 4-pin 3.96 mm", "THT"): ("B4P-VH(LF)(SN)", "JST", "C160317", "JST VH 4-pin header"),
     ("USB-A receptacle, horizontal THT (Molex 67643)", "THT"): ("676432910", "MOLEX", "C564920", "USB-A receptacle THT"),
-    ("USB-B receptacle, horizontal THT", "THT"): ("USB-B10-BRW", "XUNPU", "C720549", "USB-B receptacle right angle THT, standard pinout"),
-    ("DC jack 2.1/5.5 mm, horizontal", "THT"): ("PJ-002A", "CUI", "C3096082", "DC jack 2.0 mm pin THT"),
     ("Screw terminal 4-way 5.08 mm", "THT"): ("1715734", "Phoenix Contact", "C480520", "MKDS 1,5/4-5,08"),
     ("Screw terminal 5-way 5.08 mm", "THT"): ("1715747", "Phoenix Contact", "C5443561", "MKDS 1,5/5-5,08"),
     ("Tactile 6 x 6 mm, H 5 mm (TE 1825910-6)", "THT"): ("1825910-6", "TE", "C428628", "Tactile 6x6 H5"),
@@ -77,6 +75,8 @@ ELSEWHERE = {"MF-RHT050": "out of stock at LCSC", "MF-RHT070": "out of stock at 
              "R-78E5.0-1.0": "in hand: 2 RECOM R-78E5.0-1.0 + 4 CUI P78A05-1000 (same pinout, 8-28 V in)",
              "APEM MJTP1243 (small Korry)": "out of stock at LCSC",
              "PEC11R-4230F-N0024": "already bought",
+             "USB-B receptacle, horizontal THT": "in hand",
+             "DC jack 2.1/5.5 mm, PJ-102A footprint": "in hand, same jacks as V1, RMP and OVHD",
              "LED 1206 orange": "colour picked on the bench: see BACKLIGHT"}
 # Backlight colour is picked on the bench: 200 of each candidate covers the
 # 144 backlight LEDs (47 per EFIS, 50 on the FCU) whichever wins.

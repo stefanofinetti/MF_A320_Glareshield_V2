@@ -10,8 +10,8 @@ g.LOCAL_LIBS["TPS2115A"] = sys.argv[2]
 # ================================================================ circuit
 # ---- 1. 12 V input -----------------------------------------------------
 text("1 · 12 V INPUT — reverse protection, one fuse per branch", 20, 22)
-place("Connector:Barrel_Jack_Switch", "J1", "12V IN", "Connector_BarrelJack:BarrelJack_Horizontal",
-      30, 45, {"1": "12V_IN", "2": "GND", "3": "GND"}, desc="2.1/5.5 mm, centre positive")
+place("Connector:Barrel_Jack_Switch", "J1", "12V IN", "GSV2:Barrel_Jack_5.5mmODx2.1mmID_PJ-102A",
+      30, 45, {"1": "12V_IN", "2": "GND", "3": "GND"}, desc="CUI PJ-102A footprint, 2.1/5.5 mm, centre positive (jacks in hand)")
 place("Device:D_Schottky", "D1", "SB560", DIODE, 73, 42.5, {"2": "12V_IN", "1": "+12V_RAW"},
       desc="5 A 60 V Schottky, reverse protection")
 PF("F1", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", 105, 40, "+12V", "12V_LEDREG")

@@ -190,7 +190,7 @@ that has been proven in service, or follows the FE1.1s datasheet.
 
 | Block | Parts | Origin |
 |---|---|---|
-| 12 V input | J1 barrel jack, D1 SB560 (reverse protection), F1 0.7 A LED 5 V / F2 2 A sections 12 V / F3 0.5 A logic | V1 PSU, 1N5822 → SB560 for 5 A |
+| 12 V input | J1 barrel jack (PJ-102A footprint, the jacks in hand from V1, RMP and OVHD), D1 SB560 (reverse protection), F1 0.7 A LED 5 V / F2 2 A sections 12 V / F3 0.5 A logic | V1 PSU, 1N5822 → SB560 for 5 A |
 | LED 5 V | U1 RECOM R-78E5.0-1.0, 100 µF + 10 µF in, 10 µF + 47 µF out | RECOM datasheet (max 220 µF on the output) |
 | Logic 5 V | U2 RECOM R-78E5.0-1.0 → U3 TPS2115A (IN1 external, IN2 PC VBUS, ILIM 0.8 A) | V1 mainboard selector; R-78E replaces the P78A05, no longer available |
 | Upstream USB | J2 USB-B, U4 USBLC6-2SC6, VBUSM divider | V1 mainboard connector |
@@ -216,7 +216,7 @@ differs.
 | Block | Parts |
 |---|---|
 | Link in | J1 SATA 7-pin, straight, on the underside (placeholder footprint until the part is chosen), USBLC6-2SC6 ESD |
-| Local inputs | J4 USB-B with USBLC6 ESD, J5 12 V jack with an MF-RHT070 polyfuse and D2 SS34 reverse protection. The EFIS works alone, without the FCU |
+| Local inputs | J4 USB-B with USBLC6 ESD, J5 12 V jack (PJ-102A footprint, as the hub) with an MF-RHT070 polyfuse and D2 SS34 reverse protection. The EFIS works alone, without the FCU |
 | Source switch | Rocker KCD1 (15 × 21 mm snap-in, 3 A) DPDT ON-OFF-ON, 6-pin, in the back wall, **LOCAL · OFF · FCU**, wired to J6 (5-way screw terminal). Pole 1 picks the 12 V: local or SATA, nothing in the centre. Pole 2 feeds the coil of K1 (G5V-2 class DPDT signal relay, 12 V coil, 1N4148 flyback) in LOCAL only. K1 moves the Zero's D+/D− from the SATA (at rest) to the local USB-B |
 | Zero 5 V | R-78E5.0-1.0, MF-RHT050 polyfuse, J2 USB-A to the Zero (short A→C cable) |
 | LED 5 V | R-78E5.0-1.0 for the 7 annunciators, 10 + 47 µF (the section board adds 22 + 100: under the 220 µF limit), 5 V LED |

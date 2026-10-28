@@ -27,8 +27,6 @@ Quantity,Manufacture Part Number,Manufacturer(optional),Description(optional),LC
 2,SS34,MDD,Schottky 40V 3A SMA,C8678,,
 2,1N4148W-7-F,Diodes,Diode 1N4148W SOD-123,C83528,,
 3,676432910,MOLEX,USB-A receptacle THT,C564920,,
-3,USB-B10-BRW,XUNPU,"USB-B receptacle right angle THT, standard pinout",C720549,,
-3,PJ-002A,CUI,DC jack 2.0 mm pin THT,C3096082,,
 2,1715747,Phoenix Contact,"MKDS 1,5/5-5,08",C5443561,,
 2,G5V-2-DC12,OMRON,Signal relay DPDT 12 V coil,C28089,,
 3,1206W4F2201T5E,UNI-ROYAL,Resistor 2.2k 1% 1206,C17948,,

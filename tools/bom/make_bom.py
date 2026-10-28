@@ -43,7 +43,7 @@ def part(value, fp, desc):
     if f.startswith("JST_VH"): return "JST VH B4P-VH 4-pin 3.96 mm"
     if f.startswith("USB_A"): return "USB-A receptacle, horizontal THT (Molex 67643)"
     if f.startswith("USB_B"): return "USB-B receptacle, horizontal THT"
-    if f.startswith("BarrelJack"): return "DC jack 2.1/5.5 mm, horizontal"
+    if f.startswith("Barrel_Jack"): return "DC jack 2.1/5.5 mm, PJ-102A footprint"
     if f.startswith("TerminalBlock"):
         return "Screw terminal %s-way 5.08 mm" % re.search(r"MKDS-1,5-(\d+)", f).group(1)
     if f.startswith("FPC_SH1106"): return "OLED 1.3in SH1106 bare glass, 30-pin FPC"
