@@ -1,4 +1,5 @@
 (sym_lib_table
   (version 7)
   (lib (name "TPS2115A")(type "KiCad")(uri "${KIPRJMOD}/TPS2115A.kicad_sym")(options "")(descr "TI TPS2115A power mux, as on the V1 mainboard"))
+  (lib (name "CY7C65632")(type "KiCad")(uri "${KIPRJMOD}/CY7C65632.kicad_sym")(options "")(descr "Infineon CY7C65632-48AXC USB 2.0 hub, from tools/schgen/mk_cy7c65632.py"))
 )

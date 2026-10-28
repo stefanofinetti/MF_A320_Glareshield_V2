@@ -24,7 +24,7 @@ they differ, and the summary at the top is kept current.
      12 V adapter      PC (USB-B)
           │                │
    ┌──────▼────────────────▼──────────────── FCU unit ──┐
-   │ HUB board (floor, rear): DC jack · USB-B · FE1.1s  │
+   │ HUB board (floor, rear): DC jack · USB-B · CY7C65632 │
    │ 2 × R-78E 12→5 V (LED, logic) · TPS2115A           │
    │ master rocker (12 V + TPS2115A off)                │
    │   P1 USB-A ─→ FCU Zero        J7 ─→ FCU power      │
@@ -187,7 +187,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 ## Hub_Power — schematic 0.1 (2026-10-17)
 
 `Hub_Power/Hub_Power.kicad_sch`, ERC clean. Each block reuses a V1 circuit
-that has been proven in service, or follows the FE1.1s datasheet.
+that has been proven in service, or follows the hub chip's datasheet.
 
 | Block | Parts | Origin |
 |---|---|---|
@@ -195,7 +195,7 @@ that has been proven in service, or follows the FE1.1s datasheet.
 | LED 5 V | U1 RECOM R-78E5.0-1.0, 100 µF + 10 µF in, 10 µF + 47 µF out | RECOM datasheet (max 220 µF on the output) |
 | Logic 5 V | U2 RECOM R-78E5.0-1.0 → U3 TPS2115A (IN1 external, IN2 PC VBUS, ILIM 0.8 A) | V1 mainboard selector; R-78E replaces the P78A05, no longer available |
 | Upstream USB | J2 USB-B, U4 USBLC6-2SC6, VBUSM divider | V1 mainboard connector |
-| Hub | U5 FE1.1s, 12 MHz crystal, REXT 2.7k 1 %, 10 µF on VD33/VD18, self-powered | datasheet |
+| Hub | U5 **CY7C65632-48AXC** (Infineon HX2VL, TQFP-48 0.5 mm, 2026-10-28; was FE1.1s, which only AliExpress/LCSC sell). Internal 5→3.3 V regulator: VCC from +5V, VREG feeds all VCC_A/VCC_D, 10 µF + 3 × 100 nF. 12 MHz crystal (SEL48 = SEL27 = 1), RREF 649R 1 %, RESET# from PC VBUS via 4.7k/10k + 1 µF, SELFPWR = 1, PORTNUM1 = 1 so 3 ports are reported, GANG 560k down. No EEPROM; USB pull-ups/downs and series R are internal. Symbol from `tools/schgen/mk_cy7c65632.py` | Infineon datasheet 001-67568 Rev. *O |
 | Downstream (revised 2026-10-22) | P1: J3 USB-A to the FCU Zero, 0.5 A polyfuse + 10 µF. P2/P3: J4/J5 SATA to EFIS L/R (D+/D−, +12V_SEC through F5/F6 MF-RHT070), USBLC6 ESD on each. P4 unused | — |
 | Section power (revised 2026-10-22) | J7 JST VH 4-pin to the FCU only: +12V_SEC, GND, +5V_LED, GND | — |
 | Master switch (2026-10-22) | Rocker KCD1 (15 × 21 mm snap-in, 3 A) DPDT ON-ON, 6-pin, using the common and the ON contact of each pole, in the back wall, wired to J8 (screw terminal, 5.08 mm). Pole 1 (T1–T2) switches the 12 V input directly. Pole 2 (T3–T4) holds OFF_X at GND while ON. In OFF, R14 pulls it up: TPS2115A D0 = 1 and, through D2, D1 = 1, so its output goes Hi-Z and the hub cannot run on PC VBUS either (TI datasheet, Table 1). OFF means everything off, including both EFIS units in FCU mode | TPS2115A datasheet |

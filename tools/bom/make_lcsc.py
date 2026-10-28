@@ -58,7 +58,6 @@ LCSC = {
     ("TLV758P", "SOT-23-5"): ("TLV75801PDBVR", "TI", "C2877852", "LDO 500 mA adjustable SOT-23-5"),
     ("USBLC6-2SC6", "SOT-23-6"): ("USBLC6-2SC6", "ST", "C7519", "USB ESD protection SOT-23-6"),
     ("TPS2115A", "TSSOP-8"): ("TPS2115APWR", "TI", "C70287", "Power mux TSSOP-8"),
-    ("FE1.1s", "SSOP-28"): ("FE1.1S-BSOP28BCN", "Terminus", "C9359", "USB 2.0 4-port hub SSOP-28"),
     ("12MHz", "SMD 7 x 5"): ("7050 12M 18PF 30PPM", "SOSET", "C6071585", "Crystal 12 MHz 18 pF 7050 4-pad"),
     ("SS34", "SMA"): ("SS34", "MDD", "C8678", "Schottky 40V 3A SMA"),
     ("1N4148W", "SOD-123"): ("1N4148W-7-F", "Diodes", "C83528", "Diode 1N4148W SOD-123"),
@@ -75,7 +74,7 @@ ELSEWHERE = {"MF-RHT050": "in hand", "MF-RHT070": "out of stock at LCSC: the use
              "R-78E5.0-1.0": "in hand: 2 RECOM R-78E5.0-1.0 + 4 CUI P78A05-1000 (same pinout, 8-28 V in)",
              "APEM MJTP1243 (small Korry)": "in hand",
              "PEC11R-4230F-N0024": "already bought",
-             "MF-RHT200": "in hand", "Tactile 6 x 6 mm, H 5 mm (TE 1825910-6)": "in hand",
+             "MF-RHT200": "in hand", "CY7C65632-48AXC": "DigiKey order (LCSC not checked)", "649 1%": "DigiKey order (LCSC not checked)", "Tactile 6 x 6 mm, H 5 mm (TE 1825910-6)": "in hand",
              "USB-B receptacle, horizontal THT": "in hand",
              "DC jack 2.1/5.5 mm, PJ-102A footprint": "in hand, same jacks as V1, RMP and OVHD"}
 # Backlight LEDs: at least 200, enough for every board and for mistakes

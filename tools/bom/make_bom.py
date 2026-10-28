@@ -59,7 +59,7 @@ def part(value, fp, desc):
 
 PKG = (("_1206_", "1206"), ("CP_Radial_D6.3mm", "radial D6.3"), ("SOT-23-6", "SOT-23-6"),
        ("SOT-23-5", "SOT-23-5"), ("SOT-23", "SOT-23"), ("SOIC-16", "SOIC-16"),
-       ("TSSOP-24", "TSSOP-24"), ("TSSOP-8", "TSSOP-8"), ("SSOP-28", "SSOP-28"),
+       ("TSSOP-24", "TSSOP-24"), ("TSSOP-8", "TSSOP-8"), ("TQFP-48", "TQFP-48"), ("SSOP-28", "SSOP-28"),
        ("D_SMA", "SMA"), ("SOD-123", "SOD-123"), ("DO-201AD", "DO-201AD"),
        ("R_Array_SIP9", "SIP-9"), ("TO-92", "TO-92"), ("MF-RHT", "radial THT"),
        ("R-78E", "SIP-3 THT"), ("TLC5927", "SOIC-24 wide"), ("Crystal_SMD", "SMD 7 x 5"),

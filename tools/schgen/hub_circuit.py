@@ -6,6 +6,7 @@ from schgen import *
 OUT = sys.argv[1]
 g.PROJ = "Hub_Power"
 g.LOCAL_LIBS["TPS2115A"] = sys.argv[2]
+g.LOCAL_LIBS["CY7C65632"] = sys.argv[2].replace("TPS2115A.kicad_sym", "CY7C65632.kicad_sym")
 
 # ================================================================ circuit
 # ---- 1. 12 V input -----------------------------------------------------
@@ -63,38 +64,43 @@ place("Connector:USB_B", "J2", "USB B", "Connector_USB:USB_B_OST_USB-B1HSxx_Hori
 place("Power_Protection:USBLC6-2SC6", "U4", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", 298, 50,
       {"1": "USB_UP_DM", "6": "USB_UP_DM", "3": "USB_UP_DP", "4": "USB_UP_DP", "2": "GND", "5": "VBUS_UP"},
       desc="ESD on the only port that leaves the case")
-R("R7", "100k", 335, 38, "VBUS_UP", "VBUSM")
-R("R8", "100k", 335, 62, "VBUSM", "GND")
-text("VBUSM: hub detaches when the PC is off", 300, 76, 1.5)
+R("R7", "4.7k", 335, 38, "VBUS_UP", "HUB_RST")
+R("R8", "10k", 335, 62, "HUB_RST", "GND")
+C("C13", "1uF", 350, 62, "HUB_RST")
+text("HUB_RST: PC VBUS through 4.7k/10k (3.4 V) and 1 uF holds the hub in reset while the PC is off (datasheet fig. 9)", 300, 76, 1.5)
 
 # ---- 5. hub -----------------------------------------------------------
-text("5 · USB HUB FE1.1s — 3 of 4 ports used, self powered, ports always on", 220, 85)
-place("Interface_USB:FE1.1s", "U5", "FE1.1s", "Package_SO:SSOP-28_3.9x9.9mm_P0.635mm", 265, 132, {
-    "1": "GND", "2": "XOUT", "3": "XIN",
-    "4": "NC", "5": "NC", "6": "USB_P3_DM", "7": "USB_P3_DP",
-    "8": "USB_P2_DM", "9": "USB_P2_DP", "10": "USB_P1_DM", "11": "USB_P1_DP",
-    "12": "VD18", "28": "VD18", "13": "VD33", "21": "VD33", "14": "REXT",
-    "15": "USB_UP_DM", "16": "USB_UP_DP", "17": "XRSTJ", "18": "VBUSM", "19": "VD33",
-    "20": "+5V", "22": "NC", "23": "NC", "24": "NC", "25": "NC", "26": "OVCJ", "27": "NC"})
+text("5 · USB HUB CY7C65632-48AXC (HX2VL, TQFP-48 0.5 mm) — 3 ports reported, self powered, ports always on", 220, 85)
+NC_PINS = ["21", "22", "23", "27", "28", "29", "30", "31", "32", "33", "35", "36", "40", "41", "42", "43", "45", "46"]
+pins = {"47": "+5V", "48": "3V3_HUB", "1": "3V3_HUB", "7": "3V3_HUB", "12": "3V3_HUB", "16": "3V3_HUB", "19": "3V3_HUB",
+        "34": "3V3_HUB", "38": "3V3_HUB", "14": "XIN", "15": "XOUT", "11": "RREF", "26": "HUB_RST",
+        "37": "HUB_SELFPWR", "39": "HUB_GANG", "25": "3V3_HUB", "44": "3V3_HUB", "24": "HUB_PORTNUM1",
+        "2": "GND", "8": "GND", "13": "GND", "20": "GND",
+        "3": "USB_UP_DM", "4": "USB_UP_DP", "5": "USB_P1_DM", "6": "USB_P1_DP",
+        "9": "USB_P2_DM", "10": "USB_P2_DP", "17": "USB_P3_DM", "18": "USB_P3_DP"}
+pins.update({n: "NC" for n in NC_PINS})
+place("CY7C65632:CY7C65632", "U5", "CY7C65632-48AXC", "Package_QFP:TQFP-48_7x7mm_P0.5mm", 275, 132, pins,
+      desc="Infineon HX2VL 4-port USB 2.0 hub, internal 3.3 V regulator")
 place("Device:Crystal_GND24", "Y1", "12MHz", "Crystal:Crystal_SMD_EuroQuartz_MQ-4Pin_7.0x5.0mm_HandSoldering",
-      212, 116, {"1": "XIN", "3": "XOUT", "2": "GND", "4": "GND"})
+      212, 116, {"1": "XIN", "3": "XOUT", "2": "GND", "4": "GND"}, desc="Abracon ABMM-12.000MHZ-B2-T, 18 pF, 7.0 x 5.0 mm")
 C("C11", "22pF", 200, 135, "XIN")
 C("C12", "22pF", 226, 135, "XOUT")
-R("R9", "2k7 1%", 213, 162, "REXT", "GND")
-R("R10", "10k", 330, 100, "VD33", "XRSTJ")
-C("C13", "1uF", 330, 124, "XRSTJ")
-R("R11", "10k", 350, 100, "VD33", "OVCJ")
-C("C14", "10uF", 300, 150, "VD33")
-C("C15", "100nF", 315, 150, "VD33")
-C("C16", "10uF", 330, 150, "VD18")
-C("C17", "100nF", 345, 150, "VD18")
-C("C18", "10uF", 360, 150, "+5V")
-C("C19", "100nF", 375, 150, "+5V")
-text("REXT 2.7k 1% · 10 uF on VD33_O and VD18_O (datasheet) · BUSJ high = self powered", 225, 168, 1.5)
-text("LED/EEPROM pins unused: no LEDs, no EEPROM (TESTJ has its own pull-up). PWRJ unused: ports always powered.", 225, 172, 1.5)
+R("R9", "649 1%", 213, 162, "RREF", "GND")
+R("R10", "10k", 345, 100, "3V3_HUB", "HUB_SELFPWR")
+R("R11", "10k", 360, 100, "3V3_HUB", "HUB_PORTNUM1")
+R("R12", "560k", 375, 100, "HUB_GANG", "GND")
+C("C14", "10uF", 320, 145, "3V3_HUB")
+C("C15", "100nF", 333, 145, "3V3_HUB")
+C("C16", "100nF", 346, 145, "3V3_HUB")
+C("C17", "100nF", 359, 145, "3V3_HUB")
+C("C18", "10uF", 372, 145, "+5V")
+C("C19", "100nF", 385, 145, "+5V")
+text("VREG (pin 48) feeds every VCC_A/VCC_D pin; one 100 nF per side of the chip. RREF 649R 1%. SEL48 = SEL27 = 1: 12 MHz crystal.", 225, 170, 1.5)
+text("SELFPWR = 1 self powered · PORTNUM1 = 1, PORTNUM2 = 0 (internal pull-down): 3 ports reported · GANG 560k down: individual mode.", 225, 173.5, 1.5)
+text("No EEPROM, no port LEDs, no power switches: PWR#/OVR# open (OVR# has an internal pull-up). USB pull-ups/downs and series R are internal.", 225, 177, 1.5)
 
 # ---- 6. downstream ports ----------------------------------------------
-text("6 · DOWNSTREAM — P1 USB-A to the FCU Zero, P2/P3 SATA to the EFIS units, P4 unused (DM/DP open)", 220, 180)
+text("6 · DOWNSTREAM — P1 USB-A to the FCU Zero, P2/P3 SATA to the EFIS units, P4 not reported", 220, 182)
 place("Connector:USB_A", "J3", "P1 FCU", "Connector_USB:USB_A_Molex_105057_Vertical", 225, 200,
       {"1": "VBUS_P1", "2": "USB_P1_DM", "3": "USB_P1_DP", "4": "GND", "SH": "GND"})
 PF("F4", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 260, 195, "+5V", "VBUS_P1")
