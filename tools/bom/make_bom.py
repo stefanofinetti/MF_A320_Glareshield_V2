@@ -11,15 +11,15 @@ BOARDS = [  # sheet, csv, copies, why
     ("EFIS_Back", "EFIS_Back", 2, "one back board per EFIS"),
     ("Hub_Power", "Hub_Power", 1, "FCU hub"),
     ("OLED_Carrier", "OLED_Carrier", 2, "one per strip of three OLEDs (L1-L3, R1-R3)"),
+    ("OLED_Carrier_1", "OLED_Carrier_1", 2, "one-glass carrier for the EFIS QNH display, one per EFIS"),
     ("PushPull_Buttons", "PushPull_Buttons", 6, "one per knob: SPD, HDG, ALT, V/S, BARO x 2"),
     ("PushPull_Encoder", "PushPull_Encoder", 6, "one per knob: SPD, HDG, ALT, V/S, BARO x 2"),
 ]
 # Parts on no schematic: the rockers sit in the back wall and reach the boards
-# through screw terminals, and the EFIS OLED is a module on a header.
+# through screw terminals.
 OFF_BOARD = [
     ("Rocker KCD1 DPDT ON-ON, 6-pin, 15 x 21 mm snap-in", "panel mount", 1, "Hub master switch, wired to Hub J8"),
     ("Rocker KCD1 DPDT ON-OFF-ON, 6-pin, 15 x 21 mm snap-in", "panel mount", 2, "EFIS LOCAL / OFF / FCU, wired to EFIS_Back J6"),
-    ("OLED module 1.3in SH1106 I2C, 4-pin VCC GND SCL SDA", "module", 2, "EFIS QNH display, on EFIS J1"),
 ]
 NOTES = {
     "SATA 7P male 180 deg DIP (placeholder footprint)": "Measure on arrival, then draw the real footprint",

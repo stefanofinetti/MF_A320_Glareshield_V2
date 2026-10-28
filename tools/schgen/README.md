@@ -11,6 +11,7 @@ or a no-connect flag, so connectivity is explicit and ERC can check it.
 | `fcu_circuit.py` | `FCU/FCU.kicad_sch` |
 | `pp_circuit.py` | `PushPull_Encoder/` (arg `encoder`) and `PushPull_Buttons/` (arg `buttons`) |
 | `carrier_circuit.py` | `OLED_Carrier/OLED_Carrier.kicad_sch` |
+| `carrier_circuit.py` (arg `single`) | `OLED_Carrier_1/OLED_Carrier_1.kicad_sch`, one glass for the EFIS |
 | `efis_back_circuit.py` | `EFIS_Back/EFIS_Back.kicad_sch` (one design for both EFIS) |
 
 ```

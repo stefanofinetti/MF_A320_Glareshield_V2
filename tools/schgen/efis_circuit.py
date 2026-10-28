@@ -44,8 +44,9 @@ for i, s in enumerate(["GP0 SDA · GP1 SCL (OLED)", "GP2/GP3 BARO encoder A/B", 
 
 # ---- 2. OLED + BARO stack ---------------------------------------------
 text("2 · QNH OLED · BARO encoder, push, pull · hPa/inHg", 15, 145)
-place("Connector_Generic:Conn_01x04", "J1", "OLED QNH", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
-      25, 170, {"1": "+3V3", "2": "GND", "3": "SCL", "4": "SDA"}, desc="Pin order as V1: VCC GND SCL SDA")
+place("Connector_Generic:Conn_01x06", "J1", "OLED CARRIER", "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+      25, 172, {"1": "+3V8", "2": "GND", "3": "SCL", "4": "SDA", "5": "OLED_RST", "6": "+3V3"},
+      desc="To OLED_Carrier_1 J1: +3V8, GND, SCL, SDA, OLED_RST, +3V3")
 R("R1", "4.7k", 45, 165, "+3V3", "SDA")
 R("R2", "4.7k", 62, 165, "+3V3", "SCL")
 C("C3", "10uF", 80, 170, "+3V3")
@@ -143,6 +144,19 @@ flag("+12V_SEC", 512, 170)
 flag("GND", 530, 170)
 for i in range(4):
     place("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_DIN965", 430 + i * 12, 210, {})
+
+# ---- 8. OLED supply and reset ----------------------------------------
+text("8 · OLED — bare 1.3\" SH1106 glass on OLED_Carrier_1, as the FCU strips", 420, 250)
+text("Charge pump supply: VDDB wants 3.5-4.2 V.", 420, 256, 1.5)
+text("TLV758P: VOUT = 0.55 x (1 + 59k/10k) = 3.80 V, EN tied to IN.", 420, 260, 1.5)
+place("Regulator_Linear:TLV75801PDBV", "U8", "TLV758P", "Package_TO_SOT_SMD:SOT-23-5", 445, 285,
+      {"1": "+5V_LED", "2": "GND", "3": "+5V_LED", "4": "OLED_FB", "5": "+3V8"}, desc="500 mA adjustable LDO, 3.8 V for the OLED charge pump")
+R("R9", "59k 1%", 485, 280, "+3V8", "OLED_FB")
+R("R10", "10k 1%", 502, 280, "OLED_FB", "GND")
+C("C15", "10uF", 519, 280, "+3V8")
+text("OLED_RST: RC power-on reset, as the FCU.", 420, 310, 1.5)
+R("R11", "10k", 445, 325, "+3V3", "OLED_RST")
+C("C16", "1uF", 462, 325, "OLED_RST")
 
 TITLE = "MF A320 Glareshield V2 — EFIS section"
 NSTR = 10
