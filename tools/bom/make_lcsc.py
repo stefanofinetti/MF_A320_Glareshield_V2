@@ -74,7 +74,7 @@ LCSC = {
 }
 # Out of stock at LCSC on 2026-10-28, or already bought: printed, not uploaded.
 ELSEWHERE = {"MF-RHT050": "out of stock at LCSC", "MF-RHT070": "out of stock at LCSC",
-             "R-78E5.0-1.0": "RECOM out of stock at LCSC (only clones)",
+             "R-78E5.0-1.0": "in hand: 2 RECOM R-78E5.0-1.0 + 4 CUI P78A05-1000 (same pinout, 8-28 V in)",
              "APEM MJTP1243 (small Korry)": "out of stock at LCSC",
              "PEC11R-4230F-N0024": "already bought",
              "LED 1206 orange": "colour and count wait for the bench test; RMP V5 orange in hand"}
