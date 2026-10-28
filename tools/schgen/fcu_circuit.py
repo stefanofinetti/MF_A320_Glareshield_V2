@@ -62,7 +62,7 @@ for i, (ref, ins) in enumerate(chips):
 text("Chain: U2 Q7 → GP12. U4 is the last, DS to GND. Bit order: U2 D0 first.", 150, 140, 1.5)
 
 # ---- 3. backlight -----------------------------------------------------
-text("3 · INTEGRAL BACKLIGHT — all orange LED strings on +12V_SEC, one low-side MOSFET", 420, 18)
+text("3 · INTEGRAL BACKLIGHT — all warm white LED strings on +12V_SEC, one low-side MOSFET", 420, 18)
 text("Korry, panel legend and button LEDs: sheet Backlight. +5V_LED now feeds the annunciators only.", 420, 23, 1.5)
 place("Transistor_FET:AO3400A", "Q3", "AO3400A", SOT23, 560, 120, {"1": "BL_G", "2": "GND", "3": "BL_RET"})
 R("R20", "100", 540, 115, "PWM_INTEG", "BL_G")
@@ -174,26 +174,26 @@ for i in range(22):
           435 + (i % 6) * 13, 95 + (i // 6) * 12, {})
 
 TITLE = "MF A320 Glareshield V2 — FCU section"
-NSTR = 11
+NSTR = 14
 
 # ---- backlight sub-sheet ----------------------------------------------
 su = g.sheet("Backlight", "backlight.kicad_sch", 440, 45, 60, 25, ["+12V_SEC", "BL_RET"])
 g.write(OUT, TITLE, paper="A2")
 g.start_sub(su, {"+12V_SEC", "BL_RET"})
 KSTR = [["LOC", "AP1", "AP2"], ["ATHR", "EXPED", "APPR"]]
-g.text("KORRY LEGENDS — orange 1206 LEDs in strings on +12V_SEC, one LED per Korry", 15, 18)
-g.text("Resistors for Vf 2.1 V at ~16 mA from 11.6 V: 3 LEDs 330R, 4 LEDs 180R. Recalculate after the bench Vf test.", 15, 23, 1.5)
-RV = {3: "330", 4: "180"}
+g.text("KORRY LEGENDS — warm white 1206 LEDs (XL-3216WWC) in strings on +12V_SEC, one LED per Korry", 15, 18)
+g.text("About 6 mA per string from 11.6 V, Vf about 2.85 V at 6 mA: 3 LEDs 510R, 2 LEDs 1k. Dim with the PWM, never above.", 15, 23, 1.5)
+RV = {3: "510", 2: "1k"}
 d, r, y = 101, 101, 40
 for si, grp in enumerate(KSTR):
     g.led_string(si + 1, 45, y, len(grp), d, f"R{r}", RV[len(grp)], names=grp, tag=f"K{si + 1}")
     d += len(grp); r += 1; y += 22
 y += 10
-g.text("PANEL LEGENDS — orange 1206 LEDs, strings of 4, 180R: ~3.2 V of headroom, tune R for base brightness", 15, y); y += 5
-g.text("%d strings = %d LEDs, from the user's estimate of 42-44 legend LEDs (Korry LEDs excluded). Final count after the legends are drawn." % (NSTR, NSTR * 4), 15, y, 1.5); y += 15
+g.text("PANEL LEGENDS — warm white 1206 LEDs, strings of 3, 510R: ~3 V across R, ~6 mA", 15, y); y += 5
+g.text("%d strings = %d LEDs, from the user's estimate of 42-44 legend LEDs (Korry LEDs excluded). Final count after the legends are drawn." % (NSTR, NSTR * 3), 15, y, 1.5); y += 15
 y0 = y
 for s in range(NSTR):
-    g.led_string(s + 1, 45 + (s // 6) * 130, y0 + (s % 6) * 22, 4, d, f"R{r}", "180", tag=f"P{s + 1}")
-    d += 4; r += 1
+    g.led_string(s + 1, 45 + (s // 6) * 130, y0 + (s % 6) * 22, 3, d, f"R{r}", "510", tag=f"P{s + 1}")
+    d += 3; r += 1
 g.write(OUT.replace(OUT.split("/")[-1], "backlight.kicad_sch"), TITLE + " — backlight", paper="A3", sub=True)
 

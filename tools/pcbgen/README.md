@@ -34,3 +34,49 @@ python.exe tools/pcbgen/carrier_pcb.py carrier.net OLED_Carrier/OLED_Carrier.kic
 * **Checks after every run:** `kicad-cli pcb drc --schematic-parity`. It
   must show no parity issues and no clearance or courtyard errors on the
   placed parts.
+
+## Full FCU board procedure
+
+This is how `FCU/FCU.kicad_pcb` was made (2026-10-22) and re-made
+(2026-10-28). `KPY` is `"C:/Program Files/KiCad/10.0/bin/python.exe"`,
+`KCLI` is `kicad-cli.exe` next to it, and `FR` is the Freerouting jar of the
+KiCad plugin:
+`C:/Users/sfine/Documents/KiCad/10.0/3rdparty/plugins/app_freerouting_kicad-plugin/jar/freerouting-2.4.1.jar`
+(Java is installed).
+
+| Script | Does |
+|---|---|
+| `fcu_backlight.py` | Re-places only the panel backlight on the existing board (after a string change in the schematic). Strips routing and pours, keeps every other part and its silkscreen |
+| `keepouts.py` | Rule areas for the router: front copper off the Korry walls, 0.7 mm round shaft holes and the Zero window |
+| `ses_import.py` | Imports a Freerouting `.ses` into the board |
+| `astar_route.py` | Routes one leftover pad by a clearance-aware grid search: `board ref pad width clearance` |
+| `fence.py` | GND vias every 1.5 mm along the Korry case walls (light barrier), after routing |
+| `pour.py` | GND pours on both layers, after the fence |
+
+1. **Netlist:** `KCLI sch export netlist --format kicadsexpr -o fcu.net FCU/FCU.kicad_sch`.
+2. **Geometry:** copy `3D Files/FCU.FCStd`, then
+   `FCSTD=copy.FCStd FCJSON=fcu_geo.json freecadcmd tools/pcbgen/fc_export.py`.
+3. **Placement,** run from `tools/pcbgen`:
+   * new board: `KPY fcu_pcb.py fcu.net fcu_geo.json ../../FCU/FCU.kicad_pcb`, then `KPY keepouts.py ../../FCU/FCU.kicad_pcb`;
+   * backlight only: `KPY fcu_backlight.py fcu.net fcu_geo.json ../../FCU/FCU.kicad_pcb`. The rule areas are already on the board.
+4. **DSN:** `KPY -c "import pcbnew; b=pcbnew.LoadBoard('FCU/FCU.kicad_pcb'); print(pcbnew.ExportSpecctraDSN(b, 'FCU.dsn'))"`.
+   Always export from an **unrouted** board. A DSN from a partly routed
+   board loses the existing connectivity, and Freerouting gets worse each
+   pass.
+5. **Route:** `java -jar FR --gui.enabled=false -de FCU.dsn -do FCU.ses -mp 30 > fr.log`.
+   It takes about 9 minutes. List what it left with
+   `grep "unrouted connection" fr.log`.
+6. **Import:** `KPY ses_import.py FCU/FCU.kicad_pcb FCU.ses`.
+7. **Leftovers:** one or two pads usually stay boxed in (U5 pin 24 was one).
+   Try `astar_route.py`. If it finds no path, the user routes them in KiCad
+   with the interactive router (shove).
+8. **Light barrier and pours:** `KPY fence.py FCU/FCU.kicad_pcb`, then `KPY pour.py FCU/FCU.kicad_pcb`.
+9. **Check:** `KCLI pcb drc --format json --schematic-parity --refill-zones --save-board -o drc.json FCU/FCU.kicad_pcb`.
+   The target is 0 violations, 0 unconnected and 0 parity issues;
+   silkscreen warnings are cleaned up by hand.
+10. **STEP:** `KCLI pcb export step --force -o FCU/FCU.step FCU/FCU.kicad_pcb`.
+
+Net classes and rules are in `FCU/FCU.kicad_pro`:
+* Default track 0.25, clearance 0.2, via 0.6/0.3.
+* Power class (+12V_SEC, BL_RET, +5V_LED, ANN_RAIL, +3V3, +3V8, GND): track 0.5, clearance 0.25, via 0.8/0.4.
+* Minimum track 0.15.

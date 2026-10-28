@@ -31,7 +31,7 @@ NOTES = {
 def part(value, fp, desc):
     f = fp.split(":")[-1]
     if f.startswith("LED_1206"):
-        for c in ("green", "orange"):
+        for c in ("green", "orange", "warm white"):
             if value.lower().startswith(c):
                 return "LED 1206 %s" % c
         return "LED 1206 indicator (%s)" % value

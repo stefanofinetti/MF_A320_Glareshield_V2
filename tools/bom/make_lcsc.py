@@ -28,6 +28,7 @@ LCSC = {
     ("680", "1206"): R("1206W4F6800T5E", "C17975", "680R"),
     ("620", "1206"): ("1206W4J0621T5E", "UNI-ROYAL", "C25391", "Resistor 620R 5% 1206 (the 1% one is out of stock)"),
     ("2k7 1%", "1206"): R("1206W4F2701T5E", "C17950", "2.7k"),
+    ("510", "1206"): R("1206W4F5100T5E", "C17991", "510R"),
     ("560k", "1206"): R("1206W4F5603T5E", "C17993", "560k"),
     ("10k", "SIP-9"): ("4609X-101-103LF", "BOURNS", "C840660", "Resistor network 8 x 10k bussed SIP-9"),
     ("10uF", "1206"): ("CL31A106KAHNNNE", "SAMSUNG", "C9807", "MLCC 10uF 25V X5R 1206"),
@@ -43,6 +44,7 @@ LCSC = {
     ("100uF/16V", "radial D6.3"): ("NXA25V100M6.3*11 2.5TP", "SAMYOUNG", "C165558", "Electrolytic 100uF 25V 6.3x11 P2.5"),
     ("47uF/16V", "radial D6.3"): ("NXB16V47M5*11 2.5TP", "SAMYOUNG", "C346928", "Electrolytic 47uF 16V 5x11, leads formed to P2.5"),
     ("22uF/16V", "radial D6.3"): ("NXA25V22M5*11 2.5TP", "SAMYOUNG", "C2835672", "Electrolytic 22uF 25V 5x11, leads formed to P2.5"),
+    ("LED 1206 warm white", "1206"): ("XL-3216WWC", "XINGLIGHT", "C965830", "LED warm white 2800-3400 K 1206, backlight"),
     ("LED 1206 green", "1206"): ("KT-1206G", "Hubei KENTO Elec", "C14641", "LED green 1206"),
     ("LED 1206 indicator (12V)", "1206"): ("KT-1206G", "Hubei KENTO Elec", "C14641", "LED green 1206"),
     ("LED 1206 indicator (5V LED)", "1206"): ("KT-1206G", "Hubei KENTO Elec", "C14641", "LED green 1206"),
@@ -76,14 +78,9 @@ ELSEWHERE = {"MF-RHT050": "out of stock at LCSC", "MF-RHT070": "out of stock at 
              "APEM MJTP1243 (small Korry)": "out of stock at LCSC",
              "PEC11R-4230F-N0024": "already bought",
              "USB-B receptacle, horizontal THT": "in hand",
-             "DC jack 2.1/5.5 mm, PJ-102A footprint": "in hand, same jacks as V1, RMP and OVHD",
-             "LED 1206 orange": "colour picked on the bench: see BACKLIGHT"}
-# Backlight colour is picked on the bench: 200 of each candidate covers the
-# 144 backlight LEDs (47 per EFIS, 50 on the FCU). Amber is out: the RMP V5
-# 592 nm LEDs already proved too orange.
-BACKLIGHT = [("XL-3216WWC", "XINGLIGHT", "C965830", "LED warm white 2800-3400 K 1206, Vf 3.3 V (backlight candidate)"),
-             ("XL-3216UYC-FB", "XINGLIGHT", "C3646939", "LED yellow 588 nm 1206, 180 mcd (backlight candidate)"),
-             ("SZYY1206YG", "SZYY", "C434442", "LED yellow-green 576 nm 1206, 70 mcd (backlight candidate)")]
+             "DC jack 2.1/5.5 mm, PJ-102A footprint": "in hand, same jacks as V1, RMP and OVHD"}
+# Backlight LEDs: at least 200, enough for every board and for mistakes
+BACKLIGHT_MIN = 200
 # Pin headers are bought as 1 x 40 strips and cut.
 HEADERS = {"vertical": ("2.54-1*40P", "BOOMELE", "C2337", "Pin header 1x40 2.54 mm straight, cut to length"),
            "horizontal": ("2.54-1*40P", "BOOMELE", "C2334", "Pin header 1x40 2.54 mm right angle, cut to length")}
@@ -106,8 +103,8 @@ for sheet, n in copies.items():
 for k, p in pins.items():
     if p:
         need[HEADERS[k]] = -(-p // 40)
-for b in BACKLIGHT:
-    need[b] = 200
+bl = LCSC[("LED 1206 warm white", "1206")]
+need[bl] = max(need.get(bl, 0), BACKLIGHT_MIN)
 
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)

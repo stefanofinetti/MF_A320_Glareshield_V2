@@ -251,7 +251,7 @@ Projects reference it as `${KIPRJMOD}/../Libraries`, nickname **GSV2**.
 Korry, as on V1: small ones on an **APEM MJTP1243** (6 × 3.5 mm,
 `Button_Switch_THT:SW_PUSH_1P1T_6x3.5mm_H4.3_APEM_MJTP1243`). AP1, AP2 and
 A/THR on a **TE 1825910-6** 6 × 6 mm (`Button_Switch_THT:SW_PUSH_6mm_H5mm`). Each
-has a 1206 green annunciator LED and a 1206 orange legend LED (in the
+has a 1206 green annunciator LED and a 1206 warm white legend LED (in the
 backlight strings, see *Korry legends join the strings*). The
 G-Switch of the OVHD does not fit the small Korry.
 
@@ -270,7 +270,7 @@ layout.
 | Inputs | 4 × 74HC165 (27 used, 5 spare), 4 × 10k SIP-9 bussed networks |
 | Switches | 7 Korry on APEM MJTP1243, MODE and RANGE on the 1P8T, 2 × E-Switch 100 ON-OFF-ON |
 | Annunciators | TLC5927, VDD 3.3 V, R-EXT 1k (no capacitor), 7 green 1206 LEDs. Anode rail dimmed by AO3401A + AO3400A as OVHD v2 (BS170 → AO3400A for 3.3 V gate drive) |
-| Integral | Korry legend and panel LEDs: orange 1206 strings on +12V_SEC (sheet `backlight`), low side AO3400A on GP10 |
+| Integral | Korry legend and panel LEDs: warm white 1206 strings on +12V_SEC (sheet `backlight`), low side AO3400A on GP10 |
 | Flood, pots | Dropped 2026-10-22 and removed from the schematic: GP12 and GP26/27 are spare |
 | Power | J6 4-pin JST VH from the EFIS back board (EFIS_Back J3), 22 µF on +5V_LED, 100 µF on +12V_SEC |
 
@@ -291,48 +291,66 @@ outlived the MCU, cannot happen here.
 | Inputs | 3 × 74HC165 (18 used, 6 spare). V1's LVL_OFF was the V/S push, now VS_PUSH |
 | Switches | LOC, EXPED, APPR on APEM MJTP1243; AP1, AP2, A/THR on TE 1825910-6 (`SW_PUSH_6mm_H5mm`); SPD/MACH, HDG/TRK, METRIC ALT on the same 6 × 6 mm tactile (`SW_PUSH_6mm_H5mm`), not V1's 12 mm (see *Panel stack-up*) |
 | Annunciators | TLC5927 + 6 green 1206 LEDs, anode rail dimmer as the EFIS |
-| Integral | Korry legend and panel LEDs: orange 1206 strings on +12V_SEC (sheet `backlight`), low side AO3400A on GP26 |
+| Integral | Korry legend and panel LEDs: warm white 1206 strings on +12V_SEC (sheet `backlight`), low side AO3400A on GP26 |
 | Power | J10 4-pin JST VH from the hub J7: +12V_SEC, GND, +5V_LED, GND |
 
 
-## Panel backlight (2026-10-17)
+## Panel backlight (2026-10-17, warm white since 2026-10-28)
 
-**The decision:** orange 1206 LEDs in **strings of 4 with 180 Ω on
-+12V_SEC**. On each board they sit in a hierarchical sheet,
-`backlight.kicad_sch`, that connects to the main sheet only through
-`+12V_SEC` and `BL_RET`.
+**The decision:** warm white 1206 LEDs, **XINGLIGHT XL-3216WWC** (LCSC
+C965830, 2800–3400 K, 0.8 mm high), in **strings of 3 with 510 Ω on
++12V_SEC**, about 6 mA per string. On each board they sit in a hierarchical
+sheet, `backlight.kicad_sch`, that connects to the main sheet only through
+`+12V_SEC` and `BL_RET`. Brightness is set by the PWM on the integral
+MOSFET, only downwards from there.
 
-* **Why 4 and not the RMP's 5:** a string of 5 at about 2.1 V each leaves
-  only ~1.1 V across the resistor once the hub's Schottky has taken its
-  0.35 V. A 0.1 V spread in Vf per LED then doubles or halves the
-  current, and strings side by side would show it. With 4 there are
-  ~3.2 V across 180 Ω, and the same spread moves the current by only
-  10–15 %. That leaves room to raise or lower R for the base brightness.
-* **Why strings and not one LED per resistor:** a quarter of the resistors
-  and a quarter of the current. The 5 V LED rail now feeds only the annunciators.
+* **Why 6 mA:** the LED gives 500–1000 mcd at 20 mA, far more than a
+  legend needs. Lower current also lowers Vf: about 2.85 V at 6 mA against
+  2.7–3.4 V at 20 mA.
+* **Why 3:** 3 × 2.85 = 8.55 V leaves about 3 V across 510 Ω from 11.6 V
+  (12 V less the hub Schottky). LEDs from one reel share a 0.1 V Vf bin,
+  so strings side by side differ by about 5 % in current. Four would leave
+  almost nothing for the resistor.
+* **Why strings and not one LED per resistor:** a third of the resistors
+  and a third of the current. The 5 V LED rail feeds only the annunciators.
 * **Count:** the user estimates 38–40 LEDs per EFIS and 42–44 on the FCU,
-  for the legends and the rings around the encoders, Korry excluded. The sheets use the top of each range: **10 strings (40 LEDs) per
-  EFIS, 11 (44) on the FCU**, plus the Korry strings. That makes 47 LEDs
-  and 12 strings per EFIS, 50 LEDs and 13 strings on the FCU. Trim
-  `NSTR` once the legends are drawn.
-* **The resistor is not final:** measure Vf and brightness on the bench
-  first.
+  for the legends and the rings around the encoders, Korry excluded. The
+  sheets use **13 strings (39 LEDs) per EFIS and 14 (42) on the FCU**, plus
+  the Korry strings: 46 LEDs and 16 strings per EFIS, 48 LEDs and 16
+  strings on the FCU, about 0.1 A per board. Trim `NSTR` once the legends
+  are drawn.
 * **Harness pin 1** is `+12V_SEC` on the FCU and on both EFIS harnesses (hub J7, EFIS back board J3), fused at 2 A on the hub (F2) and 0.7 A per EFIS (F5/F6).
 
 ### Korry legends join the strings
 
-The Korry legend LEDs are orange too, one per Korry, in strings on
+The Korry legend LEDs are the same warm white, one per Korry, in strings on
 +12V_SEC in the same backlight sheet:
 
 | Board | Strings | Resistor |
 |---|---|---|
-| EFIS | FD-LS-CSTR-WPT and VORD-NDB-ARPT | 180R and 330R |
-| FCU | LOC-AP1-AP2 and ATHR-EXPED-APPR | 330R and 330R |
+| EFIS | FD-LS-CSTR, WPT-VORD, NDB-ARPT | 510R, 1k, 1k |
+| FCU | LOC-AP1-AP2 and ATHR-EXPED-APPR | 510R and 510R |
 
-The values assume Vf 2.1 V at about 16 mA from 11.6 V. **Recalculate them
-after the bench test.** Every backlight LED on a board, Korry or panel,
-returns through BL_RET to the one integral MOSFET. `+5V_LED` now feeds the
-annunciator rail only.
+Two-LED strings take 1 kΩ for the same 6 mA. Every backlight LED on a
+board, Korry or panel, returns through BL_RET to the one integral MOSFET.
+
+### FCU board, re-placed for the strings of 3 (2026-10-28)
+
+`tools/pcbgen/fcu_backlight.py` put the 42 panel LEDs back under the
+legends and re-packed the 16 string resistors on the back. Every other part
+kept its place. Clearances checked against `3D Files/FCU.FCStd`:
+* LED top at Z −12.2 against the diffuser at −8, so 4.2 mm of air;
+* only the Korry cases, the six fixing bosses and the 16 push/pull pillars
+  come down into the gap, and the LEDs keep 3.5 mm from case walls and
+  3 mm from bosses and pillars;
+* no LED under the ALT ring rotor (R 14.3, Z −8 … −10.5). It would clear
+  it by 1.7 mm, but it would light nothing there.
+
+Then re-routed from scratch with the procedure in `tools/pcbgen/README.md`.
+Freerouting left U5 pin 24 and R8 (+3V3), and `astar_route.py` closed both.
+177 fence vias, GND pours, **DRC 0 violations, 0 unconnected, parity
+clean**. Component values are on Fab, references on the silkscreen, as
+before.
 
 ### What colour the real panel is
 
@@ -347,16 +365,12 @@ A filament gives a continuous spectrum that shifts from warm yellow to
 orange and red as it is dimmed. That fits photos of the same panel
 looking yellow in some shots and deep orange in others
 ([pilotsofamerica thread](https://www.pilotsofamerica.com/community/threads/question-about-the-cockpit-illumination-colour-of-the-airbus-320.142360/)).
-No LED follows that shift. Choose the colour by comparing samples on the
-bench against photos of real aircraft. Candidates:
+No LED follows that shift. The choice:
 
 * **Orange/amber: ruled out (2026-10-28).** The RMP V5 LEDs are 592 nm
-  (0805, from DigiKey) and look too orange on the panel, so a 590 nm amber
-  would repeat them. The V2 stays on 1206 in any case.
-* **Yellow, shorter wavelength.** XL-3216UYC-FB, 588 nm, and SZYY1206YG,
-  576 nm (yellow-green), both 1206 on LCSC, 200 each. Vf ≈ 2 V, so the
-  strings of 4 stay.
-* **Extra-warm white (≈2200 K).** Vf ≈ 3 V, so the strings drop to 3.
+  (0805, from DigiKey) and look too orange on the panel.
+* **Chosen: warm white, 2800–3400 K** (2026-10-28), the user's call without
+  a bench test. 1206 at 2200 K is not stocked at LCSC.
 
 ## Ring selectors: hPa/inHg and ALT 100/1000 (2026-10-17)
 
@@ -551,7 +565,7 @@ the back is negative.
     (2026-10-28, was 0.2: the first caps stuck even after sanding). The
     body still overlaps the step by 0.3 per side.
   * The shell is 0.8 thick, with a clear lens 1.2 thick on top.
-  * A divider at y = 0 splits the green (top) and orange (bottom) LEDs.
+  * A divider at y = 0 splits the green (top) and legend (bottom) LEDs.
     The block around the switch presses the actuator, at −8.68 (small)
     and −8.05 (large). Over the switch pocket it keeps a solid ceiling
     `blk_top` (1 mm) thick, so the pocket stays closed to both halves.
@@ -681,7 +695,7 @@ unrouted nets and silkscreen overlaps.
   four shafts;
 * H1–H6 on the panel bosses and H7–H22 on the stack pillars;
 * each Korry switch at its cavity centre, with the green annunciator LED
-  above it and the orange legend LED below, as on the real glareshield;
+  above it and the warm white legend LED below, as on the real glareshield;
 * the three 6 × 6 tactiles;
 * the PULL G-Switch pair 10 mm above and below each shaft, on the back;
 * the stack headers 18.5 mm above each shaft, on the back;

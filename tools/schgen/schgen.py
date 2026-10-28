@@ -347,7 +347,7 @@ def check():
 LEDBL = "LED_SMD:LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder"
 
 
-def led_string(n, x, y, leds, first_d, rref, rval, top="+12V_SEC", ret="BL_RET", colour="orange", names=None, tag=None):
+def led_string(n, x, y, leds, first_d, rref, rval, top="+12V_SEC", ret="BL_RET", colour="warm white", names=None, tag=None):
     """leds LEDs in series, anode end on the right to `top`, cathode end through rref to `ret`."""
     x, y = snap(x), snap(y)
     step = 15.24 if names else 10.16
