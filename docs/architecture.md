@@ -353,6 +353,9 @@ bench against photos of real aircraft. Candidates:
 * **Orange/amber: ruled out (2026-10-28).** The RMP V5 LEDs are 592 nm
   (0805, from DigiKey) and look too orange on the panel, so a 590 nm amber
   would repeat them. The V2 stays on 1206 in any case.
+* **Yellow, shorter wavelength.** XL-3216UYC-FB, 588 nm, and SZYY1206YG,
+  576 nm (yellow-green), both 1206 on LCSC, 200 each. Vf ≈ 2 V, so the
+  strings of 4 stay.
 * **Extra-warm white (≈2200 K).** Vf ≈ 3 V, so the strings drop to 3.
 
 ## Ring selectors: hPa/inHg and ALT 100/1000 (2026-10-17)
