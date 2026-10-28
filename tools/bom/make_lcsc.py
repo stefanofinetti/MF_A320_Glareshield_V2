@@ -73,7 +73,7 @@ LCSC = {
     ("G5V-2 12V", "DIP-8 THT"): ("G5V-2-DC12", "OMRON", "C28089", "Signal relay DPDT 12 V coil"),
 }
 # Out of stock at LCSC on 2026-10-28, or already bought: printed, not uploaded.
-ELSEWHERE = {"MF-RHT050": "out of stock at LCSC", "MF-RHT070": "out of stock at LCSC",
+ELSEWHERE = {"MF-RHT050": "in hand", "MF-RHT070": "out of stock at LCSC: the user buys them on AliExpress",
              "R-78E5.0-1.0": "in hand: 2 RECOM R-78E5.0-1.0 + 4 CUI P78A05-1000 (same pinout, 8-28 V in)",
              "APEM MJTP1243 (small Korry)": "out of stock at LCSC",
              "PEC11R-4230F-N0024": "already bought",
