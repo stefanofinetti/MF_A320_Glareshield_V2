@@ -85,24 +85,28 @@ for fp in sorted(fps, key=lambda q: q.GetReference()):
         v = fp.Value()
     v.SetLayer(side)
     v.SetVisible(True)
-    v.SetTextSize(pcbnew.VECTOR2I(H, H)); v.SetTextThickness(T)
     v.SetMirrored(fp.IsFlipped())
     v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); v.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
     cy = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd)
     c = box(cy.BBox()) if cy.OutlineCount() else box(fp.GetBoundingBox(False))
     cx, cyy = (c[0] + c[2]) // 2, (c[1] + c[3]) // 2
     best = None
-    for step in range(0, 12):                        # widen the ring if the first ring is full
-        d = GAP + step * pcbnew.FromMM(0.5)
-        for ang in (0, 90):
-            v.SetTextAngleDegrees(ang)
-            v.SetPosition(pcbnew.VECTOR2I(0, 0))
-            tb = box(v.GetBoundingBox())
-            hw, hh = (tb[2] - tb[0]) // 2, (tb[3] - tb[1]) // 2
-            for px, py in ((cx, c[1] - d - hh), (cx, c[3] + d + hh), (c[0] - d - hw, cyy), (c[2] + d + hw, cyy)):
-                cand = (px - hw, py - hh, px + hw, py + hh)
-                if on_board(cand) and not any(hit(cand, o) for o in obst[side]):
-                    best = (ang, px, py, cand); break
+    # first 0.9 mm text close by; failing that 0.8 mm text (KiCad's minimum) further out
+    for h, t, rings in ((H, T, 12), (pcbnew.FromMM(0.8), pcbnew.FromMM(0.12), 24)):
+        v.SetTextSize(pcbnew.VECTOR2I(h, h)); v.SetTextThickness(t)
+        for step in range(0, rings):                 # widen the ring if the first ring is full
+            d = GAP + step * pcbnew.FromMM(0.5)
+            for ang in (0, 90):
+                v.SetTextAngleDegrees(ang)
+                v.SetPosition(pcbnew.VECTOR2I(0, 0))
+                tb = box(v.GetBoundingBox())
+                hw, hh = (tb[2] - tb[0]) // 2, (tb[3] - tb[1]) // 2
+                for px, py in ((cx, c[1] - d - hh), (cx, c[3] + d + hh), (c[0] - d - hw, cyy), (c[2] + d + hw, cyy)):
+                    cand = (px - hw, py - hh, px + hw, py + hh)
+                    if on_board(cand) and not any(hit(cand, o) for o in obst[side]):
+                        best = (ang, px, py, cand); break
+                if best:
+                    break
             if best:
                 break
         if best:

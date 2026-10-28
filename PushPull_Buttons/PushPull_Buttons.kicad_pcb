@@ -213,14 +213,14 @@
 			)
 		)
 		(property "Value" "PUSH"
-			(at 0 1 0)
+			(at -6.233928 -4.4 0)
 			(unlocked yes)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "a7548f66-c47b-45ff-a27a-1b65ff613df8")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.135)
 				)
 			)
 		)
@@ -372,14 +372,14 @@
 			)
 		)
 		(property "Value" "PUSH"
-			(at 0 1 0)
+			(at -0.5 -10.063425 0)
 			(unlocked yes)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "f764b2cc-a224-4073-a79f-862526dd0791")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.135)
 				)
 			)
 		)
@@ -853,13 +853,13 @@
 			)
 		)
 		(property "Value" "TO SECTION"
-			(at 4.385 -4.81 90)
-			(layer "B.Fab")
+			(at -2.7436 -1.275 0)
+			(layer "B.SilkS")
 			(uuid "8c7c320b-496b-476c-a103-d219d7c36c6e")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.12)
 				)
 				(justify mirror)
 			)

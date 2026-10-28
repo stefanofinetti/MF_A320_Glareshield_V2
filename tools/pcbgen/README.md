@@ -77,6 +77,11 @@ KiCad plugin:
    The target is 0 violations, 0 unconnected and 0 parity issues;
    silkscreen warnings are cleaned up by hand.
 11. **STEP:** `KCLI pcb export step --force -o FCU/FCU.step FCU/FCU.kicad_pcb`.
+    The small boards use the drill origin, and a copy goes to `3D Files/` for the
+    FreeCAD assembly:
+    `KCLI pcb export step --force --drill-origin -o PushPull_Encoder/PushPull_Encoder.step PushPull_Encoder/PushPull_Encoder.kicad_pcb`
+    (the same for PushPull_Buttons), and
+    `KCLI pcb export step --drill-origin --subst-models -f -o "3D Files/OLED_Carrier.step" OLED_Carrier/OLED_Carrier.kicad_pcb`.
 
 Net classes and rules are in `FCU/FCU.kicad_pro`:
 * Default track 0.25, clearance 0.2, via 0.6/0.3.
