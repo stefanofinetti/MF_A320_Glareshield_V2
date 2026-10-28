@@ -5,7 +5,6 @@ Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Refe
 8,CL31A475KAHNNNE,Samsung,1276-2880-1-ND,MLCC 4.7uF 25V X5R 1206
 8,CL31B225KAHNNNE,Samsung,1276-1072-1-ND,MLCC 2.2uF 25V X7R 1206
 2,CL31C220JBCNNNC,Samsung,1276-1203-1-ND,MLCC 22pF 50V C0G 1206
-8,EEU-FR1E101B,Panasonic,P15348CT-ND,Electrolytic 100uF 25V 6.3x11 P2.5
 3,EEU-FC1C470,Panasonic,P11196-ND,Electrolytic 47uF 16V 5x11 P2.0 (fits the P2.5 pads)
 3,ECA-1EM220,Panasonic,,Electrolytic 22uF 25V 5x11 P2.0 (fits the P2.5 pads)
 25,RC1206FR-0710KL,Yageo,,Resistor 10k 1% 1206
