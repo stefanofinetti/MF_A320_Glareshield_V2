@@ -66,7 +66,7 @@ LCSC = {
     ("SB560", "DO-201AD"): ("SB560", "Good-Ark", "C180188", "Schottky 60V 5A DO-201AD"),
     ("MF-RHT200", "radial THT"): ("MF-RHT200-0", "BOURNS", "C3762533", "PTC fuse 2 A"),
     ("JST VH B4P-VH 4-pin 3.96 mm", "THT"): ("B4P-VH(LF)(SN)", "JST", "C160317", "JST VH 4-pin header"),
-    ("USB-A receptacle, horizontal THT (Molex 67643)", "THT"): ("676432910", "MOLEX", "C564920", "USB-A receptacle THT"),
+    ("USB-A receptacle, vertical THT (Molex 105057)", "THT"): ("1050570001", "MOLEX", "", "USB-A receptacle vertical THT"),
     ("Screw terminal 4-way 5.08 mm", "THT"): ("1715734", "Phoenix Contact", "C480520", "MKDS 1,5/4-5,08"),
     ("Screw terminal 5-way 5.08 mm", "THT"): ("1715747", "Phoenix Contact", "C5443561", "MKDS 1,5/5-5,08"),
     ("Tactile 6 x 6 mm, H 5 mm (TE 1825910-6)", "THT"): ("1825910-6", "TE", "C428628", "Tactile 6x6 H5"),

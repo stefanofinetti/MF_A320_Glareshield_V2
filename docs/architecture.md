@@ -45,7 +45,8 @@ they differ, and the summary at the top is kept current.
   VBUS.
 * **LED power travels on a separate harness**, and only GND is shared with
   logic.
-* **The Zero's port is a USB-A** on the hub or back board: through-hole,
+* **The Zero's port is a vertical USB-A** (Molex 105057, 2026-10-28) on the
+  hub or back board, so the short cable rises straight to the section board: through-hole,
   easy to hand solder, and the A→C cable carries its own CC pull-up. A USB-C
   source receptacle would need the 16-pin fine-pitch part plus CC resistors.
 

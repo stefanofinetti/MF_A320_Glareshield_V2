@@ -95,7 +95,7 @@ text("LED/EEPROM pins unused: no LEDs, no EEPROM (TESTJ has its own pull-up). PW
 
 # ---- 6. downstream ports ----------------------------------------------
 text("6 · DOWNSTREAM — P1 USB-A to the FCU Zero, P2/P3 SATA to the EFIS units, P4 unused (DM/DP open)", 220, 180)
-place("Connector:USB_A", "J3", "P1 FCU", "Connector_USB:USB_A_Molex_67643_Horizontal", 225, 200,
+place("Connector:USB_A", "J3", "P1 FCU", "Connector_USB:USB_A_Molex_105057_Vertical", 225, 200,
       {"1": "VBUS_P1", "2": "USB_P1_DM", "3": "USB_P1_DP", "4": "GND", "SH": "GND"})
 PF("F4", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 260, 195, "+5V", "VBUS_P1")
 C("C20", "10uF", 275, 195, "VBUS_P1")

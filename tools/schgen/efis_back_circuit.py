@@ -69,7 +69,7 @@ C("C4", "10uF/10V", 285, 145, "5V_LOGIC")
 PF("F1", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 305, 145, "5V_LOGIC", "VBUS_ZERO")
 C("C5", "10uF", 325, 145, "VBUS_ZERO")
 flag("VBUS_ZERO", 340, 165)
-place("Connector:USB_A", "J2", "TO ZERO", "Connector_USB:USB_A_Molex_67643_Horizontal", 370, 150,
+place("Connector:USB_A", "J2", "TO ZERO", "Connector_USB:USB_A_Molex_105057_Vertical", 370, 150,
       {"1": "VBUS_ZERO", "2": "ZERO_DM", "3": "ZERO_DP", "4": "GND", "SH": "GND"},
       desc="Short USB-A to USB-C cable to the Zero on the section board")
 
