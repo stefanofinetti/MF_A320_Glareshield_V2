@@ -49,3 +49,5 @@ Quantity,Manufacture Part Number,Manufacturer(optional),Description(optional),LC
 8,1206W4F5603T5E,UNI-ROYAL,Resistor 560k 1% 1206,C17993,,
 3,2.54-1*40P,BOOMELE,"Pin header 1x40 2.54 mm straight, cut to length",C2337,,
 1,2.54-1*40P,BOOMELE,"Pin header 1x40 2.54 mm right angle, cut to length",C2334,,
+200,XL-3216WWC,XINGLIGHT,"LED warm white 2800-3400 K 1206, Vf 3.3 V (backlight candidate)",C965830,,
+200,KP-3216SYC,Kingbright,"LED amber 590 nm 1206, Vf 2.0 V (backlight candidate)",C598300,,
