@@ -926,6 +926,11 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
   6.2 mm to the receptacle's 8.4.
 * **Cable: about 5.1 × 1.5 mm**, two shielded pairs side by side, pressed
   flat (2026-11-01). The floor channel is drawn 6 mm wide and 2 mm deep.
+* **Board height in the case:** the cable leaves the plug flush with its far
+  face, so the plug's far face sits **0.3 mm inside** the outer floor face and
+  the underside of the hub and EFIS back boards is **14.9 mm** above the outer
+  floor face (14.6 + 0.3). The cable channel, 6 × 2 mm, is open on the outer
+  floor face, from the plug pocket to the flank towards the other unit.
 * **All four receptacles face the same way** (the user's cables, 2026-11-01):
   seen as a normal "L", one plug sends the cable to the right, the other
   end to the left. The hub takes the left-exit end on its EFIS L output and
