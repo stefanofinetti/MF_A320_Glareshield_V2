@@ -949,6 +949,18 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
   cable is straight and both ends use the same footprint, so any
   renumbering is the same at both ends and 12 V stays on S5/S6.
 
+### KCD1 rocker (2026-11-01)
+
+Measured on the user's ON-ON part:
+* body under the bezel 18.76 × 12.89 mm: **cut-out 19.1 × 13.2 mm** in the
+  back wall (0.15–0.2 mm per side, plus what the P1S takes off printed holes);
+* bezel 21.3 × 15.2 mm, 2 mm proud of the wall: keep a flat face of at least
+  22 × 16 mm round the cut-out, no chamfers or lettering;
+* snap tabs reach 3 mm behind the bezel: the wall is **2.5 mm** thick round
+  the cut-out, thinned from the inside if the wall is thicker there;
+* 20 mm deep behind the wall's outer face, terminals included, so 17.5 mm
+  inside a 2.5 mm wall, plus room for the wires on the terminals.
+
 ### What changes on the boards
 
 The user's layout (2026-10-22, revised the same day). The SATA link runs
