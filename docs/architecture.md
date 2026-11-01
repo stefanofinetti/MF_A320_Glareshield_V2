@@ -951,7 +951,7 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
 
 ### KCD1 rocker (2026-11-01)
 
-Measured on the user's ON-ON part:
+Measured on the user's ON-ON part; the ON-OFF-ON for the EFIS is identical:
 * body under the bezel 18.76 × 12.89 mm: **cut-out 19.1 × 13.2 mm** in the
   back wall (0.15–0.2 mm per side, plus what the P1S takes off printed holes);
 * bezel 21.3 × 15.2 mm, 2 mm proud of the wall: keep a flat face of at least
