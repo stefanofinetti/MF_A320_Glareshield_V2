@@ -26,7 +26,7 @@ flag("12V_FCU", 120, 70)
 
 # ---- 2. own USB and 12 V ----------------------------------------------
 text("2 · LOCAL INPUTS — the EFIS works alone: its own USB-B and 12 V jack on the rear edge", 15, 90)
-place("Connector:USB_B", "J4", "USB B", "Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal", 30, 115,
+place("Connector:USB_B", "J4", "USB B", "GSV2:USB_B_OST_USB-B1HSxx_Horizontal", 30, 115,
       {"1": "VBUS_LOC", "2": "LOC_DM", "3": "LOC_DP", "4": "GND", "SH": "GND"})
 place("Power_Protection:USBLC6-2SC6", "U4", "USBLC6-2SC6", SOT236, 80, 115,
       {"1": "LOC_DM", "6": "LOC_DM", "3": "LOC_DP", "4": "LOC_DP", "2": "GND", "5": "VBUS_LOC"},
@@ -44,9 +44,9 @@ text("3 · SOURCE — rocker KCD1 DPDT ON-OFF-ON (6-pin) in the back wall: LOCAL
 text("Pole 1: common T3 = +12V_SEC, LOCAL T1 = local 12 V, FCU T2 = SATA 12 V. Centre = off.", 220, 23, 1.5)
 text("Pole 2: common T4 = relay coil, LOCAL T5 = local 12 V, FCU unused. K1 moves the Zero's D+/D- to the local USB.", 220, 27, 1.5)
 place("Connector_Generic:Conn_01x05", "J6", "SOURCE ROCKER",
-      "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal", 240, 60,
+      "Connector_JST:JST_VH_B5P-VH_1x05_P3.96mm_Vertical", 240, 60,
       {"1": "12V_LOC", "2": "12V_FCU", "3": "+12V_SEC", "4": "RLY", "5": "12V_LOC"},
-      desc="Screw terminal 5.08 mm to the rocker")
+      desc="JST VH vertical to the rocker, plug from above")
 place("Relay:G5V-2", "K1", "G5V-2 12V", "Relay_THT:Relay_DPDT_Omron_G5V-2", 320, 65, {
     "1": "RLY", "16": "GND",
     "4": "ZERO_DP", "6": "FCU_DP", "8": "LOC_DP",
@@ -66,7 +66,7 @@ C("C3", "10uF/25V", 225, 145, "+12V_SEC")
 place("Converter_DCDC:R-78E5.0-1.0", "U2", "R-78E5.0-1.0", R78, 255, 145,
       {"1": "+12V_SEC", "2": "GND", "3": "5V_LOGIC"}, desc="RECOM R-78E5.0-1.0, 1 A")
 C("C4", "10uF/10V", 285, 145, "5V_LOGIC")
-PF("F1", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 305, 145, "5V_LOGIC", "VBUS_ZERO")
+PF("F1", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050", 305, 145, "5V_LOGIC", "VBUS_ZERO")
 C("C5", "10uF", 325, 145, "VBUS_ZERO")
 flag("VBUS_ZERO", 340, 165)
 place("Connector:USB_A", "J2", "TO ZERO", "Connector_USB:USB_A_Molex_105057_Vertical", 370, 150,

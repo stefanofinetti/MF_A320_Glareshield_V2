@@ -40,7 +40,9 @@ def part(value, fp, desc):
     if f.startswith("PinHeader"):
         m = re.search(r"PinHeader_(\d+x\d+)_P([\d.]+)mm_(\w+)", f)
         return "Pin header %s %s mm %s" % (m.group(1), m.group(2), m.group(3).lower())
-    if f.startswith("JST_VH"): return "JST VH B4P-VH 4-pin 3.96 mm"
+    if f.startswith("JST_VH"):
+        n = re.search(r"B(\d+)P-VH", f).group(1)
+        return "JST VH B%sP-VH %s-pin 3.96 mm, vertical" % (n, n)
     if f.startswith("USB_A"): return "USB-A receptacle, vertical THT (Molex 105057)"
     if f.startswith("USB_B"): return "USB-B receptacle, horizontal THT"
     if f.startswith("Barrel_Jack"): return "DC jack 2.1/5.5 mm, PJ-102A footprint"

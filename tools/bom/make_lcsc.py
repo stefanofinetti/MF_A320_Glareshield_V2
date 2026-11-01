@@ -63,10 +63,8 @@ LCSC = {
     ("1N4148W", "SOD-123"): ("1N4148W-7-F", "Diodes", "C83528", "Diode 1N4148W SOD-123"),
     ("BAT43W", "SOD-123"): ("BAT43W-7-F", "Diodes", "C134398", "Schottky BAT43W SOD-123"),
     ("SB560", "DO-201AD"): ("SB560", "Good-Ark", "C180188", "Schottky 60V 5A DO-201AD"),
-    ("JST VH B4P-VH 4-pin 3.96 mm", "THT"): ("B4P-VH(LF)(SN)", "JST", "C160317", "JST VH 4-pin header"),
+    ("JST VH B4P-VH 4-pin 3.96 mm, vertical", "THT"): ("B4P-VH(LF)(SN)", "JST", "C160317", "JST VH 4-pin header"),
     ("USB-A receptacle, vertical THT (Molex 105057)", "THT"): ("1050570001", "MOLEX", "", "USB-A receptacle vertical THT"),
-    ("Screw terminal 4-way 5.08 mm", "THT"): ("1715734", "Phoenix Contact", "C480520", "MKDS 1,5/4-5,08"),
-    ("Screw terminal 5-way 5.08 mm", "THT"): ("1715747", "Phoenix Contact", "C5443561", "MKDS 1,5/5-5,08"),
     ("G5V-2 12V", "DIP-8 THT"): ("G5V-2-DC12", "OMRON", "C28089", "Signal relay DPDT 12 V coil"),
 }
 # Out of stock at LCSC on 2026-10-28, or already bought: printed, not uploaded.

@@ -22,7 +22,7 @@ Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Refe
 200,ASMD-CWG7-NX7G2,Broadcom,516-ASMD-CWG7-NX7G2CT-ND,LED warm white 3014 on the 1206 pads (backlight); 140 needed
 3,AO3401A,AOS,785-1001-1-ND,P-MOSFET 30V SOT-23
 6,AO3400A,AOS,785-1000-1-ND,N-MOSFET 30V SOT-23
-6,B4P-VH(LF)(SN),JST,455-B4P-VH-ND,JST VH 4-pin header
+7,B4P-VH(LF)(SN),JST,455-B4P-VH-ND,"JST VH 4-pin header, vertical (FCU J10, hub J7/J8, EFIS J6, EFIS back J3)"
 11,"74HC165D,653",Nexperia,1727-2788-1-ND,74HC165 SOIC-16
 3,DRV5033FAQDBZR,TI,296-44589-1-ND,Omnipolar Hall switch SOT-23
 3,TLV75801PDBVT,TI,296-TLV75801PDBVTCT-ND,LDO 500 mA adjustable SOT-23-5
@@ -33,9 +33,11 @@ Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Refe
 1,SB560-E3/54,Vishay,SB560-E3/54GICT-ND,Schottky 60V 5A DO-201AD
 5,MF-RHT070-0,Bourns,MF-RHT070-0-ND,PTC fuse 0.7 A (instead of AliExpress)
 3,1050570001,Molex,WM8672-ND,USB-A receptacle vertical THT
-2,1715747,Phoenix Contact,277-1265-ND,"MKDS 1,5/5-5,08"
-1,1715734,Phoenix Contact,277-1264-ND,"MKDS 1,5/4-5,08"
 2,G5V-2 DC12,Omron,39-G5V-2DC12-ND,Relay DPDT 12 V coil
 1,ABMM-12.000MHZ-B2-T,Abracon,535-9152-1-ND,Crystal 12 MHz 18 pF 7.0x5.0 4-pad
 1,RC1206FR-07649RL,Yageo,311-649FRCT-ND,"Resistor 649R 1% 1206, hub RREF"
 1,CY7C65632-48AXC,Infineon,CY7C65632-48AXC-ND,USB 2.0 4-port hub TQFP-48 (replaces FE1.1s)
+2,B5P-VH(LF)(SN),JST,,"JST VH 5-pin header, vertical (EFIS back J6, source rocker) - stock not yet checked"
+7,VHR-4N,JST,,JST VH 4-pin housing for the harnesses - stock not yet checked
+2,VHR-5N,JST,,JST VH 5-pin housing - stock not yet checked
+50,SVH-21T-P1.1,JST,,"JST VH crimp contact, 18-22 AWG (38 needed) - stock not yet checked"

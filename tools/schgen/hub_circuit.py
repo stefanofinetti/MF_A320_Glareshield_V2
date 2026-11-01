@@ -16,8 +16,8 @@ place("Connector:Barrel_Jack_Switch", "J1", "12V IN", "GSV2:Barrel_Jack_5.5mmODx
 place("Device:D_Schottky", "D1", "SB560", DIODE, 73, 42.5, {"2": "12V_IN", "1": "+12V_RAW"},
       desc="5 A 60 V Schottky, reverse protection")
 PF("F1", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", 105, 40, "+12V", "12V_LEDREG")
-PF("F2", "MF-RHT200", "Fuse:Fuse_Bourns_MF-RHT200", 128, 40, "+12V", "+12V_SEC")
-PF("F3", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 151, 40, "+12V", "12V_LOGIC")
+PF("F2", "MF-RHT200", "GSV2:Fuse_Bourns_MF-RHT200", 128, 40, "+12V", "+12V_SEC")
+PF("F3", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050", 151, 40, "+12V", "12V_LOGIC")
 LEDR("R1", "LED1", "2k2", 175, 40, "+12V", "12V")
 flag("12V_IN", 30, 62)
 flag("+12V", 45, 62)
@@ -59,7 +59,7 @@ text("ILIM = 500/R5 ≈ 0.8 A. STAT unused (open drain, low on IN1).", 110, 200,
 
 # ---- 4. upstream USB --------------------------------------------------
 text("4 · UPSTREAM USB to the PC (rear panel)", 220, 22)
-place("Connector:USB_B", "J2", "USB B", "Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal", 235, 50,
+place("Connector:USB_B", "J2", "USB B", "GSV2:USB_B_OST_USB-B1HSxx_Horizontal", 235, 50,
       {"1": "VBUS_UP", "2": "USB_UP_DM", "3": "USB_UP_DP", "4": "GND", "SH": "GND"})
 place("Power_Protection:USBLC6-2SC6", "U4", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", 298, 50,
       {"1": "USB_UP_DM", "6": "USB_UP_DM", "3": "USB_UP_DP", "4": "USB_UP_DP", "2": "GND", "5": "VBUS_UP"},
@@ -103,7 +103,7 @@ text("No EEPROM, no port LEDs, no power switches: PWR#/OVR# open (OVR# has an in
 text("6 · DOWNSTREAM — P1 USB-A to the FCU Zero, P2/P3 SATA to the EFIS units, P4 not reported", 220, 182)
 place("Connector:USB_A", "J3", "P1 FCU", "Connector_USB:USB_A_Molex_105057_Vertical", 225, 200,
       {"1": "VBUS_P1", "2": "USB_P1_DM", "3": "USB_P1_DP", "4": "GND", "SH": "GND"})
-PF("F4", "MF-RHT050", "Fuse:Fuse_Bourns_MF-RHT050", 260, 195, "+5V", "VBUS_P1")
+PF("F4", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050", 260, 195, "+5V", "VBUS_P1")
 C("C20", "10uF", 275, 195, "VBUS_P1")
 flag("VBUS_P1", 290, 195)
 text("J4/J5: SATA data cable, used as the link to an EFIS unit. Straight male THT under the board, mouth down into the case floor.", 20, 258, 1.5)
@@ -141,9 +141,9 @@ text("Pole 1 (T1-T2) switches the 12 V input directly. Pole 2 (T3-T4) holds OFF_
 text("OFF: R14 pulls OFF_X high, so TPS2115A D0 = 1 and, through D2, D1 = 1: OUT goes Hi-Z (datasheet Table 1).", 20, 299, 1.5)
 text("The hub cannot run on PC VBUS either, so OFF means everything off, both EFIS units included.", 20, 303, 1.5)
 place("Connector_Generic:Conn_01x04", "J8", "MASTER ROCKER",
-      "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal", 40, 330,
+      "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical", 40, 330,
       {"1": "+12V_RAW", "2": "+12V", "3": "OFF_X", "4": "GND"},
-      desc="Screw terminal 5.08 mm. T1-T2 rocker pole 1, T3-T4 rocker pole 2")
+      desc="JST VH vertical, plug from above. 1-2 rocker pole 1, 3-4 rocker pole 2")
 R("R14", "10k", 100, 325, "VBUS_UP", "OFF_X")
 place("Device:D_Schottky", "D2", "BAT43W", "Diode_SMD:D_SOD-123", 135, 335, {"2": "OFF_X", "1": "SEL"},
       desc="Lifts D1 when OFF")
