@@ -943,8 +943,10 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
   socket must be about that long. With the hub's EFIS L socket near X −25 and
   the FCU flank at X −130, about 10.5 cm run inside the FCU, which puts the
   EFIS back board socket about 11–12 cm in from the EFIS flank facing the FCU.
-* **Plug:** 1.3 mm narrower per side than the receptacle, so the floor pocket
-  is sized on the receptacle body (16.10 × 6.45 mm plus clearance).
+* **Plug head:** the part that goes into the receptacle is 1.3 mm in from the
+  head's outline on each side, so the head is larger than its nose. The floor
+  pocket and the keep-out under the board round each SATA are sized on the
+  head (head size still to measure).
 * **Hub board (agreed 2026-11-01):** about 63 × 46 mm between the HDG and ALT
   stacks (X −33 … +30, Z −65.5 … −19.5), underside at Y −30.6. THT parts on
   top, SMD parts and the two SATA sockets underneath (12.4 mm free above the
