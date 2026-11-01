@@ -658,6 +658,9 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
 
   The carrier front then sits at Z −4.5 against the glass, and its back at
   −6.1.
+* **Measured on the samples (2026-11-01):** glass 34.3 × 22.9 mm; the lit
+  area, by eye, 34.1 × 18.7 mm; the FPC contacts span about 22 mm in all.
+  Photos of the FPC (pin 1, BS0–BS2) still to come.
 * **To check on a sample:** which way pin 1 lands once the FPC is folded,
   and the solder pad length. The footprint is
   `GSV2:FPC_SH1106_1.3in_30P_P0.70mm_Solder`: 0.45 × 3.0 mm pads at 0.7 mm.
