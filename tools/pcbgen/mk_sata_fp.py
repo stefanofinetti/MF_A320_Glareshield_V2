@@ -47,7 +47,7 @@ s = ['(footprint "SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO"\n\t(version 20
      f'\t(fp_text user "S1" (at 2.60 {BY1 - 0.9:.3f} 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))\n']
 for n, x, y in PINS:
     shape = "rect" if n == 1 else "circle"
-    s.append(f'\t(pad "{n}" thru_hole {shape} (at {x:.3f} {y:.3f}) (size 1.2 1.2) (drill 0.8) (layers "*.Cu" "*.Mask"))\n')
+    s.append(f'\t(pad "{n}" thru_hole {shape} (at {x:.3f} {y:.3f}) (size 1.05 1.05) (drill 0.75) (layers "*.Cu" "*.Mask"))\n')
 for x, y in MOUNT:
     s.append(f'\t(pad "" thru_hole circle (at {x:.3f} {y:.3f}) (size 2.0 2.0) (drill 1.4) (layers "*.Cu" "*.Mask"))\n')
 s.append(')\n')

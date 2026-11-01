@@ -35,13 +35,28 @@ python.exe tools/pcbgen/carrier_pcb.py carrier.net OLED_Carrier/OLED_Carrier.kic
   must show no parity issues and no clearance or courtyard errors on the
   placed parts.
 
+## Hub board (Hub_Power), 2026-11-01
+
+```
+kicad-cli sch export netlist --format kicadsexpr -o hub.net Hub_Power/Hub_Power.kicad_sch
+cd tools/pcbgen && KPY hub_pcb.py hub.net ../../Hub_Power/Hub_Power.kicad_pcb && cd ../..
+KEEP=U5 sh tools/pcbgen/route_board.sh Hub_Power/Hub_Power.kicad_pcb
+KPY tools/pcbgen/silk_values.py Hub_Power/Hub_Power.kicad_pcb
+KCLI pcb export step --force --drill-origin -o Hub_Power/Hub_Power.step Hub_Power/Hub_Power.kicad_pcb
+```
+
+The aux (drill) origin sits at case X 0, Z 0, so the STEP drops into
+`Case_FCU.FCStd` with a rotation of −90° about X and a move of Y −30.6.
+`hub_pcb.py` ties U5's GND pins to a via under the chip before routing; that is
+why `KEEP=U5`.
+
 ## Full FCU board procedure
 
 This is how `FCU/FCU.kicad_pcb` was made (2026-10-22) and re-made
 (2026-10-28). `KPY` is `"C:/Program Files/KiCad/10.0/bin/python.exe"`,
 `KCLI` is `kicad-cli.exe` next to it, and `FR` is the Freerouting jar of the
 KiCad plugin:
-`C:/Users/sfine/Documents/KiCad/10.0/3rdparty/plugins/app_freerouting_kicad-plugin/jar/freerouting-2.4.1.jar`
+`C:/Users/sfine/Documents/KiCad/10.0/3rdparty/plugins/app_freerouting_kicad-plugin/jar/freerouting-*.jar` (the plugin updates it: 2.4.1 in Oct 2026, 2.5.0 in Nov)
 (Java is installed).
 
 | Script | Does |
@@ -52,6 +67,11 @@ KiCad plugin:
 | `astar_route.py` | Routes one leftover pad by a clearance-aware grid search: `board ref pad width clearance` |
 | `fence.py` | GND vias every 1.5 mm along the Korry case walls (light barrier), after routing |
 | `pour.py` | GND pours on both layers, after the fence |
+| `hub_pcb.py` | Places the hub board (Hub_Power) in the FCU case: tall THT in the centre between the HDG and ALT stacks, low parts and the SATA sockets in the wings under the stacks. Route it with the same steps (no keepouts, no fence) |
+| `route_board.sh` | Routes a placed board in one go: DSN, GND thinned out (`dsn_drop_net.py`), Freerouting, SES import, stitching vias, GND pours, short tracks for boxed-in GND pads, DRC. `KEEP=U5 sh tools/pcbgen/route_board.sh Hub_Power/Hub_Power.kicad_pcb` |
+| `dsn_drop_net.py` | Removes GND from the DSN except the pins of the parts given (default U): Freerouting 2.5.0 cannot finish a board with GND on dozens of pads |
+| `stitch.py` | GND stitching vias on a grid, plus one via in every GND island that has no via or THT pad |
+| `edge_keepout.py` | Rule areas along the board edge for the router (not needed with `route_board.sh`) |
 | `mk_sata_fp.py` | Writes the SATA 7-pin male straight footprint into GSV2 from the Assmann A-SATA/7-M-BO drawing |
 | `silk_values.py` | Every value on the silkscreen of its side, outside the body, clear of pads, holes and other silk; LEDs show their colour (G, WW). Run after placement, before the DRC |
 

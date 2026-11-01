@@ -919,7 +919,7 @@ The user's receptacles are clones of the **Assmann A-SATA/7-M-BO-A-01-03-R**
 (SATA 7-pin male, straight 180°, THT). The footprint
 `GSV2:SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO` comes from its
 recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
-* 7 pins at 1.27 mm, Ø0.74 holes (0.8 drilled), in two rows 1.5 mm apart.
+* 7 pins at 1.27 mm, Ø0.74 holes (0.75 drilled, Ø1.05 pads), in two rows 1.5 mm apart.
   The grounds S1, S4, S7 are in the row away from the fixing holes.
 * Two harpoon tabs in Ø1.35 holes (1.4 drilled), 12.83 mm apart, the right
   one 1.00 mm lower than the left: that offset is the polarisation.
@@ -940,19 +940,32 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
   round the plug pockets.
 * **Cable length: about 23 cm plug to plug** (2026-11-01). The cable is stiff
   and never coiled, so the channel from the hub socket to the EFIS back board
-  socket must be about that long. With the hub's EFIS L socket near X −25 and
-  the FCU flank at X −130, about 10.5 cm run inside the FCU, which puts the
-  EFIS back board socket about 11–12 cm in from the EFIS flank facing the FCU.
+  socket must be about that long. With
+  the FCU flank at X −130, about 7.8 cm run inside the FCU (the hub's EFIS L
+  socket is at X −49), which puts the EFIS back board socket about 14–15 cm
+  in from the EFIS flank facing the FCU.
 * **Plug head:** the part that goes into the receptacle is 1.3 mm in from the
   head's outline on each side, so the head is larger than its nose. Only the
   floor pocket is sized on the head (head size still to measure): the head
   sits 8.4–14.6 mm below the board, far below the SMD parts on its underside.
-* **Hub board (agreed 2026-11-01):** about 63 × 46 mm between the HDG and ALT
-  stacks (X −33 … +30, Z −65.5 … −19.5), underside at Y −30.6. THT parts on
-  top, SMD parts and the two SATA sockets underneath (12.4 mm free above the
-  floor). Back edge: DC jack and USB-B through the back wall; the KCD1 master
-  rocker sits in the wall to their right, wired to J8. Four M2.5 holes on
-  bosses rising 12.4 mm from the floor.
+* **Hub board (2026-11-01):** **122 × 46 mm**, X −62 … +60, Z −65.5 … −19.5,
+  underside at Y −30.6 (`tools/pcbgen/hub_pcb.py`). 63 × 46 between the stacks
+  was too small for the THT parts at hand-soldering spacing, so the board runs
+  under the HDG and ALT stacks too:
+  * **centre** (X −33 … +30): every THT part, the tall ones;
+  * **wings** under the stacks: the stacks end at Y −23.5, so only parts up to
+    4.5 mm (SMD, LEDs, crystal, the hub IC) go there, plus the fixing holes;
+  * underneath, where the floor is 12.4 mm away: the two SATA sockets in the
+    wings (J4 EFIS L at X −49, J5 EFIS R at X +45, both turned 90° the same
+    way, long side front to back, so the UP-DOWN plugs send the cable to the
+    flanks), the six PTC fuses and the four electrolytics (11 mm tall, so
+    about 1.4 mm off the floor). Everything else on top, 2 mm apart;
+  * routed and poured, **DRC 0 errors, 0 unconnected, parity clean** (2026-11-01);
+  * back edge: DC jack and USB-B, mouths flush with the wall's outer face.
+    Seen from behind: jack, USB-B, then the KCD1 master rocker in the wall,
+    wired to J8;
+  * front edge: J7 power and J3 USB-A to the section board;
+  * four M2.5 holes in the wing corners, on bosses rising 12.4 mm from the floor.
 * **All four receptacles face the same way** (the user's cables, 2026-11-01):
   seen as a normal "L", one plug sends the cable to the right, the other
   end to the left. The hub takes the left-exit end on its EFIS L output and

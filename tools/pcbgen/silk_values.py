@@ -111,8 +111,10 @@ for fp in sorted(fps, key=lambda q: q.GetReference()):
                 break
         if best:
             break
-    if best is None and fp.GetReference().startswith("U"):
-        # an IC carries its own marking, so its value may sit inside its outline
+    fpname = str(fp.GetFPID().GetLibItemName())
+    self_marked = fp.GetReference().startswith("U") or fpname.startswith(("CP_Radial", "Fuse_Bourns_MF-RHT"))
+    if best is None and self_marked:
+        # ICs, electrolytics and PTC fuses carry their own marking: the value may sit inside the outline
         v.SetTextAngleDegrees(0); v.SetPosition(pcbnew.VECTOR2I(int(cx), int(cyy)))
         cand = box(v.GetBoundingBox())
         if not any(hit(cand, o) for o in obst[side] if not hit(o, c)):

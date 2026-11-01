@@ -14,7 +14,8 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         o.Append(pcbnew.VECTOR2I(x, y))
     z.SetLocalClearance(pcbnew.FromMM(0.3))
     z.SetMinThickness(pcbnew.FromMM(0.25))
-    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)   # SMD pads solid (fine-pitch GND pins), THT thermal
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)   # no floating copper
     b.Add(z)
     print("zone added", layer)
 filler = pcbnew.ZONE_FILLER(b)
