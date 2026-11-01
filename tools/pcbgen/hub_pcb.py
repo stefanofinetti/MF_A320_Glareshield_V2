@@ -53,7 +53,8 @@ k.put("J7", 8.0, 23.5, rot=0)        # JST VH power to the section board, front 
 # leaves across the plug's short side, so the long side runs front to back (90 deg) and the
 # flat cable heads for the flank, lying flat in the floor channel.
 for ref, X in (("J4", -49.0), ("J5", 45.0)):
-    k.put(ref, X, 42.0, rot=90, back=True)
+    k.put(ref, X, 52.0, rot=90, back=True)             # towards the back of the wings
+k.put("U5", -46.0, 31.0, rot=0)                       # hub IC: front of the left wing, near J3 and J4
 holes = [(-58.5, 23.0), (56.5, 23.0), (-58.5, 62.0), (56.5, 62.0)]
 for i, (X, Y) in enumerate(holes):
     k.put(f"H{i + 1}", X, Y)
@@ -92,6 +93,8 @@ def occupied(back):
 
 
 keep_clear = {False: [], True: []}                    # extra room, per side
+x1, y1, x2, y2 = k.rect_of(k.placed["U5"], pcbnew.F_CrtYd)
+keep_clear[False].append((x1 - 2.0, y1 - 2.0, x2 + 2.0, y2 + 2.0))   # 4 mm round the hub IC for its fan-out
 for ref in ("J4", "J5"):                              # SATA plug heads are 1.3 mm larger per side
     x1, y1, x2, y2 = k.rect_of(k.placed[ref], pcbnew.B_CrtYd)
     keep_clear[True].append((x1 - 2.5, y1 - 2.5, x2 + 2.5, y2 + 2.5))
@@ -145,7 +148,7 @@ def under(ref):
 
 
 order = sorted((r for r in todo if not is_smd(r)), key=lambda r: (under(r), r != "J8", -area(r)))
-rest = sorted((r for r in todo if is_smd(r)), key=lambda r: (r != "U5", r != "Y1", refkey(r)))   # crystal right after the hub IC
+rest = sorted((r for r in todo if is_smd(r)), key=lambda r: (r != "Y1", refkey(r)))   # crystal first, next to the hub IC
 for ref in order + rest:
     smd = is_smd(ref)
     back = under(ref)
@@ -154,10 +157,7 @@ for ref in order + rest:
         tx, ty = -22.0, 58.0                        # rocker terminals near the back, rocker side
     try:
         k.pack(ref, tx, ty, occupied(back), inside if (smd or back) else inside_centre,
-               rots=(0, 90, 180, 270), back=back, margin=2.0, reach=70.0)
-        if ref == "U5":                             # 4 mm round the hub IC for its fan-out
-            x1, y1, x2, y2 = k.rect_of(k.placed[ref], pcbnew.F_CrtYd)
-            keep_clear[False].append((x1 - 2.0, y1 - 2.0, x2 + 2.0, y2 + 2.0))
+               rots=(0, 90, 180, 270), back=back, margin=2.0, reach=130.0)
     except SystemExit:
         for r, f in k.placed.items():
             side = pcbnew.B_CrtYd if f.IsFlipped() else pcbnew.F_CrtYd

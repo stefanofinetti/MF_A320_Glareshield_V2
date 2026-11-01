@@ -955,15 +955,16 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
   * **centre** (X −33 … +30): every THT part, the tall ones;
   * **wings** under the stacks: the stacks end at Y −23.5, so only parts up to
     4.5 mm (SMD, LEDs, crystal, the hub IC) go there, plus the fixing holes;
-  * underneath, where the floor is 12.4 mm away: the two SATA sockets in the
-    wings (J4 EFIS L at X −49, J5 EFIS R at X +45, both turned 90° the same
+  * underneath, where the floor is 12.4 mm away: the two SATA sockets at the
+    back of the wings (Z −52; J4 EFIS L at X −49, J5 EFIS R at X +45, both turned 90° the same
     way, long side front to back, so the UP-DOWN plugs send the cable to the
     flanks), the six PTC fuses and the four electrolytics (11 mm tall, so
     about 1.4 mm off the floor). Everything else on top, 2 mm apart;
   * routed and poured, **DRC 0 errors, 0 unconnected, parity clean** (2026-11-01);
   * back edge: DC jack and USB-B, mouths flush with the wall's outer face.
     Seen from behind: jack, USB-B, then the KCD1 master rocker in the wall,
-    wired to J8;
+    wired to J8, a vertical JST VH (plug from above: no room needed beside it);
+  * U5, the hub IC, at the front of the left wing (X −46, Z −31), 4 mm clear;
   * front edge: J7 power and J3 USB-A to the section board;
   * four M2.5 holes in the wing corners, on bosses rising 12.4 mm from the floor.
 * **All four receptacles face the same way** (the user's cables, 2026-11-01):

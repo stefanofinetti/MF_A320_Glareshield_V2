@@ -40,7 +40,7 @@ python.exe tools/pcbgen/carrier_pcb.py carrier.net OLED_Carrier/OLED_Carrier.kic
 ```
 kicad-cli sch export netlist --format kicadsexpr -o hub.net Hub_Power/Hub_Power.kicad_sch
 cd tools/pcbgen && KPY hub_pcb.py hub.net ../../Hub_Power/Hub_Power.kicad_pcb && cd ../..
-KEEP=U5 sh tools/pcbgen/route_board.sh Hub_Power/Hub_Power.kicad_pcb
+KEEP=U sh tools/pcbgen/route_board.sh Hub_Power/Hub_Power.kicad_pcb
 KPY tools/pcbgen/silk_values.py Hub_Power/Hub_Power.kicad_pcb
 KCLI pcb export step --force --drill-origin -o Hub_Power/Hub_Power.step Hub_Power/Hub_Power.kicad_pcb
 ```
@@ -48,7 +48,8 @@ KCLI pcb export step --force --drill-origin -o Hub_Power/Hub_Power.step Hub_Powe
 The aux (drill) origin sits at case X 0, Z 0, so the STEP drops into
 `Case_FCU.FCStd` with a rotation of −90° about X and a move of Y −30.6.
 `hub_pcb.py` ties U5's GND pins to a via under the chip before routing; that is
-why `KEEP=U5`.
+why `KEEP=U`: the router also ties the GND pins of every IC, which the pours
+cannot reach once the USB lines box them in (U6, 2026-11-01).
 
 ## Full FCU board procedure
 

@@ -70,7 +70,7 @@ while y <= y1:
             obst.append(("pt", [x, y], VIA / 2)); n += 1
         x += PITCH
     y += PITCH
-# second pass: one via in every filled GND island that holds no GND via or THT pad
+# second pass: tie every group of GND pour fragments cut off from the main one
 # (often under a part body, where the grid skips), allowed under courtyards
 zones = [b.GetArea(i) for i in range(b.GetAreaCount())]
 gz = [z for z in zones if not z.GetIsRuleArea() and z.GetNetCode() == gnd.GetNetCode()]
@@ -80,23 +80,59 @@ anchors += [p.GetPosition() for fp in b.GetFootprints() for p in fp.Pads()      
             if p.GetNetCode() == gnd.GetNetCode() and p.HasHole()]               # an SMD pad does not
 copper += [("pt", [mm(a.x), mm(a.y)], VIA / 2 + 0.3) for a in anchors]
 isl = 0
-for z in gz:
+# Fragments of the two GND pours form a graph: an edge where a GND via or THT pad sits in a
+# fragment of each layer, or where a GND track joins two fragments of one layer. Every group
+# cut off from the biggest one gets a via at a point inside one of its fragments that also
+# lies inside a fragment of the main group on the other layer.
+frags = []                                           # (layer index, outline)
+for li, z in enumerate(gz):
     polys = z.GetFilledPolysList(z.GetLayer())
-    for i in range(polys.OutlineCount()):
-        o = polys.Outline(i)
-        if any(o.PointInside(a) for a in anchors):
+    frags += [(li, polys.Outline(i)) for i in range(polys.OutlineCount())]
+parent = list(range(len(frags)))
+
+
+def root(a):
+    while parent[a] != a:
+        parent[a] = parent[parent[a]]; a = parent[a]
+    return a
+
+
+def join(a, b2):
+    parent[root(a)] = root(b2)
+
+
+def where(pt, li=None):
+    return [k for k, (l, o) in enumerate(frags) if (li is None or l == li) and o.PointInside(pt)]
+
+
+for a in anchors:                                    # vias and THT pads join both layers
+    ks = where(a)
+    for k in ks[1:]:
+        join(ks[0], k)
+for t in b.GetTracks():                              # tracks join fragments on their own layer
+    if t.GetNetCode() == gnd.GetNetCode() and t.GetClass() == "PCB_TRACK":
+        li = [z.GetLayer() for z in gz].index(t.GetLayer()) if t.GetLayer() in [z.GetLayer() for z in gz] else None
+        if li is not None:
+            ks = where(t.GetStart(), li) + where(t.GetEnd(), li)
+            for k in ks[1:]:
+                join(ks[0], k)
+if frags:
+    main = root(max(range(len(frags)), key=lambda k: frags[k][1].Area()))
+    for k, (li, o) in enumerate(frags):
+        if root(k) == main:
             continue
-        ob = o.BBox()
-        done = False
+        ob = o.BBox(); done = False
         yy = mm(ob.GetTop())
         while yy <= mm(ob.GetBottom()) and not done:
             xx = mm(ob.GetLeft())
             while xx <= mm(ob.GetRight()) and not done:
                 pt = pcbnew.VECTOR2I(pcbnew.FromMM(xx), pcbnew.FromMM(yy))
-                if o.PointInside(pt) and min(dist(c, xx, yy) for c in copper) >= VIA / 2 + CLR:
+                other = [m for m in where(pt) if frags[m][0] != li and root(m) == main]
+                if o.PointInside(pt) and other and min(dist(c, xx, yy) for c in copper) >= VIA / 2 + CLR:
                     v = pcbnew.PCB_VIA(b); v.SetPosition(pt)
                     v.SetWidth(pcbnew.FromMM(VIA)); v.SetDrill(pcbnew.FromMM(DR)); v.SetNet(gnd); b.Add(v)
                     copper.append(("pt", [xx, yy], VIA / 2 + 0.3)); isl += 1; done = True
+                    join(k, other[0])
                 xx += 0.25
             yy += 0.25
 b.Save(f)
