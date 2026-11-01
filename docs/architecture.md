@@ -938,6 +938,19 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
   face, open on that face, from the plug pocket to the flank towards the
   other unit. The floor is thicker than 4 mm only along the channel and
   round the plug pockets.
+* **Cable length: about 23 cm plug to plug** (2026-11-01). The cable is stiff
+  and never coiled, so the channel from the hub socket to the EFIS back board
+  socket must be about that long. With the hub's EFIS L socket near X −25 and
+  the FCU flank at X −130, about 10.5 cm run inside the FCU, which puts the
+  EFIS back board socket about 11–12 cm in from the EFIS flank facing the FCU.
+* **Plug:** 1.3 mm narrower per side than the receptacle, so the floor pocket
+  is sized on the receptacle body (16.10 × 6.45 mm plus clearance).
+* **Hub board (agreed 2026-11-01):** about 63 × 46 mm between the HDG and ALT
+  stacks (X −33 … +30, Z −65.5 … −19.5), underside at Y −30.6. THT parts on
+  top, SMD parts and the two SATA sockets underneath (12.4 mm free above the
+  floor). Back edge: DC jack and USB-B through the back wall; the KCD1 master
+  rocker sits in the wall to their right, wired to J8. Four M2.5 holes on
+  bosses rising 12.4 mm from the floor.
 * **All four receptacles face the same way** (the user's cables, 2026-11-01):
   seen as a normal "L", one plug sends the cable to the right, the other
   end to the left. The hub takes the left-exit end on its EFIS L output and
