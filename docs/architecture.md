@@ -921,6 +921,9 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
 * Two harpoon tabs in Ø1.35 holes (1.4 drilled), 12.83 mm apart, the right
   one 1.00 mm lower than the left: that offset is the polarisation.
 * Body 16.10 × 6.45 mm, 8.40 mm proud of the board, mouth away from it.
+* **Mated, receptacle plus plug: 14.6 mm** from the board surface to the far
+  side of the plug (measured 14.60–14.63, 2026-11-01). The plug adds about
+  6.2 mm to the receptacle's 8.4.
 * **All four receptacles face the same way** (the user's cables, 2026-11-01):
   seen as a normal "L", one plug sends the cable to the right, the other
   end to the left. The hub takes the left-exit end on its EFIS L output and
