@@ -108,14 +108,14 @@ C("C20", "10uF", 275, 195, "VBUS_P1")
 flag("VBUS_P1", 290, 195)
 text("J4/J5: SATA data cable, used as the link to an EFIS unit. Straight male THT under the board, mouth down into the case floor.", 20, 258, 1.5)
 text("S1 GND · S2 A+ = D+ · S3 A- = D- · S4 GND · S5 B- = +12 V · S6 B+ = +12 V · S7 GND", 20, 262, 1.5)
-text("NEVER plug a PC or a drive into these: two data pins carry 12 V. Footprint is a placeholder.", 20, 266, 1.5)
-SATA_FP = "Connector_PinHeader_1.27mm:PinHeader_1x07_P1.27mm_Vertical"
+text("NEVER plug a PC or a drive into these: two data pins carry 12 V. Footprint from the Assmann A-SATA/7-M-BO drawing.", 20, 266, 1.5)
+SATA_FP = "GSV2:SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO"
 for i, (ref, side, n) in enumerate([("J4", "L", 2), ("J5", "R", 3)]):
     x = 225 + i * 95
     place("Connector_Generic:Conn_01x07", ref, f"SATA EFIS {side}", SATA_FP, x, 236,
           {"1": "GND", "2": f"USB_P{n}_DP", "3": f"USB_P{n}_DM", "4": "GND",
            "5": f"12V_EFIS_{side}", "6": f"12V_EFIS_{side}", "7": "GND"},
-          desc="SATA 7-pin male, straight (180°), THT, under the board (part to be chosen)")
+          desc="SATA 7-pin male, straight (180°), THT, under the board (Assmann A-SATA/7-M-BO-A-01-03-R or clone)")
     PF(f"F{3 + n}", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", x + 28, 224, "+12V_SEC", f"12V_EFIS_{side}")
     place("Power_Protection:USBLC6-2SC6", f"U{4 + n}", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", x + 48, 244,
           {"1": f"USB_P{n}_DM", "6": f"USB_P{n}_DM", "3": f"USB_P{n}_DP", "4": f"USB_P{n}_DP", "2": "GND", "5": "+5V"},

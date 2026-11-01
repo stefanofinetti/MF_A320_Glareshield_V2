@@ -22,7 +22,7 @@ OFF_BOARD = [
     ("Rocker KCD1 DPDT ON-OFF-ON, 6-pin, 15 x 21 mm snap-in", "panel mount", 2, "EFIS LOCAL / OFF / FCU, wired to EFIS_Back J6"),
 ]
 NOTES = {
-    "SATA 7P male 180 deg DIP (placeholder footprint)": "Measure on arrival, then draw the real footprint",
+    "SATA 7P male 180 deg DIP": "Assmann A-SATA/7-M-BO-A-01-03-R or clone (in hand)",
     "G5V-2 12V": "Omron G5V-2-DC12, LCSC C28089",
     "DRV5033FA Hall switch (SOT-23)": "DRV5033AJQDBZR (marking +QLAJ / 1J72) also works",
 }
@@ -35,8 +35,8 @@ def part(value, fp, desc):
             if value.lower().startswith(c):
                 return "LED 1206 %s" % c
         return "LED 1206 indicator (%s)" % value
-    if f.startswith("PinHeader_1x07_P1.27mm"):
-        return "SATA 7P male 180 deg DIP (placeholder footprint)"
+    if f.startswith("SATA_7P_Male"):
+        return "SATA 7P male 180 deg DIP"
     if f.startswith("PinHeader"):
         m = re.search(r"PinHeader_(\d+x\d+)_P([\d.]+)mm_(\w+)", f)
         return "Pin header %s %s mm %s" % (m.group(1), m.group(2), m.group(3).lower())

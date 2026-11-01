@@ -8,17 +8,17 @@ g.PROJ = "EFIS_Back"
 g.LOCAL_LIBS["GSV2"] = LIB
 
 R78 = "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT"
-SATA_FP = "Connector_PinHeader_1.27mm:PinHeader_1x07_P1.27mm_Vertical"
+SATA_FP = "GSV2:SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 SOT236 = "Package_TO_SOT_SMD:SOT-23-6"
 
 # ---- 1. SATA link from the FCU ----------------------------------------
 text("1 · LINK FROM THE FCU — SATA data cable, straight male THT under the board, mouth down into the case floor", 15, 18)
 text("S1 GND · S2 A+ = D+ · S3 A- = D- · S4 GND · S5 B- = +12 V · S6 B+ = +12 V · S7 GND (hub J4/J5)", 15, 23, 1.5)
-text("NEVER plug a PC or a drive in here: two data pins carry 12 V. Footprint is a placeholder.", 15, 27, 1.5)
+text("NEVER plug a PC or a drive in here: two data pins carry 12 V. Footprint from the Assmann A-SATA/7-M-BO drawing.", 15, 27, 1.5)
 place("Connector_Generic:Conn_01x07", "J1", "SATA FROM FCU", SATA_FP, 30, 55,
       {"1": "GND", "2": "FCU_DP", "3": "FCU_DM", "4": "GND", "5": "12V_FCU", "6": "12V_FCU", "7": "GND"},
-      desc="SATA 7-pin male, straight (180°), THT, under the board (part to be chosen)")
+      desc="SATA 7-pin male, straight (180°), THT, under the board (Assmann A-SATA/7-M-BO-A-01-03-R or clone)")
 place("Power_Protection:USBLC6-2SC6", "U1", "USBLC6-2SC6", SOT236, 80, 55,
       {"1": "FCU_DM", "6": "FCU_DM", "3": "FCU_DP", "4": "FCU_DP", "2": "GND", "5": "VBUS_ZERO"},
       desc="ESD: this port leaves the case")

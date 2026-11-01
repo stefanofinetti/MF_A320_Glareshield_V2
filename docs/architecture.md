@@ -177,7 +177,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | Does `N_FCU_LIGHTING` exist? Check in sim, aircraft cold & dark then powered | Stefano |
 | Edge GPIO list and 3V3 regulator of the RP2040-Zero, checked on the real module | Stefano |
 | OLED sample: pitch 0.7 mm, pin 1 once the FPC is folded, pad length, BS0–BS2 for I2C | on arrival |
-| SATA receptacles, cables, KCD1 rockers: measure the real parts, then draw their footprints and the case pockets | on arrival |
+| SATA receptacle footprint: done from the Assmann drawing (2026-11-01). Still to measure: SATA plug and cable, KCD1 rockers, for the case pockets | parts in hand |
 | Relay: Omron G5V-2-DC12, LCSC C28089, bought with the LCSC order. The KiCad footprint follows the datasheet: nothing to measure | LCSC |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
 | Hub and EFIS back board PCBs, after the parts are measured | Claude |
@@ -216,7 +216,7 @@ differs.
 
 | Block | Parts |
 |---|---|
-| Link in | J1 SATA 7-pin, straight, on the underside (placeholder footprint until the part is chosen), USBLC6-2SC6 ESD |
+| Link in | J1 SATA 7-pin, straight, on the underside (Assmann A-SATA/7-M-BO footprint), USBLC6-2SC6 ESD |
 | Local inputs | J4 USB-B with USBLC6 ESD, J5 12 V jack (PJ-102A footprint, as the hub) with an MF-RHT070 polyfuse and D2 SS34 reverse protection. The EFIS works alone, without the FCU |
 | Source switch | Rocker KCD1 (15 × 21 mm snap-in, 3 A) DPDT ON-OFF-ON, 6-pin, in the back wall, **LOCAL · OFF · FCU**, wired to J6 (5-way screw terminal). Pole 1 picks the 12 V: local or SATA, nothing in the centre. Pole 2 feeds the coil of K1 (G5V-2 class DPDT signal relay, 12 V coil, 1N4148 flyback) in LOCAL only. K1 moves the Zero's D+/D− from the SATA (at rest) to the local USB-B |
 | Zero 5 V | R-78E5.0-1.0, MF-RHT050 polyfuse, J2 USB-A to the Zero (short A→C cable) |
@@ -909,6 +909,21 @@ One SATA data cable from the FCU to each EFIS:
   of four directions, and the listing the user found sells 10, 15, 20, 30
   and 50 cm. Measure the real plug (size, exit, how far it stands out), as
   the user did for the switches.
+
+### SATA receptacle (2026-11-01)
+
+The user's receptacles are clones of the **Assmann A-SATA/7-M-BO-A-01-03-R**
+(SATA 7-pin male, straight 180°, THT). The footprint
+`GSV2:SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO` comes from its
+recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
+* 7 pins at 1.27 mm, Ø0.74 holes (0.8 drilled), in two rows 1.5 mm apart.
+  The grounds S1, S4, S7 are in the row away from the fixing holes.
+* Two harpoon tabs in Ø1.35 holes (1.4 drilled), 12.83 mm apart, the right
+  one 1.00 mm lower than the left: that offset is the polarisation.
+* Body 16.10 × 6.45 mm, 8.40 mm proud of the board, mouth away from it.
+* Pin 1 is not marked on the clones. It does not matter for safety: the
+  cable is straight and both ends use the same footprint, so any
+  renumbering is the same at both ends and 12 V stays on S5/S6.
 
 ### What changes on the boards
 
