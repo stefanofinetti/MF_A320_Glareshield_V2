@@ -52,6 +52,7 @@ KiCad plugin:
 | `astar_route.py` | Routes one leftover pad by a clearance-aware grid search: `board ref pad width clearance` |
 | `fence.py` | GND vias every 1.5 mm along the Korry case walls (light barrier), after routing |
 | `pour.py` | GND pours on both layers, after the fence |
+| `mk_sata_fp.py` | Writes the SATA 7-pin male straight footprint into GSV2 from the Assmann A-SATA/7-M-BO drawing |
 | `silk_values.py` | Every value on the silkscreen of its side, outside the body, clear of pads, holes and other silk; LEDs show their colour (G, WW). Run after placement, before the DRC |
 
 1. **Netlist:** `KCLI sch export netlist --format kicadsexpr -o fcu.net FCU/FCU.kicad_sch`.
