@@ -925,12 +925,16 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
   side of the plug (measured 14.60–14.63, 2026-11-01). The plug adds about
   6.2 mm to the receptacle's 8.4.
 * **Cable: about 5.1 × 1.5 mm**, two shielded pairs side by side, pressed
-  flat (2026-11-01). The floor channel is drawn 6 mm wide and 2 mm deep.
-* **Board height in the case:** the cable leaves the plug flush with its far
-  face, so the plug's far face sits **0.3 mm inside** the outer floor face and
-  the underside of the hub and EFIS back boards is **14.9 mm** above the outer
-  floor face (14.6 + 0.3). The cable channel, 6 × 2 mm, is open on the outer
-  floor face, from the plug pocket to the flank towards the other unit.
+  flat (2026-11-01).
+* **Board height in the case:** the plug's far face sits **0.3 mm inside**
+  the outer floor face, so the underside of the hub and EFIS back boards is
+  **14.9 mm** above the outer floor face (14.6 + 0.3).
+* **Cable exit:** about 2 mm in from the plug's far face (measured
+  2026-11-01). Taking it to the cable's edge, the cable spans 2 to 3.5 mm.
+  The channel is therefore **6 mm wide and 4 mm deep** from the outer floor
+  face, open on that face, from the plug pocket to the flank towards the
+  other unit. The floor is thicker than 4 mm only along the channel and
+  round the plug pockets.
 * **All four receptacles face the same way** (the user's cables, 2026-11-01):
   seen as a normal "L", one plug sends the cable to the right, the other
   end to the left. The hub takes the left-exit end on its EFIS L output and
@@ -971,7 +975,7 @@ in channels recessed into the case floors.
   The 12 V backlight strings on the section board stay as they are.
 * **Cable:** right-angle **UP-DOWN** plugs. The receptacles are turned 90°
   on the footprint, so that the plug bends the cable sideways and the flat
-  cable lies **flat** in a 2 mm channel in the floor (6 mm wide for the 5.1 × 1.5 mm cable). The pocket around
+  cable lies **flat** in a channel in the floor (6 × 4 mm, see *SATA receptacle*). The pocket around
   each plug and the height of the board are taken from the real parts.
   * The LEFT/RIGHT plugs were rejected: with them the flat cable would run
     edge-on, about 9 mm deep.
