@@ -921,6 +921,16 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
 * Two harpoon tabs in Ø1.35 holes (1.4 drilled), 12.83 mm apart, the right
   one 1.00 mm lower than the left: that offset is the polarisation.
 * Body 16.10 × 6.45 mm, 8.40 mm proud of the board, mouth away from it.
+* **All four receptacles face the same way** (the user's cables, 2026-11-01):
+  seen as a normal "L", one plug sends the cable to the right, the other
+  end to the left. The hub takes the left-exit end on its EFIS L output and
+  the right-exit end on its EFIS R output; EFIS L takes the right-exit end,
+  EFIS R the left-exit end. So the "L" has the same orientation on the hub
+  (both outputs) and on both EFIS back boards, and the EFIS back board is
+  only ever translated, never turned 180°, between the two units. Its SATA
+  sits near the flank facing the FCU, which is a different flank on each
+  unit: decided when its PCB is drawn (a central position, or two
+  alternative footprints).
 * Pin 1 is not marked on the clones. It does not matter for safety: the
   cable is straight and both ends use the same footprint, so any
   renumbering is the same at both ends and 12 V stays on S5/S6.
