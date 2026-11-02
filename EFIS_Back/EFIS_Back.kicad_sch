@@ -4922,7 +4922,7 @@
   (uuid "a01431c8-273f-4875-9236-d9e845f9a76c")
   (property "Reference" "F1" (at 302.80 144.18 0) (effects (font (size 1.27 1.27)) (justify right)))
   (property "Value" "MF-RHT050" (at 302.80 146.68 0) (effects (font (size 1.27 1.27)) (justify right)))
-  (property "Footprint" "GSV2:Fuse_Bourns_MF-RHT050" (at 304.80 144.78 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Footprint" "GSV2:Fuse_Bourns_MF-RHT050_Bent50" (at 304.80 144.78 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (property "Datasheet" "" (at 304.80 144.78 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (property "Description" "" (at 304.80 144.78 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (pin "1" (uuid "ad61ce53-6a9e-4e53-b7c7-aa07f4fbee03"))(pin "2" (uuid "19d772f2-e521-45b5-8326-c8b840fa92e1"))

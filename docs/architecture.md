@@ -224,6 +224,22 @@ differs.
 | Section power | J3 JST VH 4-pin, the old hub pinout (+12V_SEC, GND, +5V_LED, GND), so the EFIS section board keeps its connector |
 | Mechanics | 4 × M2.5 holes |
 
+**PCB (2026-11-02):** `EFIS_Back/EFIS_Back.kicad_pcb`, **80 × 46 mm**, placed by
+`tools/pcbgen/efis_back_pcb.py` and routed like the hub (DRC 0 errors, 0
+unconnected, parity clean, 27 values on the silkscreen).
+* Same mounting as the hub: flat on four Ø6 bosses with M2.5 inserts, holes
+  3.5 mm in from each corner; underside 14.9 mm above the outer floor face,
+  back edge 0.5 mm off the back wall's inner face (wall Z −66 … −69, as the FCU).
+* Back edge, seen from behind: DC jack (board X +22), USB-B (X 0), then the
+  source rocker in the wall above J6 (about X −24). Front edge: J2 USB-A to the
+  Zero, J3 power to the section board.
+* Underneath: J1 SATA at X −26, Z −52, turned like the hub's; C1, C8, F2 and F1
+  (bent over 50°). A strip across the whole underside at Z −52 ± 9.7 stays free
+  for the floor rib over the cable channel, which runs to +X on EFIS L and to
+  −X on EFIS R: the same board serves both.
+* Tallest: USB-A 14.3 mm above the board top, relay 11.5, regulators 10.5;
+  deepest underneath 10.9 (F2), 1.5 mm off the floor.
+
 * **Rocker switches, not slides** (the user's call: the small slide switches
   look too fragile). The rockers switch the 12 V directly. The USB data never
   leaves the board: a relay moves it. Without the 12 V adapter the EFIS does

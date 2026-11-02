@@ -66,7 +66,7 @@ C("C3", "10uF/25V", 225, 145, "+12V_SEC")
 place("Converter_DCDC:R-78E5.0-1.0", "U2", "R-78E5.0-1.0", R78, 255, 145,
       {"1": "+12V_SEC", "2": "GND", "3": "5V_LOGIC"}, desc="RECOM R-78E5.0-1.0, 1 A")
 C("C4", "10uF/10V", 285, 145, "5V_LOGIC")
-PF("F1", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050", 305, 145, "5V_LOGIC", "VBUS_ZERO")
+PF("F1", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050_Bent50", 305, 145, "5V_LOGIC", "VBUS_ZERO")
 C("C5", "10uF", 325, 145, "VBUS_ZERO")
 flag("VBUS_ZERO", 340, 165)
 place("Connector:USB_A", "J2", "TO ZERO", "GSV2:USB_A_Molex_105057_Vertical", 370, 150,
