@@ -39,6 +39,22 @@ ROCKER_CUT = (19.1, 13.2)          # panel cut-out
 ROCKER_WALL = 2.5                  # the snap tabs sit 3 mm behind the bezel: wall thinned
 ROCKER_THIN_MARGIN = 3.0           # around the cut-out, from the inside
 
+# SATA outputs: the plugs hang from J4 (EFIS L) and J5 (EFIS R) under the hub, their far
+# face 0.3 mm inside the outer floor face, and pass through the floor. The user's plug
+# (2026-11-02): head 6 (X) x 14.3 (Z) x 6 tall, the same 14.3 as the receptacle; a strain
+# relief 6.5 long (towards the flank), 10.7 wide (centred), 4.5 thick, flush with the far
+# face; the 5.1 x 1.5 cable leaves its end 2 ... 3.5 mm from the far face. The pocket goes
+# through the floor; the cable lies in a channel 6 wide and 4 deep open on the outer
+# face, out through the flank. A rib on the inner face covers the channel and frames the pocket.
+FLOOR_OUT = -45.5
+SATA = {"L": (-49.0, -52.0, -1), "R": (45.0, -52.0, 1)}   # receptacle centre X, Z; side of the flank
+HEAD = (6.0, 14.3)                 # X, Z
+RELIEF = (6.5, 10.7)               # beyond the head towards the flank, and across
+GAP = 0.4                          # clearance all round
+CHANNEL_W, CHANNEL_TOP = 6.0, FLOOR_OUT + 4.0
+RIB_TOP, RIB_WALL = CHANNEL_TOP + 1.5, 1.6
+FLANK_OUT = 130.0
+
 
 def backup():
     stamp = time.strftime("%Y%m%d-%H%M%S")
@@ -86,6 +102,26 @@ place(t, V(ROCKER_X - tw / 2, ROCKER_Y - th / 2, WALL_OUT + ROCKER_WALL))
 c = add(body, "SubtractiveBox", "Hub_Rocker_Cut")
 c.Length, c.Width, c.Height = w, h, 5.0
 place(c, V(ROCKER_X - w / 2, ROCKER_Y - h / 2, WALL_OUT - 1.0))
+
+for side, (cx, cz, d) in SATA.items():
+    hx0 = cx - HEAD[0] / 2 - GAP                        # pocket, X from the hub side to the relief end
+    hx1 = cx + HEAD[0] / 2 + GAP
+    rx = (hx0 - RELIEF[0]) if d < 0 else (hx1 + RELIEF[0])
+    px0, px1 = min(hx0, hx1, rx), max(hx0, hx1, rx)
+    rib = add(body, "AdditiveBox", f"Hub_SATA_{side}_Rib")           # frame round the pocket, then to the flank
+    x0, x1 = (-FLANK_OUT + 1.0, px1 + RIB_WALL) if d < 0 else (px0 - RIB_WALL, FLANK_OUT - 1.0)
+    z0, z1 = cz - HEAD[1] / 2 - GAP - RIB_WALL, cz + HEAD[1] / 2 + GAP + RIB_WALL
+    rib.Length, rib.Width, rib.Height = x1 - x0, RIB_TOP - (FLOOR_IN - 0.5), z1 - z0
+    place(rib, V(x0, FLOOR_IN - 0.5, z0))
+    for part, (a0, a1, w) in (("Head", (hx0, hx1, HEAD[1])),
+                              ("Relief", ((rx, hx0) if d < 0 else (hx1, rx)) + (RELIEF[1],))):
+        b = add(body, "SubtractiveBox", f"Hub_SATA_{side}_{part}")
+        b.Length, b.Width, b.Height = a1 - a0, (RIB_TOP + 1.0) - (FLOOR_OUT - 1.0), w + 2 * GAP
+        place(b, V(a0, FLOOR_OUT - 1.0, cz - w / 2 - GAP))
+    ch = add(body, "SubtractiveBox", f"Hub_SATA_{side}_Channel")     # open below, out through the flank
+    c0, c1 = (-FLANK_OUT - 1.0, rx) if d < 0 else (rx, FLANK_OUT + 1.0)
+    ch.Length, ch.Width, ch.Height = c1 - c0, CHANNEL_TOP - (FLOOR_OUT - 1.0), CHANNEL_W
+    place(ch, V(c0, FLOOR_OUT - 1.0, cz - CHANNEL_W / 2))
 
 doc.recompute()
 bad = [o.Label for o in body.Group if o.Label.startswith("Hub_") and not o.isValid()]

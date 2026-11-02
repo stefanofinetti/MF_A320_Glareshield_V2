@@ -1091,8 +1091,15 @@ in channels recessed into the case floors.
     (X −12.5 … 0.5), from the board top to about Y −17.5: the body plus 0.5 mm;
   * KCD1 master rocker cut-out 19.1 × 13.2 at X −21, Y 0, above J8 (its plug top
     is about Y −12.5), with the wall thinned to 2.5 mm for 3 mm round it;
-  * still to draw: the SATA plug pockets and floor channels (needs the plug head
-    size) and the joint plates to the EFIS.
+  * **SATA plug pockets** through the floor under J4/J5, for the user's plug
+    (measured 2026-11-02): head 6 (X) × 14.3 (Z) × 6 tall, as wide as the
+    receptacle; strain relief 6.5 long towards the flank, 10.7 wide (centred),
+    4.5 thick, flush with the far face. Pocket = head + relief + 0.4 all round;
+  * **cable channels** 6 wide, 4 deep from the outer floor face, open below,
+    straight from each pocket out through its flank (Z −52); a rib on the inner
+    face (top Y −40, 1.6 walls) covers the channel and frames the pocket.
+    Checked: hub, plugs and cables clear the case;
+  * still to draw: the joint plates to the EFIS, and the "not a PC port" marking.
 
 ## Routing (2026-10-22)
 
