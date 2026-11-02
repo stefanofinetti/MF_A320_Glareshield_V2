@@ -23,4 +23,15 @@
 	(pad "7" thru_hole circle (at 10.220 2.500) (size 1.05 1.05) (drill 0.75) (layers "*.Cu" "*.Mask"))
 	(pad "" thru_hole circle (at 0.000 0.000) (size 2.0 2.0) (drill 1.4) (layers "*.Cu" "*.Mask"))
 	(pad "" thru_hole circle (at 12.830 1.000) (size 2.0 2.0) (drill 1.4) (layers "*.Cu" "*.Mask"))
+	(model "${KIPRJMOD}/../Libraries/3dmodels/SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

@@ -22,7 +22,14 @@ FPS = [  # (library, footprint, model file, offset, scale, rotate, fitted on)
      (2.55, -0.5, 10), (1, 1, 1), (-90, 0, -7), "FCU V1 PSU"),
     ("Fuse", "Fuse_Bourns_MF-RHT200", "Fuse_Bourns_MF-RHT200.step",
      (0, 0, 0), (1, 1, 1), (0, 0, 0), "OVHD mainboard"),
-]
+] + [(lib, name, model + ".step", (0, 0, 0), (1, 1, 1), (0, 0, 0), "envelope drawn by mk_envelopes.py")
+     for lib, name, model in (                     # no STEP published: envelopes drawn in FreeCAD
+    ("Connector_JST", "JST_VH_B4P-VH_1x04_P3.96mm_Vertical", "JST_VH_B4P-VH_1x04_P3.96mm_Vertical"),
+    ("Connector_JST", "JST_VH_B5P-VH_1x05_P3.96mm_Vertical", "JST_VH_B5P-VH_1x05_P3.96mm_Vertical"),
+    ("Connector_USB", "USB_A_Molex_105057_Vertical", "USB_A_Molex_105057_Vertical"),
+    ("Crystal", "Crystal_SMD_EuroQuartz_MQ-4Pin_7.0x5.0mm_HandSoldering", "Crystal_SMD_7.0x5.0mm_4Pin"),
+    ("Fuse", "Fuse_Bourns_MF-RHT070", "Fuse_Bourns_MF-RHT070"),
+)]
 
 
 def model_block(f, off, sc, rot):
@@ -36,6 +43,6 @@ for lib, name, model, off, sc, rot, src in FPS:
     s = re.sub(r"\n\t\(model .*?\n\t\)\n", "\n", s, flags=re.S)        # drop the dead model
     i = s.rstrip().rfind(")")
     s = s[:i] + model_block(model, off, sc, rot) + s[i:]
-    s = s.replace('(descr "', f'(descr "GSV2 copy of {lib}:{name} with a model fitted on the {src}. ', 1)
+    s = s.replace('(descr "', f'(descr "GSV2 copy of {lib}:{name} with a 3D model ({src}). ', 1)
     open(os.path.join(OUT, name + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write(s)
     print("wrote GSV2:" + name)

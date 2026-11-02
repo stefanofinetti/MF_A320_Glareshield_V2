@@ -34,7 +34,7 @@ place("Power_Protection:USBLC6-2SC6", "U4", "USBLC6-2SC6", SOT236, 80, 115,
 text("VBUS_LOC only biases the ESD part: the Zero is always fed by U2.", 15, 135, 1.5)
 place("Connector:Barrel_Jack_Switch", "J5", "12V IN", "GSV2:Barrel_Jack_5.5mmODx2.1mmID_PJ-102A",
       120, 115, {"1": "12V_JACK", "2": "GND", "3": "GND"}, desc="CUI PJ-102A footprint, 2.1/5.5 mm, centre positive (jacks in hand)")
-PF("F2", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", 162, 112, "12V_JACK", "12V_JACKF")
+PF("F2", "MF-RHT070", "GSV2:Fuse_Bourns_MF-RHT070", 162, 112, "12V_JACK", "12V_JACKF")
 place("Device:D_Schottky", "D2", "SS34", "Diode_SMD:D_SMA", 190, 112.5, {"2": "12V_JACKF", "1": "12V_LOC"},
       desc="Reverse protection: local 12 V")
 flag("12V_JACK", 120, 135)
@@ -44,7 +44,7 @@ text("3 · SOURCE — rocker KCD1 DPDT ON-OFF-ON (6-pin) in the back wall: LOCAL
 text("Pole 1: common T3 = +12V_SEC, LOCAL T1 = local 12 V, FCU T2 = SATA 12 V. Centre = off.", 220, 23, 1.5)
 text("Pole 2: common T4 = relay coil, LOCAL T5 = local 12 V, FCU unused. K1 moves the Zero's D+/D- to the local USB.", 220, 27, 1.5)
 place("Connector_Generic:Conn_01x05", "J6", "SOURCE ROCKER",
-      "Connector_JST:JST_VH_B5P-VH_1x05_P3.96mm_Vertical", 240, 60,
+      "GSV2:JST_VH_B5P-VH_1x05_P3.96mm_Vertical", 240, 60,
       {"1": "12V_LOC", "2": "12V_FCU", "3": "+12V_SEC", "4": "RLY", "5": "12V_LOC"},
       desc="JST VH vertical to the rocker, plug from above")
 place("Relay:G5V-2", "K1", "G5V-2 12V", "Relay_THT:Relay_DPDT_Omron_G5V-2", 320, 65, {
@@ -69,7 +69,7 @@ C("C4", "10uF/10V", 285, 145, "5V_LOGIC")
 PF("F1", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050", 305, 145, "5V_LOGIC", "VBUS_ZERO")
 C("C5", "10uF", 325, 145, "VBUS_ZERO")
 flag("VBUS_ZERO", 340, 165)
-place("Connector:USB_A", "J2", "TO ZERO", "Connector_USB:USB_A_Molex_105057_Vertical", 370, 150,
+place("Connector:USB_A", "J2", "TO ZERO", "GSV2:USB_A_Molex_105057_Vertical", 370, 150,
       {"1": "VBUS_ZERO", "2": "ZERO_DM", "3": "ZERO_DP", "4": "GND", "SH": "GND"},
       desc="Short USB-A to USB-C cable to the Zero on the section board")
 
@@ -86,7 +86,7 @@ LEDR("R2", "LED2", "680", 115, 180, "+5V_LED", "5V LED")
 # ---- 6. power to the section board ------------------------------------
 text("6 · EFIS SECTION POWER — JST VH 3.96 mm: 1 +12V_SEC · 2 GND · 3 +5V_LED · 4 GND", 15, 215)
 text("Same pinout as the old hub harness, so the section board connector does not change.", 15, 220, 1.5)
-place("Connector_Generic:Conn_01x04", "J3", "PWR EFIS", "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical",
+place("Connector_Generic:Conn_01x04", "J3", "PWR EFIS", "GSV2:JST_VH_B4P-VH_1x04_P3.96mm_Vertical",
       30, 235, {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED", "4": "GND"})
 
 # ---- mechanics --------------------------------------------------------

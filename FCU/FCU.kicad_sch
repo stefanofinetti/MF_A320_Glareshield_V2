@@ -7744,7 +7744,7 @@
   (uuid "ea36268d-9725-47c4-a286-07eb6fcdd683")
   (property "Reference" "J10" (at 515.62 217.06 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "PWR FROM HUB" (at 515.62 219.56 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical" (at 520.70 226.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Footprint" "GSV2:JST_VH_B4P-VH_1x04_P3.96mm_Vertical" (at 520.70 226.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (property "Datasheet" "" (at 520.70 226.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (property "Description" "Hub J8, straight through" (at 520.70 226.06 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (pin "1" (uuid "dcfa02dd-19b3-4ec1-af7b-6a49db1d646d"))(pin "2" (uuid "87b1ecbe-595a-49c6-8219-4644e10ed2e8"))(pin "3" (uuid "074039dc-0dd8-4655-89ae-b40e658e0bac"))(pin "4" (uuid "52edf30b-fc96-46eb-a528-d07378c5a621"))

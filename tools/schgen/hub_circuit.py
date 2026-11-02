@@ -15,7 +15,7 @@ place("Connector:Barrel_Jack_Switch", "J1", "12V IN", "GSV2:Barrel_Jack_5.5mmODx
       30, 45, {"1": "12V_IN", "2": "GND", "3": "GND"}, desc="CUI PJ-102A footprint, 2.1/5.5 mm, centre positive (jacks in hand)")
 place("Device:D_Schottky", "D1", "SB560", DIODE, 73, 42.5, {"2": "12V_IN", "1": "+12V_RAW"},
       desc="5 A 60 V Schottky, reverse protection")
-PF("F1", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", 105, 40, "+12V", "12V_LEDREG")
+PF("F1", "MF-RHT070", "GSV2:Fuse_Bourns_MF-RHT070", 105, 40, "+12V", "12V_LEDREG")
 PF("F2", "MF-RHT200", "GSV2:Fuse_Bourns_MF-RHT200", 128, 40, "+12V", "+12V_SEC")
 PF("F3", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050", 151, 40, "+12V", "12V_LOGIC")
 LEDR("R1", "LED1", "2k2", 175, 40, "+12V", "12V")
@@ -81,7 +81,7 @@ pins = {"47": "+5V", "48": "3V3_HUB", "1": "3V3_HUB", "7": "3V3_HUB", "12": "3V3
 pins.update({n: "NC" for n in NC_PINS})
 place("CY7C65632:CY7C65632", "U5", "CY7C65632-48AXC", "Package_QFP:TQFP-48_7x7mm_P0.5mm", 275, 132, pins,
       desc="Infineon HX2VL 4-port USB 2.0 hub, internal 3.3 V regulator")
-place("Device:Crystal_GND24", "Y1", "12MHz", "Crystal:Crystal_SMD_EuroQuartz_MQ-4Pin_7.0x5.0mm_HandSoldering",
+place("Device:Crystal_GND24", "Y1", "12MHz", "GSV2:Crystal_SMD_EuroQuartz_MQ-4Pin_7.0x5.0mm_HandSoldering",
       212, 116, {"1": "XIN", "3": "XOUT", "2": "GND", "4": "GND"}, desc="Abracon ABMM-12.000MHZ-B2-T, 18 pF, 7.0 x 5.0 mm")
 C("C11", "22pF", 200, 135, "XIN")
 C("C12", "22pF", 226, 135, "XOUT")
@@ -101,7 +101,7 @@ text("No EEPROM, no port LEDs, no power switches: PWR#/OVR# open (OVR# has an in
 
 # ---- 6. downstream ports ----------------------------------------------
 text("6 · DOWNSTREAM — P1 USB-A to the FCU Zero, P2/P3 SATA to the EFIS units, P4 not reported", 220, 182)
-place("Connector:USB_A", "J3", "P1 FCU", "Connector_USB:USB_A_Molex_105057_Vertical", 225, 200,
+place("Connector:USB_A", "J3", "P1 FCU", "GSV2:USB_A_Molex_105057_Vertical", 225, 200,
       {"1": "VBUS_P1", "2": "USB_P1_DM", "3": "USB_P1_DP", "4": "GND", "SH": "GND"})
 PF("F4", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050", 260, 195, "+5V", "VBUS_P1")
 C("C20", "10uF", 275, 195, "VBUS_P1")
@@ -116,7 +116,7 @@ for i, (ref, side, n) in enumerate([("J4", "L", 2), ("J5", "R", 3)]):
           {"1": "GND", "2": f"USB_P{n}_DP", "3": f"USB_P{n}_DM", "4": "GND",
            "5": f"12V_EFIS_{side}", "6": f"12V_EFIS_{side}", "7": "GND"},
           desc="SATA 7-pin male, straight (180°), THT, under the board (Assmann A-SATA/7-M-BO-A-01-03-R or clone)")
-    PF(f"F{3 + n}", "MF-RHT070", "Fuse:Fuse_Bourns_MF-RHT070", x + 28, 224, "+12V_SEC", f"12V_EFIS_{side}")
+    PF(f"F{3 + n}", "MF-RHT070", "GSV2:Fuse_Bourns_MF-RHT070", x + 28, 224, "+12V_SEC", f"12V_EFIS_{side}")
     place("Power_Protection:USBLC6-2SC6", f"U{4 + n}", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", x + 48, 244,
           {"1": f"USB_P{n}_DM", "6": f"USB_P{n}_DM", "3": f"USB_P{n}_DP", "4": f"USB_P{n}_DP", "2": "GND", "5": "+5V"},
           desc="ESD: this port leaves the case")
@@ -124,7 +124,7 @@ for i, (ref, side, n) in enumerate([("J4", "L", 2), ("J5", "R", 3)]):
 
 # ---- 7. section power -------------------------------------------------
 text("7 · FCU SECTION POWER — JST VH 3.96 mm: 1 +12V_SEC · 2 GND · 3 +5V_LED · 4 GND", 20, 205)
-place("Connector_Generic:Conn_01x04", "J7", "PWR FCU", "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical",
+place("Connector_Generic:Conn_01x04", "J7", "PWR FCU", "GSV2:JST_VH_B4P-VH_1x04_P3.96mm_Vertical",
       35, 225, {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED", "4": "GND"})
 text("+12V_SEC = FCU backlight strings, and the EFIS units through F5/F6. +5V_LED = FCU annunciators only.", 20, 245, 1.5)
 text("Each EFIS makes its own 5 V on its back board.", 20, 249, 1.5)
@@ -141,7 +141,7 @@ text("Pole 1 (T1-T2) switches the 12 V input directly. Pole 2 (T3-T4) holds OFF_
 text("OFF: R14 pulls OFF_X high, so TPS2115A D0 = 1 and, through D2, D1 = 1: OUT goes Hi-Z (datasheet Table 1).", 20, 299, 1.5)
 text("The hub cannot run on PC VBUS either, so OFF means everything off, both EFIS units included.", 20, 303, 1.5)
 place("Connector_Generic:Conn_01x04", "J8", "MASTER ROCKER",
-      "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical", 40, 330,
+      "GSV2:JST_VH_B4P-VH_1x04_P3.96mm_Vertical", 40, 330,
       {"1": "+12V_RAW", "2": "+12V", "3": "OFF_X", "4": "GND"},
       desc="JST VH vertical, plug from above. 1-2 rocker pole 1, 3-4 rocker pole 2")
 R("R14", "10k", 100, 325, "VBUS_UP", "OFF_X")

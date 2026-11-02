@@ -2,7 +2,7 @@
 	(version 20260206)
 	(generator "kicad-footprint-generator")
 	(layer "F.Cu")
-	(descr "GSV2 copy of Fuse:Fuse_Bourns_MF-RHT050 with a model fitted on the FCU V1 PSU. PTC Resettable Fuse, Ihold = 0.5A, Itrip=0.92A, http://www.bourns.com/docs/product-datasheets/mfrht.pdf")
+	(descr "GSV2 copy of Fuse:Fuse_Bourns_MF-RHT050 with a 3D model (FCU V1 PSU). PTC Resettable Fuse, Ihold = 0.5A, Itrip=0.92A, http://www.bourns.com/docs/product-datasheets/mfrht.pdf")
 	(tags "ptc resettable fuse polyfuse THT")
 	(property "Reference" "REF**"
 		(at 2.55 -1.9 0)

@@ -7218,7 +7218,7 @@
   (uuid "13e186dd-6766-4d19-accb-a4116e57e889")
   (property "Reference" "J6" (at 424.18 166.26 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "PWR FROM BACK BOARD" (at 424.18 168.76 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical" (at 429.26 175.26 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Footprint" "GSV2:JST_VH_B4P-VH_1x04_P3.96mm_Vertical" (at 429.26 175.26 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (property "Datasheet" "" (at 429.26 175.26 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (property "Description" "EFIS_Back J3, straight through" (at 429.26 175.26 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (pin "1" (uuid "58e8b0ec-1488-4917-921e-f821670ca6ee"))(pin "2" (uuid "61042525-3384-418e-875d-5b7c4fb1c22d"))(pin "3" (uuid "98791aaa-2d03-487c-9f4f-b767ee22e203"))(pin "4" (uuid "407b6aab-46ad-40c8-aacc-700667d897be"))

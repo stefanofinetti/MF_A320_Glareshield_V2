@@ -10,7 +10,7 @@ g.LOCAL_LIBS["GSV2"] = LIB
 MJTP = "Button_Switch_THT:SW_PUSH_1P1T_6x3.5mm_H4.3_APEM_MJTP1243"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 SOIC16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
-VH4 = "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
+VH4 = "GSV2:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
 XH5 = "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
 SIP9 = "Resistor_THT:R_Array_SIP9"
 

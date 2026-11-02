@@ -74,6 +74,9 @@ KiCad plugin:
 | `stitch.py` | GND stitching vias on a grid, plus one via in every GND island that has no via or THT pad |
 | `edge_keepout.py` | Rule areas along the board edge for the router (not needed with `route_board.sh`) |
 | `mk_sata_fp.py` | Writes the SATA 7-pin male straight footprint into GSV2 from the Assmann A-SATA/7-M-BO drawing |
+| `mk_envelopes.py` | FreeCAD (`FreeCADCmd`): envelope STEPs (real outer size, no detail) for parts with no published model: JST VH vertical, Molex 105057 USB-A, 7050 crystal, MF-RHT070, SATA |
+| `gsv2_fp_models.py` | Copies KiCad footprints into GSV2 with a model that exists (fitted STEPs or the envelopes above) |
+| `relink_gsv2.py` | Points a placed board's footprints at their GSV2 copies and their models, without touching pads or routing |
 | `silk_values.py` | Every value on the silkscreen of its side, outside the body, clear of pads, holes and other silk; LEDs show their colour (G, WW). Run after placement, before the DRC |
 
 1. **Netlist:** `KCLI sch export netlist --format kicadsexpr -o fcu.net FCU/FCU.kicad_sch`.

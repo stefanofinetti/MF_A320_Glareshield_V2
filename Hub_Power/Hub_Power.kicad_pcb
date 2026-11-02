@@ -1599,7 +1599,7 @@
 			)
 		)
 	)
-	(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
+	(footprint "GSV2:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
 		(layer "F.Cu")
 		(uuid "351213c3-530f-4c36-8c49-ef1d115c58b3")
 		(at 102.06 142.5)
@@ -1895,7 +1895,7 @@
 			(uuid "82f5ace9-6548-480a-89d9-cb9d51335d32")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_VH_B4P-VH_1x04_P3.96mm_Vertical.step"
+		(model "${KIPRJMOD}/../Libraries/3dmodels/JST_VH_B4P-VH_1x04_P3.96mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4350,7 +4350,7 @@
 			)
 		)
 	)
-	(footprint "Connector_USB:USB_A_Molex_105057_Vertical"
+	(footprint "GSV2:USB_A_Molex_105057_Vertical"
 		(layer "F.Cu")
 		(uuid "6f3ec0a4-0510-466c-95f8-8219173bcf06")
 		(at 82.5 144.39)
@@ -4643,7 +4643,7 @@
 			(uuid "6169dd68-f4b6-4641-93d9-4ea609af6597")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_A_Molex_105057_Vertical.step"
+		(model "${KIPRJMOD}/../Libraries/3dmodels/USB_A_Molex_105057_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5747,7 +5747,7 @@
 			)
 		)
 	)
-	(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
+	(footprint "GSV2:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
 		(layer "F.Cu")
 		(uuid "8696703c-7eff-4465-a38f-6b39cbe9b4c8")
 		(at 78 117.44 90)
@@ -6043,7 +6043,7 @@
 			(uuid "2272c97c-3790-4df3-8c6f-1f4d230d1128")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_VH_B4P-VH_1x04_P3.96mm_Vertical.step"
+		(model "${KIPRJMOD}/../Libraries/3dmodels/JST_VH_B4P-VH_1x04_P3.96mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7238,7 +7238,7 @@
 			)
 		)
 	)
-	(footprint "Crystal:Crystal_SMD_EuroQuartz_MQ-4Pin_7.0x5.0mm_HandSoldering"
+	(footprint "GSV2:Crystal_SMD_EuroQuartz_MQ-4Pin_7.0x5.0mm_HandSoldering"
 		(layer "F.Cu")
 		(uuid "b86d1ffa-cc8b-452c-919f-4c2227f77dc6")
 		(at 66.5 137.6625 90)
@@ -7469,7 +7469,7 @@
 			(uuid "ef26313b-e952-4e1c-aa77-af34e99d0f34")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Crystal.3dshapes/Crystal_SMD_EuroQuartz_MQ-4Pin_7.0x5.0mm.step"
+		(model "${KIPRJMOD}/../Libraries/3dmodels/Crystal_SMD_7.0x5.0mm_4Pin.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12066,6 +12066,17 @@
 			(uuid "1c83e31e-57a5-41a9-b3e8-46dac6941caf")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../Libraries/3dmodels/SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "GSV2:Fuse_Bourns_MF-RHT050"
 		(layer "B.Cu")
@@ -13984,7 +13995,7 @@
 			)
 		)
 	)
-	(footprint "Fuse:Fuse_Bourns_MF-RHT070"
+	(footprint "GSV2:Fuse_Bourns_MF-RHT070"
 		(layer "B.Cu")
 		(uuid "aeabfe03-f79a-4802-b1b5-91be62112387")
 		(at 135.35 114.65 90)
@@ -14187,7 +14198,7 @@
 			(uuid "67e17396-8a7c-495f-8911-e056ca2a1e9a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_Bourns_MF-RHT070.step"
+		(model "${KIPRJMOD}/../Libraries/3dmodels/Fuse_Bourns_MF-RHT070.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14199,7 +14210,7 @@
 			)
 		)
 	)
-	(footprint "Fuse:Fuse_Bourns_MF-RHT070"
+	(footprint "GSV2:Fuse_Bourns_MF-RHT070"
 		(layer "B.Cu")
 		(uuid "b5ba5ec8-e14e-4364-a395-6a129f57109b")
 		(at 61.85 114.65 90)
@@ -14402,7 +14413,7 @@
 			(uuid "c879312f-b206-4645-9b1c-073a5ca1ad92")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_Bourns_MF-RHT070.step"
+		(model "${KIPRJMOD}/../Libraries/3dmodels/Fuse_Bourns_MF-RHT070.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14414,7 +14425,7 @@
 			)
 		)
 	)
-	(footprint "Fuse:Fuse_Bourns_MF-RHT070"
+	(footprint "GSV2:Fuse_Bourns_MF-RHT070"
 		(layer "B.Cu")
 		(uuid "bb6b4e71-3203-401c-acd2-6c999e5677a2")
 		(at 82.435 127.8 90)
@@ -14617,7 +14628,7 @@
 			(uuid "79cee3bf-09ce-4dde-a060-24757e44b075")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_Bourns_MF-RHT070.step"
+		(model "${KIPRJMOD}/../Libraries/3dmodels/Fuse_Bourns_MF-RHT070.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17894,6 +17905,17 @@
 			(uuid "cddb9fbf-63f8-454f-95c1-bdea415b4a3b")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../Libraries/3dmodels/SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "GSV2:Fuse_Bourns_MF-RHT200"
 		(layer "B.Cu")

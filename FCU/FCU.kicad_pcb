@@ -26001,7 +26001,7 @@
 			)
 		)
 	)
-	(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
+	(footprint "GSV2:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
 		(layer "B.Cu")
 		(uuid "69ca09b0-0152-4dc2-b3e9-d199276665a6")
 		(at 244.06 73)
@@ -26303,7 +26303,7 @@
 			(uuid "6c655400-9c16-422b-8332-bd302fe59f50")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_VH_B4P-VH_1x04_P3.96mm_Vertical.step"
+		(model "${KIPRJMOD}/../Libraries/3dmodels/JST_VH_B4P-VH_1x04_P3.96mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)

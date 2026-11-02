@@ -50,6 +50,9 @@ for n, x, y in PINS:
     s.append(f'\t(pad "{n}" thru_hole {shape} (at {x:.3f} {y:.3f}) (size 1.05 1.05) (drill 0.75) (layers "*.Cu" "*.Mask"))\n')
 for x, y in MOUNT:
     s.append(f'\t(pad "" thru_hole circle (at {x:.3f} {y:.3f}) (size 2.0 2.0) (drill 1.4) (layers "*.Cu" "*.Mask"))\n')
+s.append('\t(model "${KIPRJMOD}/../Libraries/3dmodels/SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO.step"\n'
+         '\t\t(offset\n\t\t\t(xyz 0 0 0)\n\t\t)\n\t\t(scale\n\t\t\t(xyz 1 1 1)\n\t\t)\n'
+         '\t\t(rotate\n\t\t\t(xyz 0 0 0)\n\t\t)\n\t)\n')     # envelope drawn by mk_envelopes.py
 s.append(')\n')
 open(OUT, "w", encoding="utf-8", newline="\n").write("".join(s))
 print("wrote", os.path.abspath(OUT))
