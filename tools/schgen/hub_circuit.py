@@ -140,7 +140,7 @@ text("8 · MASTER SWITCH — rocker KCD1 DPDT ON-ON (6-pin, common + ON contact 
 text("Pole 1 (T1-T2) switches the 12 V input directly. Pole 2 (T3-T4) holds OFF_X at GND while ON.", 20, 295, 1.5)
 text("OFF: R14 pulls OFF_X high, so TPS2115A D0 = 1 and, through D2, D1 = 1: OUT goes Hi-Z (datasheet Table 1).", 20, 299, 1.5)
 text("The hub cannot run on PC VBUS either, so OFF means everything off, both EFIS units included.", 20, 303, 1.5)
-place("Connector_Generic:Conn_01x04", "J8", "MASTER ROCKER",
+place("Connector_Generic:Conn_01x04", "J8", "ROCKER",
       "GSV2:JST_VH_B4P-VH_1x04_P3.96mm_Vertical", 40, 330,
       {"1": "+12V_RAW", "2": "+12V", "3": "OFF_X", "4": "GND"},
       desc="JST VH vertical, plug from above. 1-2 rocker pole 1, 3-4 rocker pole 2")

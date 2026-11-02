@@ -101,7 +101,11 @@ for fp in sorted(fps, key=lambda q: q.GetReference()):
                 v.SetPosition(pcbnew.VECTOR2I(0, 0))
                 tb = box(v.GetBoundingBox())
                 hw, hh = (tb[2] - tb[0]) // 2, (tb[3] - tb[1]) // 2
-                for px, py in ((cx, c[1] - d - hh), (cx, c[3] + d + hh), (c[0] - d - hw, cyy), (c[2] + d + hw, cyy)):
+                top, bot, lft, rgt = c[1] - d - hh, c[3] + d + hh, c[0] - d - hw, c[2] + d + hw
+                spots = [(cx, top), (cx, bot), (lft, cyy), (rgt, cyy),           # centred on a side first,
+                         (c[0] + hw, top), (c[2] - hw, top), (c[0] + hw, bot), (c[2] - hw, bot),   # then its ends
+                         (lft, c[1] + hh), (lft, c[3] - hh), (rgt, c[1] + hh), (rgt, c[3] - hh)]
+                for px, py in spots:
                     cand = (px - hw, py - hh, px + hw, py + hh)
                     if on_board(cand) and not any(hit(cand, o) for o in obst[side]):
                         best = (ang, px, py, cand); break

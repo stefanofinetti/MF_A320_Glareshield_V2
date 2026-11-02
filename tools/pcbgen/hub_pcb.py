@@ -18,7 +18,10 @@ On top: connectors, regulators, diodes, SMD. Underneath: the two SATA sockets,
 the PTC fuses and the electrolytics (all THT, soldered from the top).
 Back edge: DC jack and USB-B, mouths flush with the wall's outer face (Z -69).
 Seen from behind: jack, USB-B, then the KCD1 rocker in the wall (not on the
-board, wired to J8). Front edge: J7 power and J3 USB-A to the section board.
+board, wired to J8). Front edge: J7 power to the section board and J8 for the
+rocker wires. J3, the USB-A to the FCU Zero, stands in from the back wall at the
+rocker's X: its straight plug and cable rise 30-35 mm, which only clears there,
+in front of the rocker body (Z -69 ... -49) and behind the FCU board's back parts.
 """
 import sys
 import pcbnew
@@ -47,14 +50,15 @@ def to_back_wall(ref, X, rot):
 # ---- fixed parts ---------------------------------------------------------------
 to_back_wall("J1", 20.0, 0)          # DC jack, PJ-102A: mouth to the back at 0 deg
 to_back_wall("J2", -6.0, 90)         # USB-B: mouth to the back at 90 deg
-k.put("J3", -14.0, 24.0, rot=0)      # USB-A vertical to the FCU Zero, front edge
+k.put("J3", -21.0, 35.0, rot=0)      # USB-A vertical to the FCU Zero, under the rocker, 11 mm in front of it
+k.put("J8", -14.0, 23.5, rot=0)      # JST VH to the master rocker, front edge (its wires run back up)
 k.put("J7", 8.0, 23.5, rot=0)        # JST VH power to the section board, front edge
 # SATA: underside, in the wings, both turned the same way. The plugs are UP-DOWN: the cable
 # leaves across the plug's short side, so the long side runs front to back (90 deg) and the
 # flat cable heads for the flank, lying flat in the floor channel.
 for ref, X in (("J4", -49.0), ("J5", 45.0)):
     k.put(ref, X, 52.0, rot=90, back=True)             # towards the back of the wings
-k.put("U5", -46.0, 31.0, rot=0)                       # hub IC: front of the left wing, near J3 and J4
+k.put("U5", -46.0, 31.0, rot=0)                       # hub IC: front of the left wing, near J4
 holes = [(-58.5, 23.0), (56.5, 23.0), (-58.5, 62.0), (56.5, 62.0)]
 for i, (X, Y) in enumerate(holes):
     k.put(f"H{i + 1}", X, Y)
@@ -147,14 +151,12 @@ def under(ref):
     return k.comps[ref]["fp"].split(":")[-1].startswith(("CP_Radial", "Fuse_Bourns_MF-RHT", "Fuse_MF-RHT"))
 
 
-order = sorted((r for r in todo if not is_smd(r)), key=lambda r: (under(r), r != "J8", -area(r)))
+order = sorted((r for r in todo if not is_smd(r)), key=lambda r: (under(r), -area(r)))
 rest = sorted((r for r in todo if is_smd(r)), key=lambda r: (r != "Y1", refkey(r)))   # crystal first, next to the hub IC
 for ref in order + rest:
     smd = is_smd(ref)
     back = under(ref)
     tx, ty = target(ref)
-    if ref == "J8":
-        tx, ty = -22.0, 58.0                        # rocker terminals near the back, rocker side
     try:
         k.pack(ref, tx, ty, occupied(back), inside if (smd or back) else inside_centre,
                rots=(0, 90, 180, 270), back=back, margin=2.0, reach=130.0)

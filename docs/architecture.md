@@ -985,9 +985,13 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
     re-placed for the bent fuses);
   * back edge: DC jack and USB-B, mouths flush with the wall's outer face.
     Seen from behind: jack, USB-B, then the KCD1 master rocker in the wall,
-    wired to J8, a vertical JST VH (plug from above: no room needed beside it);
+    wired to J8, a vertical JST VH on the front edge;
   * U5, the hub IC, at the front of the left wing (X −46, Z −31), 4 mm clear;
-  * front edge: J7 power and J3 USB-A to the section board;
+  * front edge: J7 power to the section board and J8 to the rocker;
+  * J3, the USB-A to the FCU Zero, at X −21, Z −35, in front of the rocker (2026-11-02):
+    a straight USB-A plug is 30–35 mm to the cable. On the front edge it hit the
+    FCU board's resistor array 16 mm above; right under the rocker it hit the
+    rocker body (17.5 mm into the case). Here it rises clear to the case top;
   * four M2.5 holes in the wing corners, on bosses rising 12.4 mm from the floor.
 * **All four receptacles face the same way** (the user's cables, 2026-11-01):
   seen as a normal "L", one plug sends the cable to the right, the other
@@ -1105,8 +1109,8 @@ in channels recessed into the case floors.
     hole Ø3.35 × 6 for the usual M2.5 insert (Ø3.5 × 3.0), as every other boss;
   * back-wall openings for the DC jack (X 16.9 … 27.4) and the USB-B
     (X −12.5 … 0.5), from the board top to about Y −17.5: the body plus 0.5 mm;
-  * KCD1 master rocker cut-out 19.1 × 13.2 at X −21, Y 0, above J8 (its plug top
-    is about Y −12.5), with the wall thinned to 2.5 mm for 3 mm round it;
+  * KCD1 master rocker cut-out 19.1 × 13.2 at X −21, Y 0, above the hub's J3 USB-A
+    (11 mm in front of the rocker body), with the wall thinned to 2.5 mm for 3 mm round it;
   * **SATA plug pockets** through the floor under J4/J5, for the user's plug
     (measured 2026-11-02): head 6 (X) × 14.3 (Z) × 6 tall, as wide as the
     receptacle; strain relief 6.5 long towards the flank, 10.7 wide (centred),
