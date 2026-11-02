@@ -10,6 +10,12 @@ the back (negative); floor inner face Y -43, back wall Z -66 ... -69.
 
 Positions come from Hub_Power.kicad_pcb (KiCad x = 100 + X, y = 166 + Z) and
 its STEP; the board's underside is at Y -30.6, its top at -29.0.
+
+The case prints with its back wall on the bed (Z up in the printer), so nothing
+may overhang towards -Z by more than a 45 deg slope: the bosses are teardrops
+pointing to -Z (like the dowel bosses on the flanks), the SATA ribs get a 45 deg
+fillet on their -Z side and the cable channels a 45 deg roof towards the outer
+floor face.
 """
 import os, shutil, time
 import FreeCAD as App
@@ -66,6 +72,11 @@ def place(f, base, axis_y=False):
     f.Placement = App.Placement(base, R(V(1, 0, 0), -90) if axis_y else R())
 
 
+def place_rot(f, base, axis, angle):
+    f.MapMode = "Deactivated"
+    f.Placement = App.Placement(base, R(axis, angle))
+
+
 def add(body, kind, label):
     f = body.newObject("PartDesign::" + kind, label)
     f.Label = label
@@ -85,6 +96,9 @@ for i, (x, z) in enumerate(HOLES, 1):
     c = add(body, "AdditiveCylinder", f"Hub_Boss{i}")
     c.Radius, c.Height = BOSS_D / 2, BOARD_UNDER - (FLOOR_IN - 0.5)
     place(c, V(x, FLOOR_IN - 0.5, z), axis_y=True)
+    t = add(body, "AdditiveBox", f"Hub_Boss{i}_Drop")   # teardrop: a square corner at -Z, sides tangent
+    t.Length, t.Height, t.Width = BOSS_D / 2, BOSS_D / 2, c.Height
+    place_rot(t, V(x, FLOOR_IN - 0.5, z), V(0, 1, 0), 135)
     h = add(body, "SubtractiveCylinder", f"Hub_Insert{i}")
     h.Radius, h.Height = INSERT_HOLE_D / 2, INSERT_HOLE_DEPTH + 0.1
     place(h, V(x, BOARD_UNDER - INSERT_HOLE_DEPTH, z), axis_y=True)
@@ -113,6 +127,9 @@ for side, (cx, cz, d) in SATA.items():
     z0, z1 = cz - HEAD[1] / 2 - GAP - RIB_WALL, cz + HEAD[1] / 2 + GAP + RIB_WALL
     rib.Length, rib.Width, rib.Height = x1 - x0, RIB_TOP - (FLOOR_IN - 0.5), z1 - z0
     place(rib, V(x0, FLOOR_IN - 0.5, z0))
+    f = add(body, "AdditiveBox", f"Hub_SATA_{side}_Rib45")         # 45 deg fillet under the -Z face
+    f.Length, f.Width, f.Height = x1 - x0, 3.6, 3.6
+    place_rot(f, V(x0, RIB_TOP, z0), V(1, 0, 0), 135)
     for part, (a0, a1, w) in (("Head", (hx0, hx1, HEAD[1])),
                               ("Relief", ((rx, hx0) if d < 0 else (hx1, rx)) + (RELIEF[1],))):
         b = add(body, "SubtractiveBox", f"Hub_SATA_{side}_{part}")
@@ -122,6 +139,9 @@ for side, (cx, cz, d) in SATA.items():
     c0, c1 = (-FLANK_OUT - 1.0, rx) if d < 0 else (rx, FLANK_OUT + 1.0)
     ch.Length, ch.Width, ch.Height = c1 - c0, CHANNEL_TOP - (FLOOR_OUT - 1.0), CHANNEL_W
     place(ch, V(c0, FLOOR_OUT - 1.0, cz - CHANNEL_W / 2))
+    r = add(body, "SubtractiveBox", f"Hub_SATA_{side}_Channel45")    # roof opens at 45 deg to the outer face
+    r.Length, r.Width, r.Height = c1 - c0, 6.0, 6.0
+    place_rot(r, V(c0, CHANNEL_TOP, cz + CHANNEL_W / 2), V(1, 0, 0), 135)
 
 doc.recompute()
 bad = [o.Label for o in body.Group if o.Label.startswith("Hub_") and not o.isValid()]

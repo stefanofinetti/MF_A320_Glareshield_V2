@@ -1115,6 +1115,11 @@ in channels recessed into the case floors.
     straight from each pocket out through its flank (Z −52); a rib on the inner
     face (top Y −40, 1.6 walls) covers the channel and frames the pocket.
     Checked: hub, plugs and cables clear the case;
+  * printed with the back wall on the bed, so nothing overhangs towards −Z
+    beyond 45°: the hub bosses are teardrops pointing to −Z (like the dowel
+    bosses), the SATA ribs have a 45° fillet on their −Z side, and the cable
+    channels a 45° roof opening towards the outer floor face (the cable stays in
+    the narrow inner part). The plug pockets' roofs are short bridges (6.5–6.8 mm);
   * still to draw: the joint plates to the EFIS (with the EFIS case).
 
 ## Routing (2026-10-22)
