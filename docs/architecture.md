@@ -1130,9 +1130,9 @@ in channels recessed into the case floors.
   * **lesson: insert access.** The case is about 90 mm tall and open only at the
     front, so the hub's inserts went in with the iron tilted (the back pair is
     about 40° off vertical). They went in straight, threaded on a long M2.5 screw
-    that guided them, with the heat taken through the screw. On new cases, every
-    insert boss must be reachable by an upright iron, or take its insert from
-    outside;
+    that guided them, with the heat taken through the screw. The user is happy with
+    that method for bosses an upright iron cannot reach. No inserts fed from outside:
+    they leave a hole in the outer face;
   * still to draw: the joint plates to the EFIS (with the EFIS case).
 
 ## Routing (2026-10-22)
