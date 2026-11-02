@@ -906,8 +906,8 @@ One SATA data cable from the FCU to each EFIS:
   board connector**: SATA data contacts are not specified as power
   contacts.
 * **Board connector:** vertical, on the back boards (see below).
-* **Do not plug these ports into a PC or a drive:** they carry 12 V on two
-  data pins. Mark them on the case.
+* **These ports carry 12 V on two data pins:** not for a PC or a drive. No
+  marking on the case: the user is the only user (2026-11-02).
 * **Buy the cables before drawing the case.** Right-angle plugs exit in one
   of four directions, and the listing the user found sells 10, 15, 20, 30
   and 50 cm. Measure the real plug (size, exit, how far it stands out), as
@@ -1099,7 +1099,7 @@ in channels recessed into the case floors.
     straight from each pocket out through its flank (Z −52); a rib on the inner
     face (top Y −40, 1.6 walls) covers the channel and frames the pocket.
     Checked: hub, plugs and cables clear the case;
-  * still to draw: the joint plates to the EFIS, and the "not a PC port" marking.
+  * still to draw: the joint plates to the EFIS (with the EFIS case).
 
 ## Routing (2026-10-22)
 
