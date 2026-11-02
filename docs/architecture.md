@@ -1124,6 +1124,15 @@ in channels recessed into the case floors.
     bosses), the SATA ribs have a 45° fillet on their −Z side, and the cable
     channels a 45° roof opening towards the outer floor face (the cable stays in
     the narrow inner part). The plug pockets' roofs are short bridges (6.5–6.8 mm);
+  * **checked on the print** (2026-11-02, the user): the SATA pockets and
+    channels take the plug and cable well; the rocker, DC jack and USB-B openings
+    fit as drawn. Reuse the same sizes on the EFIS cases;
+  * **lesson: insert access.** The case is about 90 mm tall and open only at the
+    front, so the hub's inserts went in with the iron tilted (the back pair is
+    about 40° off vertical). They went in straight, threaded on a long M2.5 screw
+    that guided them, with the heat taken through the screw. On new cases, every
+    insert boss must be reachable by an upright iron, or take its insert from
+    outside;
   * still to draw: the joint plates to the EFIS (with the EFIS case).
 
 ## Routing (2026-10-22)
