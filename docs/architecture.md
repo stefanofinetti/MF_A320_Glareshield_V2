@@ -1057,18 +1057,48 @@ in channels recessed into the case floors.
 * **Flood strip and side pots: dropped** (see *Lighting channels*). The
   EFIS schematic no longer has them (removed 2026-10-22).
 
+### EFIS panel layout (2026-11-02)
+
+Measured on `3D Files/Reference/EFIS-Left.jpg` (Captain), scaled to 153 × 91
+(0.2263 mm/px across, 0.2292 down; the QNH glass comes out 29.4 × 14.7, the
+SH1106 1.3" active area, which checks the scale). The rotary and lever centres
+are fitted on the scale arcs printed on the panel, not on the knobs, which the
+render shows in perspective. Panel coordinates: X 0 at the middle of the
+153 mm, **+X towards the FCU** on the Captain's unit; Y 0 on the FCU's axis
+(bottom edge −45.5); Z 0 the face.
+
+| Item | X | Y |
+|---|---|---|
+| Korry CSTR, WPT, VOR D, NDB, ARPT (19.0 pitch) | −12.7, 6.3, 25.3, 44.3, 63.3 | 24.0 |
+| Korry FD, LS | −53.2, −34.3 | −35.3 |
+| QNH glass, active area centre | −44.6 | 16.4 |
+| BARO shaft (push/pull stack, ring hPa/inHg) | −43.4 | −10.9 |
+| ND MODE rotary shaft (scale r 13.9) | 0.9 | −5.9 |
+| ND RANGE rotary shaft (scale r 13.9) | 51.6 | −5.8 |
+| ADF/VOR 1, 2 levers (ring r 6.0) | −0.5, 51.3 | −31.8, −32.0 |
+| Vertical divider line | −25.6 | 14.6 … −41.6 |
+
+* Everything as on the FCU: the small Korry (cap, case, cut-out), the BARO
+  stack, shaft and mounting of the FCU stacks, the bare glass on
+  `OLED_Carrier_1`, and the same multicolour stack-up (navy face, clear
+  diffuser, black Korry cases), with thicknesses taken from `FCU.FCStd`.
+* The F/O's unit puts each block at its mirrored X, unmirrored (labels
+  read normally, ADF/VOR 1 stays left of 2), as `EFIS-Right-rebuilt.jpg`.
+* The render's top edge stays flat only to about X +3 and ends near 82.7
+  high; the outline in *Cases* (from the real aircraft) wins.
+
 ### Cases
 
 * **EFIS unit outline** (the user, 2026-11-02, from the real A320: simpit.de
-  a320co030, tape on the F/O EFIS outer edge):
+  a320co030, tape on the Captain's EFIS outer edge):
   * 153 mm wide; 91 mm high at the FCU side (same as the FCU), about 80 mm
     at the outer end;
   * the bottom edge is straight, at the FCU's height, so only the top comes down;
   * top edge, from the FCU side outwards: flat at 91 to just past ARPT (the
     korry nearest the FCU), then a gentle arc to just past CSTR (the farthest),
     tangent to both, then a straight ramp down to 80 at the outer end;
-  * the Captain's unit is the mirror image. The X positions of the arc ends
-    come from the ARPT and CSTR positions when the EFIS panel is drawn.
+  * the F/O's unit is the mirror image. The X positions of the arc ends
+    come from the ARPT and CSTR positions (see *EFIS panel layout*).
 * **SATA cable, hidden:** in a channel recessed into the case floor, from
   the FCU outlet to the EFIS inlet, as on the TCA modules. It is stiff, so
   it is never coiled or folded. The floor is thicker only where the
