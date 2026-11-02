@@ -900,7 +900,7 @@ Why:
 * Each section already has its own Zero, board and supply, so only the hub
   → EFIS links leave the case.
 * A one-piece case about 700 mm long would have to be printed in 3–4 parts
-  anyway and kept straight. An EFIS case (200 mm) prints in one piece.
+  anyway and kept straight. An EFIS case (153 mm wide) prints in one piece.
 * Each unit can be built, tested and serviced alone.
 * The units can sit apart, around a monitor.
 
@@ -1059,6 +1059,16 @@ in channels recessed into the case floors.
 
 ### Cases
 
+* **EFIS unit outline** (the user, 2026-11-02, from the real A320: simpit.de
+  a320co030, tape on the F/O EFIS outer edge):
+  * 153 mm wide; 91 mm high at the FCU side (same as the FCU), about 80 mm
+    at the outer end;
+  * the bottom edge is straight, at the FCU's height, so only the top comes down;
+  * top edge, from the FCU side outwards: flat at 91 to just past ARPT (the
+    korry nearest the FCU), then a gentle arc to just past CSTR (the farthest),
+    tangent to both, then a straight ramp down to 80 at the outer end;
+  * the Captain's unit is the mirror image. The X positions of the arc ends
+    come from the ARPT and CSTR positions when the EFIS panel is drawn.
 * **SATA cable, hidden:** in a channel recessed into the case floor, from
   the FCU outlet to the EFIS inlet, as on the TCA modules. It is stiff, so
   it is never coiled or folded. The floor is thicker only where the
