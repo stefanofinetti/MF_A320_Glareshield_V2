@@ -1083,6 +1083,16 @@ in channels recessed into the case floors.
   * The face holes (`Hole`) are a Ø6 counterbore 3.1 deep: the screws on
     hand have a 3 mm head, and the old 2.4 left them 1 mm proud.
 * The FCU case cavity must reach about Z −66 (see *Push/pull stack boards*).
+* **Hub features on the FCU case** (2026-11-02), drawn by
+  `tools/freecad/case_fcu_hub.py` (every feature labelled `Hub_…`, redrawn on each run):
+  * four Ø6 bosses from the floor to Y −30.6 under the hub's M2.5 holes, with a
+    heat-set insert hole Ø3.1 × 5 (provisional: waiting for the user's insert size);
+  * back-wall openings for the DC jack (X 16.9 … 27.4) and the USB-B
+    (X −12.5 … 0.5), from the board top to about Y −17.5: the body plus 0.5 mm;
+  * KCD1 master rocker cut-out 19.1 × 13.2 at X −21, Y 0, above J8 (its plug top
+    is about Y −12.5), with the wall thinned to 2.5 mm for 3 mm round it;
+  * still to draw: the SATA plug pockets and floor channels (needs the plug head
+    size) and the joint plates to the EFIS.
 
 ## Routing (2026-10-22)
 
