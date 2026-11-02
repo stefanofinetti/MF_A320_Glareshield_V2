@@ -1086,7 +1086,7 @@ in channels recessed into the case floors.
 * **Hub features on the FCU case** (2026-11-02), drawn by
   `tools/freecad/case_fcu_hub.py` (every feature labelled `Hub_…`, redrawn on each run):
   * four Ø6 bosses from the floor to Y −30.6 under the hub's M2.5 holes, with a
-    heat-set insert hole Ø3.1 × 5 (provisional: waiting for the user's insert size);
+    hole Ø3.35 × 6 for the usual M2.5 insert (Ø3.5 × 3.0), as every other boss;
   * back-wall openings for the DC jack (X 16.9 … 27.4) and the USB-B
     (X −12.5 … 0.5), from the board top to about Y −17.5: the body plus 0.5 mm;
   * KCD1 master rocker cut-out 19.1 × 13.2 at X −21, Y 0, above J8 (its plug top

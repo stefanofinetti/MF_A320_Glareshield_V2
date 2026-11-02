@@ -25,7 +25,7 @@ WALL_IN, WALL_OUT = -66.0, -69.0
 # Hub fixing: 4 bosses under the board's M2.5 holes, with a heat-set insert.
 HOLES = [(-58.5, -23.0), (56.5, -23.0), (-58.5, -62.0), (56.5, -62.0)]   # (X, Z)
 BOSS_D = 6.0
-INSERT_HOLE_D, INSERT_HOLE_DEPTH = 3.1, 5.0     # provisional: M2.5 insert OD 3.5 x 4 (OD - 0.4)
+INSERT_HOLE_D, INSERT_HOLE_DEPTH = 3.35, 6.0    # same as every boss: M2.5 insert 3.5 x 3.0 (docs/assembly.md)
 
 # Back wall openings: the connector body plus 0.5 mm all round (from the hub STEP).
 OPENINGS = {
