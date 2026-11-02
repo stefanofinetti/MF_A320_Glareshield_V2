@@ -144,7 +144,7 @@ def area(ref):
 todo = [r for r in k.comps if r not in k.placed]
 def under(ref):
     """THT parts that go underneath: PTC fuses and electrolytics (up to 11 mm tall)."""
-    return k.comps[ref]["fp"].split(":")[-1].startswith(("CP_Radial", "Fuse_Bourns_MF-RHT"))
+    return k.comps[ref]["fp"].split(":")[-1].startswith(("CP_Radial", "Fuse_Bourns_MF-RHT", "Fuse_MF-RHT"))
 
 
 order = sorted((r for r in todo if not is_smd(r)), key=lambda r: (under(r), r != "J8", -area(r)))
@@ -188,4 +188,6 @@ for pad in u.Pads():
         t.SetLayer(pcbnew.F_Cu); t.SetNet(gnd); k.board.Add(t)
 v = pcbnew.PCB_VIA(k.board); v.SetPosition(c); v.SetWidth(pcbnew.FromMM(0.6)); v.SetDrill(pcbnew.FromMM(0.3))
 v.SetNet(gnd); k.board.Add(v)
+# drill origin on case X 0, Z 0: the STEP drops into Case_FCU with -90 deg about X, Y -30.6
+k.board.GetDesignSettings().SetAuxOrigin(pcbnew.VECTOR2I(pcbnew.FromMM(k.X0), pcbnew.FromMM(k.Y0)))
 k.save()

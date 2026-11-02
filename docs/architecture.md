@@ -960,7 +960,13 @@ recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
     way, long side front to back, so the UP-DOWN plugs send the cable to the
     flanks), the six PTC fuses and the four electrolytics (11 mm tall, so
     about 1.4 mm off the floor). Everything else on top, 2 mm apart;
-  * routed and poured, **DRC 0 errors, 0 unconnected, parity clean** (2026-11-01);
+  * the MF-RHT070s stand 10.9 mm, but upright the MF-RHT050s stand 14.1 and the
+    user's MF-RHT200 (a round clone, 15 mm disc) 16: F2, F3 and F4 are soldered
+    upright and **bent over 50°** towards the outline printed on the bottom
+    silkscreen (deepest point 11.7 mm, 0.7 mm off the floor; 2026-11-02). A floor
+    pocket was ruled out: the floor is only 2.5 mm;
+  * routed and poured, **DRC 0 errors, 0 unconnected, parity clean** (2026-11-02,
+    re-placed for the bent fuses);
   * back edge: DC jack and USB-B, mouths flush with the wall's outer face.
     Seen from behind: jack, USB-B, then the KCD1 master rocker in the wall,
     wired to J8, a vertical JST VH (plug from above: no room needed beside it);

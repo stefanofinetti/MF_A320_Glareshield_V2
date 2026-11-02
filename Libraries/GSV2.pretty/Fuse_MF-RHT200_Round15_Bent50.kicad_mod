@@ -1,0 +1,103 @@
+(footprint "Fuse_MF-RHT200_Round15_Bent50"
+		(version 20260206)
+	(generator "kicad-footprint-generator")
+	(layer "F.Cu")
+	(descr "Radial PTC fuse soldered upright and bent over 50 deg towards the outline (the user's round clone, 15 mm disc, 16 mm proud upright). Pads of GSV2:Fuse_Bourns_MF-RHT200")
+	(tags "ptc resettable fuse polyfuse THT")
+	(property "Reference" "REF**"
+		(at 2.55 -1.9 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Fuse_MF-RHT200_Round15_Bent50"
+		(at 2.55 3.1 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "KiLib_Generator" "fuse"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_text user "${REFERENCE}"
+		(at 2.55 0.6 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.71 1.71)
+		(drill 0.71)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "2" thru_hole circle
+		(at 5.1 1.2)
+		(size 1.71 1.71)
+		(drill 0.71)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(embedded_fonts no)
+	(fp_poly
+		(pts (xy -5.248 -0.095) (xy 9.840 3.456) (xy 13.216 -10.894) (xy -1.872 -14.444))
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_poly
+		(pts (xy -4.751 -1.118) (xy 9.851 2.318) (xy 12.916 -10.708) (xy -1.686 -14.144))
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_poly
+		(pts (xy -4.382 -2.685) (xy 10.219 0.751) (xy 12.916 -10.708) (xy -1.686 -14.144))
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+	)
+	(model "${KIPRJMOD}/../Libraries/3dmodels/Fuse_MF-RHT200_round15_tilt50.step"
+		(offset
+			(xyz 2.550 -0.600 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 -13.24)
+		)
+	)
+)

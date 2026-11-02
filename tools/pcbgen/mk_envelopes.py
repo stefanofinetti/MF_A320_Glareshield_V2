@@ -92,9 +92,34 @@ def sata_male_vertical():
     save("SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO", [body, tongue] + pins + pegs)
 
 
+TILT = 50.0     # radial PTC fuses under the hub board lean over by this much from upright
+
+
+def fuse_tilted(name, w, t, a, b, disc=False):
+    """A radial PTC fuse bent over, for the underside of a board with little room.
+
+    Unlike the others, this model's origin is the midpoint between the two leads,
+    X along the leads, and the body leans over towards +Y by TILT degrees, pivoting
+    on the board face. tilt_fuses.py places and turns it per footprint. The body
+    is w wide (along X), t thick and spans a ... b from the board when upright.
+    """
+    if disc:
+        body = Part.makeCylinder(w / 2, t, V(0, -t / 2, (a + b) / 2), V(0, 1, 0))
+    else:
+        body = Part.makeBox(w, t, b - a, V(-w / 2, -t / 2, a))
+    body.rotate(V(0, 0, 0), V(1, 0, 0), -TILT)
+    leads = [Part.makeCylinder(0.3, 3.0 + a, V(x, 0, -3.0)) for x in (-2.62, 2.62)]
+    save(name, [body] + leads)
+
+
 jst_vh(4)
 jst_vh(5)
 usb_a_vertical()
 crystal_7050()
 mf_rht070()
 sata_male_vertical()
+# Tilted under the hub: MF-RHT050 at the Bourns size (A 7.4, C 3.0, 14.1 proud with
+# its kinked leads); the user's MF-RHT200 is a round clone, 15 mm disc, 16 mm proud
+# standing upright (his measurement; 3.5 mm thick assumed).
+fuse_tilted("Fuse_MF-RHT050_tilt50", 7.4, 3.0, 1.4, 14.1)
+fuse_tilted("Fuse_MF-RHT200_round15_tilt50", 15.0, 3.5, 1.0, 16.0, disc=True)

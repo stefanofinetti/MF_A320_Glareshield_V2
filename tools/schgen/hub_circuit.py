@@ -16,8 +16,8 @@ place("Connector:Barrel_Jack_Switch", "J1", "12V IN", "GSV2:Barrel_Jack_5.5mmODx
 place("Device:D_Schottky", "D1", "SB560", DIODE, 73, 42.5, {"2": "12V_IN", "1": "+12V_RAW"},
       desc="5 A 60 V Schottky, reverse protection")
 PF("F1", "MF-RHT070", "GSV2:Fuse_Bourns_MF-RHT070", 105, 40, "+12V", "12V_LEDREG")
-PF("F2", "MF-RHT200", "GSV2:Fuse_Bourns_MF-RHT200", 128, 40, "+12V", "+12V_SEC")
-PF("F3", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050", 151, 40, "+12V", "12V_LOGIC")
+PF("F2", "MF-RHT200", "GSV2:Fuse_MF-RHT200_Round15_Bent50", 128, 40, "+12V", "+12V_SEC")
+PF("F3", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050_Bent50", 151, 40, "+12V", "12V_LOGIC")
 LEDR("R1", "LED1", "2k2", 175, 40, "+12V", "12V")
 flag("12V_IN", 30, 62)
 flag("+12V", 45, 62)
@@ -103,7 +103,7 @@ text("No EEPROM, no port LEDs, no power switches: PWR#/OVR# open (OVR# has an in
 text("6 · DOWNSTREAM — P1 USB-A to the FCU Zero, P2/P3 SATA to the EFIS units, P4 not reported", 220, 182)
 place("Connector:USB_A", "J3", "P1 FCU", "GSV2:USB_A_Molex_105057_Vertical", 225, 200,
       {"1": "VBUS_P1", "2": "USB_P1_DM", "3": "USB_P1_DP", "4": "GND", "SH": "GND"})
-PF("F4", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050", 260, 195, "+5V", "VBUS_P1")
+PF("F4", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050_Bent50", 260, 195, "+5V", "VBUS_P1")
 C("C20", "10uF", 275, 195, "VBUS_P1")
 flag("VBUS_P1", 290, 195)
 text("J4/J5: SATA data cable, used as the link to an EFIS unit. Straight male THT under the board, mouth down into the case floor.", 20, 258, 1.5)

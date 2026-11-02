@@ -45,6 +45,7 @@ KPY tools/pcbgen/silk_values.py Hub_Power/Hub_Power.kicad_pcb
 KCLI pcb export step --force --drill-origin -o Hub_Power/Hub_Power.step Hub_Power/Hub_Power.kicad_pcb
 ```
 
+Before placing, `mk_envelopes.py` (FreeCADCmd) and `mk_bent_fuse_fp.py` must have run: F2, F3 and F4 use the bent fuse footprints, so the packer keeps their lying bodies clear of the other parts (deepest part 11.7 mm below the board, floor at 12.4).
 The aux (drill) origin sits at case X 0, Z 0, so the STEP drops into
 `Case_FCU.FCStd` with a rotation of −90° about X and a move of Y −30.6.
 `hub_pcb.py` ties U5's GND pins to a via under the chip before routing; that is
@@ -76,6 +77,7 @@ KiCad plugin:
 | `mk_sata_fp.py` | Writes the SATA 7-pin male straight footprint into GSV2 from the Assmann A-SATA/7-M-BO drawing |
 | `mk_envelopes.py` | FreeCAD (`FreeCADCmd`): envelope STEPs (real outer size, no detail) for parts with no published model: JST VH vertical, Molex 105057 USB-A, 7050 crystal, MF-RHT070, SATA |
 | `gsv2_fp_models.py` | Copies KiCad footprints into GSV2 with a model that exists (fitted STEPs or the envelopes above) |
+| `mk_bent_fuse_fp.py` | GSV2 footprints for PTC fuses soldered upright and bent over 50° (MF-RHT050, the round MF-RHT200): the bent body's area in courtyard, Fab and silkscreen (the outline shows which way to bend), bent envelope model. Used under the hub, where the floor is 12.4 mm away |
 | `relink_gsv2.py` | Points a placed board's footprints at their GSV2 copies and their models, without touching pads or routing |
 | `silk_values.py` | Every value on the silkscreen of its side, outside the body, clear of pads, holes and other silk; LEDs show their colour (G, WW). Run after placement, before the DRC |
 
