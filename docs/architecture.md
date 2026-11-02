@@ -1097,9 +1097,12 @@ in channels recessed into the case floors.
 * **Panel to case:** 4 M3 × 16 countersunk screws (DIN 7991) from the face,
   into bosses that rise to the panel back (−12) through the board notches.
   * Top corners: boss Ø6, which is the most the notch allows (3.3 mm around
-    the screw). Insert M3 OD 4.2 × 3.0, hole Ø3.8 × 5.
+    the screw). Insert M3 OD 4.2 × 3.0, hole Ø4.0 × 5 (was Ø3.8: on the first print
+    the insert would not go in, 2026-11-02; drilled out to 4.0 there).
   * Bottom: boss Ø8. Insert M3 OD 4.6 × 5.7, hole Ø4.2 × 7.
-  * Hole sizes are OD − 0.4. Use the seller's pilot size if there is one.
+  * Printed holes come out about 0.15 mm small (Ø3.35 prints about 3.2), so OD − 0.4
+    was too tight on the small boss. Top: OD − 0.2. Bottom: OD − 0.4, still to try
+    on the print. Use the seller's pilot size if there is one.
   * The face holes (`Hole`) are a Ø6 counterbore 3.1 deep: the screws on
     hand have a 3 mm head, and the old 2.4 left them 1 mm proud.
 * The FCU case cavity must reach about Z −66 (see *Push/pull stack boards*).
