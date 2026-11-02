@@ -1129,7 +1129,9 @@ in channels recessed into the case floors.
     the narrow inner part). The plug pockets' roofs are short bridges (6.5–6.8 mm);
   * **checked on the print** (2026-11-02, the user): the SATA pockets and
     channels take the plug and cable well; the rocker, DC jack and USB-B openings
-    fit as drawn. Reuse the same sizes on the EFIS cases;
+    fit as drawn. The four M3 panel inserts are in: the top ones once the user
+    opened the holes up, using an M4 screw as a reamer. The M3 screws from the face
+    line up with them. Reuse the same sizes on the EFIS cases;
   * **lesson: insert access.** The case is about 90 mm tall and open only at the
     front, so the hub's inserts went in with the iron tilted (the back pair is
     about 40° off vertical). They went in straight, threaded on a long M2.5 screw
