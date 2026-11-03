@@ -1110,8 +1110,8 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
   row, 1.7 between FD and LS): at 19.0 and 18.9 pitch two 0.9 walls do not fit.
 * QNH window 30.7 × 16 (the active area plus 0.65 a side, as the FCU's 16 high).
 * Scales: 0.6 lit lines, 2 mm ticks; MODE and RANGE r 13.9 (MODE 0 … 180°,
-  RANGE −45 … 180°), ROSE bracket r 22.6, in Hg – hPa r 14.5 from 55 to 125°,
-  a ring r 6 round each lever. Legends OpenBus 3.5, in Hg and hPa 2.8.
+  RANGE −45 … 180°), ROSE bracket r 22.6, inHg – hPa r 14.5 from 55 to 125°,
+  a ring r 6 round each lever. Legends OpenBus 3.5, inHg and hPa 2.8.
 * **To measure:** the MODE/RANGE rotary bushing and the ADF/VOR lever bushing.
   Their holes (10.0 and 6.6 for now) are `rotary_hole_d` and `toggle_hole_d` in
   the `EFISParams` sheet; the sketches read them from there.
@@ -1169,6 +1169,15 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
   * Top corners: boss Ø6, which is the most the notch allows (3.3 mm around
     the screw). Insert M3 OD 4.2 × 3.0, hole Ø4.0 × 5 (was Ø3.8: on the first print
     the insert would not go in, 2026-11-02; drilled out to 4.0 there).
+    In the PCB lip (Z −12 … −15.5) the walls step out to 128.85 / 44.35, so the
+    Ø6 cylinder stood free there, with 1 mm of wall round the insert: on the
+    first print one split in its first 3 mm and pulled the insert out when the
+    panel was screwed on (2026-11-03). Now `TopBossWall` (sketch + Pad right
+    after `Pad001`, by `tools/freecad/case_fcu_top_bosses.py`) fills each top
+    corner from the boss to the side and top walls, full depth. Only the corner
+    towards the board is rounded (R1.5). The faces towards the board stay on the
+    old Ø6, so the board notch clearance does not change: 0.33 (left) and 0.68
+    (right) to the notch side at x ±122, 1.0 to its bottom at y 37.
   * Bottom: boss Ø8. Insert M3 OD 4.6 × 5.7, hole Ø4.2 × 7.
   * Printed holes come out about 0.15 mm small (Ø3.35 prints about 3.2), so OD − 0.4
     was too tight on the small boss. Top: OD − 0.2. Bottom: OD − 0.4, still to try
