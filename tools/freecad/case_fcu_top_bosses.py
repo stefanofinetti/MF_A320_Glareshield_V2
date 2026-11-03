@@ -14,6 +14,9 @@ It is idempotent: an existing TopBossWall sketch and pad are replaced.
 import math
 import os
 import FreeCAD as App
+import sys
+sys.path.insert(0, os.path.join(os.path.abspath("."), "tools", "freecad"))
+import keep_gui                      # keeps the user's colours and visibility
 import Part
 import Sketcher
 
@@ -23,6 +26,7 @@ BOSS_R = 3.0                    # the Ø6 bosses of Sketch003
 CORNER_R = 1.5                  # rounded corner towards the board
 WALL_X, WALL_Y = 129.5, 45.0    # 0.5 inside the outer faces (130, 45.5): the fill fuses into the walls
 
+gui = keep_gui.take(PATH)
 doc = App.openDocument(PATH)
 body = doc.getObject("Body")
 boss_sk, boss_pad = doc.getObject("Sketch003"), doc.getObject("Pad001")
@@ -108,3 +112,5 @@ print("dof", sk.solve(), "invalid", bad or "none", "valid", body.Shape.isValid()
 print("after Pad001:", chain[chain.index("Pad001") + 1: chain.index("Pad001") + 4],
       "Pocket002 base", doc.getObject("Pocket002").BaseFeature.Name, "fillet", names, "tip", body.Tip.Name)
 doc.save()
+App.closeDocument(doc.Name)
+keep_gui.put(PATH, gui)

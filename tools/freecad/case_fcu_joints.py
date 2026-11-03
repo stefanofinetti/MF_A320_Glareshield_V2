@@ -17,6 +17,9 @@ front, Y up, Z towards the back (negative); outer faces X ±130, Y -45.5, Z -69.
 """
 import os
 import FreeCAD as App
+import sys
+sys.path.insert(0, os.path.join(os.path.abspath("."), "tools", "freecad"))
+import keep_gui                      # keeps the user's colours and visibility
 import Part
 import Sketcher
 
@@ -92,6 +95,7 @@ def extrude(body, kind, name, sk, length, direction):
 
 
 # ---------------------------------------------------------------------------------------------
+gui = keep_gui.take(CASE)
 doc = App.openDocument(CASE)
 body = doc.getObject("Body")
 for o in [o for o in body.Group if o.Label.startswith("Joint_")][::-1]:
@@ -160,8 +164,10 @@ for f in feats:
     print("  %-30s X %7.2f..%7.2f Y %6.2f..%6.2f Z %6.2f..%6.2f" % (f.Label, bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.ZMin, bb.ZMax))
 doc.save()
 App.closeDocument(doc.Name)
+keep_gui.put(CASE, gui)
 
 # ---- the plate --------------------------------------------------------------------------------
+plate_gui = keep_gui.take(PLATE_DOC)
 pd = App.newDocument("Joint_Plate")
 part = pd.addObject("App::Part", "Joint_Plate")
 pb = pd.addObject("PartDesign::Body", "Plate")
@@ -203,3 +209,5 @@ hs.Visibility = False
 pd.recompute()
 print("plate: valid", pb.Shape.isValid(), "solids", len(pb.Shape.Solids), "vol %.1f" % pb.Shape.Volume, pb.Shape.BoundBox)
 pd.saveAs(PLATE_DOC)
+App.closeDocument(pd.Name)
+keep_gui.put(PLATE_DOC, plate_gui)

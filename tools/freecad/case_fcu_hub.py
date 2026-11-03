@@ -19,6 +19,9 @@ floor face.
 """
 import os, shutil, time
 import FreeCAD as App
+import sys
+sys.path.insert(0, os.path.join(os.path.abspath("."), "tools", "freecad"))
+import keep_gui                      # keeps the user's colours and visibility
 
 V, R = App.Vector, App.Rotation
 DOC = os.path.abspath(os.path.join("3D Files", "Case_FCU.FCStd"))
@@ -84,6 +87,7 @@ def add(body, kind, label):
 
 
 backup()
+gui = keep_gui.take(DOC)
 doc = App.openDocument(DOC)
 body = doc.getObject("Body")
 for o in list(body.Group):                          # drop the previous run's features
@@ -147,4 +151,6 @@ doc.recompute()
 bad = [o.Label for o in body.Group if o.Label.startswith("Hub_") and not o.isValid()]
 print("invalid:", bad or "none", "| tip:", body.Tip.Label, "| volume %.0f" % body.Shape.Volume)
 doc.save()
+App.closeDocument(doc.Name)
+keep_gui.put(DOC, gui)
 print("saved", DOC)

@@ -23,12 +23,14 @@ Layout: docs/architecture.md, "EFIS panel layout" (Captain coordinates, +X
 towards the FCU). The F/O panel puts every block at its mirrored X without
 mirroring the block itself, as the real aircraft does; the ADF/VOR "1" stays left.
 """
-import math, os
+import math, os, sys
 import FreeCAD as App
 import Part, Sketcher, Draft
 
 V = App.Vector
 REPO = os.path.abspath(".")
+sys.path.insert(0, os.path.join(REPO, "tools", "freecad"))
+import keep_gui                      # keeps the user's colours and visibility across runs
 OUT = {"L": os.path.join(REPO, "3D Files", "EFIS_L.FCStd"), "R": os.path.join(REPO, "3D Files", "EFIS_R.FCStd")}
 FONT = os.path.join(REPO, "3D Files", "Fonts", "OpenBus.ttf").replace("\\", "/")
 
@@ -388,6 +390,7 @@ def shapestring(doc, body, text, x, y, z, just, size=FONT_SIZE):
 
 
 def build(side):
+    gui = keep_gui.take(OUT[side])      # before anything overwrites the file
     lay = layout(side)
     doc = App.newDocument("EFIS_" + side)
     sheet = doc.addObject("Spreadsheet::Sheet", "EFISParams")
@@ -575,6 +578,8 @@ def build(side):
             o.Visibility = o is b.Tip
     doc.saveAs(OUT[side])
     App.closeDocument(doc.Name)
+    n = keep_gui.put(OUT[side], gui)
+    rep.append("  GUI settings kept: %s" % ("%d view providers" % n if n else "none in the old file, FreeCAD defaults"))
     return rep
 
 
