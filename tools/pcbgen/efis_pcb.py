@@ -87,11 +87,13 @@ for name, (X, Y) in KORRY.items():
     k.put(k.one(f"warm white {name}"), X, Y - 3.9)
 
 # ---- rotaries and levers, on the panel side (their bodies stand in the diffuser) ---------
-# The ADR rotary's pins sit at 22.5 + 45n degrees: turned 22.5 degrees, pin 1 lands at
-# 180 degrees, the first position of both scales (LS, 10), and the pins run clockwise.
+# The ADR rotary as it comes: seen from the front its locating tab (about 2 x 1, lying
+# horizontal) is left of the shaft, pin 1 just above the tab and the positions run
+# clockwise (the user, on the part, 2026-11-03). Position 1, against the stop, is pin 1
+# at 157.5 degrees: the printed knob's pointer is set to show LS / 10 there.
 MODE, RANGE = sorted(geo["rotaries"], key=lambda c: s * c[0])
-k.put("SW8", *MODE, rot=22.5)
-k.put("SW9", *RANGE, rot=22.5)
+k.put("SW8", *MODE)
+k.put("SW9", *RANGE)
 # Lever 1 is the left one on both panels. A toggle connects the terminal opposite its
 # lever, so pin 1 (ADF, lever to the left) goes on the right: turned 180 degrees.
 L1, L2 = sorted(geo["levers"])

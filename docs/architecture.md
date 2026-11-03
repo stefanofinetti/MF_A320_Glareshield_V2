@@ -1272,8 +1272,15 @@ the panel only where the panel fixes them, everything else on the back.
   case screws; Ø12 cut-out for the BARO stem.
 * **Panel side:**
   * Korry switches at the cavity centres, green bar 3.9 above, legend LED 3.9 below;
-  * MODE and RANGE (ADR rotary) on their holes, turned 22.5° so that pin 1 lands on
-    the first position of both scales (LS, 10) and the pins run clockwise;
+  * MODE and RANGE (ADR rotary) on their holes, not turned. Seen from the front
+    (the user, on the part, 2026-11-03): the locating tab (2 × 1, 2 high, lying
+    horizontal) is left of the shaft, 2.6 from the Ø8.7 thread, so centred 7.95 from
+    the axis; pin 1 is just above it and the positions run clockwise. Position 1,
+    against the stop, is pin 1 at 157.5°: the printed knob, held by a threaded hex
+    bush, is fitted with its pointer on LS / 10 there;
+  * **tab pocket in the diffuser:** 2.6 × 1.6 × 2.5 deep (Z −8 … −5.5) left of each
+    rotary, `RotaryTab` in `EFIS_L/R.FCStd` (`efis_panel.py`): the body meets the
+    diffuser at −8 and the tab would hold it off;
   * ADF/VOR levers turned 180°: a toggle connects the terminal opposite its lever,
     so pin 1 (ADF, lever left) is on the right. Check on the bench; the firmware can
     also swap it;
@@ -1293,19 +1300,18 @@ the panel only where the panel fixes them, everything else on the back.
     90 mm from the FCU-side flank): if the cables change, re-check `SATA_X` in the
     script.
 * **Routed (2026-11-03)** with `route_board.sh` + `finish_board.py`, both boards:
-  0 copper violations, schematic parity clean, values on the silkscreen. **3 GND
-  pads per board are still open** (decoupling caps boxed in by tracks on both layers:
-  left C2, C15, R8; right C3, Q3 and one more fragment; `finish_board.py` names
-  them, the DRC only shows zone to zone): close them with the
-  interactive router, as U5 pin 24 on the FCU.
+  0 copper violations, schematic parity clean, values on the silkscreen. **GND still
+  open:** left SW8 pad 9, Q3 pad 2, C2 pad 2; right C5 pad 2 (boxed in by tracks on
+  both layers; `finish_board.py` names them, the DRC shows most as zone to zone).
+  Close them with the interactive router, as U5 pin 24 on the FCU.
   * Rules changed from the FCU's: Power clearance 0.2 (the router does not see the
     GND pads, so it keeps 0.2 from them), minimum track 0.125 (Freerouting necks to
     that between pads), copper to edge 0.3 (as EFIS_Back).
   * Freerouting runs without its optimizer: on these boards 2.5.0 finished the
     routing, then hung in the optimizer without writing the session.
 * **Bodies in the diffuser:** the levers stand 9 mm off the board (12.7 × 6.86), so
-  their bodies reach Z −4 and the panel needs pockets for them; the ADR rotary body
-  (Ø18.6) likewise, once its height is measured. Not drawn in the panel yet.
+  their bodies reach Z −4 and the panel needs pockets for them (not drawn yet). The
+  ADR rotary body reaches the diffuser at −8 and needs only the tab pocket.
 
 ## Routing (2026-10-22)
 
