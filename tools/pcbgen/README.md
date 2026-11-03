@@ -65,6 +65,35 @@ KCLI pcb export step --force --drill-origin -o EFIS_Back/EFIS_Back.step EFIS_Bac
 The drill origin is the board's centre line at Z 0 (case coordinates, as the
 hub): each EFIS case shifts the STEP along X only.
 
+## EFIS section boards (EFIS_Left, EFIS_Right), 2026-11-03
+
+One script for both: the side follows from the panel geometry. EFIS_Right is a copy of
+the EFIS_Left schematic (the same circuit); keep the two in step by copying, not by
+editing both.
+
+```
+kicad-cli sch export netlist --format kicadsexpr -o efis_l.net EFIS_Left/EFIS_Left.kicad_sch
+cp "3D Files/EFIS_L.FCStd" copy_l.FCStd        # never open the user's file
+FCSTD=copy_l.FCStd FCJSON=efis_l_geo.json freecadcmd tools/pcbgen/efis_export.py
+cd tools/pcbgen && KPY efis_pcb.py efis_l.net efis_l_geo.json ../../EFIS_Left/EFIS_Left.kicad_pcb && cd ../..
+KPY tools/pcbgen/keepouts.py EFIS_Left/EFIS_Left.kicad_pcb efis_l_geo.json
+KEEP=U FENCE=efis_l_geo.json sh tools/pcbgen/route_board.sh EFIS_Left/EFIS_Left.kicad_pcb work
+KPY tools/pcbgen/finish_board.py EFIS_Left/EFIS_Left.kicad_pcb work/drc.json
+KPY tools/pcbgen/silk_values.py EFIS_Left/EFIS_Left.kicad_pcb
+KCLI pcb drc --format json --schematic-parity --refill-zones --save-board -o drc.json EFIS_Left/EFIS_Left.kicad_pcb
+KCLI pcb export step --force --drill-origin -o EFIS_Left/EFIS_Left.step EFIS_Left/EFIS_Left.kicad_pcb
+```
+The same with `EFIS_Right`, `EFIS_R.FCStd` and `efis_r_geo.json`. Freerouting does
+not give the same result twice, so a rerun means a new check; once a board is
+edited by hand, the `.kicad_pcb` is the source. The drill origin is
+the panel origin: the STEP links at (0, 0, −14.6) in `EFIS_L/R.FCStd`, no rotation.
+
+| Script | Does |
+|---|---|
+| `efis_export.py` | FreeCADCmd: the board outline (Diffuser2), Korry cavities, glass pocket, legends, bosses, BARO, Hall channel, rotary and lever holes of one EFIS panel |
+| `finish_board.py` | After `route_board.sh`: removes dangling vias and stubs, and gives each GND SMD pad left in a cut-off pour fragment a short track (`astar_route.py`). Pads it cannot reach, and THT pads, are listed for the interactive router |
+| `efis_pcb.py` | Places a whole EFIS board: the panel-fixed parts, the Zero, the backlight under the legends (strings of 3), then the logic on the back. Tall back parts stay above Y −10 and out of the back board's USB-A plug |
+
 ## Full FCU board procedure
 
 This is how `FCU/FCU.kicad_pcb` was made (2026-10-22) and re-made
@@ -77,10 +106,10 @@ KiCad plugin:
 | Script | Does |
 |---|---|
 | `fcu_backlight.py` | Re-places only the panel backlight on the existing board (after a string change in the schematic). Strips routing and pours, keeps every other part and its silkscreen |
-| `keepouts.py` | Rule areas for the router: front copper off the Korry walls, 0.7 mm round shaft holes and the Zero window |
+| `keepouts.py` | Rule areas for the router: front copper off the Korry walls, 0.7 mm round shaft holes and the Zero window. A second argument (an EFIS geo.json) takes the Korry cavities from it |
 | `ses_import.py` | Imports a Freerouting `.ses` into the board |
 | `astar_route.py` | Routes one leftover pad by a clearance-aware grid search: `board ref pad width clearance` |
-| `fence.py` | GND vias every 1.5 mm along the Korry case walls (light barrier), after routing |
+| `fence.py` | GND vias every 1.5 mm along the Korry case walls (light barrier), after routing. Takes a geo.json as `keepouts.py` |
 | `pour.py` | GND pours on both layers, after the fence |
 | `hub_pcb.py` | Places the hub board (Hub_Power) in the FCU case: tall THT in the centre between the HDG and ALT stacks, low parts and the SATA sockets in the wings under the stacks. Route it with the same steps (no keepouts, no fence) |
 | `route_board.sh` | Routes a placed board in one go: DSN, GND thinned out (`dsn_drop_net.py`), Freerouting, SES import, stitching vias, GND pours, short tracks for boxed-in GND pads, DRC. `KEEP=U5 sh tools/pcbgen/route_board.sh Hub_Power/Hub_Power.kicad_pcb` |

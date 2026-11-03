@@ -1,3 +1,6 @@
+"""GND vias every 1.5 mm along the Korry case walls (light barrier), after routing.
+    python.exe tools/pcbgen/fence.py FCU/FCU.kicad_pcb [geo.json]   (geo.json: another board's cavities)
+"""
 import pcbnew, math, sys
 f=sys.argv[1]
 b=pcbnew.LoadBoard(f)
@@ -6,6 +9,14 @@ VIA,DR,CLR=0.6,0.3,0.25
 def P(x,y): return (x+150,110-y)
 K=[("LOC",-45.5,-35.5,17.2,13.2),("EXPED",46,-35.5,17.2,13.2),("APPR",99,-35.5,17.2,13.2),
    ("AP1",-11.55,-13.25,17.7,17.7),("AP2",11.55,-13.25,17.7,17.7),("ATHR",0,-33.25,17.7,17.7)]
+if len(sys.argv) > 2:          # another board: its Korry cavities from the efis_export.py geo.json
+    import json
+    K = []
+    for p in json.load(open(sys.argv[2]))["korry"]:
+        xs, ys = [q[0] for q in p], [q[1] for q in p]
+        w, h = max(xs) - min(xs), max(ys) - min(ys)
+        if w < 18.5:           # a cavity; the outline of a whole row is wider
+            K.append((f"K{len(K)}", (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2, w, h))
 obst=[]
 for t in b.GetTracks():
     if t.GetNetCode()==gnd.GetNetCode(): continue

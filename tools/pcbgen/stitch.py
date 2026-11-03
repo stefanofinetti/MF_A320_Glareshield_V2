@@ -2,7 +2,7 @@
 
     python.exe tools/pcbgen/stitch.py Hub_Power/Hub_Power.kicad_pcb [pitch_mm]
 
-A via goes on every grid point inside the board (1 mm off the edge) that keeps
+A via goes on every grid point inside the board outline (1 mm off the edge) that keeps
 the via ring plus 0.25 mm clear of every non-GND pad, track and via, of every
 hole and board cut-out, and of every courtyard (no via under a part). Run after
 routing and before pour.py, or refill the zones afterwards.
@@ -42,7 +42,8 @@ for fp in b.GetFootprints():
 for d in b.GetDrawings():
     if d.GetLayer() == pcbnew.Edge_Cuts and d.GetShape() == pcbnew.SHAPE_T_CIRCLE:
         c = d.GetCenter()
-        obst.append(("pt", [mm(c.x), mm(c.y)], mm(d.GetRadius())))
+        hole = ("pt", [mm(c.x), mm(c.y)], mm(d.GetRadius()) + 0.7 - CLR)     # keepouts.py ring: 0.7
+        obst.append(hole); copper.append(hole)
 
 
 def dist(o, x, y):
@@ -57,6 +58,14 @@ def dist(o, x, y):
     return math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1))
 
 
+# the board outline, not its bounding box (the EFIS top edge slopes): inside it, and the
+# edge segments as obstacles that keep the via centre 1 mm away
+outl = pcbnew.SHAPE_POLY_SET()
+b.GetBoardPolygonOutlines(outl, False)
+for d in b.GetDrawings():
+    if d.GetLayer() == pcbnew.Edge_Cuts and d.GetShape() == pcbnew.SHAPE_T_SEGMENT:
+        obst.append(("seg", [mm(v) for v in (d.GetStart().x, d.GetStart().y, d.GetEnd().x, d.GetEnd().y)],
+                     1.0 - VIA / 2 - CLR))
 bb = b.GetBoardEdgesBoundingBox()
 x0, y0, x1, y1 = mm(bb.GetLeft()) + 1.0, mm(bb.GetTop()) + 1.0, mm(bb.GetRight()) - 1.0, mm(bb.GetBottom()) - 1.0
 n = 0
@@ -64,7 +73,8 @@ y = y0
 while y <= y1:
     x = x0
     while x <= x1:
-        if min(dist(o, x, y) for o in obst) >= VIA / 2 + CLR:
+        pt = pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y))
+        if outl.Contains(pt) and min(dist(o, x, y) for o in obst) >= VIA / 2 + CLR:
             v = pcbnew.PCB_VIA(b); v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
             v.SetWidth(pcbnew.FromMM(VIA)); v.SetDrill(pcbnew.FromMM(DR)); v.SetNet(gnd); b.Add(v)
             obst.append(("pt", [x, y], VIA / 2)); n += 1

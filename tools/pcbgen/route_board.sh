@@ -3,7 +3,9 @@
 # vias and a DRC. Run from the repository root:
 #   sh tools/pcbgen/route_board.sh Hub_Power/Hub_Power.kicad_pcb [workdir]
 # The board must be unrouted (straight from the placement script). For the FCU,
-# which needs its keepouts and the Korry fence, see README.md instead.
+# which needs its keepouts and the Korry fence, see README.md instead. A board with
+# Korry cases (EFIS) runs keepouts.py first and passes FENCE=<geo.json>: the fence
+# vias then go in after the routing, before the pours.
 set -e
 PCB=$1
 W=${2:-$(mktemp -d)}
@@ -15,9 +17,12 @@ Q='image handler\|duplicate image\|memory leak\|destructor'
 mkdir -p "$W"
 "$KPY" -c "import pcbnew; b=pcbnew.LoadBoard(r'$PCB'); pcbnew.ExportSpecctraDSN(b, r'$W/board.dsn')" 2>&1 | grep -v "$Q" || true
 python "$D/dsn_drop_net.py" "$W/board.dsn" "$W/nognd.dsn" GND "${KEEP-}"
-java -jar "$FR" --gui.enabled=false -de "$W/nognd.dsn" -do "$W/board.ses" -mp 40 > "$W/fr.log" 2>&1
+# no optimizer: on the EFIS boards Freerouting 2.5.0 finishes the routing, then hangs in
+# its optimizer and never writes the session (2026-11-03)
+java -jar "$FR" --gui.enabled=false --router.optimizer.enabled=false -de "$W/nognd.dsn" -do "$W/board.ses" -mp 40 > "$W/fr.log" 2>&1
 grep -E "Auto-routing stage completed" "$W/fr.log" | sed 's/.*completed: /freerouting: /'
 "$KPY" -u "$D/ses_import.py" "$PCB" "$W/board.ses" 2>&1 | grep -v "$Q"
+if [ -n "${FENCE-}" ]; then "$KPY" -u "$D/fence.py" "$PCB" "$FENCE" 2>&1 | grep -v "$Q"; fi
 "$KPY" -u "$D/stitch.py" "$PCB" 4 2>&1 | grep -v "$Q"
 "$KPY" -u "$D/pour.py" "$PCB" 2>&1 | grep -v "$Q" | tail -1
 "$KPY" -u "$D/stitch.py" "$PCB" 4 2>&1 | grep -v "$Q"

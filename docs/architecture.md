@@ -182,7 +182,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | LED colour and Vf on the bench, then the string resistors | Stefano |
 | Hub and EFIS back board PCBs, after the parts are measured | Claude |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
-| EFIS: panel in FreeCAD, then section board layout and its backlight LEDs | together |
+| EFIS: section boards placed and routed (2026-11-03); still to do: OLED_Carrier_1 board, panel pockets for the lever and rotary bodies, measure the ADR rotary | together |
 
 ## Hub_Power — schematic 0.1 (2026-10-17)
 
@@ -1254,6 +1254,58 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
     that method for bosses an upright iron cannot reach. No inserts fed from outside:
     they leave a hole in the outer face;
   * still to draw: the joint plates to the EFIS (with the EFIS case).
+
+## EFIS section boards (2026-11-03)
+
+`EFIS_Left/EFIS_Left.kicad_pcb` and `EFIS_Right/EFIS_Right.kicad_pcb`, placed by
+`tools/pcbgen/efis_pcb.py` from each panel's geometry (`efis_export.py`), procedure in
+`tools/pcbgen/README.md`. Same stack-up as the FCU: board front at Z −13, parts facing
+the panel only where the panel fixes them, everything else on the back.
+
+* **EFIS_Right is its own project** with a copy of the EFIS_Left schematic (same
+  circuit, same references). Its board puts each block at the F/O panel's mirrored X,
+  unmirrored, so the two boards differ in layout but not in parts.
+* **Schematic changes:** H5–H9 added (H1–H5 the panel bosses, H6–H9 the BARO stack
+  pillars, as H7–H22 on the FCU); the V1 "9V" net class replaced by the FCU's
+  classes and rules.
+* **Outline:** the diffuser's second layer, with the four corner notches round the
+  case screws; Ø12 cut-out for the BARO stem.
+* **Panel side:**
+  * Korry switches at the cavity centres, green bar 3.9 above, legend LED 3.9 below;
+  * MODE and RANGE (ADR rotary) on their holes, turned 22.5° so that pin 1 lands on
+    the first position of both scales (LS, 10) and the pins run clockwise;
+  * ADF/VOR levers turned 180°: a toggle connects the terminal opposite its lever,
+    so pin 1 (ADF, lever left) is on the right. Check on the bench; the firmware can
+    also swap it;
+  * Hall U7 under the panel's channel, 13.8 below the BARO shaft;
+  * the carrier header J1 at 15.0 right of the glass centre (seen from the front),
+    clear of the FPC end: `OLED_Carrier_1` must put its plated holes there;
+  * 39 backlight LEDs under the legends, strings of 3, by the FCU method.
+* **Back side:**
+  * the **BARO PULL pair is left and right of the shaft**, not above and below as on
+    the FCU: under the shaft the lower switch's pins hit the Hall channel. The disc is
+    round, so it is held level the same way;
+  * the Zero between MODE and RANGE, below the Korry row, USB-C down, with a
+    16 × 14 zone for a 90° plug;
+  * **parts over 4.5 mm stay above Y −10** (electrolytics, J6, the SIP-9 networks) and
+    out of the back board's USB-A plug: the back board's front edge is 4.9 mm behind
+    this board. Its X comes from the planned 15 cm SATA cables (EFIS_Back J1 at −14,
+    90 mm from the FCU-side flank): if the cables change, re-check `SATA_X` in the
+    script.
+* **Routed (2026-11-03)** with `route_board.sh` + `finish_board.py`, both boards:
+  0 copper violations, schematic parity clean, values on the silkscreen. **3 GND
+  pads per board are still open** (decoupling caps boxed in by tracks on both layers:
+  left C2, C15, R8; right C3, Q3 and one more fragment; `finish_board.py` names
+  them, the DRC only shows zone to zone): close them with the
+  interactive router, as U5 pin 24 on the FCU.
+  * Rules changed from the FCU's: Power clearance 0.2 (the router does not see the
+    GND pads, so it keeps 0.2 from them), minimum track 0.125 (Freerouting necks to
+    that between pads), copper to edge 0.3 (as EFIS_Back).
+  * Freerouting runs without its optimizer: on these boards 2.5.0 finished the
+    routing, then hung in the optimizer without writing the session.
+* **Bodies in the diffuser:** the levers stand 9 mm off the board (12.7 × 6.86), so
+  their bodies reach Z −4 and the panel needs pockets for them; the ADR rotary body
+  (Ø18.6) likewise, once its height is measured. Not drawn in the panel yet.
 
 ## Routing (2026-10-22)
 
