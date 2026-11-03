@@ -40,14 +40,15 @@ KORRY_ROW = [("CSTR", -12.7), ("WPT", 6.3), ("VOR D", 25.3), ("NDB", 44.3), ("AR
 KORRY_Y = 24.0
 # The left block (FD, LS, QNH, BARO, divider) sits 3.5 outboard of the reference and MODE with
 # lever 1 sits 1.5 towards the FCU: on the F/O panel, where MODE is not mirrored, PLAN would
-# otherwise run into the divider. RANGE and lever 2 stay: the 160 legend ends 2.6 from the edge.
+# otherwise run into the divider. Lever 2 stays; RANGE only moves 0.35, the 160 legend ends
+# 1.5 from the panel edge.
 KORRY_LOW = [("FD", -56.7), ("LS", -37.8)]      # reference -53.2, -34.3
 KORRY_LOW_Y = -35.3
 QNH = (-48.1, 16.4)                 # glass active area centre; reference -44.6
 BARO = (-48.4, -11.7)               # reference (-43.4, -10.9): 1.5 further out and 0.8 lower than the
                                     # block, so inHg / hPa clear the ring by 1 mm (stack bosses 0.6 over LS)
 MODE = (2.4, -5.9)                  # reference 0.9
-RANGE = (51.6, -5.8)
+RANGE = (51.95, -5.8)               # reference 51.6: 0.35 out, so PLAN and 10 keep 1 mm apart
 LEVERS = [(1.0, -31.8), (51.3, -32.0)]          # reference -0.5 for lever 1
 DIVIDER_X, DIVIDER_Y = -27.5, (-41.6, 14.6)     # 1.5 of navy past the LS opening, so its 1 mm chamfer
                                                 # does not run into the line (reference -25.6)
@@ -61,13 +62,19 @@ WINDOW = (AA[0] + 1.3, 16.0)        # the FCU window is 16 high on a 14.7 active
 MASK = (WINDOW[0], 18.0)
 GLASS, GLASS_DY = (34.5, 23.0), -2.05          # glass centre below the active area (FPC side)
 SLOT_W, TICK_L = 0.6, 2.0
-SCALE_R = 13.9
+SCALE_R = 13.4                      # 13.9 on the reference; 0.5 less makes room for a navy gap
+                                    # round every legend (the MODE and RANGE knobs must stay inside r 13.1)
 STACK = 12.5                        # BARO stack bosses, a 25 x 25 square as the FCU stacks
 PCB_BOSSES = [(-70.0, 15.0), (70.0, 10.0), (-70.0, -28.0), (70.0, -28.0), (25.0, -38.0)]   # provisional
 CASE_SCREWS_IN = 4.5                # from the side and from the top/bottom edge, as the FCU
 FONT_SIZE = 3.5
 BARO_FONT, BARO_ARC, BARO_ARC_R = 2.8, (55, 125), 15.5     # inHg / hPa are smaller on the real panel
 BARO_LABEL_DX, BARO_LABEL_TOP = 10.7, 1.0      # inner label end from the shaft; top just under the glass pocket (1.2)
+# legends round MODE and RANGE: offsets from the shaft, set so each keeps LEGEND_GAP of navy
+# round it (the report lists the gaps); the ROSE label sits in a gap of its bracket
+MODE_LEGENDS = [("LS", -20.1, -0.39), ("VOR", -13.85, 14.24), ("NAV", 0.0, 18.3), ("ARC", 14.55, 14.84), ("PLAN", 22.2, 0.88), ("ROSE", -16.6, 19.6)]
+RANGE_LEGENDS = [("10", -18.8, 0.1), ("20", -13.5, 13.69), ("40", 0.0, 18.35), ("80", 13.74, 13.55), ("160", 19.77, 0.0), ("320", 16.59, -11.91)]
+ROSE_R, ROSE_BRACKET = 22.6, ((100, 115), (146, 172))
 ROTARY_HOLE_D, TOGGLE_HOLE_D = 10.0, 6.6        # to measure on the parts (EFISParams sheet)
 
 
@@ -274,15 +281,12 @@ def layout(side):
 def legends(lay):
     """(text, x, y, justification) at the panel face."""
     M, Rg, B = lay["mode"], lay["range"], lay["baro"]
-    out = [("LS", M[0] - 19.7, M[1] - 0.4, "Middle-Center"), ("VOR", M[0] - 13.9, M[1] + 14.9, "Middle-Center"),
-           ("NAV", M[0], M[1] + 18.5, "Middle-Center"), ("ARC", M[0] + 14.9, M[1] + 15.2, "Middle-Center"),
-           ("PLAN", M[0] + 21.5, M[1] + 0.9, "Middle-Center"), ("ROSE", M[0] - 16.0, M[1] + 19.0, "Middle-Center"),
-           ("10", Rg[0] - 18.3, Rg[1] + 0.1, "Middle-Center"), ("20", Rg[0] - 13.6, Rg[1] + 13.8, "Middle-Center"),
-           ("40", Rg[0], Rg[1] + 18.1, "Middle-Center"), ("80", Rg[0] + 14.1, Rg[1] + 13.9, "Middle-Center"),
-           ("160", Rg[0] + 19.0, Rg[1], "Middle-Center"), ("320", Rg[0] + 17.0, Rg[1] - 12.2, "Middle-Center")]
+    out = [(t, M[0] + dx, M[1] + dy, "Middle-Center") for t, dx, dy in MODE_LEGENDS]
+    out += [(t, Rg[0] + dx, Rg[1] + dy, "Middle-Center") for t, dx, dy in RANGE_LEGENDS]
     for k, (x, y) in enumerate(lay["levers"]):
-        out += [("ADF", x - 11.3, y + 0.4, "Middle-Center"), ("VOR", x + 11.9, y + 0.3, "Middle-Center"),
-                ("OFF", x + 0.6, y - 8.0, "Middle-Center"), (lay["numbers"][k], x + 0.2, y + 7.4, "Middle-Center")]
+        # 1.2 clear of the ring (r 6.3 outside); OFF ends 1.0 above the skirt's inner face
+        out += [("ADF", x - 11.45, y + 0.4, "Middle-Center"), ("VOR", x + 11.6, y + 0.3, "Middle-Center"),
+                ("OFF", x + 0.6, y - 9.25, "Middle-Center"), (lay["numbers"][k], x + 0.2, y + 9.3, "Middle-Center")]
     ey = BARO_LABEL_TOP - 1.39          # Middle justification: the cap top is 1.39 over the anchor
     # below the glass pocket, or a letter fill floats; the side ends stay where the divider allows
     out += [("inHg", B[0] - BARO_LABEL_DX, ey, "Middle-Right", BARO_FONT),
@@ -297,8 +301,8 @@ def lit_slots(sk, lay):
     sk.path(arc_slot(M, SCALE_R, 0, 180, ticks=(45, 90, 135), end_ticks=(True, True)))
     # ROSE bracket, either side of the label; r 22.6 keeps it 1.35 under WPT on the F/O panel,
     # where the Korrys swap sides but the MODE block does not (the openings carry a 1 mm chamfer)
-    sk.path(arc_slot(M, 22.6, 142, 183))
-    sk.path(arc_slot(M, 22.6, 100, 118))
+    sk.path(arc_slot(M, ROSE_R, ROSE_BRACKET[1][0], ROSE_BRACKET[1][1]))
+    sk.path(arc_slot(M, ROSE_R, ROSE_BRACKET[0][0], ROSE_BRACKET[0][1]))
     sk.path(arc_slot(Rg, SCALE_R, -45, 180, ticks=(0, 45, 90, 135), end_ticks=(True, True)))
     sk.path(arc_slot(B, BARO_ARC_R, BARO_ARC[0], BARO_ARC[1]))     # inHg - hPa
     for x, y in lay["levers"]:                               # ring round each lever
@@ -574,10 +578,47 @@ def build(side):
     return rep
 
 
+def legend_gaps(side):
+    """Navy left between each legend and the face cut-outs and lit lines (the Face sketch),
+    and between legends. Quick: a throwaway document, no solids."""
+    lay = layout(side)
+    doc = App.newDocument("Gaps_" + side)
+    body = doc.addObject("PartDesign::Body", "B")
+    sk = Sk(body, "Face", 0.0, lay["s"])
+    outline(sk, lay)
+    for n, x, y in lay["korry"]:
+        sk.rect(x, y, KORRY_OPEN[0], KORRY_OPEN[1], KORRY_R)
+    sk.circle(lay["baro"][0], lay["baro"][1], BARO_HOLE_R)
+    for p in (lay["mode"], lay["range"]):
+        sk.circle(p[0], p[1], ROTARY_HOLE_D / 2)
+    for p in lay["levers"]:
+        sk.circle(p[0], p[1], TOGGLE_HOLE_D / 2)
+    sk.rect(lay["qnh"][0], lay["qnh"][1], WINDOW[0], WINDOW[1], 1.0)
+    lit_slots(sk, lay)
+    doc.recompute()
+    edges = Part.Compound(sk.sk.Shape.Edges)
+    shapes = []
+    for t, x, y, j, *sz in legends(lay):
+        ss = shapestring(doc, body, t, x, y, 0.0, j, *sz)
+        doc.recompute()
+        shapes.append((t, ss.Shape))
+    out = []
+    for k, (t, sh) in enumerate(shapes):
+        g = sh.distToShape(edges)[0]
+        g2 = min([sh.distToShape(o)[0] for i, (_, o) in enumerate(shapes) if i != k] or [99])
+        out.append((t, g, g2))
+    App.closeDocument(doc.Name)
+    return out
+
+
+LEGEND_GAP = 1.0                    # least navy round a legend
 report = []
 p = top_profile()
 report.append("top: arc from X %.1f to %.1f, R %.0f, ramp %.2f deg, top at CSTR side %.2f" % (p["xa"], p["xb"], p["R"], math.degrees(p["th"]), p["yb"]))
 for side in ("L", "R"):
+    for t, g, g2 in legend_gaps(side):
+        report.append("  legend %s %-5s gap %.2f, to other legends %.2f%s" % (side, t, g, g2, "  <-- tight" if min(g, g2) < LEGEND_GAP - 0.01 else ""))
+for side in (() if os.environ.get("EFIS_LEGENDS_ONLY") else ("L", "R")):
     report += build(side)
 print("\n".join(report))
 open(os.path.join(os.environ.get("EFIS_REPORT_DIR", REPO), "efis_panel_report.txt"), "w").write("\n".join(report))

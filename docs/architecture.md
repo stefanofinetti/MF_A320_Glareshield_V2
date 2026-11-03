@@ -1113,9 +1113,17 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
 * The Korry cases of a row are **one block with shared walls** (1.8 in the top
   row, 1.7 between FD and LS): at 19.0 and 18.9 pitch two 0.9 walls do not fit.
 * QNH window 30.7 × 16 (the active area plus 0.65 a side, as the FCU's 16 high).
-* Scales: 0.6 lit lines, 2 mm ticks; MODE and RANGE r 13.9 (MODE 0 … 180°,
-  RANGE −45 … 180°), ROSE bracket r 22.6, inHg – hPa r 15.5 from 55 to 125°,
-  a ring r 6 round each lever. Legends OpenBus 3.5, inHg and hPa 2.8.
+* Scales: 0.6 lit lines, 2 mm ticks; MODE and RANGE r 13.4 (MODE 0 … 180°,
+  RANGE −45 … 180°), ROSE bracket r 22.6 (100 … 115° and 146 … 172°), inHg – hPa
+  r 15.5 from 55 to 125°, a ring r 6 round each lever. Legends OpenBus 3.5,
+  inHg and hPa 2.8.
+* **Every legend keeps at least 1 mm of navy** round it, to the lit lines, the
+  holes, the openings and the other legends (2026-11-03: several touched them,
+  and would print merged). The generator measures it on both panels and flags
+  any legend under `LEGEND_GAP`; `EFIS_LEGENDS_ONLY=1` runs only that check (about
+  20 s). To make room, the MODE and RANGE scales went from r 13.9 (the
+  reference) to 13.4, so **their knobs must stay inside r 13.1**, and RANGE moved
+  0.35 out (X 51.95); the 160 legend ends 1.5 from the panel edge.
 * **To measure:** the MODE/RANGE rotary bushing and the ADF/VOR lever bushing.
   Their holes (10.0 and 6.6 for now) are `rotary_hole_d` and `toggle_hole_d` in
   the `EFISParams` sheet; the sketches read them from there.
