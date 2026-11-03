@@ -38,15 +38,18 @@ SKIRT, SKIRT_TO = 1.5, -12.0
 # ---- controls, Captain coordinates (docs/architecture.md)
 KORRY_ROW = [("CSTR", -12.7), ("WPT", 6.3), ("VOR D", 25.3), ("NDB", 44.3), ("ARPT", 63.3)]
 KORRY_Y = 24.0
-KORRY_LOW = [("FD", -53.2), ("LS", -34.3)]
+# The left block (FD, LS, QNH, BARO, divider) sits 3.5 outboard of the reference and MODE with
+# lever 1 sits 1.5 towards the FCU: on the F/O panel, where MODE is not mirrored, PLAN would
+# otherwise run into the divider. RANGE and lever 2 stay: the 160 legend ends 2.6 from the edge.
+KORRY_LOW = [("FD", -56.7), ("LS", -37.8)]      # reference -53.2, -34.3
 KORRY_LOW_Y = -35.3
-QNH = (-44.6, 16.4)                 # glass active area centre
-BARO = (-43.4, -10.9)
-MODE = (0.9, -5.9)
+QNH = (-48.1, 16.4)                 # glass active area centre; reference -44.6
+BARO = (-46.9, -10.9)               # reference -43.4
+MODE = (2.4, -5.9)                  # reference 0.9
 RANGE = (51.6, -5.8)
-LEVERS = [(-0.5, -31.8), (51.3, -32.0)]
-DIVIDER_X, DIVIDER_Y = -24.0, (-41.6, 14.6)     # 1.6 right of the reference: 1.5 of navy past the LS
-                                                # opening, so its 1 mm chamfer does not run into the line
+LEVERS = [(1.0, -31.8), (51.3, -32.0)]          # reference -0.5 for lever 1
+DIVIDER_X, DIVIDER_Y = -27.5, (-41.6, 14.6)     # 1.5 of navy past the LS opening, so its 1 mm chamfer
+                                                # does not run into the line (reference -25.6)
 # ---- sizes, as on the FCU
 KORRY_OPEN, KORRY_R = (16.0, 12.0), 1.0
 KORRY_OUT, KORRY_IN = (19.0, 15.0), (17.2, 13.2)

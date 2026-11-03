@@ -1076,8 +1076,14 @@ render shows in perspective. Panel coordinates: X 0 at the middle of the
 | ND MODE rotary shaft (scale r 13.9) | 0.9 | −5.9 |
 | ND RANGE rotary shaft (scale r 13.9) | 51.6 | −5.8 |
 | ADF/VOR 1, 2 levers (ring r 6.0) | −0.5, 51.3 | −31.8, −32.0 |
-| Vertical divider line, 1.5 wide | −24.0 (reference −25.6) | 14.6 … −41.6 |
+| Vertical divider line, 1.5 wide | −25.6 | 14.6 … −41.6 |
 
+* **Drawn shifted (2026-11-03):** FD, LS, QNH glass, BARO and the divider 3.5
+  outboard (FD −56.7, LS −37.8, QNH −48.1, BARO −46.9, divider −27.5, 1.5 of
+  navy past the LS opening so its chamfer does not reach the line); MODE and
+  lever 1 1.5 towards the FCU (2.4 and 1.0). On the F/O panel MODE is not
+  mirrored, so PLAN ran into the divider; now 2.2 of navy is left. RANGE and
+  lever 2 stay: the 160 legend already ends 2.6 from the panel edge.
 * Everything as on the FCU: the small Korry (cap, case, cut-out), the BARO
   stack, shaft and mounting of the FCU stacks, the bare glass on
   `OLED_Carrier_1`, and the same multicolour stack-up (navy face, clear
