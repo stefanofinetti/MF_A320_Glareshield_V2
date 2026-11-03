@@ -65,7 +65,7 @@ STACK = 12.5                        # BARO stack bosses, a 25 x 25 square as the
 PCB_BOSSES = [(-70.0, 15.0), (70.0, 10.0), (-70.0, -28.0), (70.0, -28.0), (25.0, -38.0)]   # provisional
 CASE_SCREWS_IN = 4.5                # from the side and from the top/bottom edge, as the FCU
 FONT_SIZE = 3.5
-BARO_FONT, BARO_ARC = 2.8, (55, 125)     # in Hg / hPa are smaller on the real panel
+BARO_FONT, BARO_ARC = 2.8, (55, 125)     # inHg / hPa are smaller on the real panel
 ROTARY_HOLE_D, TOGGLE_HOLE_D = 10.0, 6.6        # to measure on the parts (EFISParams sheet)
 
 
@@ -284,7 +284,7 @@ def legends(lay):
     a = math.radians(BARO_ARC[1])
     ex, ey = B[0] + 14.5 * math.cos(a), B[1] + 14.5 * math.sin(a)
     ey -= 1.5                           # below the glass pocket (Y 1.2), or a letter fill floats
-    out += [("in Hg", ex - 1.0, ey, "Middle-Right", BARO_FONT), ("hPa", 2 * B[0] - ex + 1.0, ey, "Middle-Left", BARO_FONT)]
+    out += [("inHg", ex - 1.0, ey, "Middle-Right", BARO_FONT), ("hPa", 2 * B[0] - ex + 1.0, ey, "Middle-Left", BARO_FONT)]
     return out
 
 
@@ -298,7 +298,7 @@ def lit_slots(sk, lay):
     sk.path(arc_slot(M, 22.6, 142, 183))
     sk.path(arc_slot(M, 22.6, 100, 118))
     sk.path(arc_slot(Rg, SCALE_R, -45, 180, ticks=(0, 45, 90, 135), end_ticks=(True, True)))
-    sk.path(arc_slot(B, 14.5, BARO_ARC[0], BARO_ARC[1]))     # in Hg - hPa
+    sk.path(arc_slot(B, 14.5, BARO_ARC[0], BARO_ARC[1]))     # inHg - hPa
     for x, y in lay["levers"]:                               # ring round each lever
         sk.circle(x, y, 6.0 + SLOT_W / 2)
         sk.circle(x, y, 6.0 - SLOT_W / 2)
@@ -562,6 +562,11 @@ def build(side):
             if dof != 0:
                 rep.append("  sketch %s solve -> %s" % (o.Label, dof))
     rep.append("  chamfer edges %d, fillet corners %d, FCU-side edge %d" % (len(edges), len(corner), len(fcu_edge)))
+    for b in (top, tr, wh, kc, om):     # only each body's Tip shows, as when drawn in the GUI
+        for o in b.Group:
+            if o.isDerivedFrom("App::Origin") or o.isDerivedFrom("App::DatumElement"):
+                continue
+            o.Visibility = o is b.Tip
     doc.saveAs(OUT[side])
     App.closeDocument(doc.Name)
     return rep
