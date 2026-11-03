@@ -1076,7 +1076,7 @@ render shows in perspective. Panel coordinates: X 0 at the middle of the
 | ND MODE rotary shaft (scale r 13.9) | 0.9 | −5.9 |
 | ND RANGE rotary shaft (scale r 13.9) | 51.6 | −5.8 |
 | ADF/VOR 1, 2 levers (ring r 6.0) | −0.5, 51.3 | −31.8, −32.0 |
-| Vertical divider line | −25.6 | 14.6 … −41.6 |
+| Vertical divider line, 1.5 wide | −24.0 (reference −25.6) | 14.6 … −41.6 |
 
 * Everything as on the FCU: the small Korry (cap, case, cut-out), the BARO
   stack, shaft and mounting of the FCU stacks, the bare glass on
@@ -1086,6 +1086,30 @@ render shows in perspective. Panel coordinates: X 0 at the middle of the
   read normally, ADF/VOR 1 stays left of 2), as `EFIS-Right-rebuilt.jpg`.
 * The render's top edge stays flat only to about X +3 and ends near 82.7
   high; the outline in *Cases* (from the real aircraft) wins.
+
+**Drawn (2026-11-03):** `3D Files/EFIS_L.FCStd` and `EFIS_R.FCStd`, written by
+`tools/freecad/efis_panel.py` (it rewrites both files: change the script, or
+stop running it once the panels are edited by hand). Same five bodies and depths
+as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
+* **Top** (navy) 0 … −3, skirt 1.5 to −12 with solid corners round the four M3
+  case screws (4.5 in from the side and the top or bottom edge, Ø3.4 with Ø6 × 3.1
+  counterbore), legends pocketed, 1 mm chamfer on the Korry openings, R0.8 outer
+  corners, 0.5 chamfer on the FCU-side face edge (the FCU has it on its left edge);
+* **Transparent** −3 … −8 in two layers, slot and legend fills to −0.24, BARO halo
+  (r 12.25 … 13) and Hall channel as the FCU ALT, glass pocket 38 × 25.2, Ø6 bosses
+  −8 … −13 with Ø3.35 × 6 inserts: the BARO stack square (25) and five PCB bosses
+  at (±70, 15 / 10), (±70, −28), (25, −38), provisional until the EFIS board is placed;
+* **White** 0.24 caps, **KorryCase** −3 … −13, **OLED Mask** −1 … −3 (30.7 × 18).
+* The Korry cases of a row are **one block with shared walls** (1.8 in the top
+  row, 1.7 between FD and LS): at 19.0 and 18.9 pitch two 0.9 walls do not fit.
+* QNH window 30.7 × 16 (the active area plus 0.65 a side, as the FCU's 16 high).
+* Scales: 0.6 lit lines, 2 mm ticks; MODE and RANGE r 13.9 (MODE 0 … 180°,
+  RANGE −45 … 180°), ROSE bracket r 22.6, in Hg – hPa r 14.5 from 55 to 125°,
+  a ring r 6 round each lever. Legends OpenBus 3.5, in Hg and hPa 2.8.
+* **To measure:** the MODE/RANGE rotary bushing and the ADF/VOR lever bushing.
+  Their holes (10.0 and 6.6 for now) are `rotary_hole_d` and `toggle_hole_d` in
+  the `EFISParams` sheet; the sketches read them from there.
+* Colours are not set (FreeCADCmd has no view): set them in the GUI as the FCU.
 
 ### Cases
 
