@@ -44,7 +44,8 @@ KORRY_Y = 24.0
 KORRY_LOW = [("FD", -56.7), ("LS", -37.8)]      # reference -53.2, -34.3
 KORRY_LOW_Y = -35.3
 QNH = (-48.1, 16.4)                 # glass active area centre; reference -44.6
-BARO = (-46.9, -10.9)               # reference -43.4
+BARO = (-48.4, -11.7)               # reference (-43.4, -10.9): 1.5 further out and 0.8 lower than the
+                                    # block, so inHg / hPa clear the ring by 1 mm (stack bosses 0.6 over LS)
 MODE = (2.4, -5.9)                  # reference 0.9
 RANGE = (51.6, -5.8)
 LEVERS = [(1.0, -31.8), (51.3, -32.0)]          # reference -0.5 for lever 1
@@ -65,7 +66,8 @@ STACK = 12.5                        # BARO stack bosses, a 25 x 25 square as the
 PCB_BOSSES = [(-70.0, 15.0), (70.0, 10.0), (-70.0, -28.0), (70.0, -28.0), (25.0, -38.0)]   # provisional
 CASE_SCREWS_IN = 4.5                # from the side and from the top/bottom edge, as the FCU
 FONT_SIZE = 3.5
-BARO_FONT, BARO_ARC = 2.8, (55, 125)     # inHg / hPa are smaller on the real panel
+BARO_FONT, BARO_ARC, BARO_ARC_R = 2.8, (55, 125), 15.5     # inHg / hPa are smaller on the real panel
+BARO_LABEL_DX, BARO_LABEL_TOP = 10.7, 1.0      # inner label end from the shaft; top just under the glass pocket (1.2)
 ROTARY_HOLE_D, TOGGLE_HOLE_D = 10.0, 6.6        # to measure on the parts (EFISParams sheet)
 
 
@@ -281,10 +283,10 @@ def legends(lay):
     for k, (x, y) in enumerate(lay["levers"]):
         out += [("ADF", x - 11.3, y + 0.4, "Middle-Center"), ("VOR", x + 11.9, y + 0.3, "Middle-Center"),
                 ("OFF", x + 0.6, y - 8.0, "Middle-Center"), (lay["numbers"][k], x + 0.2, y + 7.4, "Middle-Center")]
-    a = math.radians(BARO_ARC[1])
-    ex, ey = B[0] + 14.5 * math.cos(a), B[1] + 14.5 * math.sin(a)
-    ey -= 1.5                           # below the glass pocket (Y 1.2), or a letter fill floats
-    out += [("inHg", ex - 1.0, ey, "Middle-Right", BARO_FONT), ("hPa", 2 * B[0] - ex + 1.0, ey, "Middle-Left", BARO_FONT)]
+    ey = BARO_LABEL_TOP - 1.39          # Middle justification: the cap top is 1.39 over the anchor
+    # below the glass pocket, or a letter fill floats; the side ends stay where the divider allows
+    out += [("inHg", B[0] - BARO_LABEL_DX, ey, "Middle-Right", BARO_FONT),
+            ("hPa", B[0] + BARO_LABEL_DX, ey, "Middle-Left", BARO_FONT)]
     return out
 
 
@@ -298,7 +300,7 @@ def lit_slots(sk, lay):
     sk.path(arc_slot(M, 22.6, 142, 183))
     sk.path(arc_slot(M, 22.6, 100, 118))
     sk.path(arc_slot(Rg, SCALE_R, -45, 180, ticks=(0, 45, 90, 135), end_ticks=(True, True)))
-    sk.path(arc_slot(B, 14.5, BARO_ARC[0], BARO_ARC[1]))     # inHg - hPa
+    sk.path(arc_slot(B, BARO_ARC_R, BARO_ARC[0], BARO_ARC[1]))     # inHg - hPa
     for x, y in lay["levers"]:                               # ring round each lever
         sk.circle(x, y, 6.0 + SLOT_W / 2)
         sk.circle(x, y, 6.0 - SLOT_W / 2)
