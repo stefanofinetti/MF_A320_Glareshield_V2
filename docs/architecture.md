@@ -1278,7 +1278,7 @@ the panel only where the panel fixes them, everything else on the back.
     the axis; pin 1 is just above it and the positions run clockwise. Position 1,
     against the stop, is pin 1 at 157.5°: the printed knob, held by a threaded hex
     bush, is fitted with its pointer on LS / 10 there;
-  * **tab pocket in the diffuser:** 2.6 × 1.6 × 2.5 deep (Z −8 … −5.5) left of each
+  * **tab pocket in the diffuser:** 1.6 wide × 2.6 tall × 2.5 deep (Z −8 … −5.5) left of each
     rotary, `RotaryTab` in `EFIS_L/R.FCStd` (`efis_panel.py`): the body meets the
     diffuser at −8 and the tab would hold it off;
   * ADF/VOR levers turned 180°: a toggle connects the terminal opposite its lever,

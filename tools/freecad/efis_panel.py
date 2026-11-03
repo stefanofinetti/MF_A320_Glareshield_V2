@@ -78,11 +78,11 @@ MODE_LEGENDS = [("LS", -20.1, -0.39), ("VOR", -13.85, 14.24), ("NAV", 0.0, 18.3)
 RANGE_LEGENDS = [("10", -18.8, 0.1), ("20", -13.5, 13.69), ("40", 0.0, 18.35), ("80", 13.74, 13.55), ("160", 19.77, 0.0), ("320", 16.59, -11.91)]
 ROSE_R, ROSE_BRACKET = 22.6, ((100, 115), (146, 172))
 ROTARY_HOLE_D, TOGGLE_HOLE_D = 10.0, 6.6        # to measure on the parts (EFISParams sheet)
-# The ADR rotary's locating tab, 2 x 1 lying horizontal, left of the shaft on both panels (the
-# block is not mirrored): 2.6 from the thread (Ø8.7) to its near side, so its centre is 7.95
-# from the axis. Soldered to the board, the body meets the diffuser at -8 and the tab would
+# The ADR rotary's locating tab, left of the shaft on both panels (the block is not mirrored),
+# its centre 7.95 from the axis (2.6 from the Ø8.7 thread); its pocket is 1.6 wide and 2.6
+# tall (the user, 2026-11-03: the first one was drawn lying, the wrong way). Soldered to the board, the body meets the diffuser at -8 and the tab would
 # hold it off, so the diffuser gets a pocket: the tab plus 0.3 a side, its 2 mm height plus 0.5.
-ROTARY_TAB_DX, ROTARY_TAB, ROTARY_TAB_DEPTH = 8.7 / 2 + 2.6 + 1.0, (2.6, 1.6), 2.5
+ROTARY_TAB_DX, ROTARY_TAB, ROTARY_TAB_DEPTH = 8.7 / 2 + 2.6 + 1.0, (1.6, 2.6), 2.5   # (wide, tall)
 
 
 # ---------------------------------------------------------------------------------------------
