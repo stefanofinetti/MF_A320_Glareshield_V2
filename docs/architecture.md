@@ -1079,11 +1079,15 @@ render shows in perspective. Panel coordinates: X 0 at the middle of the
 | Vertical divider line, 1.5 wide | −25.6 | 14.6 … −41.6 |
 
 * **Drawn shifted (2026-11-03):** FD, LS, QNH glass, BARO and the divider 3.5
-  outboard (FD −56.7, LS −37.8, QNH −48.1, BARO −46.9, divider −27.5, 1.5 of
+  outboard (FD −56.7, LS −37.8, QNH −48.1, divider −27.5, 1.5 of
   navy past the LS opening so its chamfer does not reach the line); MODE and
   lever 1 1.5 towards the FCU (2.4 and 1.0). On the F/O panel MODE is not
   mirrored, so PLAN ran into the divider; now 2.2 of navy is left. RANGE and
   lever 2 stay: the 160 legend already ends 2.6 from the panel edge.
+  BARO went to (−48.4, −11.7), 1.5 further out and 0.8 lower, so that inHg
+  and hPa (inner end 10.7 from the shaft, top at 1.0 under the glass pocket
+  at 1.2) clear the ring by 1 mm. The stack bosses stay 0.6 over the LS case,
+  and inHg 1.0 from the divider on the F/O panel.
 * Everything as on the FCU: the small Korry (cap, case, cut-out), the BARO
   stack, shaft and mounting of the FCU stacks, the bare glass on
   `OLED_Carrier_1`, and the same multicolour stack-up (navy face, clear
@@ -1110,7 +1114,7 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
   row, 1.7 between FD and LS): at 19.0 and 18.9 pitch two 0.9 walls do not fit.
 * QNH window 30.7 × 16 (the active area plus 0.65 a side, as the FCU's 16 high).
 * Scales: 0.6 lit lines, 2 mm ticks; MODE and RANGE r 13.9 (MODE 0 … 180°,
-  RANGE −45 … 180°), ROSE bracket r 22.6, inHg – hPa r 14.5 from 55 to 125°,
+  RANGE −45 … 180°), ROSE bracket r 22.6, inHg – hPa r 15.5 from 55 to 125°,
   a ring r 6 round each lever. Legends OpenBus 3.5, inHg and hPa 2.8.
 * **To measure:** the MODE/RANGE rotary bushing and the ADF/VOR lever bushing.
   Their holes (10.0 and 6.6 for now) are `rotary_hole_d` and `toggle_hole_d` in
@@ -1138,6 +1142,22 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
     heat-set inserts on both sides. They can be printed or flat steel
     mending plates. They go at the **back** and **bottom**, which are
     hidden, and at the top only if the top cover hides it.
+    * Drawn on the FCU case (2026-11-03; they were missing from the first
+      print), by `tools/freecad/case_fcu_joints.py` (features `Joint_*`,
+      sketch + Pad/Pocket, re-run safe). Each flank has two seats:
+      * **Bottom:** recess 15.2 × 12.4 × 3 open to the flank, centred on Z −31.
+      * **Back:** the same recess in the back face, centred on Y +20.
+      * **Fixing:** one M3 insert (OD 4.2 × 3.0, hole Ø4.0 × 6) per seat, at
+        7.5 from the flank. It goes in **from outside**, through the recess,
+        which hides it.
+      * **Inner bosses:** 10.5 wide, joined to the flank, 1.5 behind the hole.
+        The bottom one stands on the SATA rib with a 45° underside towards −Z,
+        1 mm under the dowel boss.
+    * The plate is `3D Files/Joint_Plate.FCStd` (STL in `STL Files/`):
+      30 × 12 × 3, R2 corners, two Ø3.4 holes 15 apart, countersunk Ø6.5 × 90°
+      for DIN 7991 M3 × 8, flush with the case faces. Two per joint, four in all.
+    * **The EFIS cases need the same seats on their FCU-side flank,** at the
+      same Z −31 and Y +20.
   * **Two Ø4 locating pins** in the touching flanks, with matching holes.
     They keep the front panels exactly flush, which the screw clearance
     alone would not.
