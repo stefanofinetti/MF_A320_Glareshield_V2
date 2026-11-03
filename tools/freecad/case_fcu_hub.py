@@ -31,10 +31,11 @@ BOARD_UNDER = -30.6       # hub underside
 BOARD_TOP = -29.0
 WALL_IN, WALL_OUT = -66.0, -69.0
 
-# Hub fixing: 4 bosses under the board's M2.5 holes, with a heat-set insert.
+# Hub fixing: 4 bosses under the board's M2.5 holes. No inserts (an upright iron cannot reach
+# them in a 90 mm deep case): the M2.5 x 8 screw cuts its own thread in a 2.2 pilot (2026-11-03).
 HOLES = [(-58.5, -23.0), (56.5, -23.0), (-58.5, -62.0), (56.5, -62.0)]   # (X, Z)
 BOSS_D = 6.0
-INSERT_HOLE_D, INSERT_HOLE_DEPTH = 3.35, 6.0    # same as every boss: M2.5 insert 3.5 x 3.0 (docs/assembly.md)
+INSERT_HOLE_D, INSERT_HOLE_DEPTH = 2.2, 8.0     # self-tapping pilot (prints about 2.05): 6.4 of thread, 1.6 spare
 
 # Back wall openings: the connector body plus 0.5 mm all round (from the hub STEP).
 OPENINGS = {

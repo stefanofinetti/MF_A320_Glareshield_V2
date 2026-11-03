@@ -227,7 +227,8 @@ differs.
 **PCB (2026-11-02):** `EFIS_Back/EFIS_Back.kicad_pcb`, **80 × 46 mm**, placed by
 `tools/pcbgen/efis_back_pcb.py` and routed like the hub (DRC 0 errors, 0
 unconnected, parity clean, 27 values on the silkscreen).
-* Same mounting as the hub: flat on four Ø6 bosses with M2.5 inserts, holes
+* Same mounting as the hub: flat on four Ø6 bosses, M2.5 screws threading into a
+  Ø2.2 × 8 pilot (no inserts, see *Hub features on the FCU case*), holes
   3.5 mm in from each corner; underside 14.9 mm above the outer floor face,
   back edge 0.5 mm off the back wall's inner face (wall Z −66 … −69, as the FCU).
 * Back edge, seen from behind: DC jack (board X +22), USB-B (X 0), then the
@@ -1216,7 +1217,14 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
 * **Hub features on the FCU case** (2026-11-02), drawn by
   `tools/freecad/case_fcu_hub.py` (every feature labelled `Hub_…`, redrawn on each run):
   * four Ø6 bosses from the floor to Y −30.6 under the hub's M2.5 holes, with a
-    hole Ø3.35 × 6 for the usual M2.5 insert (Ø3.5 × 3.0), as every other boss;
+    **Ø2.2 × 8 pilot and no insert** (2026-11-03, the user's choice for the
+    reprint): an M2.5 × 8 screw cuts its own thread in the PLA (6.4 mm of it).
+    It goes in once, so wear does not matter; a 2.5 mm thread-forming screw for
+    plastics (PT / Delta PT, WN 1412) holds better in the same hole. The inserts
+    were dropped because an upright iron cannot reach these bosses, and the
+    driver can: there are about 72 mm above the board. The EFIS cases do the
+    same. Pins plus a slot instead of screws were rejected: the SATA plugs go
+    in from below and would lift the board's front off its pins;
   * back-wall openings for the DC jack (X 16.9 … 27.4) and the USB-B
     (X −12.5 … 0.5), from the board top to about Y −17.5: the body plus 0.5 mm;
   * KCD1 master rocker cut-out 19.1 × 13.2 at X −21, Y 0, above the hub's J3 USB-A

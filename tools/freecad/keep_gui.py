@@ -22,8 +22,13 @@ def take(path):
         if "GuiDocument.xml" not in z.namelist():
             return None
         xml = z.read("GuiDocument.xml")
-        names = set(re.findall(rb'file="([^"]+)"', xml))
-        files = {n.decode(): z.read(n.decode()) for n in names if n.decode() in z.namelist()}
+        # FreeCAD reads these files in the order GuiDocument.xml names them, from a stream:
+        # any other order and it skips them (colours lost, while inline values survive)
+        order = list(dict.fromkeys(n.decode() for n in re.findall(rb'file="([^"]+)"', xml)))
+        files = {n: z.read(n) for n in order if n in z.namelist()}
+        thumb = "thumbnails/Thumbnail.png"
+        if thumb in z.namelist():
+            files = {thumb: z.read(thumb), **files}
     return xml, files
 
 
@@ -35,11 +40,13 @@ def put(path, gui):
     fd, tmp = tempfile.mkstemp(suffix=".FCStd", dir=os.path.dirname(path))
     os.close(fd)
     with zipfile.ZipFile(path) as src, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        # the layout of a GUI save: the document's files, GuiDocument.xml, the thumbnail,
+        # then the GUI files in the order GuiDocument.xml names them
         for item in src.infolist():
             if item.filename != "GuiDocument.xml" and item.filename not in files:
                 dst.writestr(item, src.read(item.filename))
         dst.writestr("GuiDocument.xml", xml)
-        for n, data in files.items():
+        for n, data in files.items():       # dicts keep insertion order: thumbnail, then as named
             dst.writestr(n, data)
     shutil.move(tmp, path)
     return len(re.findall(rb"<ViewProvider ", xml))
