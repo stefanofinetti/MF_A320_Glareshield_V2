@@ -40,7 +40,7 @@ RAIL = 1.6                          # rail width on the carrier back
 SIDE_OUT, TOP_OUT = 1.0, 0.25       # into the glass pocket gap (1.75 at the sides, 0.55 above)
 HDR_ZONE = 4.0                      # half width of the block round a header
 HDR_BODY = (2.54 + 0.3, 15.24 + 0.3, 2.5 + 0.2)   # 1x6 body pocket: x, y, height
-PIN_D = 1.2
+PIN_D = 1.5     # 0.64 square pin (0.9 diagonal); 1.2 printed too tight in PETG (2026-11-05)
 OPEN = 0.5                          # drop strips thinner than 2 x OPEN
 # panel bosses, centre and radius (BossSketch of each panel, 2026-11-05)
 FCU_BOSSES = [(-122.5, -38), (122.5, -38), (-122.5, 31), (122.5, 31), (-20, -38), (20, -38)] + \

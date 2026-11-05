@@ -718,7 +718,7 @@ The carriers floated on the long header pins: nothing set their height. A printe
 * Each stands on the section board front (Z −13) and holds the carrier back at −6.1, so
   **6.9 mm tall**. It touches the carrier only where the back is free:
   * a block round each header, with a pocket for the header body (2.84 × 15.54 × 2.7)
-    and a Ø1.2 hole per pin, so it slides over the pins;
+    and a Ø1.5 hole per pin (1.2 printed too tight in PETG), so it slides over the pins;
   * a rail along the top edge, 1.6 mm wide, above the top row of parts;
   * rails down the short sides: both ends on the FCU strip, the side away from the
     header on the EFIS, which has a single header.
