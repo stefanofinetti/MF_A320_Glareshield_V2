@@ -94,8 +94,8 @@ board is at −13.
 - [ ] Solder the carrier parts on its back, the side that faces the
   section board.
 - [ ] For each of the three glasses, fold the FPC round the bottom edge of
-  the carrier and solder it to its pads on the back. Check pin 1 on the
-  first sample before soldering all of them.
+  the carrier and solder it to its pads on the back. Pin 1 is on the
+  **right** seen from the back, as the silkscreen says.
 - [ ] **Trim the long header pins** on the section board so they stop
   0.5 mm short of the carrier front. That is about **5.5 mm above the
   header body**: the body is 2.5 mm, the gap 6.9 mm, the carrier 1.6 mm.
@@ -222,7 +222,6 @@ over the ±2 mm push/pull travel.
 
 ## Open points
 
-- Pin 1 orientation of the OLED FPC once folded: check on a sample.
 - Spring and ball force: tune on the first print.
 - Knob fits (pin bore, cap spigot, grub): check them on the first prints.
 - The case: not designed yet.

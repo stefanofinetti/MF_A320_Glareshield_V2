@@ -8,13 +8,15 @@ These scripts run with **KiCad's own Python**, which has `pcbnew`:
 | `fc_export.py` | Run with `freecadcmd`, env `FCSTD` (the `.FCStd`, or a copy) and `FCJSON` (output). Writes the panel geometry the board needs: diffuser outline, knob and button holes, bosses and pillars, Korry walls, white legends, OLED pocket |
 | `pcbkit.py` | Shared helpers: reads the netlist, loads footprints with their nets and their link to the schematic symbols, places parts in panel coordinates |
 | `fcu_pcb.py` | `FCU/FCU.kicad_pcb` |
-| `carrier_pcb.py` | `OLED_Carrier/OLED_Carrier.kicad_pcb` |
+| `carrier_pcb.py` | `OLED_Carrier/OLED_Carrier.kicad_pcb`, and with `single` `OLED_Carrier_1/OLED_Carrier_1.kicad_pcb`. Writes its own silkscreen labels: do not run `silk_values.py` on the carriers |
 
 ```
 kicad-cli sch export netlist --format kicadsexpr -o fcu.net FCU/FCU.kicad_sch
 FCSTD=FCU.FCStd FCJSON=fcu_geo.json freecadcmd tools/pcbgen/fc_export.py
 python.exe tools/pcbgen/fcu_pcb.py fcu.net fcu_geo.json FCU/FCU.kicad_pcb
 python.exe tools/pcbgen/carrier_pcb.py carrier.net OLED_Carrier/OLED_Carrier.kicad_pcb
+python.exe tools/pcbgen/carrier_pcb.py carrier1.net OLED_Carrier_1/OLED_Carrier_1.kicad_pcb single
+# then, for each carrier: edge_keepout.py <pcb> 0.6, route_board.sh <pcb>, STEP below
 ```
 
 * **Coordinates:** the panel origin is its centre, Y up, as in FreeCAD.
@@ -151,7 +153,8 @@ KiCad plugin:
     FreeCAD assembly:
     `KCLI pcb export step --force --drill-origin -o PushPull_Encoder/PushPull_Encoder.step PushPull_Encoder/PushPull_Encoder.kicad_pcb`
     (the same for PushPull_Buttons), and
-    `KCLI pcb export step --drill-origin --subst-models -f -o "3D Files/OLED_Carrier.step" OLED_Carrier/OLED_Carrier.kicad_pcb`.
+    `KCLI pcb export step --drill-origin --subst-models -f -o "3D Files/OLED_Carrier.step" OLED_Carrier/OLED_Carrier.kicad_pcb`
+    (the same for `OLED_Carrier_1`).
 
 Net classes and rules are in `FCU/FCU.kicad_pro`:
 * Default track 0.25, clearance 0.2, via 0.6/0.3.

@@ -176,13 +176,13 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 |---|---|
 | Does `N_FCU_LIGHTING` exist? Check in sim, aircraft cold & dark then powered | Stefano |
 | Edge GPIO list and 3V3 regulator of the RP2040-Zero, checked on the real module | Stefano |
-| OLED sample: pitch 0.7 mm, pin 1 once the FPC is folded, pad length, BS0–BS2 for I2C | on arrival |
+| OLED sample: pad length, BS0–BS2 for I2C (pin 1 checked 2026-11-05) | on arrival |
 | SATA receptacle footprint: done from the Assmann drawing (2026-11-01). Still to measure: SATA plug and cable, KCD1 rockers, for the case pockets | parts in hand |
 | Relay: Omron G5V-2-DC12, LCSC C28089, bought with the LCSC order. The KiCad footprint follows the datasheet: nothing to measure | LCSC |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
 | Hub and EFIS back board PCBs, after the parts are measured | Claude |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
-| EFIS: section boards placed and routed (2026-11-03); still to do: OLED_Carrier_1 board, panel pockets for the lever and rotary bodies, measure the ADR rotary | together |
+| EFIS: section boards placed and routed (2026-11-03); OLED carriers routed (2026-11-05); still to do: panel pockets for the lever and rotary bodies, measure the ADR rotary | together |
 
 ## Hub_Power — schematic 0.1 (2026-10-17)
 
@@ -678,9 +678,24 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
 * **Measured on the samples (2026-11-01):** glass 34.3 × 22.9 mm; the lit
   area, by eye, 34.1 × 18.7 mm; the FPC contacts span about 22 mm in all.
   Photos of the FPC (pin 1, BS0–BS2) still to come.
-* **To check on a sample:** which way pin 1 lands once the FPC is folded,
-  and the solder pad length. The footprint is
-  `GSV2:FPC_SH1106_1.3in_30P_P0.70mm_Solder`: 0.45 × 3.0 mm pads at 0.7 mm.
+* **Pin 1, from the user's sample (2026-11-05):** seen from the front with
+  the FPC down, pin 1 is the first contact on the left and pin 30 the last
+  on the right. The 30 contacts are bare on **both** faces of the FPC, each
+  with two plated holes. Folding round the bottom edge keeps left and right,
+  so seen from the carrier back pin 1 is on the **right**.
+  `GSV2:FPC_SH1106_1.3in_30P_P0.70mm_Solder` is drawn that way (pads 0.45 ×
+  3.0 at 0.7, pin 1 at x +10.15), and the silkscreen says it under each FPC.
+* **Placed and routed (2026-11-05),** `carrier_pcb.py`, then `edge_keepout.py`
+  and `route_board.sh`. DRC clean, parity 0.
+  * Each display's parts are in two rows above its pads, next to the pins
+    they serve: the flying caps by pins 2–5, VDD/VBAT by 6–11, IREF, VCOMH
+    and VCC by 26–28.
+  * Below the pads the FPC lies folded, so there are no parts there, only
+    the GND pour, which joins the GND pins at the lower end of their pads.
+  * Silkscreen: one line above each part, its reference and the value in
+    short form (C12 4u7). `silk_values.py` is not run on the carriers: with
+    rows 4.5 mm apart it put some values next to the neighbouring part.
+* **Still to check on a sample:** the solder pad length.
 
 **VDDB, the charge pump supply, must be 3.5–4.2 V.** The 3.3 V rail is
 below that. A TI **TLV758P** in SOT-23-5 on the section board makes
@@ -704,7 +719,12 @@ design for both EFIS.
   as the FCU: 1 +3V8, 2 GND, 3 SCL, 4 SDA, 5 OLED_RST, 6 +3V3.
 * The EFIS board carries what the FCU board carries for its strips: the
   TLV758P at 3.8 V, the 4.7k pull-ups and the RC reset.
-* Outline and header position are set when the EFIS panel is drawn.
+* **Board (2026-11-05):** `carrier_pcb.py ... single`. It is 34.5 × 23,
+  the glass. The header holes are 15.0 right of the glass centre seen from
+  the front, so on the left seen from the back, with pin 1 up. That matches
+  J1 on the EFIS boards (glass centre + 15.0, GY + 0.5). The FPC pads, parts
+  and labels are as on the strip. DRC clean, parity 0.
+  `3D Files/OLED_Carrier_1.step` is centred on the glass.
 
 ## First board drafts (2026-10-19)
 
