@@ -1625,7 +1625,7 @@
 		(layer "F.Cu")
 		(uuid "d7c6b177-2063-47fa-9311-775d2bbab6df")
 		(at 100 103.5)
-		(descr "Solder pads for the 30-pin 0.7 mm FPC of a bare 1.3in SH1106 OLED glass (Waveshare/Allvision drawing). FPC end: 22 mm wide, 30 contacts P0.70 (W0.40, 2 mm long). Pads 0.45 x 3.0 for hand soldering. Pin 1 is on the RIGHT of this footprint: seen from the front, pins down, the user's sample has pin 1 on the left and pin 30 on the right (2026-11-05); folded round the bottom edge onto the carrier back, which is the side this footprint is drawn from, that is the right. 3D: the glass itself, placed as on the OLED carrier (centre 3.5 mm above the pads, under the board front with 0.1 mm of tape).")
+		(descr "Solder pads for the 30-pin 0.7 mm FPC of a bare 1.3in SH1106 OLED glass (Waveshare/Allvision drawing). FPC end: 22 mm wide, 30 contacts P0.70 (W0.40, 2 mm long). Pads 0.45 x 3.0 for hand soldering. Pad numbering checked on the user's sample (2026-11-05): pin 1 under the left edge of the glass seen from the front, the FPC folded round the carrier's bottom edge onto these pads. 3D: the glass itself, placed as on the OLED carrier (centre 3.5 mm above the pads, under the board front with 0.1 mm of tape).")
 		(tags "OLED FPC SH1106 solder")
 		(property "Reference" "J3"
 			(at 0 -3 0)
@@ -1710,17 +1710,6 @@
 			(at -10.15 -2 0)
 			(layer "F.SilkS")
 			(uuid "b3452d51-a8f3-411d-988a-7e1b18d6ef62")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(fp_text user "OLED A - pin 1 on the right"
-			(at 0 3 0)
-			(layer "F.SilkS")
-			(uuid "c496fbb6-13fb-4d00-97ad-581ea269708c")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2172,7 +2161,7 @@
 		(layer "Edge.Cuts")
 		(uuid "1966a752-459f-46e1-85dc-cfcf51491b32")
 	)
-	(gr_text "BACK of the EFIS carrier. FPC folds round the bottom edge, pin 1 on the right."
+	(gr_text "BACK of the EFIS carrier. FPC folds round the bottom edge."
 		(at 82.75 85.5 0)
 		(layer "Eco1.User")
 		(uuid "cb446c95-987b-4cc7-a8b9-fc47295bb44d")

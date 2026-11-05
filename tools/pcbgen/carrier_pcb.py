@@ -9,8 +9,8 @@ from that back, Y up, origin at the centre of the strip, so left and right are s
 compared with the front view: display A (front left) is on the right here.
 
 Pin 1 (user's sample, 2026-11-05): seen from the front with the FPC down, pin 1 is the
-first on the left. The FPC folds round the bottom edge, so from the back pin 1 is on
-the RIGHT of each FPC footprint; the footprint is drawn that way. The parts of each
+first on the left. Folding round the bottom edge keeps it there; the footprint marks
+pads 1 and 30 on the silkscreen. The parts of each
 display sit above its pads, next to the pins they serve: flying caps by pins 2-5 on
 the right, VDD/VBAT caps by pins 6-11, IREF/VCOMH/VCC by pins 26-28 on the left.
 Below the pads the FPC lies folded: no parts there, only the GND pour, which joins the
@@ -31,7 +31,7 @@ ROW_A, ROW_B = 4.0, 8.5
 
 if SINGLE:
     k.poly([(-W / 2, -H / 2), (W / 2, -H / 2)], OLED, 0.05, closed=False)
-    k.note("BACK of the EFIS carrier. FPC folds round the bottom edge, pin 1 on the right.", -W / 2, H / 2 + 3, OLED, 1.0)
+    k.note("BACK of the EFIS carrier. FPC folds round the bottom edge.", -W / 2, H / 2 + 3, OLED, 1.0)
     # header 15.0 right of the glass centre seen from the front (efis_pcb.py CARRIER_DX), so
     # left here; GY + 0.5 like the header on the section board. Only the plated holes here.
     k.put("J1", -15.0, 0.5).Models().clear()
@@ -46,7 +46,7 @@ else:
     for n in (-1, 1):
         k.poly([(n * 17.25, -H / 2), (n * 17.25, H / 2)], OLED, 0.05, closed=False)
     k.note("BACK of the carrier (faces the section board). The other side touches the glasses: no parts.", -W / 2, H / 2 + 3, OLED, 1.2)
-    k.note("Each FPC folds round the bottom edge; its 22 mm wide end lies on the pads, pin 1 on the right.",
+    k.note("Each FPC folds round the bottom edge; its 22 mm wide end lies on the pads.",
            -W / 2, -H / 2 - 3, OLED, 1.2)
     # header holes on the glass seams, 17.25 from the centre, in the gaps between the FPC ends:
     # J1 is front-left, so right in this view
@@ -112,12 +112,10 @@ for ref, fp in k.placed.items():
     f.SetHorizJustify(R)
     f.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x - 0.2), pcbnew.FromMM(y - 1.95)))
     silk(fp, SHORT[fp.GetValue()], x + 0.4, y - 1.95, L)
-# which glass goes on which FPC footprint: under the pads, where the FPC end lies
-for i, d in enumerate("A" if SINGLE else "ABC"):
-    fp = k.placed[f"J{3 + i}"]
-    p = fp.GetPosition()
-    silk(fp, f"OLED {d} - pin 1 on the right", pcbnew.ToMM(p.x), pcbnew.ToMM(p.y) + 3.0, pcbnew.GR_TEXT_H_ALIGN_CENTER)
-    fp.Value().SetLayer(pcbnew.F_Fab)
+# FPC footprints: only the 1 and 30 of the footprint on the silkscreen (the user's call,
+# 2026-11-05: a "left/right" note depends on how the board is held and only confuses)
+for i in range(1 if SINGLE else 3):
+    k.placed[f"J{3 + i}"].Value().SetLayer(pcbnew.F_Fab)
 # STEP / drill origin at the strip centre, so the 3D export is centred on it
 k.board.GetDesignSettings().SetAuxOrigin(pcbnew.VECTOR2I(pcbnew.FromMM(k.X0), pcbnew.FromMM(k.Y0)))
 k.save()

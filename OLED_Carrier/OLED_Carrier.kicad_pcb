@@ -1210,7 +1210,7 @@
 		(layer "F.Cu")
 		(uuid "396c7221-1686-48ba-a51e-ef509982191d")
 		(at 65.5 103.5)
-		(descr "Solder pads for the 30-pin 0.7 mm FPC of a bare 1.3in SH1106 OLED glass (Waveshare/Allvision drawing). FPC end: 22 mm wide, 30 contacts P0.70 (W0.40, 2 mm long). Pads 0.45 x 3.0 for hand soldering. Pin 1 is on the RIGHT of this footprint: seen from the front, pins down, the user's sample has pin 1 on the left and pin 30 on the right (2026-11-05); folded round the bottom edge onto the carrier back, which is the side this footprint is drawn from, that is the right. 3D: the glass itself, placed as on the OLED carrier (centre 3.5 mm above the pads, under the board front with 0.1 mm of tape).")
+		(descr "Solder pads for the 30-pin 0.7 mm FPC of a bare 1.3in SH1106 OLED glass (Waveshare/Allvision drawing). FPC end: 22 mm wide, 30 contacts P0.70 (W0.40, 2 mm long). Pads 0.45 x 3.0 for hand soldering. Pad numbering checked on the user's sample (2026-11-05): pin 1 under the left edge of the glass seen from the front, the FPC folded round the carrier's bottom edge onto these pads. 3D: the glass itself, placed as on the OLED carrier (centre 3.5 mm above the pads, under the board front with 0.1 mm of tape).")
 		(tags "OLED FPC SH1106 solder")
 		(property "Reference" "J5"
 			(at 0 -3 0)
@@ -1295,17 +1295,6 @@
 			(at -10.15 -2 0)
 			(layer "F.SilkS")
 			(uuid "78b74614-9f1a-43d9-b571-2dfd8ae3810d")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(fp_text user "OLED C - pin 1 on the right"
-			(at 0 3 0)
-			(layer "F.SilkS")
-			(uuid "eec6698d-7fc6-4cfe-a19e-f9423f936b21")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -1804,7 +1793,7 @@
 		(layer "F.Cu")
 		(uuid "582c81c6-a6ed-4173-8aec-9194080e3a3e")
 		(at 100 103.5)
-		(descr "Solder pads for the 30-pin 0.7 mm FPC of a bare 1.3in SH1106 OLED glass (Waveshare/Allvision drawing). FPC end: 22 mm wide, 30 contacts P0.70 (W0.40, 2 mm long). Pads 0.45 x 3.0 for hand soldering. Pin 1 is on the RIGHT of this footprint: seen from the front, pins down, the user's sample has pin 1 on the left and pin 30 on the right (2026-11-05); folded round the bottom edge onto the carrier back, which is the side this footprint is drawn from, that is the right. 3D: the glass itself, placed as on the OLED carrier (centre 3.5 mm above the pads, under the board front with 0.1 mm of tape).")
+		(descr "Solder pads for the 30-pin 0.7 mm FPC of a bare 1.3in SH1106 OLED glass (Waveshare/Allvision drawing). FPC end: 22 mm wide, 30 contacts P0.70 (W0.40, 2 mm long). Pads 0.45 x 3.0 for hand soldering. Pad numbering checked on the user's sample (2026-11-05): pin 1 under the left edge of the glass seen from the front, the FPC folded round the carrier's bottom edge onto these pads. 3D: the glass itself, placed as on the OLED carrier (centre 3.5 mm above the pads, under the board front with 0.1 mm of tape).")
 		(tags "OLED FPC SH1106 solder")
 		(property "Reference" "J4"
 			(at 0 -3 0)
@@ -1889,17 +1878,6 @@
 			(at -10.15 -2 0)
 			(layer "F.SilkS")
 			(uuid "f5d91ab4-a9c5-46ef-8fbf-759a6eccf705")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(fp_text user "OLED B - pin 1 on the right"
-			(at 0 3 0)
-			(layer "F.SilkS")
-			(uuid "d5e35919-a7b4-498f-8fc0-f7798ed606d7")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -4156,7 +4134,7 @@
 		(layer "F.Cu")
 		(uuid "c1c117aa-e1f8-47d9-aaa5-0049896d5ee8")
 		(at 134.5 103.5)
-		(descr "Solder pads for the 30-pin 0.7 mm FPC of a bare 1.3in SH1106 OLED glass (Waveshare/Allvision drawing). FPC end: 22 mm wide, 30 contacts P0.70 (W0.40, 2 mm long). Pads 0.45 x 3.0 for hand soldering. Pin 1 is on the RIGHT of this footprint: seen from the front, pins down, the user's sample has pin 1 on the left and pin 30 on the right (2026-11-05); folded round the bottom edge onto the carrier back, which is the side this footprint is drawn from, that is the right. 3D: the glass itself, placed as on the OLED carrier (centre 3.5 mm above the pads, under the board front with 0.1 mm of tape).")
+		(descr "Solder pads for the 30-pin 0.7 mm FPC of a bare 1.3in SH1106 OLED glass (Waveshare/Allvision drawing). FPC end: 22 mm wide, 30 contacts P0.70 (W0.40, 2 mm long). Pads 0.45 x 3.0 for hand soldering. Pad numbering checked on the user's sample (2026-11-05): pin 1 under the left edge of the glass seen from the front, the FPC folded round the carrier's bottom edge onto these pads. 3D: the glass itself, placed as on the OLED carrier (centre 3.5 mm above the pads, under the board front with 0.1 mm of tape).")
 		(tags "OLED FPC SH1106 solder")
 		(property "Reference" "J3"
 			(at 0 -3 0)
@@ -4241,17 +4219,6 @@
 			(at -10.15 -2 0)
 			(layer "F.SilkS")
 			(uuid "af672c30-8112-4b8b-a8b0-d33cb6403cf7")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(fp_text user "OLED A - pin 1 on the right"
-			(at 0 3 0)
-			(layer "F.SilkS")
-			(uuid "e80c5ab1-09df-4476-ac71-0b46f2bcb7d6")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -5364,7 +5331,7 @@
 			)
 		)
 	)
-	(gr_text "Each FPC folds round the bottom edge; its 22 mm wide end lies on the pads, pin 1 on the right."
+	(gr_text "Each FPC folds round the bottom edge; its 22 mm wide end lies on the pads."
 		(at 48.25 114.5 0)
 		(layer "Eco1.User")
 		(uuid "2a1fe617-041a-473e-912f-1f9407f83739")

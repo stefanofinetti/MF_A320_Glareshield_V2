@@ -681,10 +681,11 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
 * **Pin 1, from the user's sample (2026-11-05):** seen from the front with
   the FPC down, pin 1 is the first contact on the left and pin 30 the last
   on the right. The 30 contacts are bare on **both** faces of the FPC, each
-  with two plated holes. Folding round the bottom edge keeps left and right,
-  so seen from the carrier back pin 1 is on the **right**.
+  with two plated holes. Folding round the bottom edge keeps pin 1 under
+  the left edge of the glass seen from the front.
   `GSV2:FPC_SH1106_1.3in_30P_P0.70mm_Solder` is drawn that way (pads 0.45 ×
-  3.0 at 0.7, pin 1 at x +10.15), and the silkscreen says it under each FPC.
+  3.0 at 0.7). The silkscreen marks only pads **1** and **30**: the user's
+  call, since a left/right note depends on how the board is held.
 * **Placed and routed (2026-11-05),** `carrier_pcb.py`, then `edge_keepout.py`
   and `route_board.sh`. DRC clean, parity 0.
   * Each display's parts are in two rows above its pads, next to the pins

@@ -94,8 +94,8 @@ board is at −13.
 - [ ] Solder the carrier parts on its back, the side that faces the
   section board.
 - [ ] For each of the three glasses, fold the FPC round the bottom edge of
-  the carrier and solder it to its pads on the back. Pin 1 is on the
-  **right** seen from the back, as the silkscreen says.
+  the carrier and solder it to its pads on the back: contact 1 on the
+  pad marked **1**, contact 30 on the pad marked **30**.
 - [ ] **Trim the long header pins** on the section board so they stop
   0.5 mm short of the carrier front. That is about **5.5 mm above the
   header body**: the body is 2.5 mm, the gap 6.9 mm, the carrier 1.6 mm.
