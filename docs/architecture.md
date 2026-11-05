@@ -180,7 +180,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | SATA receptacle footprint: done from the Assmann drawing (2026-11-01). Still to measure: SATA plug and cable, KCD1 rockers, for the case pockets | parts in hand |
 | Relay: Omron G5V-2-DC12, LCSC C28089, bought with the LCSC order. The KiCad footprint follows the datasheet: nothing to measure | LCSC |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
-| Hub and EFIS back board PCBs, after the parts are measured | Claude |
+| EFIS_Back J1 to −14, once the 15 cm SATA cables are in hand and measured (Hub and EFIS_Back boards routed 2026-11-02) | cables |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
 | EFIS: section boards placed and routed (2026-11-03); OLED carriers routed (2026-11-05); still to do: panel pockets for the lever and rotary bodies, measure the ADR rotary | together |
 
@@ -1347,10 +1347,11 @@ the panel only where the panel fixes them, everything else on the back.
     90 mm from the FCU-side flank): if the cables change, re-check `SATA_X` in the
     script.
 * **Routed (2026-11-03)** with `route_board.sh` + `finish_board.py`, both boards:
-  0 copper violations, schematic parity clean, values on the silkscreen. **GND still
-  open:** left SW8 pad 9, Q3 pad 2, C2 pad 2; right C5 pad 2 (boxed in by tracks on
-  both layers; `finish_board.py` names them, the DRC shows most as zone to zone).
-  Close them with the interactive router, as U5 pin 24 on the FCU.
+  0 copper violations, schematic parity clean, values on the silkscreen.
+  * **GND closed (2026-11-05)** by `gnd_islands.py` (w=0.15 via=0.5, the board
+    minimums): left SW8 pad 9 (5.1 mm + 1 via) and two B.Cu pour islands, one with
+    Q3/C2 (1.4 mm + 2 vias, 3.7 mm + 1 via); right the B.Cu island with C5 pad 2
+    (4.3 mm + 1 via). Both boards: DRC 0 unconnected, 0 copper violations.
   * Rules changed from the FCU's: Power clearance 0.2 (the router does not see the
     GND pads, so it keeps 0.2 from them), minimum track 0.125 (Freerouting necks to
     that between pads), copper to edge 0.3 (as EFIS_Back).

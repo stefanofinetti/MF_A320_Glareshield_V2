@@ -94,6 +94,7 @@ the panel origin: the STEP links at (0, 0, −14.6) in `EFIS_L/R.FCStd`, no rota
 |---|---|
 | `efis_export.py` | FreeCADCmd: the board outline (Diffuser2), Korry cavities, glass pocket, legends, bosses, BARO, Hall channel, rotary and lever holes of one EFIS panel |
 | `finish_board.py` | After `route_board.sh`: removes dangling vias and stubs, and gives each GND SMD pad left in a cut-off pour fragment a short track (`astar_route.py`). Pads it cannot reach, and THT pads, are listed for the interactive router |
+| `gnd_islands.py` | Joins what is still cut off from GND (pour islands, and `REF.PAD` named on the command line, THT too) with tracks and vias found over both layers; every step keeps the board rules. `w=0.15 via=0.5` for tight spots |
 | `efis_pcb.py` | Places a whole EFIS board: the panel-fixed parts, the Zero, the backlight under the legends (strings of 3), then the logic on the back. Tall back parts stay above Y −10 and out of the back board's USB-A plug |
 
 ## Full FCU board procedure
@@ -140,7 +141,9 @@ KiCad plugin:
    It takes about 9 minutes. List what it left with
    `grep "unrouted connection" fr.log`.
 6. **Import:** `KPY ses_import.py FCU/FCU.kicad_pcb FCU.ses`.
-7. **Leftovers:** one or two pads usually stay boxed in (U5 pin 24 was one).
+7. **Leftovers:** one or two pads usually stay boxed in (U5 pin 24 was one). `gnd_islands.py` joins GND
+   islands and named GND pads (`REF.PAD`) to the main pour with a grid search over both layers;
+   `w=0.15 via=0.5` squeezes it between tracks.
    Try `astar_route.py`. If it finds no path, the user routes them in KiCad
    with the interactive router (shove).
 8. **Light barrier and pours:** `KPY fence.py FCU/FCU.kicad_pcb`, then `KPY pour.py FCU/FCU.kicad_pcb`.
