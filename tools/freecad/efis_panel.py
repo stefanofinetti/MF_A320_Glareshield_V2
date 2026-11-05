@@ -396,6 +396,7 @@ def shapestring(doc, body, text, x, y, z, just, size=FONT_SIZE):
 
 def build(side):
     gui = keep_gui.take(OUT[side])      # before anything overwrites the file
+    links = keep_gui.take_links(OUT[side])   # the user's links (PCB, OLED spacer) come back too
     lay = layout(side)
     doc = App.newDocument("EFIS_" + side)
     sheet = doc.addObject("Spreadsheet::Sheet", "EFISParams")
@@ -586,6 +587,8 @@ def build(side):
             if o.isDerivedFrom("App::Origin") or o.isDerivedFrom("App::DatumElement"):
                 continue
             o.Visibility = o is b.Tip
+    nl = keep_gui.put_links(doc, links, os.path.dirname(OUT[side]))
+    rep.append("  links kept: %d of %d" % (nl, len(links)))
     doc.saveAs(OUT[side])
     App.closeDocument(doc.Name)
     n = keep_gui.put(OUT[side], gui)

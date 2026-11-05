@@ -708,6 +708,32 @@ below that. A TI **TLV758P** in SOT-23-5 on the section board makes
 **Display reset:** an RC on the section board (10k, 1 µF). GP29 stays
 spare.
 
+### OLED spacers (2026-11-05)
+
+The carriers floated on the long header pins: nothing set their height. A printed
+**spacer** under each carrier does, the user's choice over a socket pair.
+* `3D Files/OLED_Spacers.FCStd`, from `tools/freecad/oled_spacers.py` (keepouts from
+  `tools/pcbgen/carrier_keepouts.py`). Four Parts, each one PartDesign Body: FCU strip
+  L and R, EFIS L and R.
+* Each stands on the section board front (Z −13) and holds the carrier back at −6.1, so
+  **6.9 mm tall**. It touches the carrier only where the back is free:
+  * a block round each header, with a pocket for the header body (2.84 × 15.54 × 2.7)
+    and a Ø1.2 hole per pin, so it slides over the pins;
+  * a rail along the top edge, 1.6 mm wide, above the top row of parts;
+  * rails down the short sides: both ends on the FCU strip, the side away from the
+    header on the EFIS, which has a single header.
+  * Courtyards + 0.3 and the folded FPC (bottom edge up to the pads) stay clear, and so
+    do the panel bosses (r 3.5). It stays 0.75 mm inside the glass pocket walls.
+* It stays in. Once the panel is screwed on, section board, spacer, carrier, foam and
+  glass are clamped together, so a carrier held by one header (EFIS) cannot tilt. This
+  replaces a dummy header, which would have needed new holes and re-routing.
+* The two EFIS spacers are the **same shape**, not mirror images. Both EFIS use the
+  same carrier, header 15 right of the glass centre seen from the front.
+* Linked into `FCU.FCStd` (`OLEDSpacerL/R`), `EFIS_L.FCStd` and `EFIS_R.FCStd`
+  (`OLEDSpacer`) by `link_spacers.py`, no placement. No interference with the panel
+  bodies or the linked PCBs. `efis_panel.py` now carries every link of the old file over
+  when it rebuilds an EFIS file (`keep_gui.take_links` / `put_links`).
+
 ### One-glass carrier for the EFIS (2026-10-28)
 
 The EFIS board sits at the same depth as the FCU board, so its QNH glass

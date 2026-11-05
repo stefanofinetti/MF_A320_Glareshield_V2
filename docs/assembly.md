@@ -99,7 +99,9 @@ board is at −13.
 - [ ] **Trim the long header pins** on the section board so they stop
   0.5 mm short of the carrier front. That is about **5.5 mm above the
   header body**: the body is 2.5 mm, the gap 6.9 mm, the carrier 1.6 mm.
-- [ ] Fit the carrier over the pins and **solder them from the carrier
+- [ ] Slide the printed **OLED spacer** over the header pins, header body in its
+  pocket, flat on the section board (`OLED_Spacers.FCStd`, 6.9 mm, it stays in).
+- [ ] Fit the carrier over the pins, its back resting on the spacer, and **solder them from the carrier
   front**, the glass side, while the glasses still hang on their FPCs. Once
   the boards are stacked, the carrier back is buried in the 6.9 mm gap and
   cannot be reached.
