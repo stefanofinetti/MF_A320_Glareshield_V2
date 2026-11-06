@@ -175,7 +175,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | Item | Who |
 |---|---|
 | Does `N_FCU_LIGHTING` exist? Check in sim, aircraft cold & dark then powered | Stefano |
-| RP2040-Zero, checked on the real module (2026-11-06): 18 × 23.5, 9 + 9 + 5 contacts, GPIO map right, window widened at the USB end. Still to read: the 3V3 regulator marking | Stefano |
+| RP2040-Zero, checked on the real module (2026-11-06): 18 × 23.5, 9 + 9 + 5 contacts, GPIO map right, window widened at the USB end. The 3V3 regulator is unmarked (a clone): bench test, 3V3 pin loaded with 33 Ω (100 mA) for a few minutes, must stay ≥ 3.2 V. The OLED charge pumps run from +3V8 (TLV758P), not from it | Stefano |
 | OLED sample: folded FPC contacts land 6.5 … 9.5 mm from the carrier bottom edge, on the pads (2026-11-06). Still to compare: the seller's pinout (BS0–BS2) | Stefano |
 | SATA receptacle footprint: done from the Assmann drawing (2026-11-01). Still to measure: SATA plug and cable, KCD1 rockers, for the case pockets | parts in hand |
 | Relay: Omron G5V-2-DC12, LCSC C28089, bought with the LCSC order. The KiCad footprint follows the datasheet: nothing to measure | LCSC |
@@ -493,8 +493,8 @@ G-Switch PS-7054DVB-6PN, two per direction, so the disc presses level:
 
 | Rail | Load | Estimate | Limit |
 |---|---|---|---|
-| Zero 3V3, EFIS | RP2040, 1 OLED, TLC5927, Hall | ~60 mA | RT9013 500 mA |
-| Zero 3V3, FCU | RP2040, 5 OLEDs, TCA9548A, TLC5927, Hall | ~140 mA | RT9013 500 mA |
+| Zero 3V3, EFIS | RP2040, 1 OLED (logic only), TLC5927, Hall, pull-ups | ~60 mA | unmarked LDO (clone, 2026-11-06): bench test at 100 mA |
+| Zero 3V3, FCU | RP2040, 6 OLEDs (logic only), TCA9548A, TLC5927, Hall, pull-ups | ~140 mA, padded (about 50 mA by datasheet) | unmarked LDO (clone, 2026-11-06): bench test at 100 mA |
 | Logic 5 V | hub + 3 Zeros | ~300 mA | R-78E 1 A, TPS2115A 0.8 A; PC USB fallback 500 mA |
 | 12 V → R-78E logic (F3) | logic | ~140 mA | 0.5 A |
 | 5V_LED | 20 annunciators at 19 mA, all on in ANN TEST | ~380 mA | R-78E 1 A |
