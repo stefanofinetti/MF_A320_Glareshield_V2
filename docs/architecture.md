@@ -175,8 +175,8 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | Item | Who |
 |---|---|
 | Does `N_FCU_LIGHTING` exist? Check in sim, aircraft cold & dark then powered | Stefano |
-| Edge GPIO list and 3V3 regulator of the RP2040-Zero, checked on the real module | Stefano |
-| OLED sample: pad length, BS0–BS2 for I2C (pin 1 checked 2026-11-05) | on arrival |
+| RP2040-Zero, checked on the real module (2026-11-06): 18 × 23.5, 9 + 9 + 5 contacts, GPIO map right, window widened at the USB end. Still to read: the 3V3 regulator marking | Stefano |
+| OLED sample: folded FPC contacts land 6.5 … 9.5 mm from the carrier bottom edge, on the pads (2026-11-06). Still to compare: the seller's pinout (BS0–BS2) | Stefano |
 | SATA receptacle footprint: done from the Assmann drawing (2026-11-01). Still to measure: SATA plug and cable, KCD1 rockers, for the case pockets | parts in hand |
 | Relay: Omron G5V-2-DC12, LCSC C28089, bought with the LCSC order. The KiCad footprint follows the datasheet: nothing to measure | LCSC |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
@@ -262,7 +262,7 @@ Projects reference it as `${KIPRJMOD}/../Libraries`, nickname **GSV2**.
 
 | Part | Source |
 |---|---|
-| `RP2040-Zero` symbol + footprint | Drawn from the Waveshare STEP model and schematic: 18 × 23.5 mm, 23 contacts on 2.54 mm, rows 15.24 mm apart. The bare castellated module is **soldered flat, SMD** (user's choice, 2026-10-20): the pads run 1.6 mm past the module edge for the iron. Its underside carries the RP2040, flash and crystal (up to 1.0 mm), so the footprint has an **11 × 19.4 mm board window** under them (2026-10-22). No vias or bare copper under the rest of the module, which has solder points on its underside. Pin 1 = GP0 at the corner by the USB-C, the 5 holes on the far short side are GP9–GP13, 21 = 3V3, 22 = GND, 23 = 5V. **5V is VBUS itself** (no diode): output only. Pin names on silk outside the module |
+| `RP2040-Zero` symbol + footprint | Drawn from the Waveshare STEP model and schematic: 18 × 23.5 mm, 23 contacts on 2.54 mm, rows 15.24 mm apart. The bare castellated module is **soldered flat, SMD** (user's choice, 2026-10-20): the pads run 1.6 mm past the module edge for the iron. Its underside carries the RP2040, flash and crystal (up to 1.0 mm), so the footprint has an **11 × 20.0 mm board window** under them (2026-10-22). On the real module the part nearest the USB end is 1.0 mm from the module edge (2026-11-06), so the window runs to 0.66 mm from that edge (was 1.26): 0.34 mm to spare, and the tracks past it keep their 0.3 mm edge clearance. No vias or bare copper under the rest of the module, which has solder points on its underside. Pin 1 = GP0 at the corner by the USB-C, the 5 holes on the far short side are GP9–GP13, 21 = 3V3, 22 = GND, 23 = 5V. **5V is VBUS itself** (no diode): output only. Pin names on silk outside the module |
 | `Rotary_1x8`, `Toggle_SPDT` + footprints | Copied from OVHD v2 (`OverHead_Panel/Libraries`): EFIS MODE / RANGE rotaries, ADF-OFF-VOR levers (E-Switch 100, ON-OFF-ON) |
 | 3D models | `RP2040-Zero.stpZ` (Waveshare STEP, gzipped), E-Switch 100, USB-B UJ2-BH, MF-RHT200 |
 
