@@ -176,7 +176,6 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 |---|---|
 | Does `N_FCU_LIGHTING` exist? Check in sim, aircraft cold & dark then powered | Stefano |
 | RP2040-Zero, checked on the real module (2026-11-06): 18 × 23.5, 9 + 9 + 5 contacts, GPIO map right, window widened at the USB end. The 3V3 regulator is unmarked (a clone): bench test, 3V3 pin loaded with 33 Ω (100 mA) for a few minutes, must stay ≥ 3.2 V. The OLED charge pumps run from +3V8 (TLV758P), not from it | Stefano |
-| OLED sample: folded FPC contacts land 6.5 … 9.5 mm from the carrier bottom edge, on the pads (2026-11-06). Still to compare: the seller's pinout (BS0–BS2) | Stefano |
 | SATA receptacle footprint: done from the Assmann drawing (2026-11-01). Still to measure: SATA plug and cable, KCD1 rockers, for the case pockets | parts in hand |
 | Relay: Omron G5V-2-DC12, LCSC C28089, bought with the LCSC order. The KiCad footprint follows the datasheet: nothing to measure | LCSC |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
@@ -696,7 +695,10 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
   * Silkscreen: one line above each part, its reference and the value in
     short form (C12 4u7). `silk_values.py` is not run on the carriers: with
     rows 4.5 mm apart it put some values next to the neighbouring part.
-* **Still to check on a sample:** the solder pad length.
+* **Checked on the sample (2026-11-06):** folded round a 1.6 mm board, the bare
+  contacts land 6.5 … 9.5 mm from the bottom edge, on the pads. Diode test, no
+  power: pins 10–25 all show the input signature (≈ 0.5–0.8 V from pin 8 and to
+  pin 9, OL reversed), so 8 = VSS, 9 = VDD and the standard SH1106 30-pin map holds.
 
 **VDDB, the charge pump supply, must be 3.5–4.2 V.** The 3.3 V rail is
 below that. A TI **TLV758P** in SOT-23-5 on the section board makes
