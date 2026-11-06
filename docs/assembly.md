@@ -16,7 +16,7 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 | M2.5 heat-set inserts, Ø3.5 × 3.0 (3.05 mm pilot) | all 22 panel bosses | boss holes Ø3.35 × 6 deep (they print about 3.2), bosses Ø6 |
 | M2.5 × 5 pan-head screws | section board to the panel, 6 (H1–H6) | through the board into the boss inserts |
 | M2.5 × 8 pan-head screws (or 2.5 × 8 thread-forming for plastics) | hub board to the case, 4; the same on each EFIS case | no insert: they thread into a Ø2.2 × 8 pilot |
-| M2.5 threaded rod and nuts with washers | push/pull stacks, 16 pillars | rods about 50–52 mm, with printed spacers of 27.2 and 13.0 mm |
+| M2.5 threaded rod and nuts with washers | push/pull stacks: 6 (4 FCU + the BARO of each EFIS), 4 pillars each, 24 in all | rods about 50–52 mm, with printed spacers of 27.2 and 13.0 mm |
 | 2.54 mm single-row pin header, 4 × 6 pins | section board ↔ OLED carriers | pins trimmed to length, see step 4 |
 | Double-sided foam tape, 0.2 mm | glass ↔ carrier | |
 | USB-C cable with a 90° plug | Zero ↔ hub | the plug zone on the back is 16 × 14 mm |
