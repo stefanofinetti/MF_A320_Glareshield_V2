@@ -1704,7 +1704,7 @@
 		(descr "tactile push button, 6x3.5mm, https://www.apem.com/idec-apem/en_US/PCB-switches/Tactile-Switches/MJTP-6mm-through-hole/c/MJTP_6mm_through%20hole?page=1")
 		(tags "PHAP3362 6mm tact sw THT")
 		(property "Reference" "SW6"
-			(at 3.42 -2.7 0)
+			(at -1.674999 -1.363425 0)
 			(layer "F.SilkS")
 			(uuid "9c936a46-d429-4f87-9a8d-f4f4ea9e6004")
 			(effects
@@ -1712,6 +1712,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right bottom)
 			)
 		)
 		(property "Value" "KORRY NDB"
@@ -2035,7 +2036,7 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED handsolder")
 		(property "Reference" "D103"
-			(at 0 -1.83 0)
+			(at -2.82 0 0)
 			(layer "F.SilkS")
 			(uuid "87c8b44d-0d52-46b6-8981-18f06c5c9aa4")
 			(effects
@@ -2043,6 +2044,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "warm white CSTR"
@@ -3463,7 +3465,7 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED handsolder")
 		(property "Reference" "D104"
-			(at 0 -1.83 0)
+			(at -2.82 0 0)
 			(layer "F.SilkS")
 			(uuid "79cdaf0f-4d53-49e6-aec5-4de3896b0504")
 			(effects
@@ -3471,6 +3473,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "warm white WPT"
@@ -4398,7 +4401,7 @@
 		(descr "tactile push button, 6x3.5mm, https://www.apem.com/idec-apem/en_US/PCB-switches/Tactile-Switches/MJTP-6mm-through-hole/c/MJTP_6mm_through%20hole?page=1")
 		(tags "PHAP3362 6mm tact sw THT")
 		(property "Reference" "SW3"
-			(at 3.42 -2.7 0)
+			(at -1.674999 -1.363425 0)
 			(layer "F.SilkS")
 			(uuid "b477e687-8772-4fe2-b5df-b02215ceb509")
 			(effects
@@ -4406,6 +4409,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right bottom)
 			)
 		)
 		(property "Value" "KORRY CSTR"
@@ -4729,7 +4733,7 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED handsolder")
 		(property "Reference" "D101"
-			(at 0 -1.83 0)
+			(at -2.82 0 0)
 			(layer "F.SilkS")
 			(uuid "bfe4b983-65ed-4001-b691-669d6361b69a")
 			(effects
@@ -4737,6 +4741,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "warm white FD"
@@ -5557,7 +5562,7 @@
 		(descr "tactile push button, 6x3.5mm, https://www.apem.com/idec-apem/en_US/PCB-switches/Tactile-Switches/MJTP-6mm-through-hole/c/MJTP_6mm_through%20hole?page=1")
 		(tags "PHAP3362 6mm tact sw THT")
 		(property "Reference" "SW5"
-			(at 3.42 -2.7 0)
+			(at -1.675 -1.363425 0)
 			(layer "F.SilkS")
 			(uuid "2362191b-1d99-4f18-93e9-af4f38261583")
 			(effects
@@ -5565,6 +5570,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right bottom)
 			)
 		)
 		(property "Value" "KORRY VORD"
@@ -6616,7 +6622,7 @@
 		(descr "tactile push button, 6x3.5mm, https://www.apem.com/idec-apem/en_US/PCB-switches/Tactile-Switches/MJTP-6mm-through-hole/c/MJTP_6mm_through%20hole?page=1")
 		(tags "PHAP3362 6mm tact sw THT")
 		(property "Reference" "SW4"
-			(at 3.42 -2.7 0)
+			(at -1.674999 -1.363425 0)
 			(layer "F.SilkS")
 			(uuid "42f67d01-11f0-4074-aedb-99264bdab98b")
 			(effects
@@ -6624,6 +6630,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right bottom)
 			)
 		)
 		(property "Value" "KORRY WPT"
@@ -7154,7 +7161,7 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED handsolder")
 		(property "Reference" "D106"
-			(at 0 -1.83 0)
+			(at -2.82 0 0)
 			(layer "F.SilkS")
 			(uuid "949fa8be-1c2f-4e40-bdc5-c11682f66f1c")
 			(effects
@@ -7162,6 +7169,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "warm white NDB"
@@ -7568,7 +7576,7 @@
 		(descr "tactile push button, 6x3.5mm, https://www.apem.com/idec-apem/en_US/PCB-switches/Tactile-Switches/MJTP-6mm-through-hole/c/MJTP_6mm_through%20hole?page=1")
 		(tags "PHAP3362 6mm tact sw THT")
 		(property "Reference" "SW2"
-			(at 3.42 -2.7 0)
+			(at -1.675 -1.363425 0)
 			(layer "F.SilkS")
 			(uuid "90eaf18d-1568-43b4-9287-ba62a3822a40")
 			(effects
@@ -7576,6 +7584,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right bottom)
 			)
 		)
 		(property "Value" "KORRY LS"
@@ -7899,7 +7908,7 @@
 		(descr "tactile push button, 6x3.5mm, https://www.apem.com/idec-apem/en_US/PCB-switches/Tactile-Switches/MJTP-6mm-through-hole/c/MJTP_6mm_through%20hole?page=1")
 		(tags "PHAP3362 6mm tact sw THT")
 		(property "Reference" "SW1"
-			(at 3.42 -2.7 0)
+			(at -1.674999 -1.363425 0)
 			(layer "F.SilkS")
 			(uuid "db4b085b-6974-47a4-bc9b-b4aa33e0e88f")
 			(effects
@@ -7907,6 +7916,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right bottom)
 			)
 		)
 		(property "Value" "KORRY FD"
@@ -8751,7 +8761,7 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED handsolder")
 		(property "Reference" "D102"
-			(at 0 -1.83 0)
+			(at -2.82 0 0)
 			(layer "F.SilkS")
 			(uuid "94283629-92c9-48e4-b749-4083ff443850")
 			(effects
@@ -8759,6 +8769,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "warm white LS"
@@ -11035,7 +11046,7 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED handsolder")
 		(property "Reference" "D105"
-			(at 0 -1.83 0)
+			(at -2.82 0 0)
 			(layer "F.SilkS")
 			(uuid "535cbbe6-57c0-4dca-8af5-5668fd6591d4")
 			(effects
@@ -11043,6 +11054,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "warm white VORD"
@@ -12595,7 +12607,7 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED handsolder")
 		(property "Reference" "D107"
-			(at 0 -1.83 0)
+			(at 2.86 0 0)
 			(layer "F.SilkS")
 			(uuid "f3fc81ec-3df3-4d38-ad72-470a00e5f95f")
 			(effects
@@ -12603,6 +12615,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "warm white ARPT"
@@ -15329,7 +15342,7 @@
 		(descr "tactile push button, 6x3.5mm, https://www.apem.com/idec-apem/en_US/PCB-switches/Tactile-Switches/MJTP-6mm-through-hole/c/MJTP_6mm_through%20hole?page=1")
 		(tags "PHAP3362 6mm tact sw THT")
 		(property "Reference" "SW7"
-			(at 3.42 -2.7 0)
+			(at -1.675 -4.891072 0)
 			(layer "F.SilkS")
 			(uuid "0f9e59a8-60b5-42ee-9a83-9ea83b762355")
 			(effects
@@ -15337,6 +15350,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right bottom)
 			)
 		)
 		(property "Value" "KORRY ARPT"
@@ -24578,7 +24592,7 @@
 		(at 202.9 121.1 90)
 		(descr "Korry push-button, G-Switch PS-7054DVB-6PN (2 poles, 6 pins). From the v1 board.")
 		(property "Reference" "SW13"
-			(at 0 0.5 270)
+			(at -0.5 0.75 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "0bfab47d-fd23-4684-aa3a-50b549efcd1f")
@@ -24587,7 +24601,7 @@
 					(size 1 1)
 					(thickness 0.1)
 				)
-				(justify mirror)
+				(justify left mirror)
 			)
 		)
 		(property "Value" "BARO PULL"
@@ -25318,7 +25332,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify right mirror)
+				(justify left mirror)
 			)
 		)
 		(fp_text user "GP15"
@@ -25330,7 +25344,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify right mirror)
+				(justify left mirror)
 			)
 		)
 		(fp_text user "GP26"
@@ -25342,7 +25356,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify right mirror)
+				(justify left mirror)
 			)
 		)
 		(fp_text user "GP27"
@@ -25354,7 +25368,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify right mirror)
+				(justify left mirror)
 			)
 		)
 		(fp_text user "GP28"
@@ -25366,7 +25380,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify right mirror)
+				(justify left mirror)
 			)
 		)
 		(fp_text user "GP29"
@@ -25378,7 +25392,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify right mirror)
+				(justify left mirror)
 			)
 		)
 		(fp_text user "3V3"
@@ -25390,7 +25404,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify right mirror)
+				(justify left mirror)
 			)
 		)
 		(fp_text user "GND"
@@ -25402,7 +25416,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify right mirror)
+				(justify left mirror)
 			)
 		)
 		(fp_text user "5V"
@@ -25414,7 +25428,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify right mirror)
+				(justify left mirror)
 			)
 		)
 		(fp_text user "GP13"
@@ -25426,7 +25440,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP12"
@@ -25438,7 +25452,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP11"
@@ -25450,7 +25464,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP10"
@@ -25462,7 +25476,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP9"
@@ -25474,7 +25488,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP8"
@@ -25486,7 +25500,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP7"
@@ -25498,7 +25512,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP6"
@@ -25510,7 +25524,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP5"
@@ -25522,7 +25536,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP4"
@@ -25534,7 +25548,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP3"
@@ -25546,7 +25560,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP2"
@@ -25558,7 +25572,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP1"
@@ -25570,7 +25584,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "GP0"
@@ -25582,7 +25596,7 @@
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify left mirror)
+				(justify right mirror)
 			)
 		)
 		(fp_text user "USB-C"
@@ -26810,7 +26824,7 @@
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R107"
-			(at 0 1.83 270)
+			(at 0 -1.27 0)
 			(layer "B.SilkS")
 			(uuid "29967a14-c22b-447e-ac30-097217650300")
 			(effects
@@ -26818,7 +26832,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify mirror)
+				(justify left mirror)
 			)
 		)
 		(property "Value" "510"
@@ -28560,7 +28574,7 @@
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C1"
-			(at 0 1.85 270)
+			(at 0 -1.27 0)
 			(layer "B.SilkS")
 			(uuid "b7f77b87-e196-47c2-a291-503434809dc2")
 			(effects
@@ -28568,7 +28582,7 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify mirror)
+				(justify left mirror)
 			)
 		)
 		(property "Value" "10uF"

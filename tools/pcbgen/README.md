@@ -95,6 +95,7 @@ the panel origin: the STEP links at (0, 0, −14.6) in `EFIS_L/R.FCStd`, no rota
 | `efis_export.py` | FreeCADCmd: the board outline (Diffuser2), Korry cavities, glass pocket, legends, bosses, BARO, Hall channel, rotary and lever holes of one EFIS panel |
 | `finish_board.py` | After `route_board.sh`: removes dangling vias and stubs, and gives each GND SMD pad left in a cut-off pour fragment a short track (`astar_route.py`). Pads it cannot reach, and THT pads, are listed for the interactive router |
 | `gnd_islands.py` | Joins what is still cut off from GND (pour islands, and `REF.PAD` named on the command line, THT too) with tracks and vias found over both layers; every step keeps the board rules. `w=0.15 via=0.5` for tight spots |
+| `efis_silk.py` | EFIS section boards, after routing: turns the RP2040-Zero pin names on the back so they grow away from their pads, and moves every reference DRC finds on a pad, on other silk or near the edge to the first free place round its part (a KORRY switch: above its value). Rerunnable |
 | `efis_pcb.py` | Places a whole EFIS board: the panel-fixed parts, the Zero, the backlight under the legends (strings of 3), then the logic on the back. Tall back parts stay above Y −10 and out of the back board's USB-A plug |
 
 ## Full FCU board procedure
