@@ -10,9 +10,9 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 
 | Part | For | Notes |
 |---|---|---|
-| Steel ball Ø2 mm | ALT 100/1000 detent | bearing ball |
-| Compression spring, about Ø1.8 OD, 0.2 mm wire, 4.5–5 mm free length | ALT detent | works compressed to 3.0–3.5 mm |
-| Neodymium disc magnet Ø2 × 1 mm, N52 | ALT ring rotor | polarity does not matter: the DRV5033 is omnipolar |
+| Steel ball Ø2 mm | ring detents: ALT 100/1000 and the BARO hPa/inHg of each EFIS, 3 in all | bearing ball |
+| Compression spring, 0.2 mm wire, Ø2 OD, 5 mm free length | the 3 ring detents | works compressed to 3.0–3.5 mm. Bought: GUNGY 0.2 × 2 × 5, ZH-UF2-5 (0.66 N at its 2.25 mm limit); the stiffer ZH-UL2-5 would reach its 2 mm limit in the pocket |
+| Neodymium disc magnet Ø2 × 1 mm, N52 | the ALT and the 2 BARO ring rotors, 3 in all | polarity does not matter: the DRV5033 is omnipolar |
 | M2.5 heat-set inserts, Ø3.5 × 3.0 (3.05 mm pilot) | all 22 panel bosses | boss holes Ø3.35 × 6 deep (they print about 3.2), bosses Ø6 |
 | M2.5 × 5 pan-head screws | section board to the panel, 6 (H1–H6) | through the board into the boss inserts |
 | M2.5 × 8 pan-head screws (or 2.5 × 8 thread-forming for plastics) | hub board to the case, 4; the same on each EFIS case | no insert: they thread into a Ø2.2 × 8 pilot |
@@ -57,6 +57,14 @@ which carry the legends; 0.4 for everything else.
   above it. The Ø9 recess underneath bridges without support.
 - [ ] **Knobs:** the lower pieces of SPD, V/S and ALT and the one-piece HDG,
   base down on the bed. 0.4 nozzle.
+- [ ] **EFIS BARO** (`BARO_KNOB.FCStd`, two of each, 0.4 nozzle):
+  - ring: the ALT ring (`ALT_KNOB_EXT-Ring.stl`), printed as the ALT one;
+  - rotor `BARO_KNOB-Rotor.stl`: clear PLA, flat on the bed. Its notches and
+    magnet pocket are placed for the BARO ring, so it is not the ALT rotor;
+  - knob: lower piece `BARO_KNOB-MainBody.stl` as the ALT one, and cap
+    `BARO_KNOB-Head.stl` upside down as the other caps. "PULL" over "STD" is
+    engraved 0.4 mm into the top: paint the floor of the letters white in Bambu
+    Studio.
 - [ ] **Knob caps:** upside down, with the top on the bed, so the top comes
   out smooth and the glue hole needs no support. SPD and V/S use the same
   cap (`SPD_KNOB.FCStd`, body *Head*), so print it twice.

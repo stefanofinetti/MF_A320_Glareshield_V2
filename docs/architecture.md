@@ -474,6 +474,16 @@ design: U7 on the EFIS board is the same SOT-23 DRV5033 on the panel side
     comes near the ball at 270°.
 * C8, U7's 100 nF on the back, moved behind it, outside the disc zone and the
   pillar spacers. Both boards: DRC clean, no unconnected items, no parity issues.
+* **Parts (2026-11-09), `3D Files/BARO_KNOB.FCStd`, by `tools/freecad/baro_knob.py`:**
+  * ring: a link to the ALT ring, which is the same part (the user's choice);
+  * rotor: a copy of the ALT rotor with the notches at ring angles 313.4° and
+    226.6° (r 13.8, where the ball meets them on hPa and inHg) and the magnet
+    at r 12, 143.4° (pointer on +Y). Its binder of the ring is detached;
+  * knob: the ALT lower piece (it sits inside the ring) with the SPD cap 5 mm
+    higher (19 … 26), without the white ring groove, and "PULL" over "STD" in
+    OpenBus 3.2 mm, engraved 0.4 mm, for white in Bambu Studio;
+  * link them as the FCU ALT parts: ring and rotor at Z −5 turned by the pointer
+    angle less 90° (−43.4° on hPa), the knob turned 90°.
 
 * **DRV5033AJ** (marking +QLAJ / 1J72) also fits: BOP up to 12 mT, BRP
   down to 1 mT (TI datasheet). The ring field is about 40 mT over the
