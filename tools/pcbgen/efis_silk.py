@@ -5,11 +5,11 @@
 * RP2040-Zero pin names: the module is on the back, so the mirrored names grew
   back over their pads. Their justification is turned round: they start at the
   pad end and grow outwards, as on the FCU board.
-* Every reference DRC finds on a pad, on another silk item or too near the
+* Every reference or value DRC finds on a pad, on another silk item or too near the
   board edge is moved to the first free place round its part:
   - a KORRY switch: stacked above its value, left of the switch;
   - anything else: left, right, above or below its body.
-  Values and the other texts stay where they are.
+  The other texts stay where they are.
 """
 import json
 import os
@@ -78,7 +78,10 @@ def obstacles(layer, me):
             if p.IsOnLayer(cu):
                 out.append(grow(p.GetBoundingBox(), CLR))
         mine = f.GetReference() == own
-        for g in ([] if mine else [f.Reference()]) + [f.Value()] + list(f.GraphicalItems()):
+        texts = [f.Reference(), f.Value()]
+        if mine:                         # never the text being moved itself
+            texts = [f.Value()] if me.IsReference() else [f.Reference()]
+        for g in texts + list(f.GraphicalItems()):
             if g.GetLayer() != layer or (mine and g.GetClass() == "PCB_SHAPE"):
                 continue                 # its own outline is fine, its own texts are not
             if g.GetClass() in ("PCB_TEXT", "PCB_FIELD"):
@@ -125,21 +128,21 @@ subprocess.run([CLI, "pcb", "drc", "--format", "json", "-o", rep, sys.argv[1]], 
 bad = set()
 for v in json.load(open(rep))["violations"]:
     if v["type"].startswith("silk"):
-        bad |= {m.group(1) for i in v["items"] for m in [re.match(r"Reference field of (\S+)", i["description"])] if m}
+        bad |= {(m.group(1), m.group(2)) for i in v["items"]
+                for m in [re.match(r"(Reference|Value) field of (\S+)", i["description"])] if m}
 L, R, C = pcbnew.GR_TEXT_H_ALIGN_LEFT, pcbnew.GR_TEXT_H_ALIGN_RIGHT, pcbnew.GR_TEXT_H_ALIGN_CENTER
 T, B, M = pcbnew.GR_TEXT_V_ALIGN_TOP, pcbnew.GR_TEXT_V_ALIGN_BOTTOM, pcbnew.GR_TEXT_V_ALIGN_CENTER
 V = pcbnew.VECTOR2I
 moved, stuck = [], []
-for f in fps:
-    t = f.Reference()
-    if f.GetReference() not in bad:
-        continue
+for kind, ref in sorted(bad):
+    f = next(f for f in fps if f.GetReference() == ref)
+    t = f.Reference() if kind == "Reference" else f.Value()
     bb = body(f)
     cx, cy = (bb.GetX() + bb.GetRight()) // 2, (bb.GetY() + bb.GetBottom()) // 2
     mirrored = f.IsFlipped()
     cands = []
     for g in (GAP, 2 * GAP, 4 * GAP):            # closest first
-        if "KORRY" in f.GetValue():
+        if kind == "Reference" and "KORRY" in f.GetValue():
             vb = f.Value().GetBoundingBox()
             cands.append((V(vb.GetRight(), vb.GetY() - g), R, B))
             cands.append((V(vb.GetRight(), vb.GetBottom() + g), R, T))
@@ -152,11 +155,11 @@ for f in fps:
         t.SetVertJustify(vj)
         t.SetPosition(pos)
         if free(t):
-            moved.append(f.GetReference())
+            moved.append(ref if kind == "Reference" else ref + " value")
             break
     else:
         t.SetPosition(old[0]); t.SetTextAngleDegrees(old[1]); t.SetHorizJustify(old[2]); t.SetVertJustify(old[3])
-        stuck.append(f.GetReference())
+        stuck.append(ref if kind == "Reference" else ref + " value")
 
 b.Save(sys.argv[1])
 print(sys.argv[1], "pin names turned", turned, "| moved", moved, "| no free place", stuck)

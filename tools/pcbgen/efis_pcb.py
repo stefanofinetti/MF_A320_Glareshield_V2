@@ -101,8 +101,10 @@ k.put("SW10", *L1, rot=180)
 k.put("SW11", *L2, rot=180)
 
 # ---- BARO: Hall switch under its channel, PULL pair and stack headers on the back --------
-HX, HY = geo["hall"]
-k.put("U7", HX, HY)
+# geo["hall"] is the panel's "HallChannel", which is the detent ball pocket, not the magnet's
+# path: U7 goes to r 12, 100 deg from the shaft, under the magnet when the ring is on hPa
+# (efis_move_u7.py moved it there on the routed boards, 2026-11-09)
+k.put("U7", BX + 12.0 * math.cos(math.radians(100)), BY + 12.0 * math.sin(math.radians(100)))
 # The PULL pair sits left and right of the shaft, turned 90 degrees (on the FCU it is above
 # and below): the Hall channel is right under the shaft and the lower switch's pins hit it.
 # The disc is round, so it is held level the same way.

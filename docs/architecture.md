@@ -457,7 +457,23 @@ parts, all on the ALT axis:
 
 The EFIS BARO ring (hPa/inHg) has the same problem and takes the same
 design: U7 on the EFIS board is the same SOT-23 DRV5033 on the panel side
-(2026-10-28). Its position is set when the EFIS panel is drawn.
+(2026-10-28).
+
+* **U7 moved (2026-11-09), before the boards were ordered.** `efis_pcb.py` had
+  put it under the panel's `HallChannel`, which is the detent **ball pocket**
+  (r 13.8, straight below the shaft, as Pocket019 on the FCU), where the magnet
+  never passes. `tools/pcbgen/efis_move_u7.py` moved it on both routed boards.
+* **Pointer:** "hPa" at 46.6° and "inHg" at 133.4°, the inner ends of the two
+  legends, so the ring travels 86.8°.
+* **U7 at r 12, 100°.** At 46.6° the board under the rotor is crossed by front
+  tracks (BL_RET, BARO_ENC_B, KORRY_LS), and at ±25° and ±155° there are the halo
+  LEDs. 100° is free on both boards. So the magnet is **not under the pointer**:
+  the rotor carries it 53.4° counter-clockwise of it.
+  * Ring on "hPa": the magnet is over U7 and BARO_UNIT reads **low**.
+  * Ring on "inHg": the magnet is at 186.8°, 16.5 mm from U7, and it never
+    comes near the ball at 270°.
+* C8, U7's 100 nF on the back, moved behind it, outside the disc zone and the
+  pillar spacers. Both boards: DRC clean, no unconnected items, no parity issues.
 
 * **DRV5033AJ** (marking +QLAJ / 1J72) also fits: BOP up to 12 mT, BRP
   down to 1 mT (TI datasheet). The ring field is about 40 mT over the
