@@ -24,12 +24,13 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 
 ## 1. Printing
 
+**Nozzles:** 0.2 for the panels (FCU and both EFIS) and the Korry caps,
+which carry the legends; 0.4 for everything else.
+
 - [ ] **Panel:** one piece, face down on the bed, turned 45° on the
   front-right to back-left diagonal. It needs 248 × 248 of the 256 × 256 bed.
   Multicolour: navy face, white legend caps, clear diffuser, black Korry
   cases. **0.2 nozzle**, for the legends. It takes about two days.
-- **Nozzles:** 0.2 for the panels (FCU and both EFIS) and the Korry caps,
-  which carry the legends; 0.4 for everything else.
   - Plate: Biqu CryoGrip Glacier, no glue, no brim. **Run the bed
     levelling first:** without it the corner by the door glass sat low,
     and the small legend outlines and the brim there did not stick
@@ -49,7 +50,7 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 - [ ] **ALT rotor:** clear PLA, flat on the bed. Clear, so it does not
   shadow the white ring around the ALT knob.
 - [ ] **Korry caps** (`Korry.FCStd`): black cap plus clear lens, lens down on
-  the bed 0.2 nozzle. Small: 3 for the FCU and 7 for each EFIS. Large: 3, all on the
+  the bed, 0.2 nozzle. Small: 3 for the FCU and 7 for each EFIS. Large: 3, all on the
   FCU.
 - [ ] **Round buttons** (`Button.FCStd`, 3 for SPD/MACH, HDG/TRK and METRIC
   ALT): one multicolour piece, the clear base on the bed and the black top
