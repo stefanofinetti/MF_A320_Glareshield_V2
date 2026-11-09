@@ -11,7 +11,7 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 | Part | For | Notes |
 |---|---|---|
 | Steel ball Ø2 mm | ring detents: ALT 100/1000 and the BARO hPa/inHg of each EFIS, 3 in all | bearing ball |
-| Compression spring, 0.2 mm wire, Ø2 OD, 5 mm free length | the 3 ring detents | works compressed to 3.0–3.5 mm. Bought: GUNGY 0.2 × 2 × 5, ZH-UF2-5 (0.66 N at its 2.25 mm limit); the stiffer ZH-UL2-5 would reach its 2 mm limit in the pocket |
+| Compression spring, 0.2 mm wire, Ø2 OD, 5 mm free length | the 3 ring detents | works compressed to 3.0–3.5 mm. Chosen: Amazon GUNGY 0.2 × 2 × 5, ZH-UF2-5 (0.66 N at its 2.25 mm limit); the stiffer ZH-UL2-5 would reach its 2 mm limit in the pocket |
 | Neodymium disc magnet Ø2 × 1 mm, N52 | the ALT and the 2 BARO ring rotors, 3 in all | polarity does not matter: the DRV5033 is omnipolar |
 | M2.5 heat-set inserts, Ø3.5 × 3.0 (3.05 mm pilot) | all 22 panel bosses | boss holes Ø3.35 × 6 deep (they print about 3.2), bosses Ø6 |
 | M2.5 × 5 pan-head screws | section board to the panel, 6 (H1–H6) | through the board into the boss inserts |
