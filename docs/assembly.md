@@ -27,7 +27,8 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 - [ ] **Panel:** one piece, face down on the bed, turned 45° on the
   front-right to back-left diagonal. It needs 248 × 248 of the 256 × 256 bed.
   Multicolour: navy face, white legend caps, clear diffuser, black Korry
-  cases. It takes about two days with a 0.2 nozzle.
+  cases. **0.2 nozzle**, for the legends: the only part that needs it. It
+  takes about two days.
   - Plate: Biqu CryoGrip Glacier, no glue, no brim. **Run the bed
     levelling first:** without it the corner by the door glass sat low,
     and the small legend outlines and the brim there did not stick
@@ -53,8 +54,7 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
   ALT): one multicolour piece, the clear base on the bed and the black top
   above it. The Ø9 recess underneath bridges without support.
 - [ ] **Knobs:** the lower pieces of SPD, V/S and ALT and the one-piece HDG,
-  base down on the bed. Use the 0.2 nozzle: the HDG lobes and the cap knurls
-  are fine detail.
+  base down on the bed. The standard nozzle is fine.
 - [ ] **Knob caps:** upside down, with the top on the bed, so the top comes
   out smooth and the glue hole needs no support. SPD and V/S use the same
   cap (`SPD_KNOB.FCStd`, body *Head*), so print it twice.
