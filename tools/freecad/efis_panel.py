@@ -77,10 +77,12 @@ BARO_LABEL_DX, BARO_LABEL_TOP = 10.7, 1.0      # inner label end from the shaft;
 MODE_LEGENDS = [("LS", -20.1, -0.39), ("VOR", -13.85, 14.24), ("NAV", 0.0, 18.3), ("ARC", 14.55, 14.84), ("PLAN", 22.2, 0.88), ("ROSE", -16.6, 19.6)]
 RANGE_LEGENDS = [("10", -18.8, 0.1), ("20", -13.5, 13.69), ("40", 0.0, 18.35), ("80", 13.74, 13.55), ("160", 19.77, 0.0), ("320", 16.59, -11.91)]
 ROSE_R, ROSE_BRACKET = 22.6, ((100, 115), (146, 172))
-ROTARY_HOLE_D, TOGGLE_HOLE_D = 10.0, 6.6        # to measure on the parts (EFISParams sheet)
-# ADF/VOR lever bodies (E-Switch 100SP3T1B4M2QE, 12.7 x 6.86, pins along X): they stand 1.5 off
-# the board on their pin kinks and reach Z -2.61, so a pocket from the board up to -2.2 runs
-# through the diffuser and 0.8 into the navy; 0.45 a side, as printed holes come out small
+ROTARY_HOLE_D, TOGGLE_HOLE_D = 10.0, 6.9        # to measure on the parts (EFISParams sheet); the
+# lever hole takes the switch's Ø6.4 collar (Z -2.6 ... -1.6), and printed holes come out ~0.2 small
+# ADF/VOR lever bodies (E-Switch 100AWSP3T1B4M2RE, sealed, 12.7 x 6.6, pins along X): straight
+# pins, the body sits on its epoxy feet and reaches Z -2.6, so a pocket from the board up to -2.2
+# runs through the diffuser and 0.8 into the navy. Drawn for the 6.86 of the 100SP body it
+# replaced: 0.45 a side on the length, 0.58 on the width
 LEVER_BODY, LEVER_CLEAR, LEVER_TOP, LEVER_R = (12.7, 6.86), 0.45, -2.2, 0.5
 # The ADR rotary's locating tab, left of the shaft on both panels (the block is not mirrored),
 # its centre 7.95 from the axis (2.6 from the Ø8.7 thread); its pocket is 1.6 wide and 2.6

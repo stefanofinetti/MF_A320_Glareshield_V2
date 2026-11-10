@@ -40,7 +40,8 @@ try:
         doc.recompute()
         doc.saveAs(out)
         log.write("%s: %d objects, BB %s\n" % (os.path.basename(out), len(doc.Objects), Part.getShape(box).BoundBox))
-        App.closeDocument(doc.Name)
+        # no closeDocument: in the GUI it asks whether to save (the view providers change after
+        # the save) and the run waits for a click; os._exit below drops the open documents
 except Exception:
     log.write(traceback.format_exc())
 log.close()

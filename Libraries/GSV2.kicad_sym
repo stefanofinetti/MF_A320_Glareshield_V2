@@ -626,7 +626,7 @@
 				)
 			)
 		)
-		(property "Digi-Key_PN" "EG2355-ND"
+		(property "Digi-Key_PN" ""
 			(at 5.08 10.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -638,7 +638,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "100SP3T1B4M2QE"
+		(property "MPN" "100AWSP3T1B4M2RE"
 			(at 5.08 12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -686,7 +686,7 @@
 				(justify left)
 			)
 		)
-		(property "DK_Detail_Page" "/product-detail/en/e-switch/100SP3T1B4M2QE"
+		(property "DK_Detail_Page" "/product-detail/en/e-switch/100AWSP3T1B4M2RE"
 			(at 5.08 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -734,7 +734,7 @@
 				(justify left)
 			)
 		)
-		(property "ki_keywords" "EG2355-ND 100"
+		(property "ki_keywords" "100AWSP3T1B4M2RE 100"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

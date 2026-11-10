@@ -1201,7 +1201,7 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
   reference) to 13.4, so **their knobs must stay inside r 13.1**, and RANGE moved
   0.35 out (X 51.95); the 160 legend ends 1.5 from the panel edge.
 * **To measure:** the MODE/RANGE rotary bushing and the ADF/VOR lever bushing.
-  Their holes (10.0 and 6.6 for now) are `rotary_hole_d` and `toggle_hole_d` in
+  Their holes (10.0 and 6.9 for now) are `rotary_hole_d` and `toggle_hole_d` in
   the `EFISParams` sheet; the sketches read them from there.
 * Colours are not set (FreeCADCmd has no view): set them in the GUI as the FCU.
 
@@ -1385,22 +1385,22 @@ the panel only where the panel fixes them, everything else on the back.
     that between pads), copper to edge 0.3 (as EFIS_Back).
   * Freerouting runs without its optimizer: on these boards 2.5.0 finished the
     routing, then hung in the optimizer without writing the session.
-* **Bodies in the diffuser:** the ADF/VOR levers are **E-Switch 100SP3T1B4M2QE**
-  (2026-11-10, the user's part: ON-OFF-ON, plain B4 bushing Ø6.19, no nut, held by the
-  board). B4 rather than the B2 first picked: its bushing stands 6.9 mm off the body
-  (measured on the user's switch), not 8.89, so it shows 4.3 mm over the face instead
-  of 6.3. Its M2 pins are 2.05 mm wide at the body (measured), wider than the 1.85
-  holes, so the body (12.7 × 6.86 × 8.89) sits 1.5 mm off the board and reaches
-  Z −2.6; the lever tip is at +14.4. Bigger holes were dropped: the epoxy seal under
-  the body would still hold it about 1 mm up, for half a millimetre gained. The 6.6
-  panel hole fits the bushing. **Pockets drawn (2026-11-10)** in Top and Transparent
-  (`LeverPocket`, `efis_panel.py`): 13.6 × 7.76 (the body plus 0.45 a side), R0.5,
-  from the board up to Z −2.2, so 0.4 over the body and 2.2 of navy left; no overlap
-  with the panel on either EFIS. The lit ring (r 5.7 … 6.3) crosses the pocket at the
-  body's two ends, where the body is under it: those two short arcs may come out
-  dimmer. Model `Libraries/3dmodels/100SP3T1B4M2QE.step`, made from E-Switch's B2
-  STEP by `tools/freecad/toggle_b4_step.py` (bushing cut to 6.9, lever lowered),
-  offset 4.7, 0, 1.5 in the footprint, which keeps its old name.
+* **Bodies in the diffuser:** the ADF/VOR levers are **E-Switch 100AWSP3T1B4M2RE**
+  (2026-11-10: ON-OFF-ON, sealed, gold contacts, plain B4 bushing, no nut, held by the
+  board; in stock at DigiKey, where the 100SP3T1B4M2QE first chosen is sold only
+  ON-ON). Measured on E-Switch's STEP: straight pins (no kink), 4.7 pitch, 0.76 × 1.27,
+  so the footprint is unchanged and the body (12.7 × 6.6) sits on its epoxy feet and
+  reaches Z −2.6; then a Ø6.4 collar 1 mm tall (to −1.6) and the Ø6.05 bushing, which
+  shows **3.5 mm** over the face; the lever tip is at +16.2. The user's photo of the part
+  confirms the straight pins. **Panel hole 6.9** (`toggle_hole_d`) for the collar, as
+  printed holes come out about 0.2 small. **Pockets** in Top and Transparent
+  (`LeverPocket`, `efis_panel.py`), drawn for the 6.86 body first chosen: 13.6 × 7.76,
+  R0.5, from the board up to Z −2.2, so 0.4 over the body and 2.2 of navy left. The lit
+  ring (r 5.7 … 6.3) crosses the pocket at the body's two ends, where the body is under
+  it: those two short arcs may come out dimmer. Model
+  `Libraries/3dmodels/100AWSP3T1B4M2RE.step` (E-Switch), offset 4.7, 0, −0.05 in the
+  footprint, which keeps its old name `Toggle_Switch_100SP1T1B4M2QE`. The DigiKey part
+  number field is empty until the order.
 
 ### EFIS assemblies (2026-11-10)
 

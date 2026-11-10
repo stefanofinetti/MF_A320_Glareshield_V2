@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Toggle switch, E-Switch 100 series M2 PCB pins (4.7 pitch, 1.85 holes); fitted part 100SP3T1B4M2QE. From the v1 board.")
+	(descr "Toggle switch, E-Switch 100 series M2 PCB pins (4.7 pitch, 1.85 holes); fitted part 100AWSP3T1B4M2RE. From the v1 board.")
 	(property "Reference" "REF**"
 		(at 4.84 -4.55 0)
 		(layer "F.SilkS")
@@ -50,7 +50,7 @@
 			)
 		)
 	)
-	(property "Digi-Key_PN" "EG2355-ND"
+	(property "Digi-Key_PN" ""
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
@@ -63,7 +63,7 @@
 			)
 		)
 	)
-	(property "MPN" "100SP3T1B4M2QE"
+	(property "MPN" "100AWSP3T1B4M2RE"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
@@ -115,7 +115,7 @@
 			)
 		)
 	)
-	(property "DK_Detail_Page" "/product-detail/en/e-switch/100SP3T1B4M2QE"
+	(property "DK_Detail_Page" "/product-detail/en/e-switch/100AWSP3T1B4M2RE"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
@@ -376,9 +376,9 @@
 		(uuid "a76cf47d-bc2d-4ce5-b5d9-a788301f85dd")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/../Libraries/3dmodels/100SP3T1B4M2QE.step"
+	(model "${KIPRJMOD}/../Libraries/3dmodels/100AWSP3T1B4M2RE.step"
 		(offset
-			(xyz 4.7 0 1.5)
+			(xyz 4.7 0 -0.05)
 		)
 		(scale
 			(xyz 1 1 1)

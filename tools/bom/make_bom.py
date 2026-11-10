@@ -53,7 +53,7 @@ def part(value, fp, desc):
     if f.startswith("SW_PUSH_6mm_H5mm"): return "Tactile 6 x 6 mm, H 5 mm (TE 1825910-6)"
     if f.startswith("G-Switch"): return "G-Switch PS-7054DVB-6PN"
     if f.startswith("Rotary_SW_8x1"): return "Rotary switch 1P8T"
-    if f.startswith("Toggle_Switch"): return "E-Switch 100SP3T1B4M2QE, ON-OFF-ON"
+    if f.startswith("Toggle_Switch"): return "E-Switch 100AWSP3T1B4M2RE, ON-OFF-ON"
     if value == "DRV5033FA":
         return "DRV5033FA Hall switch (%s)" % ("TO-92" if "TO-92" in f else "SOT-23")
     return value

@@ -52,7 +52,7 @@ def go():
                             feat.ViewObject.Visibility = feat == o.Tip
             doc.save()
             log.write("%s: bodies shown, saved\n" % f)
-            App.closeDocument(doc.Name)
+            # not closed: the GUI would ask whether to save; os._exit drops it
         for side in "LR":
             doc = App.openDocument(os.path.join(D3, "EFIS_%s.FCStd" % side))
             Gui.setActiveDocument(doc.Name)
@@ -79,7 +79,7 @@ def go():
                 f = os.path.join(OUT, "EFIS_%s_%s.png" % (side, name))
                 v.saveImage(f, 1800, 1100, "#FFFFFF")
                 log.write("  %s\n" % f)
-            App.closeDocument(doc.Name)
+            # not closed: the GUI would ask whether to save; os._exit drops it
     except Exception:
         log.write(traceback.format_exc())
     log.close()

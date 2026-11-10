@@ -41,4 +41,4 @@ Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Refe
 7,VHR-4N,JST,,JST VH 4-pin housing for the harnesses - stock not yet checked
 2,VHR-5N,JST,,JST VH 5-pin housing - stock not yet checked
 50,SVH-21T-P1.1,JST,,"JST VH crimp contact, 18-22 AWG (38 needed) - stock not yet checked"
-4,100SP3T1B4M2QE,E-Switch,,"Toggle SPDT ON-OFF-ON, plain bushing, PCB pins (EFIS ADF/VOR levers, 2 per EFIS) - B4 plain bushing, 6.9 mm; stock not yet checked"
+4,100AWSP3T1B4M2RE,E-Switch,,"Toggle SPDT ON-OFF-ON, sealed, plain bushing, gold contacts, PCB pins (EFIS ADF/VOR levers, 2 per EFIS) - in stock at DigiKey"
