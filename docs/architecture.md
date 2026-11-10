@@ -1399,8 +1399,7 @@ the panel only where the panel fixes them, everything else on the back.
   ring (r 5.7 … 6.3) crosses the pocket at the body's two ends, where the body is under
   it: those two short arcs may come out dimmer. Model
   `Libraries/3dmodels/100AWSP3T1B4M2RE.step` (E-Switch), offset 4.7, 0, −0.05 in the
-  footprint, which keeps its old name `Toggle_Switch_100SP1T1B4M2QE`. The DigiKey part
-  number field is empty until the order.
+  footprint, which keeps its old name `Toggle_Switch_100SP1T1B4M2QE`. DigiKey EG2437-ND.
 
 ### EFIS assemblies (2026-11-10)
 

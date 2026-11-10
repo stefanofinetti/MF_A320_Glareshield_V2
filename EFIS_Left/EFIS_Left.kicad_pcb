@@ -1909,7 +1909,7 @@
 				)
 			)
 		)
-		(property "Digi-Key_PN" ""
+		(property "Digi-Key_PN" "EG2437-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1974,7 +1974,7 @@
 				)
 			)
 		)
-		(property "DK_Detail_Page" "/product-detail/en/e-switch/100AWSP3T1B4M2RE"
+		(property "DK_Detail_Page" "/en/products/detail/e-switch/100AWSP3T1B4M2RE/378906"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6595,7 +6595,7 @@
 				)
 			)
 		)
-		(property "Digi-Key_PN" ""
+		(property "Digi-Key_PN" "EG2437-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6660,7 +6660,7 @@
 				)
 			)
 		)
-		(property "DK_Detail_Page" "/product-detail/en/e-switch/100AWSP3T1B4M2RE"
+		(property "DK_Detail_Page" "/en/products/detail/e-switch/100AWSP3T1B4M2RE/378906"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")

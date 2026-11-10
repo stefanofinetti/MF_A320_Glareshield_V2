@@ -3912,7 +3912,7 @@
 				)
 			)
 		)
-		(property "Digi-Key_PN" ""
+		(property "Digi-Key_PN" "EG2437-ND"
 			(at 5.08 10.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3972,7 +3972,7 @@
 				(justify left)
 			)
 		)
-		(property "DK_Detail_Page" "/product-detail/en/e-switch/100AWSP3T1B4M2RE"
+		(property "DK_Detail_Page" "/en/products/detail/e-switch/100AWSP3T1B4M2RE/378906"
 			(at 5.08 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4020,7 +4020,7 @@
 				(justify left)
 			)
 		)
-		(property "ki_keywords" "100AWSP3T1B4M2RE 100"
+		(property "ki_keywords" "EG2437-ND 100"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
