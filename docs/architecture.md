@@ -1389,6 +1389,35 @@ the panel only where the panel fixes them, everything else on the back.
   their bodies reach Z −4 and the panel needs pockets for them (not drawn yet). The
   ADR rotary body reaches the diffuser at −8 and needs only the tab pocket.
 
+### EFIS assemblies (2026-11-10)
+
+`EFIS_L.FCStd` and `EFIS_R.FCStd` now link every part but the case, as `FCU.FCStd` does,
+for a first look at the finished units. Placed by `tools/freecad/efis_assembly.py` from
+the `efis_panel.py` constants (the F/O unit at mirrored X), in four groups:
+
+| Group | Links | Where |
+|---|---|---|
+| PCB | `EFIS_L_PCB` / `EFIS_R_PCB.FCStd`; `OLED_Carrier_1.FCStd` | Z −14.6; carrier turned over as the FCU strips, glass centre 15.0 left of J1 and 0.5 under its pin centre, Z −4.5 |
+| Korry | FD, LS, CSTR, WPT, VOR D, NDB, ARPT from `Korry.FCStd` | on their openings, Z 0 |
+| BARO | ring, rotor (Z −5, turned −43.4°, "hPa"), knob (turned 90°), FCU shaft (180°), push and encoder boards (−43.4, −58.0) | on the BARO axis |
+| Hardware | four stack pillars on the 25 mm square, `BoardScrew` on the five panel bosses | |
+
+* `EFIS_R_PCB.FCStd` and `OLED_Carrier_1.FCStd` are new STEP imports made by
+  `tools/freecad/import_steps.py`, which runs in the FreeCAD GUI because only
+  `ImportGui` keeps the STEP colours. `EFIS_L_PCB.FCStd` is the user's import of
+  2026-11-03 and was not replaced: it still has U7 and C8 where they were before the
+  move (`REIMPORT=1` replaces it).
+* FreeCADCmd writes no view providers, and the GUI opens such links hidden; a link to
+  an App::Part also shows only the children shown in their own file.
+  `tools/freecad/show_links.py`, run in the GUI after `efis_assembly.py`, shows the
+  links and the bodies of `BARO_KNOB.FCStd` and `OLED_Spacers.FCStd` (Tip only),
+  saves, and writes views to `Renders/` (not committed).
+* `efis_panel.py` carries the links over when it rebuilds a panel, but not their
+  groups: run `efis_assembly.py` and `show_links.py` again after it.
+* Not linked yet: the case, the EFIS back board (its X waits for the SATA cables) and
+  the MODE/RANGE knobs, which are not drawn. The lever pockets in the diffuser are
+  still to draw (see *Bodies in the diffuser*).
+
 ## Routing (2026-10-22)
 
 Routed with Freerouting 2.4.1 (the KiCad plugin's jar) from the command line,

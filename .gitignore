@@ -2,6 +2,8 @@
 # Backups written on every save
 *.FCBak
 *.FCStd1
+# Views and logs written by tools/freecad/show_links.py and import_steps.py
+Renders/
 
 # ─── KiCad: generated files and per-user state ─────────────────────────────
 *.kicad_prl
