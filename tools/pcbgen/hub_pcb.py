@@ -98,7 +98,7 @@ def occupied(back):
 
 keep_clear = {False: [], True: []}                    # extra room, per side
 x1, y1, x2, y2 = k.rect_of(k.placed["U5"], pcbnew.F_CrtYd)
-keep_clear[False].append((x1 - 2.0, y1 - 2.0, x2 + 2.0, y2 + 2.0))   # 4 mm round the hub IC for its fan-out
+keep_clear[False].append((x1 - 1.0, y1 - 1.0, x2 + 1.0, y2 + 1.0))   # 1 mm round the hub IC courtyard for its fan-out (was 2: its decoupling ended up 1-7 cm away)
 for ref in ("J4", "J5"):                              # SATA plug heads are 1.3 mm larger per side
     x1, y1, x2, y2 = k.rect_of(k.placed[ref], pcbnew.B_CrtYd)
     keep_clear[True].append((x1 - 2.5, y1 - 2.5, x2 + 2.5, y2 + 2.5))
@@ -151,15 +151,40 @@ def under(ref):
     return k.comps[ref]["fp"].split(":")[-1].startswith(("CP_Radial", "Fuse_Bourns_MF-RHT", "Fuse_MF-RHT"))
 
 
+# Parts that serve one pin of an IC go next to that pin (2026-11-10): target() skips the power
+# nets, so the decoupling caps used to land wherever the packer found room, 2-8 cm from the
+# hub IC (its VREG cap was 70 mm away), and the crystal, RREF and straps 12-30 mm away.
+# They are packed first, 0.6 mm apart instead of 2, each aimed 3.5 mm out from its pin.
+SUPPORT = {  # ref: (IC, pin), in packing order: VREG and VCC caps, the clock, the other caps, then the DC straps
+    "C14": ("U5", "48"), "C19": ("U5", "47"), "Y1": ("U5", "14"), "C11": ("U5", "14"),
+    "C12": ("U5", "15"), "R9": ("U5", "11"), "C15": ("U5", "7"), "C17": ("U5", "16"),
+    "C16": ("U5", "38"), "C18": ("U5", "47"), "C13": ("U5", "26"), "R8": ("U5", "26"),
+    "R7": ("U5", "26"), "R10": ("U5", "37"), "R11": ("U5", "24"), "R12": ("U5", "39"),
+    "C8": ("U3", "8"), "C9": ("U3", "6"),          # TPS2115A IN1 and IN2
+}
+
+
+def pin_target(ic, pin, out=3.5):
+    fp = k.placed[ic]
+    c = fp.GetPosition()
+    p = [q for q in fp.Pads() if q.GetNumber() == pin][0].GetPosition()
+    dx, dy = p.x - c.x, p.y - c.y
+    nx, ny = (1 if dx > 0 else -1, 0) if abs(dx) > abs(dy) else (0, 1 if dy > 0 else -1)
+    return p.x / 1e6 + nx * out - k.X0, k.Y0 - (p.y / 1e6 + ny * out)
+
+
 order = sorted((r for r in todo if not is_smd(r)), key=lambda r: (under(r), -area(r)))
-rest = sorted((r for r in todo if is_smd(r)), key=lambda r: (r != "Y1", refkey(r)))   # crystal first, next to the hub IC
+first = [r for r in SUPPORT if SUPPORT[r][0] == "U5"]
+ics = sorted((r for r in todo if is_smd(r) and r.startswith("U") and r not in first), key=refkey)
+rest = first + ics + sorted((r for r in todo if is_smd(r) and r not in first and r not in ics),
+                            key=lambda r: (r not in SUPPORT, refkey(r)))
 for ref in order + rest:
     smd = is_smd(ref)
     back = under(ref)
-    tx, ty = target(ref)
+    tx, ty = pin_target(*SUPPORT[ref]) if ref in SUPPORT else target(ref)
     try:
         k.pack(ref, tx, ty, occupied(back), inside if (smd or back) else inside_centre,
-               rots=(0, 90, 180, 270), back=back, margin=2.0, reach=130.0)
+               rots=(0, 90, 180, 270), back=back, margin=0.6 if ref in SUPPORT else 2.0, reach=130.0)
     except SystemExit:
         for r, f in k.placed.items():
             side = pcbnew.B_CrtYd if f.IsFlipped() else pcbnew.F_CrtYd

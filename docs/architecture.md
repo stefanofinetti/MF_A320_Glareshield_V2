@@ -1469,3 +1469,28 @@ on 2 layers. **From now on each `.kicad_pcb` is the source:** rerunning
 * Lesson: never feed Freerouting a DSN exported from a partly routed board.
   It loses the existing connectivity and gets worse each pass. Always route
   from the unrouted board.
+
+## Component review before ordering (2026-11-10)
+
+Every part of the nine boards checked against its netlist, ERC/DRC with parity and the
+datasheets (CY7C65632 001-67568, TPS2115A, R-78E, AO3400A/3401A, TLV758P, DRV5033,
+MF-RHT, G5V-2, TLC5927, the LEDs). Header pin 1 lines up between every carrier and its
+section board, and the JST and SATA harnesses have the same pinout at both ends.
+Three faults found and fixed:
+* **Hub: U5's support parts were 1–8 cm from its pins.** `hub_pcb.py` aimed parts at the
+  pads they share a signal with and skipped power nets, so the decoupling went wherever
+  there was room (VREG's 10 µF 64 mm away, three 100 nF 23–68 mm, the 5 V pair 20–78 mm),
+  with the crystal at 16 mm and RREF at 19 mm. It now packs them first, each aimed 3.5 mm
+  out from its pin, 0.6 mm apart, with 1 mm (was 2) kept round U5 for the fan-out: VREG
+  10 µF 4 mm, 100 nF 4–11 mm, 5 V 7–8 mm, crystal 7 mm (caps 4–6), RREF 13 mm; the
+  TPS2115A's input caps 6 and 12 mm (were 36 and 16). Re-placed and re-routed with
+  `route_board.sh`, one GND island joined by `gnd_islands.py`: 0 errors, 0 unconnected,
+  parity clean. The references of C14, C17, C18 and R10 are hidden (no room left round the
+  chip); their values stay on the silkscreen.
+* **EFIS L/R: the saved copper pours were stale** after U7 moved (2026-11-09): plotted as
+  saved, GND touched +3V3 and BARO_UNIT. Refilled and saved; always plot after a refill.
+* **EFIS L/R: the TLV758P had no input cap nearby** (the 22 µF electrolytic was 26–40 mm
+  away; the datasheet asks for 1 µF on IN). C17 10 µF added, 4 mm from U8 on EFIS_R and
+  15 mm on EFIS_L, where the tracks round U8 leave no closer spot.
+The Broadcom backlight LED (DFN, terminals only underneath, not hand-solderable) left the
+DigiKey list; the user has 1206 warm white LEDs (about 120 of the 140 needed).

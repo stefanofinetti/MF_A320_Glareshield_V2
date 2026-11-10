@@ -154,6 +154,7 @@ place("Regulator_Linear:TLV75801PDBV", "U8", "TLV758P", "Package_TO_SOT_SMD:SOT-
 R("R9", "59k 1%", 485, 280, "+3V8", "OLED_FB")
 R("R10", "10k 1%", 502, 280, "OLED_FB", "GND")
 C("C15", "10uF", 519, 280, "+3V8")
+C("C17", "10uF", 537, 280, "+5V_LED")   # TLV758P input, placed next to U8 (2026-11-10)
 text("OLED_RST: RC power-on reset, as the FCU.", 420, 310, 1.5)
 R("R11", "10k", 445, 325, "+3V3", "OLED_RST")
 C("C16", "1uF", 462, 325, "OLED_RST")
