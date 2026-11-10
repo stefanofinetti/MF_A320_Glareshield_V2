@@ -1402,11 +1402,11 @@ the `efis_panel.py` constants (the F/O unit at mirrored X), in four groups:
 | BARO | ring, rotor (Z −5, turned −43.4°, "hPa"), knob (turned 90°), FCU shaft (180°), push and encoder boards (−43.4, −58.0) | on the BARO axis |
 | Hardware | four stack pillars on the 25 mm square, `BoardScrew` on the five panel bosses | |
 
-* `EFIS_R_PCB.FCStd` and `OLED_Carrier_1.FCStd` are new STEP imports made by
-  `tools/freecad/import_steps.py`, which runs in the FreeCAD GUI because only
-  `ImportGui` keeps the STEP colours. `EFIS_L_PCB.FCStd` is the user's import of
-  2026-11-03 and was not replaced: it still has U7 and C8 where they were before the
-  move (`REIMPORT=1` replaces it).
+* `EFIS_L_PCB.FCStd`, `EFIS_R_PCB.FCStd` and `OLED_Carrier_1.FCStd` are STEP imports
+  made by `tools/freecad/import_steps.py`, which runs in the FreeCAD GUI because only
+  `ImportGui` keeps the STEP colours. It skips files that exist: `REIMPORT=1` replaces
+  them after a STEP is re-exported. `EFIS_L_PCB` was re-imported on 2026-11-10, with U7
+  and C8 in their new places.
 * FreeCADCmd writes no view providers, and the GUI opens such links hidden; a link to
   an App::Part also shows only the children shown in their own file.
   `tools/freecad/show_links.py`, run in the GUI after `efis_assembly.py`, shows the
