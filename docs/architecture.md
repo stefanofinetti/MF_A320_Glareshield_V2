@@ -1385,19 +1385,22 @@ the panel only where the panel fixes them, everything else on the back.
     that between pads), copper to edge 0.3 (as EFIS_Back).
   * Freerouting runs without its optimizer: on these boards 2.5.0 finished the
     routing, then hung in the optimizer without writing the session.
-* **Bodies in the diffuser:** the ADF/VOR levers are **E-Switch 100SP3T1B2M2QE**
-  (2026-11-10, the user's part: ON-OFF-ON, plain Ø6.19 bushing, no nut, held by the
-  board). Its M2 pins widen to 2.03 mm 1.5 mm under the body, wider than the 1.85
+* **Bodies in the diffuser:** the ADF/VOR levers are **E-Switch 100SP3T1B4M2QE**
+  (2026-11-10, the user's part: ON-OFF-ON, plain B4 bushing Ø6.19, no nut, held by the
+  board). B4 rather than the B2 first picked: its bushing stands 6.9 mm off the body
+  (measured on the user's switch), not 8.89, so it shows 4.3 mm over the face instead
+  of 6.3. Its M2 pins are 2.05 mm wide at the body (measured), wider than the 1.85
   holes, so the body (12.7 × 6.86 × 8.89) sits 1.5 mm off the board and reaches
-  Z −2.6; the bushing ends at +6.3 and the lever at +16.5. The 6.6 panel hole fits the
-  bushing. **Pockets drawn (2026-11-10)** in Top and Transparent (`LeverPocket`,
-  `efis_panel.py`): 13.6 × 7.76 (the body plus 0.45 a side), R0.5, from the board up
-  to Z −2.2, so 0.4 over the body and 2.2 of navy left; no overlap with the panel on
-  either EFIS. The lit ring (r 5.7 … 6.3) crosses the pocket at the body's two ends,
-  where the body is under it: those two short arcs may come out dimmer. Model
-  `Libraries/3dmodels/100SP3T1B2M2QE.step` (E-Switch), offset 4.7, 0, 1.5 in the
-  footprint, which keeps its old name. The
-  ADR rotary body reaches the diffuser at −8 and needs only the tab pocket.
+  Z −2.6; the lever tip is at +14.4. Bigger holes were dropped: the epoxy seal under
+  the body would still hold it about 1 mm up, for half a millimetre gained. The 6.6
+  panel hole fits the bushing. **Pockets drawn (2026-11-10)** in Top and Transparent
+  (`LeverPocket`, `efis_panel.py`): 13.6 × 7.76 (the body plus 0.45 a side), R0.5,
+  from the board up to Z −2.2, so 0.4 over the body and 2.2 of navy left; no overlap
+  with the panel on either EFIS. The lit ring (r 5.7 … 6.3) crosses the pocket at the
+  body's two ends, where the body is under it: those two short arcs may come out
+  dimmer. Model `Libraries/3dmodels/100SP3T1B4M2QE.step`, made from E-Switch's B2
+  STEP by `tools/freecad/toggle_b4_step.py` (bushing cut to 6.9, lever lowered),
+  offset 4.7, 0, 1.5 in the footprint, which keeps its old name.
 
 ### EFIS assemblies (2026-11-10)
 

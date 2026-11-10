@@ -78,7 +78,7 @@ MODE_LEGENDS = [("LS", -20.1, -0.39), ("VOR", -13.85, 14.24), ("NAV", 0.0, 18.3)
 RANGE_LEGENDS = [("10", -18.8, 0.1), ("20", -13.5, 13.69), ("40", 0.0, 18.35), ("80", 13.74, 13.55), ("160", 19.77, 0.0), ("320", 16.59, -11.91)]
 ROSE_R, ROSE_BRACKET = 22.6, ((100, 115), (146, 172))
 ROTARY_HOLE_D, TOGGLE_HOLE_D = 10.0, 6.6        # to measure on the parts (EFISParams sheet)
-# ADF/VOR lever bodies (E-Switch 100SP3T1B2M2QE, 12.7 x 6.86, pins along X): they stand 1.5 off
+# ADF/VOR lever bodies (E-Switch 100SP3T1B4M2QE, 12.7 x 6.86, pins along X): they stand 1.5 off
 # the board on their pin kinks and reach Z -2.61, so a pocket from the board up to -2.2 runs
 # through the diffuser and 0.8 into the navy; 0.45 a side, as printed holes come out small
 LEVER_BODY, LEVER_CLEAR, LEVER_TOP, LEVER_R = (12.7, 6.86), 0.45, -2.2, 0.5

@@ -103,9 +103,9 @@ place("GSV2:Rotary_1x8", "SW8", "MODE", "GSV2:Rotary_SW_8x1_SF", 145, 215,
 place("GSV2:Rotary_1x8", "SW9", "RANGE", "GSV2:Rotary_SW_8x1_SF", 215, 215,
       {**{str(i): f"RANGE_{i}" for i in range(1, 7)}, "7": "NC", "8": "NC", "9": "GND"}, desc="6 positions used")
 place("GSV2:Toggle_SPDT", "SW10", "ADF-OFF-VOR 1", "GSV2:Toggle_Switch_100SP1T1B4M2QE", 290, 210,
-      {"1": "ADF1_ADF", "2": "GND", "3": "ADF1_VOR"}, desc="E-Switch 100SP3T1B2M2QE, ON-OFF-ON")
+      {"1": "ADF1_ADF", "2": "GND", "3": "ADF1_VOR"}, desc="E-Switch 100SP3T1B4M2QE, ON-OFF-ON")
 place("GSV2:Toggle_SPDT", "SW11", "ADF-OFF-VOR 2", "GSV2:Toggle_Switch_100SP1T1B4M2QE", 350, 210,
-      {"1": "ADF2_ADF", "2": "GND", "3": "ADF2_VOR"}, desc="E-Switch 100SP3T1B2M2QE, ON-OFF-ON")
+      {"1": "ADF2_ADF", "2": "GND", "3": "ADF2_VOR"}, desc="E-Switch 100SP3T1B4M2QE, ON-OFF-ON")
 
 # ---- 5. annunciators --------------------------------------------------
 text("5 · ANNUNCIATORS — TLC5927 at 3.3 V (VDD from the Zero), OE to GND, NO capacitor on R-EXT (OVHD v1 fault)", 15, 270)

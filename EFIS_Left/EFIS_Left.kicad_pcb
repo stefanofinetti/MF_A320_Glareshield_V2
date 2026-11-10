@@ -1862,7 +1862,7 @@
 		(layer "F.Cu")
 		(uuid "21f1fa5f-e93d-49f5-9f61-9c90b4392382")
 		(at 206 142 180)
-		(descr "Toggle switch, E-Switch 100 series M2 PCB pins (4.7 pitch, 1.85 holes); fitted part 100SP3T1B2M2QE. From the v1 board.")
+		(descr "Toggle switch, E-Switch 100 series M2 PCB pins (4.7 pitch, 1.85 holes); fitted part 100SP3T1B4M2QE. From the v1 board.")
 		(property "Reference" "SW11"
 			(at 4.84 -4.55 180)
 			(layer "F.SilkS")
@@ -1897,7 +1897,7 @@
 				)
 			)
 		)
-		(property "Description" "E-Switch 100SP3T1B2M2QE, ON-OFF-ON"
+		(property "Description" "E-Switch 100SP3T1B4M2QE, ON-OFF-ON"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1922,7 +1922,7 @@
 				)
 			)
 		)
-		(property "MPN" "100SP3T1B2M2QE"
+		(property "MPN" "100SP3T1B4M2QE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1974,7 +1974,7 @@
 				)
 			)
 		)
-		(property "DK_Detail_Page" "/product-detail/en/e-switch/100SP3T1B2M2QE"
+		(property "DK_Detail_Page" "/product-detail/en/e-switch/100SP3T1B4M2QE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2239,7 +2239,7 @@
 			(uuid "d27a731a-f022-4108-9d90-48ab16bf5915")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../Libraries/3dmodels/100SP3T1B2M2QE.step"
+		(model "${KIPRJMOD}/../Libraries/3dmodels/100SP3T1B4M2QE.step"
 			(offset
 				(xyz 4.7 0 1.5)
 			)
@@ -6548,7 +6548,7 @@
 		(layer "F.Cu")
 		(uuid "65d62552-26cc-449f-8e3a-dfce98696eed")
 		(at 155.7 141.8 180)
-		(descr "Toggle switch, E-Switch 100 series M2 PCB pins (4.7 pitch, 1.85 holes); fitted part 100SP3T1B2M2QE. From the v1 board.")
+		(descr "Toggle switch, E-Switch 100 series M2 PCB pins (4.7 pitch, 1.85 holes); fitted part 100SP3T1B4M2QE. From the v1 board.")
 		(property "Reference" "SW10"
 			(at 4.84 -4.55 180)
 			(layer "F.SilkS")
@@ -6583,7 +6583,7 @@
 				)
 			)
 		)
-		(property "Description" "E-Switch 100SP3T1B2M2QE, ON-OFF-ON"
+		(property "Description" "E-Switch 100SP3T1B4M2QE, ON-OFF-ON"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -6608,7 +6608,7 @@
 				)
 			)
 		)
-		(property "MPN" "100SP3T1B2M2QE"
+		(property "MPN" "100SP3T1B4M2QE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6660,7 +6660,7 @@
 				)
 			)
 		)
-		(property "DK_Detail_Page" "/product-detail/en/e-switch/100SP3T1B2M2QE"
+		(property "DK_Detail_Page" "/product-detail/en/e-switch/100SP3T1B4M2QE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6925,7 +6925,7 @@
 			(uuid "7e0e0d30-114a-4194-9907-758c2fb671d6")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../Libraries/3dmodels/100SP3T1B2M2QE.step"
+		(model "${KIPRJMOD}/../Libraries/3dmodels/100SP3T1B4M2QE.step"
 			(offset
 				(xyz 4.7 0 1.5)
 			)

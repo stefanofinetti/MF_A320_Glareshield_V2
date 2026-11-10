@@ -3924,7 +3924,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "100SP3T1B2M2QE"
+		(property "MPN" "100SP3T1B4M2QE"
 			(at 5.08 12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3972,7 +3972,7 @@
 				(justify left)
 			)
 		)
-		(property "DK_Detail_Page" "/product-detail/en/e-switch/100SP3T1B2M2QE"
+		(property "DK_Detail_Page" "/product-detail/en/e-switch/100SP3T1B4M2QE"
 			(at 5.08 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6744,7 +6744,7 @@
   (property "Value" "ADF-OFF-VOR 1" (at 284.48 204.32 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Footprint" "GSV2:Toggle_Switch_100SP1T1B4M2QE" (at 289.56 210.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (property "Datasheet" "" (at 289.56 210.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
-  (property "Description" "E-Switch 100SP3T1B2M2QE, ON-OFF-ON" (at 289.56 210.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "E-Switch 100SP3T1B4M2QE, ON-OFF-ON" (at 289.56 210.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (pin "1" (uuid "f9c33c3b-d50d-4d4d-9731-fe3638691050"))(pin "2" (uuid "b65566c9-f042-4281-94c5-9a20761cd621"))(pin "3" (uuid "9022d237-13fc-4c40-9b63-4ed1681a0b01"))
   (instances (project "EFIS_Left" (path "/939b4b68-ee26-403a-9607-bc09c8cb2080" (reference "SW10") (unit 1))))
 )
@@ -6771,7 +6771,7 @@
   (property "Value" "ADF-OFF-VOR 2" (at 345.44 204.32 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Footprint" "GSV2:Toggle_Switch_100SP1T1B4M2QE" (at 350.52 210.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (property "Datasheet" "" (at 350.52 210.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
-  (property "Description" "E-Switch 100SP3T1B2M2QE, ON-OFF-ON" (at 350.52 210.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
+  (property "Description" "E-Switch 100SP3T1B4M2QE, ON-OFF-ON" (at 350.52 210.82 0) (hide yes)(effects (font (size 1.27 1.27)) ))
   (pin "1" (uuid "217bae6b-48cb-40dd-b41e-48163b1bad4a"))(pin "2" (uuid "f50413f2-9d31-44e2-a596-e7021e1d2d4e"))(pin "3" (uuid "32e6629c-96db-4dc4-8602-2f29f74bfa67"))
   (instances (project "EFIS_Left" (path "/939b4b68-ee26-403a-9607-bc09c8cb2080" (reference "SW11") (unit 1))))
 )
