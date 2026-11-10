@@ -78,6 +78,10 @@ MODE_LEGENDS = [("LS", -20.1, -0.39), ("VOR", -13.85, 14.24), ("NAV", 0.0, 18.3)
 RANGE_LEGENDS = [("10", -18.8, 0.1), ("20", -13.5, 13.69), ("40", 0.0, 18.35), ("80", 13.74, 13.55), ("160", 19.77, 0.0), ("320", 16.59, -11.91)]
 ROSE_R, ROSE_BRACKET = 22.6, ((100, 115), (146, 172))
 ROTARY_HOLE_D, TOGGLE_HOLE_D = 10.0, 6.6        # to measure on the parts (EFISParams sheet)
+# ADF/VOR lever bodies (E-Switch 100SP3T1B2M2QE, 12.7 x 6.86, pins along X): they stand 1.5 off
+# the board on their pin kinks and reach Z -2.61, so a pocket from the board up to -2.2 runs
+# through the diffuser and 0.8 into the navy; 0.45 a side, as printed holes come out small
+LEVER_BODY, LEVER_CLEAR, LEVER_TOP, LEVER_R = (12.7, 6.86), 0.45, -2.2, 0.5
 # The ADR rotary's locating tab, left of the shaft on both panels (the block is not mirrored),
 # its centre 7.95 from the axis (2.6 from the Ø8.7 thread); its pocket is 1.6 wide and 2.6
 # tall (the user, 2026-11-03: the first one was drawn lying, the wrong way). Soldered to the board, the body meets the diffuser at -8 and the tab would
@@ -394,6 +398,17 @@ def shapestring(doc, body, text, x, y, z, just, size=FONT_SIZE):
     return ss
 
 
+def lever_pocket(body, lay, s):
+    """Pocket for the ADF/VOR lever bodies, from the board (Z -13) up to LEVER_TOP."""
+    lp = Sk(body, "LeverPocket", -13.0, s)
+    w, h = LEVER_BODY[0] + 2 * LEVER_CLEAR, LEVER_BODY[1] + 2 * LEVER_CLEAR
+    for x, y in lay["levers"]:
+        lp.rect(x, y, w, h, LEVER_R)
+    pk = body.newObject("PartDesign::Pocket", "LeverPocket_Pocket"); pk.Profile = lp.sk
+    pk.Length = LEVER_TOP + 13.0; pk.Reversed = True
+    return pk
+
+
 def build(side):
     gui = keep_gui.take(OUT[side])      # before anything overwrites the file
     links = keep_gui.take_links(OUT[side])   # the user's links (PCB, OLED spacer) come back too
@@ -451,6 +466,7 @@ def build(side):
     sk4 = Sk(top, "MaskRecess", -1.0, s)
     sk4.rect(qx, qy, MASK[0], MASK[1])
     rec = top.newObject("PartDesign::Pocket", "MaskRecess_Pocket"); rec.Profile = sk4.sk; rec.Length = 2.0
+    lever_pocket(top, lay, s)
     for k, (t, x, y, j, *sz) in enumerate(texts):
         ss = shapestring(doc, top, t, x, y, 0.0, j, *sz); ss.Label = "%s_%d" % (t.replace(" ", ""), k)
         pk = top.newObject("PartDesign::Pocket", "Legend%02d" % k); pk.Profile = ss; pk.Length = 5.0
@@ -538,6 +554,7 @@ def build(side):
         rt.rect(x - ROTARY_TAB_DX, y, *ROTARY_TAB)
     rp = tr.newObject("PartDesign::Pocket", "RotaryTab_Pocket"); rp.Profile = rt.sk
     rp.Length = ROTARY_TAB_DEPTH; rp.Reversed = True
+    lever_pocket(tr, lay, s)
 
     # ---- White ----------------------------------------------------------------------------
     wh = doc.addObject("PartDesign::Body", "White"); wh.Label = "EFIS %s White Parts" % side; grp.addObject(wh)
@@ -587,6 +604,7 @@ def build(side):
             if o.isDerivedFrom("App::Origin") or o.isDerivedFrom("App::DatumElement"):
                 continue
             o.Visibility = o is b.Tip
+    doc.saveAs(OUT[side])                # a link to another file needs a saved document
     nl = keep_gui.put_links(doc, links, os.path.dirname(OUT[side]))
     rep.append("  links kept: %d of %d" % (nl, len(links)))
     doc.saveAs(OUT[side])

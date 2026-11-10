@@ -1390,7 +1390,11 @@ the panel only where the panel fixes them, everything else on the back.
   board). Its M2 pins widen to 2.03 mm 1.5 mm under the body, wider than the 1.85
   holes, so the body (12.7 × 6.86 × 8.89) sits 1.5 mm off the board and reaches
   Z −2.6; the bushing ends at +6.3 and the lever at +16.5. The 6.6 panel hole fits the
-  bushing. The panel needs pockets for the bodies (not drawn yet). Model
+  bushing. **Pockets drawn (2026-11-10)** in Top and Transparent (`LeverPocket`,
+  `efis_panel.py`): 13.6 × 7.76 (the body plus 0.45 a side), R0.5, from the board up
+  to Z −2.2, so 0.4 over the body and 2.2 of navy left; no overlap with the panel on
+  either EFIS. The lit ring (r 5.7 … 6.3) crosses the pocket at the body's two ends,
+  where the body is under it: those two short arcs may come out dimmer. Model
   `Libraries/3dmodels/100SP3T1B2M2QE.step` (E-Switch), offset 4.7, 0, 1.5 in the
   footprint, which keeps its old name. The
   ADR rotary body reaches the diffuser at −8 and needs only the tab pocket.
@@ -1421,8 +1425,7 @@ the `efis_panel.py` constants (the F/O unit at mirrored X), in four groups:
 * `efis_panel.py` carries the links over when it rebuilds a panel, but not their
   groups: run `efis_assembly.py` and `show_links.py` again after it.
 * Not linked yet: the case, the EFIS back board (its X waits for the SATA cables) and
-  the MODE/RANGE knobs, which are not drawn. The lever pockets in the diffuser are
-  still to draw (see *Bodies in the diffuser*).
+  the MODE/RANGE knobs, which are not drawn.
 
 ## Routing (2026-10-22)
 
