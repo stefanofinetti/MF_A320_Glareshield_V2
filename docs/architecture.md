@@ -1385,8 +1385,14 @@ the panel only where the panel fixes them, everything else on the back.
     that between pads), copper to edge 0.3 (as EFIS_Back).
   * Freerouting runs without its optimizer: on these boards 2.5.0 finished the
     routing, then hung in the optimizer without writing the session.
-* **Bodies in the diffuser:** the levers stand 9 mm off the board (12.7 × 6.86), so
-  their bodies reach Z −4 and the panel needs pockets for them (not drawn yet). The
+* **Bodies in the diffuser:** the ADF/VOR levers are **E-Switch 100SP3T1B2M2QE**
+  (2026-11-10, the user's part: ON-OFF-ON, plain Ø6.19 bushing, no nut, held by the
+  board). Its M2 pins widen to 2.03 mm 1.5 mm under the body, wider than the 1.85
+  holes, so the body (12.7 × 6.86 × 8.89) sits 1.5 mm off the board and reaches
+  Z −2.6; the bushing ends at +6.3 and the lever at +16.5. The 6.6 panel hole fits the
+  bushing. The panel needs pockets for the bodies (not drawn yet). Model
+  `Libraries/3dmodels/100SP3T1B2M2QE.step` (E-Switch), offset 4.7, 0, 1.5 in the
+  footprint, which keeps its old name. The
   ADR rotary body reaches the diffuser at −8 and needs only the tab pocket.
 
 ### EFIS assemblies (2026-11-10)

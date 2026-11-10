@@ -638,7 +638,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "100SP1T1B4M2QE"
+		(property "MPN" "100SP3T1B2M2QE"
 			(at 5.08 12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -686,7 +686,7 @@
 				(justify left)
 			)
 		)
-		(property "DK_Detail_Page" "/product-detail/en/e-switch/100SP1T1B4M2QE/EG2355-ND/378824"
+		(property "DK_Detail_Page" "/product-detail/en/e-switch/100SP3T1B2M2QE"
 			(at 5.08 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
