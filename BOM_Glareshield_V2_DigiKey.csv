@@ -19,7 +19,6 @@ Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Refe
 9,RC1206FR-07560KL,Yageo,,Resistor 560k 1% 1206
 1,RC1206FR-07620RL,Yageo,,Resistor 620R 1% 1206
 11,4609X-101-103LF,Bourns,,Resistor network 8 x 10k bussed SIP-9
-200,ASMD-CWG7-NX7G2,Broadcom,516-ASMD-CWG7-NX7G2CT-ND,LED warm white 3014 on the 1206 pads (backlight); 140 needed
 3,AO3401A,AOS,785-1001-1-ND,P-MOSFET 30V SOT-23
 6,AO3400A,AOS,785-1000-1-ND,N-MOSFET 30V SOT-23
 7,B4P-VH(LF)(SN),JST,455-B4P-VH-ND,"JST VH 4-pin header, vertical (FCU J10, hub J7/J8, EFIS J6, EFIS back J3)"
