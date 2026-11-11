@@ -75,6 +75,14 @@ ELSEWHERE = {"MF-RHT050": "in hand", "MF-RHT070": "out of stock at LCSC: the use
              "MF-RHT200": "in hand", "CY7C65632-48AXC": "DigiKey order (LCSC not checked)", "649 1%": "DigiKey order (LCSC not checked)", "Tactile 6 x 6 mm, H 5 mm (TE 1825910-6)": "in hand",
              "USB-B receptacle, horizontal THT": "in hand",
              "DC jack 2.1/5.5 mm, PJ-102A footprint": "in hand, same jacks as V1, RMP and OVHD"}
+# Parts the user already owns (2026-11-10/11): left out of the upload even though LCSC sells them.
+OWNED = {"TCA9548A": "in hand", "TLC5927": "in hand", "TPS2115A": "in hand",
+         "100uF/25V": "in hand", "100uF/16V": "in hand",
+         "LED 1206 green": "in hand (AliExpress)", "LED 1206 indicator (12V)": "in hand (green, AliExpress)",
+         "LED 1206 indicator (5V LED)": "in hand (green, AliExpress)", "LED 1206 indicator (5V LOGIC)": "in hand (green, AliExpress)",
+         "RP2040-Zero": "in hand", "SATA 7P male 180 deg DIP": "in hand",
+         "LED 1206 warm white": "about 120 in hand (AliExpress), the boards need 140"}
+ELSEWHERE.update(OWNED)
 # Backlight LEDs: at least 200, enough for every board and for mistakes
 BACKLIGHT_MIN = 200
 # Pin headers are bought as 1 x 40 strips and cut.
@@ -92,6 +100,8 @@ for sheet, n in copies.items():
         if r[0].startswith("Pin header"):
             w = int(r[0].split()[2].split("x")[1])
             pins[r[0].split()[-1]] += w * qty
+        elif r[0] in OWNED:
+            skipped[r[0]] = skipped.get(r[0], 0) + qty
         elif key in LCSC:
             need[LCSC[key]] = need.get(LCSC[key], 0) + qty
         else:
@@ -100,7 +110,8 @@ for k, p in pins.items():
     if p:
         need[HEADERS[k]] = -(-p // 40)
 bl = LCSC[("LED 1206 warm white", "1206")]
-need[bl] = max(need.get(bl, 0), BACKLIGHT_MIN)
+if "LED 1206 warm white" not in OWNED:
+    need[bl] = max(need.get(bl, 0), BACKLIGHT_MIN)
 
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
