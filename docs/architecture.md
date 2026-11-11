@@ -177,7 +177,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | Does `N_FCU_LIGHTING` exist? Check in sim, aircraft cold & dark then powered | Stefano |
 | RP2040-Zero, checked on the real module (2026-11-06): 18 × 23.5, 9 + 9 + 5 contacts, GPIO map right, window widened at the USB end. The 3V3 regulator is unmarked (a clone): bench test, 3V3 pin loaded with 33 Ω (100 mA) for a few minutes, must stay ≥ 3.2 V. The OLED charge pumps run from +3V8 (TLV758P), not from it | Stefano |
 | SATA receptacle footprint: done from the Assmann drawing (2026-11-01). Still to measure: SATA plug and cable, KCD1 rockers, for the case pockets | parts in hand |
-| Relay: Omron G5V-2-DC12, LCSC C28089, bought with the LCSC order. The KiCad footprint follows the datasheet: nothing to measure | LCSC |
+| Relay: Omron G5V-2-DC12, DigiKey 39-G5V-2DC12-ND, on the DigiKey order. The KiCad footprint follows the datasheet: nothing to measure | DigiKey |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
 | EFIS_Back J1 to −14, once the 15 cm SATA cables are in hand and measured (Hub and EFIS_Back boards routed 2026-11-02) | cables |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
