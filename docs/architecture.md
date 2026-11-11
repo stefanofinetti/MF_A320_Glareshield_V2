@@ -955,6 +955,8 @@ positions are at rest.
   about 0.15–0.20 mm under the model, so the model is drawn oversize:
   * insert holes Ø3.35 (Ø3.2 printed 3.05–3.10; the insert needs 3.15);
   * ALT ball pocket `Pocket019` Ø2.35 × 4.5 (Ø2.1 printed 1.91);
+    the detent springs arrived 2026-11-11 and fit the printed pocket
+    exactly, neither tight nor loose: keep Ø2.35;
   * rotor magnet pocket `Pocket002` Ø2.35 × 1, ball notches `Hole` Ø2.0 × 0.5
     (the test rotor measured 2.08).
 * **`3D Files/Hardware.FCStd`:** two Std Parts on their own axes, with Z = 0
