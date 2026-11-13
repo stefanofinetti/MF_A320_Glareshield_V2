@@ -179,7 +179,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | SATA receptacle footprint: done from the Assmann drawing (2026-11-01). Still to measure: SATA plug and cable, KCD1 rockers, for the case pockets | parts in hand |
 | Relay: Omron G5V-2-DC12, DigiKey 39-G5V-2DC12-ND, on the DigiKey order. The KiCad footprint follows the datasheet: nothing to measure | DigiKey |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
-| EFIS_Back J1 to −14, once the 15 cm SATA cables are in hand and measured (Hub and EFIS_Back boards routed 2026-11-02) | cables |
+| ~~EFIS_Back J1 to −14, once the 15 cm SATA cables are in hand and measured~~ done 2026-11-13: the cable sticks out 95 mm from the FCU case to the far end of its plug, so J1 sits 92 mm from the FCU-side flank (X ∓15.5), at −14 on the board, re-placed and re-routed | cables |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
 | EFIS: section boards placed and routed (2026-11-03); OLED carriers routed (2026-11-05); still to do: panel pockets for the lever and rotary bodies, measure the ADR rotary | together |
 
@@ -233,7 +233,7 @@ unconnected, parity clean, 27 values on the silkscreen).
 * Back edge, seen from behind: DC jack (board X +22), USB-B (X 0), then the
   source rocker in the wall above J6 (about X −24). Front edge: J2 USB-A to the
   Zero, J3 power to the section board.
-* Underneath: J1 SATA at X −26, Z −52, turned like the hub's; C1, C8, F2 and F1
+* Underneath: J1 SATA at X −14, Z −52 (moved from −26 on 2026-11-13, so that the board fits both cases), turned like the hub's; C1, C8, F2 and F1
   (bent over 50°). A strip across the whole underside at Z −52 ± 9.7 stays free
   for the floor rib over the cable channel, which runs to +X on EFIS L and to
   −X on EFIS R: the same board serves both.
@@ -1373,9 +1373,12 @@ the panel only where the panel fixes them, everything else on the back.
     16 × 14 zone for a 90° plug;
   * **parts over 4.5 mm stay above Y −10** (electrolytics, J6, the SIP-9 networks) and
     out of the back board's USB-A plug: the back board's front edge is 4.9 mm behind
-    this board. Its X comes from the planned 15 cm SATA cables (EFIS_Back J1 at −14,
-    90 mm from the FCU-side flank): if the cables change, re-check `SATA_X` in the
-    script.
+    this board. Its X comes from the real 15 cm SATA cables (measured 2026-11-13: 95 mm
+    from the FCU case to the far end of the plug head, head 6 mm centred on the socket),
+    so EFIS_Back J1 is 92 mm from the FCU-side flank: X −15.5 on the Captain's unit,
+    +15.5 on the F/O's, at −14 on the back board, whose centre is then at X −1.5 / +29.5.
+    The back board's USB-A plug zone moved 2 mm with it: only SMD parts are under it
+    on both section boards, so they were not changed.
 * **Routed (2026-11-03)** with `route_board.sh` + `finish_board.py`, both boards:
   0 copper violations, schematic parity clean, values on the silkscreen.
   * **GND closed (2026-11-05)** by `gnd_islands.py` (w=0.15 via=0.5, the board
@@ -1428,7 +1431,7 @@ the `efis_panel.py` constants (the F/O unit at mirrored X), in four groups:
   saves, and writes views to `Renders/` (not committed).
 * `efis_panel.py` carries the links over when it rebuilds a panel, but not their
   groups: run `efis_assembly.py` and `show_links.py` again after it.
-* Not linked yet: the case, the EFIS back board (its X waits for the SATA cables) and
+* Not linked yet: the case, the EFIS back board (centre at X −1.5 Captain, +29.5 F/O, from 2026-11-13) and
   the MODE/RANGE knobs, which are not drawn.
 
 ## Routing (2026-10-22)

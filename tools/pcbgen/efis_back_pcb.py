@@ -55,7 +55,7 @@ to_back_wall("J5", 22.0, 0)          # DC jack, PJ-102A: mouth to the back at 0 
 to_back_wall("J4", 0.0, 90)          # USB-B: mouth to the back at 90 deg
 to_front_edge("J2", -14.0, 0)        # USB-A vertical to the Zero, front edge
 to_front_edge("J3", 10.0, 0)         # JST VH power to the section board, front edge
-k.put("J1", -26.0, SATA_Y, rot=90, back=True)        # SATA, underneath, turned like the hub's
+k.put("J1", -14.0, SATA_Y, rot=90, back=True)        # SATA, underneath, turned like the hub's; at -14 the board fits both cases (2026-11-13)
 holes = [(X0 + 3.5, 23.0), (X1 - 3.5, 23.0), (X0 + 3.5, 62.0), (X1 - 3.5, 62.0)]
 for i, (X, Y) in enumerate(holes):
     k.put(f"H{i + 1}", X, Y)

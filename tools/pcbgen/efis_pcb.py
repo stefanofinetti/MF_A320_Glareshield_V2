@@ -19,10 +19,12 @@ BX, BY = geo["baro"]
 s = 1 if BX < 0 else -1                      # +1 Captain, -1 F/O
 STR = 3                                      # LEDs per panel string, as the backlight sheet
 # The back board (EFIS_Back) lies under this board, its front edge 4.9 mm behind our back
-# face. Where it sits along X follows its SATA socket J1: with 15 cm cables J1 is 90 mm from
-# the FCU-side flank (X -13.5 on the Captain's unit, +13.5 on the F/O's), and on the board
-# J1 moves to -14 (docs/architecture.md); the board is translated, never mirrored.
-SATA_X = -13.5 * s
+# face. Where it sits along X follows its SATA socket J1. The real 15 cm cable sticks out
+# 95 mm from the FCU case to the far end of its plug head (measured 2026-11-13), and the
+# head is 6 mm wide, centred on the socket: J1 is 92 mm from the FCU-side flank (X -15.5 on
+# the Captain's unit, +15.5 on the F/O's), at -14 on the board; the board is translated,
+# never mirrored.
+SATA_X = -15.5 * s
 BACK_C = SATA_X + 14.0                       # back board centre
 J2X, J3X = BACK_C - 14.0, BACK_C + 10.0      # its USB-A to the Zero and its power header
 TALL_Y = -10.0                               # back parts taller than 4.5 mm stay above this Y:
