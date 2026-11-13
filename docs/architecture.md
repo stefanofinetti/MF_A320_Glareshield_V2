@@ -181,6 +181,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | LED colour and Vf on the bench, then the string resistors | Stefano |
 | ~~EFIS_Back J1 to −14, once the 15 cm SATA cables are in hand and measured~~ done 2026-11-13: the cable sticks out 95 mm from the FCU case to the far end of its plug, so J1 sits 92 mm from the FCU-side flank (X ∓15.5), at −14 on the board, re-placed and re-routed | cables |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
+| EFIS cases drawn (2026-11-13, `case_efis.py`): print one and check the panel inserts, the back board, the openings and the SATA channel against the FCU case | Stefano |
 | EFIS: section boards placed and routed (2026-11-03); OLED carriers routed (2026-11-05); still to do: panel pockets for the lever and rotary bodies, measure the ADR rotary | together |
 
 ## Hub_Power — schematic 0.1 (2026-10-17)
@@ -1242,8 +1243,8 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
     * The plate is `3D Files/Joint_Plate.FCStd` (STL in `STL Files/`):
       30 × 12 × 3, R2 corners, two Ø3.4 holes 15 apart, countersunk Ø6.5 × 90°
       for DIN 7991 M3 × 8, flush with the case faces. Two per joint, four in all.
-    * **The EFIS cases need the same seats on their FCU-side flank,** at the
-      same Z −31 and Y +20.
+    * **The EFIS cases have the same seats on their FCU-side flank,** at the
+      same Z −31 and Y +20 (drawn 2026-11-13, see *EFIS cases*).
   * **Two Ø4 locating pins** in the touching flanks, with matching holes.
     They keep the front panels exactly flush, which the screw clearance
     alone would not.
@@ -1330,7 +1331,34 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
     that guided them, with the heat taken through the screw. The user is happy with
     that method for bosses an upright iron cannot reach. No inserts fed from outside:
     they leave a hole in the outer face;
-  * still to draw: the joint plates to the EFIS (with the EFIS case).
+  * the joint seats to the EFIS are drawn on both sides (2026-11-13).
+* **EFIS cases** (2026-11-13): `3D Files/Case_EFIS_L.FCStd` and `Case_EFIS_R.FCStd`,
+  drawn by `tools/freecad/case_efis.py` (FreeCADCmd, both files from scratch, an App::Part
+  with one PartDesign Body, sketch + Pad/Pocket only, colours kept by `keep_gui`).
+  The outline is read from `efis_panel.py`, so it follows the panel. Everything else
+  copies the FCU case:
+  * the same sections: Z −12 to −69, lip inset 1.15 to −15.5, walls and floor 2.5,
+    back wall −66 … −69;
+  * **panel screws:** the four corners where the board is notched 7 × 7 are columns from
+    the walls to 0.3 inside the notch, full depth, with a 1.5 chamfer towards the board.
+    All four take the FCU's bottom insert (OD 4.6 × 5.7, hole Ø4.2 × 7). On the outer top
+    corner the wall between the insert hole and the column face towards the board is
+    only about 1.2 mm, because the top comes down there; the column is joined to two walls;
+  * **FCU-side flank:** dowel holes Ø4.1 × 6 at Y ±30, Z −25 with teardrop bosses, and the
+    two joint-plate seats (bottom at Z −31, back at Y +20) with their inserts and bosses,
+    as on the FCU case. **The cases touch** and are held by the Ø4 dowels and the plates;
+  * **back board:** four Ø6 teardrop bosses from the floor to Y −30.6, Ø2.2 × 8 pilots for
+    M2.5 thread-forming screws (no inserts), board centre at X −1.5 (Captain) / +29.5 (F/O);
+  * **back wall:** DC jack and USB-B openings (body + 0.5, from the board top to about
+    Y −17.5) and the KCD1 rocker cut-out 19.1 × 13.2 over J6, wall thinned to 2.5 for 3 mm round it;
+  * **SATA:** plug pocket under J1 (X ∓15.5, Z −52) and the cable channel from it out
+    through the FCU-side flank, with the rib over it, as on the FCU case. The channel meets
+    the FCU's at the same Z −52;
+  * prints with the back wall on the bed, nothing towards −Z beyond 45°;
+  * checked (FreeCADCmd): one valid solid each, about 110 cm³; no overlap with the EFIS
+    section board or the back board STEP; every pocket, hole and boss probed;
+  * not done: the case is not linked into `EFIS_L.FCStd` / `EFIS_R.FCStd`, and it has not
+    been printed.
 
 ## EFIS section boards (2026-11-03)
 
