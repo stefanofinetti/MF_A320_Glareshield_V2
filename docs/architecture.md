@@ -181,7 +181,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | LED colour and Vf on the bench, then the string resistors | Stefano |
 | ~~EFIS_Back J1 to −14, once the 15 cm SATA cables are in hand and measured~~ done 2026-11-13 (J1 at −14 on the board, re-placed and re-routed). Position in the case corrected 2026-11-14: both cables are 181 mm head to head, so on both joints the plug pockets' ends (the plug stops) are 181.8 mm apart; the FCU's end 84.4 (left) and 88.4 mm (right) from their flanks, so J1 is 94 mm from the FCU-side flank on the Captain's unit (X −17.5) and 90 mm on the F/O's (X +13.5) | cables |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
-| EFIS cases drawn (2026-11-13, `case_efis.py`): print one and check the panel inserts, the back board, the openings and the SATA channel against the FCU case | Stefano |
+| EFIS cases drawn (2026-11-13, `case_efis.py`), both printed 2026-11-14: SATA cables fit on both sides. Still to check: the panel inserts, the back board, the openings | Stefano |
 | EFIS: section boards placed and routed (2026-11-03); OLED carriers routed (2026-11-05); still to do: panel pockets for the lever and rotary bodies, measure the ADR rotary | together |
 
 ## Hub_Power — schematic 0.1 (2026-10-17)
@@ -1357,8 +1357,8 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
   * prints with the back wall on the bed, nothing towards −Z beyond 45°;
   * checked (FreeCADCmd): one valid solid each, about 110 cm³; no overlap with the EFIS
     section board or the back board STEP; every pocket, hole and boss probed;
-  * not done: the case is not linked into `EFIS_L.FCStd` / `EFIS_R.FCStd`, and it has not
-    been printed.
+  * printed 2026-11-14: the SATA cables fit on both sides. Not linked into
+    `EFIS_L.FCStd` / `EFIS_R.FCStd` yet.
 
 ## EFIS section boards (2026-11-03)
 
@@ -1415,6 +1415,8 @@ the panel only where the panel fixes them, everything else on the back.
     J1 at 92 on both sides: 179.8 on the left (cable slack) and 183.8 on the right (short).
     The routed section boards keep their placement (J6 2 mm off the back board's J3, on a
     cable); checked, the back board still clears the section boards by 1.23 mm.
+    **Checked on the print (2026-11-14, the user):** both EFIS cases printed, both SATA cables
+    sit perfectly on the left and on the right.
     The back board's USB-A plug zone moved 2 mm with it: only SMD parts are under it
     on both section boards, so they were not changed.
 * **Routed (2026-11-03)** with `route_board.sh` + `finish_board.py`, both boards:
