@@ -64,12 +64,11 @@ BOTTOM_Z, BACK_Y = -31.0, 20.0
 # back board (EFIS_Back.kicad_pcb, KiCad x = 100 + X, y = 166 + Z, X from the board centre)
 # J1 from the panel centre, towards the FCU, per unit (s = +1 Captain, -1 F/O). The FCU's
 # receptacles are not symmetric: J4 (EFIS L) at X -49 is 81 mm from its flank, J5 (EFIS R) at
-# X +45 is 85 mm (the user measured 83 and 86 on the print, 2026-11-14). The cable is the same,
-# so J1 sits 4 mm further from the flank on the Captain's unit. With both at 92 mm the cable was
-# slack on the left and too short on the right, so plug to plug it is between 173 and 177:
-# 175 is taken, J1 at 94 mm (Captain) and 90 mm (F/O) from the FCU-side flank.
-SATA_X = {1: 17.5, -1: 13.5}
-J1_ON_BOARD = -14.0                  # so the board centre is at J1 - J1_ON_BOARD (Captain -3.5, F/O +27.5)
+# X +45 is 85 mm (the user measured 83 and 86 on the print, 2026-11-14). The 95 mm protrusion
+# (2026-11-13) was measured on the FCU's RIGHT side, so the F/O's J1 stays 92 mm from its
+# FCU-side flank, and the Captain's is 3 mm further (the user's measured difference): 95 mm.
+SATA_X = {1: 18.5, -1: 15.5}
+J1_ON_BOARD = -14.0                  # so the board centre is at J1 - J1_ON_BOARD (Captain -4.5, F/O +29.5)
 BOARD_UNDER, BOARD_TOP = -30.6, -29.0
 BOARD_HOLES = [(-36.5, -23.0), (36.5, -23.0), (-36.5, -62.0), (36.5, -62.0)]   # (X on the board, Z)
 BOSS_D, PILOT_D, PILOT_DEPTH = 6.0, 2.2, 8.0
@@ -275,7 +274,7 @@ def build(side):
     feats.append(extrude(body, "Pocket", "Joint_BackInsert_Pocket", sk, INSERT_DEPTH, V(0, 0, 1)))
 
     # back board: the board centre follows its SATA socket
-    jx = -s * SATA_X[s]                             # J1 (Captain -17.5, F/O +13.5)
+    jx = -s * SATA_X[s]                             # J1 (Captain -18.5, F/O +15.5)
     bc = jx - J1_ON_BOARD
     sk = at(body, "BackBoard_Bosses", "XZ_Plane", FLOOR_IN - 0.5)
     for hx, hz in BOARD_HOLES:
