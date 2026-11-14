@@ -64,13 +64,14 @@ BOTTOM_Z, BACK_Y = -31.0, 20.0
 # back board (EFIS_Back.kicad_pcb, KiCad x = 100 + X, y = 166 + Z, X from the board centre)
 # J1 from the panel centre, towards the FCU, per unit (s = +1 Captain, -1 F/O). The FCU's
 # receptacles are not symmetric: J4 (EFIS L) at X -49 is 81 mm from its flank, J5 (EFIS R) at
-# X +45 is 85 mm, but the printed FCU is what counts: the user measures the plug's far end
-# 83 mm from the flank on the left and 86 on the right (2026-11-14). Both SATA cables are
-# 181 mm head to head (outside to outside), = 86 + the 95 mm protrusion measured on the RIGHT
-# (2026-11-13). So the F/O's J1 is 95 - 3 = 92 mm from its FCU-side flank, and on the left the
-# cable sticks out 181 - 83 = 98: the Captain's J1 is 95 mm.
-SATA_X = {1: 18.5, -1: 15.5}
-J1_ON_BOARD = -14.0                  # so the board centre is at J1 - J1_ON_BOARD (Captain -4.5, F/O +29.5)
+# X +45 is 85 mm; their pockets end (the plug's stop) 84.4 and 88.4 mm from the flanks. Both
+# SATA cables are 181 mm head to head, outside to outside (measured 2026-11-14), so on both
+# joints the two pocket ends must be 181 + 2 x 0.4 = 181.8 mm apart: the EFIS pocket ends at
+# 97.4 (Captain) and 93.4 mm (F/O) from the FCU-side flank, J1 at 94 and 90 mm.
+FCU_POCKET_END = {1: 84.4, -1: 88.4}
+SATA_RUN = 181.0 + 2 * 0.4           # pocket end to pocket end
+SATA_X = {k: SATA_RUN - e - 3.0 - 0.4 - 76.5 for k, e in FCU_POCKET_END.items()}   # 17.5, 13.5
+J1_ON_BOARD = -14.0                  # so the board centre is at J1 - J1_ON_BOARD (Captain -3.5, F/O +27.5)
 BOARD_UNDER, BOARD_TOP = -30.6, -29.0
 BOARD_HOLES = [(-36.5, -23.0), (36.5, -23.0), (-36.5, -62.0), (36.5, -62.0)]   # (X on the board, Z)
 BOSS_D, PILOT_D, PILOT_DEPTH = 6.0, 2.2, 8.0
@@ -276,7 +277,7 @@ def build(side):
     feats.append(extrude(body, "Pocket", "Joint_BackInsert_Pocket", sk, INSERT_DEPTH, V(0, 0, 1)))
 
     # back board: the board centre follows its SATA socket
-    jx = -s * SATA_X[s]                             # J1 (Captain -18.5, F/O +15.5)
+    jx = -s * SATA_X[s]                             # J1 (Captain -17.5, F/O +13.5)
     bc = jx - J1_ON_BOARD
     sk = at(body, "BackBoard_Bosses", "XZ_Plane", FLOOR_IN - 0.5)
     for hx, hz in BOARD_HOLES:

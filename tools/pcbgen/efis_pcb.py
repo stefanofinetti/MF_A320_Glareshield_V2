@@ -21,13 +21,13 @@ STR = 3                                      # LEDs per panel string, as the bac
 # The back board (EFIS_Back) lies under this board, its front edge 4.9 mm behind our back
 # face. Where it sits along X follows its SATA socket J1. The real 15 cm cable sticks out
 # 95 mm from the FCU case's RIGHT side to the far end of its plug head (measured 2026-11-13);
-# on the left it sticks out 3 mm more (both cables 181 mm head to head; on the printed FCU the
-# plug's far end is 83 mm from the left flank, 86 from the right). So the F/O's J1 is 92 mm
-# from the FCU-side flank (X +15.5) and the Captain's 95 mm (X -18.5), 2026-11-14 (see
-# case_efis.py), at -14 on the board; the board is translated, never mirrored. The routed
-# Captain board was placed with J1 at 92 mm: its J6 is 3 mm off the back board's J3 (a cable,
-# no matter); the back board's new place was checked.
-SATA_X = -18.5 if s == 1 else 15.5
+# both cables are 181 mm head to head, and the FCU's pockets end 84.4 (left) and 88.4 mm (right)
+# from their flanks: so the pocket ends are 181.8 apart on both joints, J1 94 mm from the
+# FCU-side flank on the Captain's unit (X -17.5) and 90 mm on the F/O's (X +13.5), 2026-11-14
+# (see case_efis.py), at -14 on the board; the board is translated, never mirrored. The routed
+# boards were placed with J1 at 92 mm: J6 is 2 mm off the back board's J3 (a cable, no
+# matter); the back board's new place was checked.
+SATA_X = -17.5 if s == 1 else 13.5
 BACK_C = SATA_X + 14.0                       # back board centre
 J2X, J3X = BACK_C - 14.0, BACK_C + 10.0      # its USB-A to the Zero and its power header
 TALL_Y = -10.0                               # back parts taller than 4.5 mm stay above this Y:
