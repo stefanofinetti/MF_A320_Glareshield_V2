@@ -179,7 +179,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | SATA receptacle footprint: done from the Assmann drawing (2026-11-01). Still to measure: SATA plug and cable, KCD1 rockers, for the case pockets | parts in hand |
 | Relay: Omron G5V-2-DC12, DigiKey 39-G5V-2DC12-ND, on the DigiKey order. The KiCad footprint follows the datasheet: nothing to measure | DigiKey |
 | LED colour and Vf on the bench, then the string resistors | Stefano |
-| ~~EFIS_Back J1 to −14, once the 15 cm SATA cables are in hand and measured~~ done 2026-11-13 (J1 at −14 on the board, re-placed and re-routed). Position in the case corrected 2026-11-14: the 95 mm was measured on the FCU's right side, the two cables are identical, and the FCU's J4/J5 are 81/85 mm from their flanks, so J1 is 92 mm from the FCU-side flank on the F/O's unit (X +15.5) and 96 mm on the Captain's (X −19.5): plug heads 183 mm apart outside to outside on both sides | cables |
+| ~~EFIS_Back J1 to −14, once the 15 cm SATA cables are in hand and measured~~ done 2026-11-13 (J1 at −14 on the board, re-placed and re-routed). Position in the case corrected 2026-11-14: both cables are 181 mm head to head; on the printed FCU the plug's far end is 86 mm from the right flank (+ the 95 mm protrusion = 181) and 83 mm from the left, so J1 is 92 mm from the FCU-side flank on the F/O's unit (X +15.5) and 95 mm on the Captain's (X −18.5) | cables |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
 | EFIS cases drawn (2026-11-13, `case_efis.py`): print one and check the panel inserts, the back board, the openings and the SATA channel against the FCU case | Stefano |
 | EFIS: section boards placed and routed (2026-11-03); OLED carriers routed (2026-11-05); still to do: panel pockets for the lever and rotary bodies, measure the ADR rotary | together |
@@ -1348,10 +1348,10 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
     two joint-plate seats (bottom at Z −31, back at Y +20) with their inserts and bosses,
     as on the FCU case. **The cases touch** and are held by the Ø4 dowels and the plates;
   * **back board:** four Ø6 teardrop bosses from the floor to Y −30.6, Ø2.2 × 8 pilots for
-    M2.5 thread-forming screws (no inserts), board centre at X −5.5 (Captain) / +29.5 (F/O);
+    M2.5 thread-forming screws (no inserts), board centre at X −4.5 (Captain) / +29.5 (F/O);
   * **back wall:** DC jack and USB-B openings (body + 0.5, from the board top to about
     Y −17.5) and the KCD1 rocker cut-out 19.1 × 13.2 over J6, wall thinned to 2.5 for 3 mm round it;
-  * **SATA:** plug pocket under J1 (Captain X −19.5, F/O X +15.5, Z −52) and the cable
+  * **SATA:** plug pocket under J1 (Captain X −18.5, F/O X +15.5, Z −52) and the cable
     channel from it out through the FCU-side flank, with the rib over it, as on the FCU case. The channel meets
     the FCU's at the same Z −52;
   * prints with the back wall on the bed, nothing towards −Z beyond 45°;
@@ -1404,16 +1404,16 @@ the panel only where the panel fixes them, everything else on the back.
     this board. Its X comes from the real 15 cm SATA cables (measured 2026-11-13: 95 mm
     from the FCU case to the far end of the plug head, head 6 mm centred on the socket),
     and J1 sits at −14 on the back board.
-    **Corrected 2026-11-14:** the 95 mm was measured on the FCU's **right** side, and the two
-    SATA cables are identical. The FCU's receptacles are not symmetric: J4 (EFIS L) at X −49
-    is 81 mm from its flank, J5 (EFIS R) at X +45 is 85 mm (the user measured the slots at
-    83 and 86 on the print). With J1 at 92 mm on both units the cable was slack on the left.
-    J1 is 92 mm from the FCU-side flank on the F/O's unit (X +15.5, board centre +29.5) and
-    96 mm on the Captain's (X −19.5, board centre −5.5). With the units joined, on both sides:
-    receptacle centres 177 mm apart, plug heads 183 mm outside to outside, groove (pocket end
-    to pocket end) 183.8 mm. The routed Captain section board keeps its placement (J6 4 mm off
-    the back board's J3, on a cable); checked, the back board still clears the section boards
-    by 1.23 mm.
+    **Corrected 2026-11-14:** the 95 mm was measured on the FCU's **right** side. Both SATA
+    cables measure **181 mm** head to head, outside to outside: 86 (the plug's far end from the
+    FCU's right flank, measured on the print) + 95. On the printed FCU the left plug's far end
+    is 83 mm from its flank (the model says 84 and 88: the print wins), so on the left the
+    cable sticks out 98 mm. J1 is 92 mm from the FCU-side flank on the F/O's unit (X +15.5,
+    board centre +29.5) and 95 mm on the Captain's (X −18.5, board centre −4.5); the EFIS
+    pocket's far end is 95.4 / 98.4 mm from that flank. The first EFIS L print had J1 at 92
+    (pocket end at 95.4), so the cable was slack there. The routed Captain section board keeps
+    its placement (J6 3 mm off the back board's J3, on a cable); checked, the back board still
+    clears the section boards by 1.23 mm.
     The back board's USB-A plug zone moved 2 mm with it: only SMD parts are under it
     on both section boards, so they were not changed.
 * **Routed (2026-11-03)** with `route_board.sh` + `finish_board.py`, both boards:
@@ -1468,7 +1468,7 @@ the `efis_panel.py` constants (the F/O unit at mirrored X), in four groups:
   saves, and writes views to `Renders/` (not committed).
 * `efis_panel.py` carries the links over when it rebuilds a panel, but not their
   groups: run `efis_assembly.py` and `show_links.py` again after it.
-* Not linked yet: the case, the EFIS back board (centre at X −5.5 Captain, +29.5 F/O, from 2026-11-14) and
+* Not linked yet: the case, the EFIS back board (centre at X −4.5 Captain, +29.5 F/O, from 2026-11-14) and
   the MODE/RANGE knobs, which are not drawn.
 
 ## Routing (2026-10-22)
