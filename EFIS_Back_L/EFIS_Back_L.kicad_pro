@@ -504,7 +504,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "EFIS_Back.kicad_pro",
+    "filename": "EFIS_Back_L.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -588,7 +588,7 @@
       "plot": "",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "EFIS_Back.step",
+      "step": "EFIS_Back_L.step",
       "svg": "",
       "vrml": ""
     },
@@ -723,8 +723,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "EFIS_Back.kicad_sch",
-        "name": "EFIS_Back",
+        "filename": "EFIS_Back_L.kicad_sch",
+        "name": "EFIS_Back_L",
         "uuid": "1a585869-3bcb-4fdd-b673-43a6eea405f6"
       }
     ],

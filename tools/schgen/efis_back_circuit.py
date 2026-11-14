@@ -1,10 +1,13 @@
-"""EFIS back board: SATA link from the FCU, or its own USB and 12 V, selected by a rocker switch."""
+"""EFIS back board: SATA link from the FCU, or its own USB and 12 V, selected by a rocker switch.
+
+Writes EFIS_Back_L/EFIS_Back_L.kicad_sch; EFIS_Back_R is a copy of it (the same circuit, one
+board per unit since 2026-11-14): copy it over, replacing the project name, never edit both."""
 import sys
 import schgen as g
 from schgen import place, text, R, C, CP, PF, LEDR, flag
 
 OUT, LIB = sys.argv[1], sys.argv[2]
-g.PROJ = "EFIS_Back"
+g.PROJ = "EFIS_Back_L"
 g.LOCAL_LIBS["GSV2"] = LIB
 
 R78 = "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT"

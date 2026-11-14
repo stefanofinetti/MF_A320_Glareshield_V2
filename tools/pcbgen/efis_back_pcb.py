@@ -1,32 +1,40 @@
-"""Place the EFIS back board (EFIS_Back), the same board for both EFIS units.
+"""Place an EFIS back board: EFIS_Back_L (Captain) or EFIS_Back_R (F/O).
 
-    python.exe tools/pcbgen/efis_back_pcb.py efis_back.net EFIS_Back/EFIS_Back.kicad_pcb
+    python.exe tools/pcbgen/efis_back_pcb.py efis_back.net EFIS_Back_L/EFIS_Back_L.kicad_pcb L
 
 Like the hub: the board lies flat on bosses, top side up, its underside 14.9 mm
 above the outer floor face (the mated SATA is 14.6, its plug 0.3 mm inside the
-floor), its back edge 0.5 mm off the back wall's inner face. Coordinates are
-the case's with the board centred on X 0: X to the right seen from the front,
-Z towards the back (negative), the back wall from Z -66 to -69 as on the FCU.
-Each EFIS case puts the board where its SATA cable needs it (about 14-15 cm
-from the flank facing the FCU), so only X shifts.
-KiCad top view = seen from above, the back wall at the top:
+floor), its back edge 0.5 mm off the back wall's inner face (wall Z -66 ... -69).
+Coordinates are the CASE's (X 0 = panel centre, X to the right seen from the front,
+Z towards the back, negative): the drill origin is case X 0, Z 0, so each STEP drops
+into its case with only the -90 deg turn about X and the Y -30.6 move.
     KiCad x = 100 + X,  KiCad y = 166 + Z      (Kit coordinates: X, -Z)
+
+Two boards, one schematic (2026-11-14). The SATA cables fix J1 at X -17.5 (Captain)
+and +13.5 (F/O), Z -52 (case_efis.py). Each unit's BARO push/pull stack hangs over
+the floor from Y -27.7 at X -64.4 ... -32.4 (Captain) or +32.4 ... +64.4 (F/O), only
+1.3 mm above the board top, so no part may sit under it: one board shifted between the
+two cases cannot do that (the parts would have to fit a 31.8 mm strip round J1).
+Each board stops 1.4 mm short of its own stack and grows towards the other side.
+J2 (USB-A to the Zero) sits near J1, its plug clear of the section board's tall parts
+(efis_back_layout.py).
 On top: connectors, regulators, relay, SMD. Underneath: the SATA socket J1
 (turned 90 deg like the hub's, so the UP-DOWN plug sends the cable sideways),
 the electrolytics and the PTC fuses (F1 bent over, see mk_bent_fuse_fp.py).
-The floor channel runs from J1 to the flank facing the FCU, which is +X on
-EFIS L and -X on EFIS R: so a strip across the whole underside at J1's Z is
-kept free of parts, for the rib that covers the channel (9.4 mm below the board).
-Back edge: DC jack and USB-B, mouths flush with the wall's outer face; seen
-from behind: jack, USB-B, then the source rocker in the wall, wired to J6.
+A strip across the whole underside at J1's Z is kept free of parts, for the rib
+that covers the floor channel (9.4 mm below the board).
+Back edge: DC jack and USB-B, mouths flush with the wall's outer face, and the source
+rocker in the wall above the board (case_efis.py), wired to J6 just in front of it.
 Front edge: J2 USB-A to the Zero and J3 power to the section board.
 """
 import os, sys
 import pcbnew
 from pcbkit import Kit, refkey, EDGE, LIBS, KFP
 
-NET, OUT = sys.argv[1:3]
-X0, X1, Y0, Y1 = -40.0, 40.0, 19.5, 65.5            # Kit coordinates (Y = -Z)
+NET, OUT, SIDE = sys.argv[1:4]
+from efis_back_layout import UNIT as _U, holes as _holes, FRONT_Z, BACK_Z
+UNIT = _U[SIDE]
+X0, X1, Y0, Y1 = UNIT["x0"], UNIT["x1"], -FRONT_Z, -BACK_Z     # Kit coordinates (Y = -Z)
 WALL_OUT = 69.0                                      # outer face of the back wall
 SATA_Y = 52.0                                        # J1 centre, as on the hub
 RIB = (SATA_Y - 9.15 - 0.5, SATA_Y + 9.15 + 0.5)     # floor rib under the cable (18.3 wide) + 0.5
@@ -51,12 +59,12 @@ def to_front_edge(ref, X, rot):
 
 
 # ---- fixed parts ---------------------------------------------------------------
-to_back_wall("J5", 22.0, 0)          # DC jack, PJ-102A: mouth to the back at 0 deg
-to_back_wall("J4", 0.0, 90)          # USB-B: mouth to the back at 90 deg
-to_front_edge("J2", -14.0, 0)        # USB-A vertical to the Zero, front edge
-to_front_edge("J3", 10.0, 0)         # JST VH power to the section board, front edge
-k.put("J1", -14.0, SATA_Y, rot=90, back=True)        # SATA, underneath, turned like the hub's; at -14 the board fits both cases (2026-11-13)
-holes = [(X0 + 3.5, 23.0), (X1 - 3.5, 23.0), (X0 + 3.5, 62.0), (X1 - 3.5, 62.0)]
+to_back_wall("J5", UNIT["jack"], 0)      # DC jack, PJ-102A: mouth to the back at 0 deg
+to_back_wall("J4", UNIT["usb_b"], 90)    # USB-B: mouth to the back at 90 deg
+to_front_edge("J2", UNIT["j2"], 0)       # USB-A vertical to the Zero, front edge (efis_back_layout.py)
+to_front_edge("J3", UNIT["j3"], 0)       # JST VH power to the section board, front edge
+k.put("J1", UNIT["j1"], SATA_Y, rot=90, back=True)   # SATA, underneath, turned like the hub's
+holes = [(X, -Z) for X, Z in _holes(SIDE)]
 for i, (X, Y) in enumerate(holes):
     k.put(f"H{i + 1}", X, Y)
 
@@ -137,9 +145,13 @@ for ref in order + rest:
     back = under(ref)
     tx, ty = target(ref)
     if ref == "J6":
-        tx, ty = -24.0, 58.0                        # rocker wires, near the back, rocker side
+        tx, ty = UNIT["rocker"], 38.0               # rocker wires: just in front of the rocker body (Z -49)
+    # its leads come out on the other side: keep them 1.5 mm off the bodies there
+    other = [(x1 - 1.5, y1 - 1.5, x2 + 1.5, y2 + 1.5) for x1, y1, x2, y2 in
+             (k.rect_of(f, pcbnew.F_CrtYd if back else pcbnew.B_CrtYd) for f in k.placed.values() if f.IsFlipped() != back)]
     try:
-        k.pack(ref, tx, ty, occupied(back), inside, rots=(0, 90, 180, 270), back=back, margin=2.0, reach=130.0)
+        k.pack(ref, tx, ty, occupied(back), inside, rots=(0, 90, 180, 270), back=back, margin=2.0, reach=130.0,
+               tht_extra=other)
     except SystemExit:
         for r, f in k.placed.items():
             side = pcbnew.B_CrtYd if f.IsFlipped() else pcbnew.F_CrtYd

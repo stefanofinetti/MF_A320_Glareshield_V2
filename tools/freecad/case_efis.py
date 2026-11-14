@@ -20,11 +20,13 @@ face at -69, with the FCU case's sections:
   * on the flank that touches the FCU: the Ø4 dowel holes (Y +-30, Z -25, Ø4.1 x 6,
     teardrop bosses inside) and the two joint-plate seats with their inserts and
     bosses, all as on the FCU case, so the FCU's pins and plates meet them;
-  * the back board (EFIS_Back): four Ø6 teardrop bosses from the floor to its
-    underside at Y -30.6, Ø2.2 x 8 pilots for M2.5 thread-forming screws; the DC
-    jack and USB-B openings and the source rocker (KCD1) in the back wall;
+  * the back board (EFIS_Back_L / EFIS_Back_R, placed by tools/pcbgen/efis_back_layout.py):
+    four Ø6 teardrop bosses from the floor to its underside at Y -30.6, Ø2.2 x 8 pilots
+    for M2.5 thread-forming screws; the DC jack and USB-B openings and the source rocker
+    (KCD1) in the back wall, all clear of the unit's BARO stack;
   * the SATA plug pocket under the back board's J1 and the cable channel from it
     to the FCU-side flank, covered inside by a rib, as on the FCU case.
+Check the whole unit with tools/freecad/efis_clearance.py before printing.
 The case prints with its back wall on the bed: nothing overhangs towards -Z beyond
 45 deg (teardrop bosses, 45 deg rib fillet and channel roof).
 """
@@ -61,8 +63,7 @@ SCREW_IN = 7.5
 INSERT_D, INSERT_DEPTH, BOSS_FLOOR, BOSS_HALF = 4.0, 6.0, 1.5, 5.25
 BOTTOM_Z, BACK_Y = -31.0, 20.0
 
-# back board (EFIS_Back.kicad_pcb, KiCad x = 100 + X, y = 166 + Z, X from the board centre)
-# J1 from the panel centre, towards the FCU, per unit (s = +1 Captain, -1 F/O). The FCU's
+# The back board's J1 (the SATA socket): from the panel centre, towards the FCU, per unit (s = +1 Captain, -1 F/O). The FCU's
 # receptacles are not symmetric: J4 (EFIS L) at X -49 is 81 mm from its flank, J5 (EFIS R) at
 # X +45 is 85 mm; their pockets end (the plug's stop) 84.4 and 88.4 mm from the flanks. Both
 # SATA cables are 181 mm head to head, outside to outside (measured 2026-11-14), so on both
@@ -71,13 +72,16 @@ BOTTOM_Z, BACK_Y = -31.0, 20.0
 FCU_POCKET_END = {1: 84.4, -1: 88.4}
 SATA_RUN = 181.0 + 2 * 0.4           # pocket end to pocket end
 SATA_X = {k: SATA_RUN - e - 3.0 - 0.4 - 76.5 for k, e in FCU_POCKET_END.items()}   # 17.5, 13.5
-J1_ON_BOARD = -14.0                  # so the board centre is at J1 - J1_ON_BOARD (Captain -3.5, F/O +27.5)
+# The back boards: EFIS_Back_L / EFIS_Back_R, one per unit (2026-11-14), drawn in case
+# coordinates (tools/pcbgen/efis_back_layout.py): each stops short of its own BARO stack.
+sys.path.insert(0, os.path.join(REPO, "tools", "pcbgen"))
+import efis_back_layout as BL
 BOARD_UNDER, BOARD_TOP = -30.6, -29.0
-BOARD_HOLES = [(-36.5, -23.0), (36.5, -23.0), (-36.5, -62.0), (36.5, -62.0)]   # (X on the board, Z)
 BOSS_D, PILOT_D, PILOT_DEPTH = 6.0, 2.2, 8.0
-# openings: the connector body plus 0.5 (the hub's, moved with the part: jack J5 at 22, USB-B J4 at 0)
-OPENINGS = {"Jack": (18.9, 29.4, BOARD_TOP - 0.5, -17.5), "USB_B": (-6.5, 6.5, BOARD_TOP - 0.5, -17.6)}
-ROCKER_X, ROCKER_Y, ROCKER_CUT = -24.0, 0.0, (19.1, 13.2)     # over J6, as the FCU's (X on the board)
+# openings: the connector body plus 0.5, from the X the board puts the part at
+# (jack J5: body -2.6 ... +6.9 from it; USB-B J4: +-6.0)
+OPENINGS = {"Jack": (-3.1, 7.4, BOARD_TOP - 0.5, -17.5, "jack"), "USB_B": (-6.5, 6.5, BOARD_TOP - 0.5, -17.6, "usb_b")}
+ROCKER_Y, ROCKER_CUT = 0.0, (19.1, 13.2)          # KCD1 snap-in cut; X per unit (BL.UNIT rocker)
 ROCKER_WALL, ROCKER_THIN_MARGIN = 2.5, 3.0
 # SATA plug and channel, as case_fcu_hub.py (the user's plug, 2026-11-02)
 SATA_Z, HEAD, RELIEF, GAP = -52.0, (6.0, 14.3), (6.5, 10.7), 0.4
@@ -276,25 +280,29 @@ def build(side):
     circle(sk, (sxw, BACK_Y, BACK_OUT + PLATE_T), INSERT_D / 2)
     feats.append(extrude(body, "Pocket", "Joint_BackInsert_Pocket", sk, INSERT_DEPTH, V(0, 0, 1)))
 
-    # back board: the board centre follows its SATA socket
+    # back board (EFIS_Back_L / _R): its holes, in case coordinates
     jx = -s * SATA_X[s]                             # J1 (Captain -17.5, F/O +13.5)
-    bc = jx - J1_ON_BOARD
+    unit = BL.UNIT[side]
+    if abs(unit["j1"] - jx) > 1e-6:
+        raise SystemExit("efis_back_layout.py puts J1 at %.2f, the SATA cable at %.2f" % (unit["j1"], jx))
+    board_holes = BL.holes(side)
     sk = at(body, "BackBoard_Bosses", "XZ_Plane", FLOOR_IN - 0.5)
-    for hx, hz in BOARD_HOLES:
-        teardrop(sk, (bc + hx, FLOOR_IN - 0.5, hz), BOSS_D / 2, V(0, 0, -1))
+    for hx, hz in board_holes:
+        teardrop(sk, (hx, FLOOR_IN - 0.5, hz), BOSS_D / 2, V(0, 0, -1))
     feats.append(extrude(body, "Pad", "BackBoard_Bosses_Pad", sk, BOARD_UNDER - (FLOOR_IN - 0.5), V(0, 1, 0)))
     sk = at(body, "BackBoard_Pilots", "XZ_Plane", BOARD_UNDER)
-    for hx, hz in BOARD_HOLES:
-        circle(sk, (bc + hx, BOARD_UNDER, hz), PILOT_D / 2)
+    for hx, hz in board_holes:
+        circle(sk, (hx, BOARD_UNDER, hz), PILOT_D / 2)
     feats.append(extrude(body, "Pocket", "BackBoard_Pilots_Pocket", sk, PILOT_DEPTH, V(0, -1, 0)))
 
     # back wall: jack, USB-B, rocker
     z_s = BACK_OUT - 1.0
     sk = xy("BackWall_Openings", z_s)
-    for x0, x1, y0, y1 in OPENINGS.values():
-        poly(sk, [(bc + x0, y0, z_s), (bc + x1, y0, z_s), (bc + x1, y1, z_s), (bc + x0, y1, z_s)])
+    for x0, x1, y0, y1, key in OPENINGS.values():
+        c = unit[key]
+        poly(sk, [(c + x0, y0, z_s), (c + x1, y0, z_s), (c + x1, y1, z_s), (c + x0, y1, z_s)])
     w, h = ROCKER_CUT
-    rx = bc + ROCKER_X
+    rx = unit["rocker"]
     poly(sk, [(rx - w / 2, ROCKER_Y - h / 2, z_s), (rx + w / 2, ROCKER_Y - h / 2, z_s),
               (rx + w / 2, ROCKER_Y + h / 2, z_s), (rx - w / 2, ROCKER_Y + h / 2, z_s)])
     feats.append(extrude(body, "Pocket", "BackWall_Openings_Pocket", sk, (BACK_IN + 1.0) - z_s, V(0, 0, 1)))
@@ -341,7 +349,7 @@ def build(side):
     sh = body.Shape
     rep = ["Case_EFIS_%s: invalid %s, valid %s, solids %d, volume %.0f mm3, bbox %s" %
            (side, bad or "none", sh.isValid(), len(sh.Solids), sh.Volume, sh.BoundBox),
-           "  back board centre X %.1f, J1 X %.1f, channel to X %.1f" % (bc, jx, s * HALF_W)]
+           "  back board X %.1f ... %.1f, J1 X %.1f, rocker X %.1f, channel to X %.1f" % (unit["x0"], unit["x1"], jx, unit["rocker"], s * HALF_W)]
     doc.saveAs(path_out)
     App.closeDocument(doc.Name)
     keep_gui.put(path_out, gui)

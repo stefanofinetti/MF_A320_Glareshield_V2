@@ -8,7 +8,7 @@ SRC = sys.argv[1]; OUT = sys.argv[2]
 BOARDS = [  # sheet, csv, copies, why
     ("FCU", "FCU", 1, "FCU section board"),
     ("EFIS", "EFIS_Left", 2, "EFIS L and R: same schematic, the R board is the mirror image"),
-    ("EFIS_Back", "EFIS_Back", 2, "one back board per EFIS"),
+    ("EFIS_Back", "EFIS_Back_L", 2, "one back board per EFIS: EFIS_Back_L and EFIS_Back_R, the same schematic"),
     ("Hub_Power", "Hub_Power", 1, "FCU hub"),
     ("OLED_Carrier", "OLED_Carrier", 2, "one per strip of three OLEDs (L1-L3, R1-R3)"),
     ("OLED_Carrier_1", "OLED_Carrier_1", 2, "one-glass carrier for the EFIS QNH display, one per EFIS"),
@@ -19,7 +19,7 @@ BOARDS = [  # sheet, csv, copies, why
 # through screw terminals.
 OFF_BOARD = [
     ("Rocker KCD1 DPDT ON-ON, 6-pin, 15 x 21 mm snap-in", "panel mount", 1, "Hub master switch, wired to Hub J8"),
-    ("Rocker KCD1 DPDT ON-OFF-ON, 6-pin, 15 x 21 mm snap-in", "panel mount", 2, "EFIS LOCAL / OFF / FCU, wired to EFIS_Back J6"),
+    ("Rocker KCD1 DPDT ON-OFF-ON, 6-pin, 15 x 21 mm snap-in", "panel mount", 2, "EFIS LOCAL / OFF / FCU, wired to EFIS_Back_L/_R J6"),
 ]
 NOTES = {
     "SATA 7P male 180 deg DIP": "Assmann A-SATA/7-M-BO-A-01-03-R or clone (in hand)",

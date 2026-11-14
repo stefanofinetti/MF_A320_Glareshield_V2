@@ -181,7 +181,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | LED colour and Vf on the bench, then the string resistors | Stefano |
 | ~~EFIS_Back J1 to −14, once the 15 cm SATA cables are in hand and measured~~ done 2026-11-13 (J1 at −14 on the board, re-placed and re-routed). Position in the case corrected 2026-11-14: both cables are 181 mm head to head, so on both joints the plug pockets' ends (the plug stops) are 181.8 mm apart; the FCU's end 84.4 (left) and 88.4 mm (right) from their flanks, so J1 is 94 mm from the FCU-side flank on the Captain's unit (X −17.5) and 90 mm on the F/O's (X +13.5) | cables |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
-| EFIS cases drawn (2026-11-13, `case_efis.py`), both printed 2026-11-14: SATA cables fit on both sides. Still to check: the panel inserts, the back board, the openings | Stefano |
+| EFIS cases drawn (2026-11-13, `case_efis.py`), printed 2026-11-14: SATA cables fit, but the BARO stack hit the rocker (L) and the back board (R). Redrawn 2026-11-14 with one back board per unit (see *EFIS back boards L and R*), whole unit checked with `efis_clearance.py`: to print again | Stefano |
 | EFIS: section boards placed and routed (2026-11-03); OLED carriers routed (2026-11-05); still to do: panel pockets for the lever and rotary bodies, measure the ADR rotary | together |
 
 ## Hub_Power — schematic 0.1 (2026-10-17)
@@ -224,7 +224,55 @@ differs.
 | Section power | J3 JST VH 4-pin, the old hub pinout (+12V_SEC, GND, +5V_LED, GND), so the EFIS section board keeps its connector |
 | Mechanics | 4 × M2.5 holes |
 
-**PCB (2026-11-02):** `EFIS_Back/EFIS_Back.kicad_pcb`, **80 × 46 mm**, placed by
+### EFIS back boards L and R (2026-11-14)
+
+**Two boards: `EFIS_Back_L` and `EFIS_Back_R`.** The single board below, shifted between
+the two cases, put the relay, jack, USB-B, regulators and J3 under the F/O BARO push/pull
+stack (it hangs from Y −27.7, 1.3 mm over the board top, at X +32.4 … +64.4) and J6 with
+its plug against the Captain's (X −64.4 … −32.4), while the Captain's rocker cut into
+BARO_Pillar2. With J1 fixed by the SATA cables (X −17.5 / +13.5), one board would have to
+fit every tall part in a 31.8 mm strip round J1: it cannot.
+* Same schematic (`EFIS_Back_R.kicad_sch` is a copy of `EFIS_Back_L.kicad_sch`), same
+  parts; each board placed by `efis_back_pcb.py <net> <pcb> L|R` from
+  `tools/pcbgen/efis_back_layout.py`, **in case coordinates** (drill origin = case X 0,
+  Z 0): each STEP drops into its case with −90° about X and Y −30.6, no X shift.
+* EFIS L: board X −31 … 58 (89 × 46), J1 −17.5, J2 −13, rocker −8, USB-B +12, jack +31.
+  EFIS R: board X −62 … 31 (93 × 46), J1 +13.5, J2 +12, rocker +8, USB-B −12, jack −31.
+  Each board stops 1.4 mm short of its own stack. Z as before (−19.5 … −65.5), holes
+  3.5 mm in from the corners.
+* J2 moved off J1 so that a straight USB-A plug (taken as 17 × 9, 30 mm above the
+  receptacle) clears the section board's tall parts by 1.42 (L) / 1.35 mm (R).
+* THT leads of a part on one side keep 1.5 mm off the bodies on the other side.
+* Routed with `route_board.sh` (KEEP=U), values by `silk_values.py`: DRC 0 errors,
+  0 unconnected, parity clean; 2 silkscreen-over-edge warnings (the USB-B outline,
+  whose body overhangs the edge, as on the old board).
+* **Bent fuse models:** the STEP model of a bent MF-RHT fuse placed underneath leans the
+  wrong way in plane (2.6 mm off its silkscreen and courtyard, which are right).
+  `efis_clearance.py` draws those bodies from the pads instead. Under the hub (FCU) this
+  gives F3 and F4 2.19 mm off the case, and F2 (the round 15 mm one) 0.77 mm off the
+  floor, as noted on 2026-11-02.
+
+**Whole-unit check (`tools/freecad/efis_clearance.py`).** It covers every link of
+`EFIS_L/R.FCStd`, the case and the board STEP split into its parts. It adds M2.5 pan
+heads, the KCD1 body plus 10 mm of wires, the J6 plug and its wires to the rocker, the J3
+plug plus a wire bend, the USB-A plug and the SATA plug. Every pair is measured solid by
+solid, and each distance is checked: OCC sometimes returns 0 with a point 40 mm off.
+Result on both units, on the written case files: **0 pairs to fix.**
+
+| Pair | mm |
+|---|---|
+| BARO stack ↔ any part, screw, rocker or plug | ≥ 3.0 |
+| BARO stack ↔ back board PCB | 1.97 |
+| USB-A plug ↔ section board | 1.42 / 1.35 |
+| back board ↔ section board | 1.23 |
+| screw heads ↔ case | 1.50 |
+| J1 ↔ SATA rib (the fixed, printed SATA geometry) | 0.92 |
+
+Contacts by design: the board on its bosses, mated plugs, jack 0.50 and USB-B 0.62 in
+their openings, rocker 0.15 in its cut, SATA plug 0.40 in its pocket, section board 0.30
+in the lip.
+
+**PCB (2026-11-02, replaced by the two boards above):** `EFIS_Back/EFIS_Back.kicad_pcb`, **80 × 46 mm**, placed by
 `tools/pcbgen/efis_back_pcb.py` and routed like the hub (DRC 0 errors, 0
 unconnected, parity clean, 27 values on the silkscreen).
 * Same mounting as the hub: flat on four Ø6 bosses, M2.5 screws threading into a
@@ -1348,16 +1396,21 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
     two joint-plate seats (bottom at Z −31, back at Y +20) with their inserts and bosses,
     as on the FCU case. **The cases touch** and are held by the Ø4 dowels and the plates;
   * **back board:** four Ø6 teardrop bosses from the floor to Y −30.6, Ø2.2 × 8 pilots for
-    M2.5 thread-forming screws (no inserts), board centre at X −3.5 (Captain) / +27.5 (F/O);
+    M2.5 thread-forming screws (no inserts), at the holes of `EFIS_Back_L` / `EFIS_Back_R`
+    (`efis_back_layout.py`, 2026-11-14);
   * **back wall:** DC jack and USB-B openings (body + 0.5, from the board top to about
-    Y −17.5) and the KCD1 rocker cut-out 19.1 × 13.2 over J6, wall thinned to 2.5 for 3 mm round it;
+    Y −17.5) and the KCD1 rocker cut-out 19.1 × 13.2 (centre X −8 Captain, +8 F/O), wall thinned
+    to 2.5 for 3 mm round it;
   * **SATA:** plug pocket under J1 (Captain X −17.5, F/O X +13.5, Z −52) and the cable
     channel from it out through the FCU-side flank, with the rib over it, as on the FCU case. The channel meets
     the FCU's at the same Z −52;
   * prints with the back wall on the bed, nothing towards −Z beyond 45°;
   * checked (FreeCADCmd): one valid solid each, about 110 cm³; no overlap with the EFIS
     section board or the back board STEP; every pocket, hole and boss probed;
-  * printed 2026-11-14: the SATA cables fit on both sides. Not linked into
+  * printed 2026-11-14: the SATA cables fit on both sides, but the BARO stacks hit the rocker
+    (L) and the back board (R). Redrawn the same day for the two back boards: only the bosses,
+    the jack/USB-B openings and the rocker cut moved; the SATA pocket, channel and rib are
+    unchanged (difference 0 mm³). Whole unit checked, see *EFIS back boards L and R*. Not linked into
     `EFIS_L.FCStd` / `EFIS_R.FCStd` yet.
 
 ## EFIS section boards (2026-11-03)
@@ -1471,7 +1524,7 @@ the `efis_panel.py` constants (the F/O unit at mirrored X), in four groups:
   saves, and writes views to `Renders/` (not committed).
 * `efis_panel.py` carries the links over when it rebuilds a panel, but not their
   groups: run `efis_assembly.py` and `show_links.py` again after it.
-* Not linked yet: the case, the EFIS back board (centre at X −3.5 Captain, +27.5 F/O, from 2026-11-14) and
+* Not linked yet: the case, the EFIS back boards (`EFIS_Back_L/_R`, case coordinates) and
   the MODE/RANGE knobs, which are not drawn.
 
 ## Routing (2026-10-22)

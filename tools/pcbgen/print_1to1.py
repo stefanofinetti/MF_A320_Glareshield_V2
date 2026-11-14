@@ -22,7 +22,7 @@ TMP = os.path.join(OUT, "_tmp")
 os.makedirs(TMP, exist_ok=True)
 mm = pcbnew.FromMM
 PAGE_W, PAGE_H = 297.0, 210.0
-BOARDS = ["FCU", "EFIS_Left", "EFIS_Right", "EFIS_Back", "Hub_Power", "OLED_Carrier",
+BOARDS = ["FCU", "EFIS_Left", "EFIS_Right", "EFIS_Back_L", "EFIS_Back_R", "Hub_Power", "OLED_Carrier",
           "OLED_Carrier_1", "PushPull_Buttons", "PushPull_Encoder"]
 
 

@@ -26,7 +26,10 @@ STR = 3                                      # LEDs per panel string, as the bac
 # FCU-side flank on the Captain's unit (X -17.5) and 90 mm on the F/O's (X +13.5), 2026-11-14
 # (see case_efis.py), at -14 on the board; the board is translated, never mirrored. The routed
 # boards were placed with J1 at 92 mm: J6 is 2 mm off the back board's J3 (a cable, no
-# matter); the back board's new place was checked.
+# matter); the back board's new place was checked. Since 2026-11-14 each unit has its own
+# back board (EFIS_Back_L / _R, efis_back_layout.py): J1 as above, J2 at X -13.0 (Captain)
+# and +12.0 (F/O), checked against this board with efis_clearance.py; the zone below is the
+# one these boards were placed with.
 SATA_X = -17.5 if s == 1 else 13.5
 BACK_C = SATA_X + 14.0                       # back board centre
 J2X, J3X = BACK_C - 14.0, BACK_C + 10.0      # its USB-A to the Zero and its power header
