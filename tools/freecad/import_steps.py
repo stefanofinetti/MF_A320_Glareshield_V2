@@ -20,6 +20,9 @@ JOBS = [  # (step, output, label of the container)
     (os.path.join(REPO, "EFIS_Left", "EFIS_Left.step"), os.path.join(D3, "EFIS_L_PCB.FCStd"), "EFIS PCB"),
     (os.path.join(REPO, "EFIS_Right", "EFIS_Right.step"), os.path.join(D3, "EFIS_R_PCB.FCStd"), "EFIS PCB"),
     (os.path.join(D3, "OLED_Carrier_1.step"), os.path.join(D3, "OLED_Carrier_1.FCStd"), "EFIS OLED Carrier"),
+    # the EFIS back boards (drill origin = case X 0, Z 0): EFIS_L/R.FCStd link "Part" as FCU.FCStd links the hub
+    (os.path.join(REPO, "EFIS_Back_L", "EFIS_Back_L.step"), os.path.join(D3, "EFIS_Back_L.FCStd"), "EFIS Back L"),
+    (os.path.join(REPO, "EFIS_Back_R", "EFIS_Back_R.step"), os.path.join(D3, "EFIS_Back_R.FCStd"), "EFIS Back R"),
     # FCU.step is in board coordinates (no drill origin): the FCU.FCStd link carries the offset
     (os.path.join(REPO, "FCU", "FCU.step"), os.path.join(D3, "FCU_PCB.FCStd"), "PCB_Container"),
 ]

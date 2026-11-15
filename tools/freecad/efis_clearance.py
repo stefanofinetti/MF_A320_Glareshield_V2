@@ -79,6 +79,8 @@ for o in d.Objects:
         if p and o.Label not in items:
             items[o.Label] = ("asm", p)
 App.closeDocument(d.Name)
+for k in [k for k in items if k.startswith("EFIS Back ") or k == "Case"]:
+    del items[k]                   # the assembly's own case / back board links: loaded below from their files
 if os.environ.get("SECTION"):
     sec = Part.Shape()
     sec.read(os.environ["SECTION"])
