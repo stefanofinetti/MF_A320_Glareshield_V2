@@ -181,7 +181,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 | LED colour and Vf on the bench, then the string resistors | Stefano |
 | ~~EFIS_Back J1 to −14, once the 15 cm SATA cables are in hand and measured~~ done 2026-11-13 (J1 at −14 on the board, re-placed and re-routed). Position in the case corrected 2026-11-14: both cables are 181 mm head to head, so on both joints the plug pockets' ends (the plug stops) are 181.8 mm apart; the FCU's end 84.4 (left) and 88.4 mm (right) from their flanks, so J1 is 94 mm from the FCU-side flank on the Captain's unit (X −17.5) and 90 mm on the F/O's (X +13.5) | cables |
 | FCU case: hub mounting, back-wall openings, rocker, SATA floor channels, joints to the EFIS | together |
-| EFIS cases drawn (2026-11-13, `case_efis.py`), printed 2026-11-14: SATA cables fit, but the BARO stack hit the rocker (L) and the back board (R). Redrawn 2026-11-14 with one back board per unit (see *EFIS back boards L and R*), whole unit checked with `efis_clearance.py`: to print again | Stefano |
+| EFIS cases drawn (2026-11-13, `case_efis.py`), printed 2026-11-14: SATA cables fit, but the BARO stack hit the rocker (L) and the back board (R). Redrawn 2026-11-14 with one back board per unit (see *EFIS back boards L and R*), whole unit checked with `efis_clearance.py`: printed again 2026-11-16, both cases came out well | done |
 | EFIS: section boards placed and routed (2026-11-03); OLED carriers routed (2026-11-05); still to do: panel pockets for the lever and rotary bodies, measure the ADR rotary | together |
 
 ## Hub_Power — schematic 0.1 (2026-10-17)
@@ -1427,8 +1427,9 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
   * printed 2026-11-14: the SATA cables fit on both sides, but the BARO stacks hit the rocker
     (L) and the back board (R). Redrawn the same day for the two back boards: only the bosses,
     the jack/USB-B openings and the rocker cut moved; the SATA pocket, channel and rib are
-    unchanged (difference 0 mm³). Whole unit checked, see *EFIS back boards L and R*. Not linked into
-    `EFIS_L.FCStd` / `EFIS_R.FCStd` yet.
+    unchanged (difference 0 mm³). Whole unit checked, see *EFIS back boards L and R*. Linked into
+    `EFIS_L.FCStd` / `EFIS_R.FCStd` (2026-11-15);
+  * printed again 2026-11-16: both cases came out well.
 
 ## EFIS section boards (2026-11-03)
 
