@@ -103,3 +103,43 @@ def put_links(doc, links, folder):
         lk.Placement = App.Placement(App.Vector(*pl[:3]), App.Rotation(*pl[3:]))
         made += 1
     return made
+
+
+def show_tips(path, bodies):
+    """Only the Tip of each PartDesign Body visible in the .FCStd at `path`, the body's other
+    features hidden. `bodies` maps a body name to (tip name, [feature names]). put() brings
+    back the old visibility, where the eye sits on the old last feature; a feature the
+    generator added has no view provider and stays hidden (2026-11-15: the rotary pockets).
+    Returns the number of view providers changed or added."""
+    with zipfile.ZipFile(path) as z:
+        if "GuiDocument.xml" not in z.namelist():
+            return 0
+        xml = z.read("GuiDocument.xml").decode("utf-8")
+    n = 0
+    vis = re.compile(r'(<Property name="Visibility" type="App::PropertyBool"[^>]*>\s*<Bool value=")(true|false)')
+    for tip, feats in bodies.values():
+        for f in feats:
+            want = "true" if f == tip else "false"
+            m = re.search(r'<ViewProvider name="%s"[^>]*>.*?</ViewProvider>' % re.escape(f), xml, re.S)
+            if m:
+                vp = m.group(0)
+                new = vis.sub(lambda q: q.group(1) + want, vp)
+                if new != vp:
+                    xml = xml.replace(vp, new)
+                    n += 1
+            elif f == tip:                    # no view provider yet: add one that shows it
+                vp = ('<ViewProvider name="%s" expanded="0">\n<Properties Count="1" TransientCount="0">\n'
+                      '<Property name="Visibility" type="App::PropertyBool" status="1">\n<Bool value="true"/>\n'
+                      '</Property>\n</Properties>\n</ViewProvider>\n') % f
+                cnt = re.search(r'<ViewProviderData Count="(\d+)">', xml)
+                xml = xml.replace(cnt.group(0), '<ViewProviderData Count="%d">' % (int(cnt.group(1)) + 1), 1)
+                xml = xml.replace("</ViewProviderData>", vp + "</ViewProviderData>", 1)
+                n += 1
+    fd, tmp = tempfile.mkstemp(suffix=".FCStd", dir=os.path.dirname(path))
+    os.close(fd)
+    with zipfile.ZipFile(path) as src, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            data = xml.encode("utf-8") if item.filename == "GuiDocument.xml" else src.read(item.filename)
+            dst.writestr(item, data)
+    shutil.move(tmp, path)
+    return n

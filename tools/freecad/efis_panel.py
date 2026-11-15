@@ -634,6 +634,9 @@ def build(side):
     doc.saveAs(OUT[side])
     App.closeDocument(doc.Name)
     n = keep_gui.put(OUT[side], gui)
+    tips = {b.Name: (b.Tip.Name, [f.Name for f in b.Group if f.TypeId.startswith("PartDesign::")])
+            for b in doc.Objects if b.TypeId == "PartDesign::Body" and b.Tip}
+    print("  tip visibility set on %d view providers" % keep_gui.show_tips(OUT[side], tips))
     rep.append("  GUI settings kept: %s" % ("%d view providers" % n if n else "none in the old file, FreeCAD defaults"))
     return rep
 
