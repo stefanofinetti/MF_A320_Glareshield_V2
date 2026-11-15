@@ -1450,8 +1450,16 @@ the panel only where the panel fixes them, everything else on the back.
     against the stop, is pin 1 at 157.5°: the printed knob, held by a threaded hex
     bush, is fitted with its pointer on LS / 10 there;
   * **tab pocket in the diffuser:** 1.6 wide × 2.6 tall × 2.5 deep (Z −8 … −5.5) left of each
-    rotary, `RotaryTab` in `EFIS_L/R.FCStd` (`efis_panel.py`): the body meets the
-    diffuser at −8 and the tab would hold it off;
+    rotary, `RotaryTab` in `EFIS_L/R.FCStd` (`efis_panel.py`);
+  * **body pocket (2026-11-15):** the rotary body is Ø16 × 10 on the board (drawing of the
+    original, Adafruit 2925, which the user's clones copy; the earlier "meets the diffuser
+    at −8" was an assumption), so it reaches Z −3.09 and its tab 2 more. `RotaryBody_Pocket`
+    (Ø16.8, board to Z −2.8) and `RotaryTabTop_Pocket` (the tab, to Z −0.8) in the
+    Transparent and Top bodies, the way the lever bodies are pocketed: through the
+    diffuser, 0.2 / 2.2 into the navy, 0.8 of navy left over the tab. Checked in the
+    whole unit with the body, tab, M9 bushing (Ø8.7 measured, 6.5) and Ø6 shaft (15):
+    0.29 to the navy, 0.30 to the diffuser, nothing else within 3 mm. Panel cut-out on the
+    drawing: Ø9.3 (the print has Ø10);
   * ADF/VOR levers turned 180°: a toggle connects the terminal opposite its lever,
     so pin 1 (ADF, lever left) is on the right. Check on the bench; the firmware can
     also swap it;

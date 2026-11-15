@@ -89,6 +89,11 @@ LEVER_BODY, LEVER_CLEAR, LEVER_TOP, LEVER_R = (12.7, 6.86), 0.45, -2.2, 0.5
 # tall (the user, 2026-11-03: the first one was drawn lying, the wrong way). Soldered to the board, the body meets the diffuser at -8 and the tab would
 # hold it off, so the diffuser gets a pocket: the tab plus 0.3 a side, its 2 mm height plus 0.5.
 ROTARY_TAB_DX, ROTARY_TAB, ROTARY_TAB_DEPTH = 8.7 / 2 + 2.6 + 1.0, (1.6, 2.6), 2.5   # (wide, tall)
+# The body is Ø16 and 10 tall on the board (drawing of the original, Adafruit 2925, which the
+# user's clones copy, 2026-11-15; the "-8" above was an assumption): the body reaches Z -3.09
+# and the tab 2 more. Pocket for the body from the board up to -2.8 (0.4 round, 0.3 above),
+# for the tab up to -0.8: through the diffuser, 0.2 / 2.2 into the navy, 0.8 left over the tab.
+ROTARY_BODY_D, ROTARY_BODY_CLEAR, ROTARY_BODY_TOP, ROTARY_TAB_TOP = 16.0, 0.4, -2.8, -0.8
 
 
 # ---------------------------------------------------------------------------------------------
@@ -411,6 +416,21 @@ def lever_pocket(body, lay, s):
     return pk
 
 
+def rotary_pocket(body, lay, s):
+    """Pocket for the MODE / RANGE rotary bodies (Ø16 x 10) and their tab, from the board up."""
+    rb = Sk(body, "RotaryBody", -13.0, s)
+    for x, y in (lay["mode"], lay["range"]):
+        rb.circle(x, y, ROTARY_BODY_D / 2 + ROTARY_BODY_CLEAR)
+    pb = body.newObject("PartDesign::Pocket", "RotaryBody_Pocket"); pb.Profile = rb.sk
+    pb.Length = ROTARY_BODY_TOP + 13.0; pb.Reversed = True
+    rt = Sk(body, "RotaryTabTop", -13.0, s)
+    for x, y in (lay["mode"], lay["range"]):
+        rt.rect(x - ROTARY_TAB_DX, y, *ROTARY_TAB)
+    pt = body.newObject("PartDesign::Pocket", "RotaryTabTop_Pocket"); pt.Profile = rt.sk
+    pt.Length = ROTARY_TAB_TOP + 13.0; pt.Reversed = True
+    return pb, pt
+
+
 def build(side):
     gui = keep_gui.take(OUT[side])      # before anything overwrites the file
     links = keep_gui.take_links(OUT[side])   # the user's links (PCB, OLED spacer) come back too
@@ -469,6 +489,7 @@ def build(side):
     sk4.rect(qx, qy, MASK[0], MASK[1])
     rec = top.newObject("PartDesign::Pocket", "MaskRecess_Pocket"); rec.Profile = sk4.sk; rec.Length = 2.0
     lever_pocket(top, lay, s)
+    rotary_pocket(top, lay, s)
     for k, (t, x, y, j, *sz) in enumerate(texts):
         ss = shapestring(doc, top, t, x, y, 0.0, j, *sz); ss.Label = "%s_%d" % (t.replace(" ", ""), k)
         pk = top.newObject("PartDesign::Pocket", "Legend%02d" % k); pk.Profile = ss; pk.Length = 5.0
@@ -557,6 +578,7 @@ def build(side):
     rp = tr.newObject("PartDesign::Pocket", "RotaryTab_Pocket"); rp.Profile = rt.sk
     rp.Length = ROTARY_TAB_DEPTH; rp.Reversed = True
     lever_pocket(tr, lay, s)
+    rotary_pocket(tr, lay, s)
 
     # ---- White ----------------------------------------------------------------------------
     wh = doc.addObject("PartDesign::Body", "White"); wh.Label = "EFIS %s White Parts" % side; grp.addObject(wh)

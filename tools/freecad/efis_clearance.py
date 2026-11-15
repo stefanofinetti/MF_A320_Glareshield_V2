@@ -90,6 +90,20 @@ if os.environ.get("SECTION"):
     nb = Part.makeCompound(items["EFIS PCB"][1]).BoundBox
     w("EFIS PCB from %s: bbox %s (the link's was %s)" % (os.path.basename(os.environ["SECTION"]), nb, old))
 
+# the MODE / RANGE rotaries on the section board front (Adafruit 2925 drawing, the user's
+# clones): body Ø16 x 10 from the board, the tab (2 x 1, 2 tall, measured by the user) 7.95
+# left of the axis, the M9 bushing (Ø8.7 measured) 6.5 and the Ø6 shaft 15 above the body.
+# The printed knobs are not modelled.
+import Part as _P
+for _n, (_x, _y) in (("MODE", (2.40, -5.90)), ("RANGE", (51.95, -5.80))):
+    _x = _x if SIDE == "L" else -_x
+    _b0 = -13.09
+    items["%s rotary" % _n] = ("new", [
+        _P.makeCylinder(8.0, 10.0, V(_x, _y, _b0)),
+        box(_x - 7.95 - 0.5, _x - 7.95 + 0.5, _y - 1.0, _y + 1.0, _b0 + 10.0, _b0 + 12.0),
+        _P.makeCylinder(8.7 / 2, 6.5, V(_x, _y, _b0 + 10.0)),
+        _P.makeCylinder(3.0, 15.0, V(_x, _y, _b0 + 10.0))])
+
 # the VH plug in the section board's power header (mounted on the back), and its wires:
 # the housing 10 mm behind the header body (as on the back board), then 10 mm of wire bend;
 # the VHR housing sits on the header's pins, no wider than its body (the user, 2026-11-15).
@@ -264,6 +278,12 @@ dd_now = [0.0]
 
 
 def by_design(a, b):
+    if any(n.endswith(" rotary") for n in (a, b)):
+        o = b if a.endswith(" rotary") else a
+        if o == "EFIS PCB":
+            return "rotary soldered on the section board"
+        if "Top Ral 7031 Body" in o or "Transparent Body" in o:
+            return "rotary in its panel pocket / bushing hole"
     if "BB board" in (a, b) and (a.startswith("BB ") and b.startswith("BB ")):
         return MOUNTED                            # a part on its own board (leads go through it)
     if "Case" in (a, b) and ("Top Ral 7031 Body" in a + b):
