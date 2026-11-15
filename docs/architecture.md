@@ -1249,6 +1249,10 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
   (r 12.25 … 13) and Hall channel as the FCU ALT, glass pocket 38 × 25.2, Ø6 bosses
   −8 … −13 with Ø3.35 × 6 inserts: the BARO stack square (25) and five PCB bosses
   at (±70, 15 / 10), (±70, −28), (25, −38), provisional until the EFIS board is placed;
+  the glass pocket reaches 1.65 under the glass (FPC bend), under the two upper BARO
+  bosses: there it is filled −3 … −8 up to 0.3 under the glass, so the bosses stand on
+  material with a 1.25 mm overhang left (2026-11-15; 0.30 to the carrier and spacer,
+  3.2 to the 12 mm FPC);
 * **White** 0.24 caps, **KorryCase** −3 … −13, **OLED Mask** −1 … −3 (30.7 × 18).
 * The Korry cases of a row are **one block with shared walls** (1.8 in the top
   row, 1.7 between FD and LS): at 19.0 and 18.9 pitch two 0.9 walls do not fit.

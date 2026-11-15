@@ -63,6 +63,7 @@ AA = (29.42, 14.7)
 WINDOW = (AA[0] + 1.3, 16.0)        # the FCU window is 16 high on a 14.7 active area
 MASK = (WINDOW[0], 18.0)
 GLASS, GLASS_DY = (34.5, 23.0), -2.05          # glass centre below the active area (FPC side)
+BOSS_FILL_CLR = 0.3                 # pocket fill under the upper BARO bosses stops this far under the glass
 SLOT_W, TICK_L = 0.6, 2.0
 SCALE_R = 13.4                      # 13.9 on the reference; 0.5 less makes room for a navy gap
                                     # round every legend (the MODE and RANGE knobs must stay inside r 13.1)
@@ -562,6 +563,18 @@ def build(side):
     for x, y in bosses:
         bs.circle(x, y, 3.0)
     bp = tr.newObject("PartDesign::Pad", "BossPad"); bp.Profile = bs.sk; bp.Length = 5.0; bp.Reversed = True
+    # The upper BARO stack bosses reach y +3.8 and the glass pocket goes down to g_y0 (1.65 under
+    # the glass, for the FPC bend): fill the pocket in front of them, -3 ... -8, up to 0.3 under
+    # the glass, so they stand on material (2026-11-15). The FPC is 12 wide on the glass centre,
+    # the bosses 12.5 either side of BARO, outside it.
+    gb = gcy - GLASS[1] / 2 - BOSS_FILL_CLR
+    bf = Sk(tr, "BossFill", -3.0, s)
+    nf = 0
+    for x, y in bosses:
+        if y + 3.0 > g_y0 and y - 3.0 < gb and g_x0 < x < g_x1:
+            bf.rect(x, (g_y0 + gb) / 2, 6.0, gb - g_y0); nf += 1
+    if nf:
+        bfp = tr.newObject("PartDesign::Pad", "BossFill_Pad"); bfp.Profile = bf.sk; bfp.Length = 5.0; bfp.Reversed = True
     ih = Sk(tr, "InsertHoleSketch", -13.0, s)
     for x, y in bosses:
         ih.circle(x, y, 1.0)
@@ -632,10 +645,10 @@ def build(side):
     nl = keep_gui.put_links(doc, links, os.path.dirname(OUT[side]))
     rep.append("  links kept: %d of %d" % (nl, len(links)))
     doc.saveAs(OUT[side])
-    App.closeDocument(doc.Name)
-    n = keep_gui.put(OUT[side], gui)
     tips = {b.Name: (b.Tip.Name, [f.Name for f in b.Group if f.TypeId.startswith("PartDesign::")])
             for b in doc.Objects if b.TypeId == "PartDesign::Body" and b.Tip}
+    App.closeDocument(doc.Name)
+    n = keep_gui.put(OUT[side], gui)
     print("  tip visibility set on %d view providers" % keep_gui.show_tips(OUT[side], tips))
     rep.append("  GUI settings kept: %s" % ("%d view providers" % n if n else "none in the old file, FreeCAD defaults"))
     return rep
