@@ -1489,7 +1489,11 @@ the panel only where the panel fixes them, everything else on the back.
     * **the PULL G-Switch leads (SW12/SW13 on both EFIS, the ALT pair on the FCU) must
       be cut to 1.5 mm at most, joint included**: the BARO / ALT ring and rotor are
       2.59 mm off the board front over them, so 1.09 mm stays free. Uncut (3.2 mm in
-      the model) they touch;
+      the model) they touch. On the FCU only the ALT pair has a rotor over it: over the
+      SPD, HDG and VS PULL leads there is nothing within 5 mm, so their length does not
+      matter. On all four stacks the joint of the lead nearest the shaft is 0.50 mm (joint
+      taken as r 1.2) beside the Ø11.6 part of the shaft that passes the board: no big
+      blob of solder there;
   * the VH plug in J6 runs back along the case's top wall: 1.37 mm from it (EFIS L),
     the FCU J10 plug 1.20 mm. The VHR housing sits on the header's pins, no wider than
     its body;
