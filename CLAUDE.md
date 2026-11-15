@@ -1,5 +1,13 @@
 # MF_A320_Glareshield_V2 — rules that are never skipped
 
+## LANGUAGE: talk to the user in ITALIAN, always
+
+**Every message to the user is written in Italian**: replies, status updates while work runs,
+questions (AskUserQuestion included), the wrap-up recap. No exceptions, also after a context
+compaction, when the summary and the files are in English. Only what is written to disk is in
+English: docs, code, comments, commit messages (2026-11-15: a whole session of replies went
+out in English).
+
 ## RULE 1: ALWAYS CHECK THE CLEARANCES OF THE WHOLE, COMPLETE UNIT
 
 **Always check the clearances of the complete unit, with EVERYTHING in it: PCBs, case, front
@@ -39,7 +47,7 @@ Never write "pronto da stampare" without that clearance table, with numbers.
 
 ## Standing conventions
 
-* Reply to the user in Italian; code, commits and docs in English.
+* Reply to the user in Italian (see the top of this file); code, commits and docs in English.
 * Orders are DigiKey only: `BOM_Glareshield_V2_DigiKey.csv` is the complete order list.
 * Ask before writing `.FCStd` files. FreeCAD GUI runs pop a Save As: say "ORA PREMO" and wait.
 * Never commit STL/3MF, `.bak`/`.FCBak`, `efis_panel_report.txt`, `Print_1to1/` or the

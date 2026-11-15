@@ -24,7 +24,7 @@ DEBUG = "-v" in sys.argv
 PADS = [a.split(".") for a in sys.argv[2:] if a != "-v" and "=" not in a]
 ARG = dict(a.split("=", 1) for a in sys.argv[2:] if "=" in a)
 W = float(ARG.get("w", 0.25))                       # track (w=0.15 squeezes between tracks)
-CLR, HCLR, ECLR = 0.2, 0.25, 0.5                    # clearance, hole clearance, edge
+CLR, HCLR, ECLR = 0.25, 0.25, 0.5                   # clearance (GND is in the power class: 0.25), hole, edge
 VIA = float(ARG.get("via", 0.6))                    # via 0.5 is the board minimum
 DRILL = 0.3
 G = 0.1                                             # grid

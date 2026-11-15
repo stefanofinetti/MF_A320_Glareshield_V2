@@ -91,7 +91,7 @@ if fr:
             pads.append((ref, num))
 here_dir = os.path.dirname(os.path.abspath(__file__))
 for ref, pad in pads:
-    r = subprocess.run([sys.executable, "-u", os.path.join(here_dir, "astar_route.py"), PCB, ref, pad, "0.25", "0.2"],
+    r = subprocess.run([sys.executable, "-u", os.path.join(here_dir, "astar_route.py"), PCB, ref, pad, "0.25", "0.25"],
                        capture_output=True, text=True)
     last = [l for l in r.stdout.splitlines() if l.strip() and "#" not in l and "." not in l[:3]]
     print(f"{ref}.{pad}:", (last or ["?"])[-1])

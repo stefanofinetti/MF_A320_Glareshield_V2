@@ -872,7 +872,20 @@ courtyards 1.5 mm apart for hand soldering.
   * the Zero at the top centre, turned so its USB-C points left. Pointing
     up, the plug would hit the unit cover. A 16 × 14 mm zone past the
     USB-C (Eco2.User) stays empty for the head of a **90° USB-C cable**,
-    which leaves straight back to the hub;
+    which leaves straight back to the hub. **Since 2026-11-15 the zone is a slot
+    through the board** (board x 126.5…136.7, y 76.5…89.5; case X −23.5…−13.3,
+    Y 20.5…33.5), for the same reason as on the EFIS boards: the receptacle centre is
+    2.34 mm off the back, so a 90° plug head sits half inside the board. R109 (510 Ω,
+    D125 string) was in it and moved 8.75 mm to board (124.25, 87.19). The board was
+    rerouted with `tools/pcbgen/fcu_route.sh`; VS_PUSH to U3 pad 6 was left open by
+    both routers (the nets that crossed the slot area now go round it, past U3) and
+    the user routed it by hand with the interactive router. DRC 0 / 0 / 0 with
+    warnings. Between the slot and the Zero window a 1.62 mm corridor carries one
+    track (SCL), centred by `slot_corridor.py`;
+  * J10 (power from the hub, JST VH on the back) stays where it was: its four lead
+    tails are under the right OLED spacer, which has a 2 mm recess over them
+    (`oled_spacers.py`, from `tail_pads.py`). Moving it instead (tried 2026-11-15)
+    put its body against the case under screw 4;
   * J10 at the top right;
   * the LDO between the left-strip headers;
   * the TCA next to the Zero;
@@ -1451,7 +1464,27 @@ the panel only where the panel fixes them, everything else on the back.
     the FCU: under the shaft the lower switch's pins hit the Hall channel. The disc is
     round, so it is held level the same way;
   * the Zero between MODE and RANGE, below the Korry row, USB-C down, with a
-    16 × 14 zone for a 90° plug;
+    16 × 14 zone for a 90° plug. **The zone is now a slot through the board**
+    (2026-11-15): the Zero is soldered flat on the back and its USB-C centre is
+    only 2.34 mm off the board, so a 90° plug head (6.5–7.8 mm thick) would sit half
+    inside the board. The slot is 13 mm wide, from 12.75 to 22.95 mm past the module
+    centre (`usb_slot.py`; L: case X 20.5…33.5, Y −10.8…−21.0; R mirrored). In front
+    of it there are 5.1 mm free up to the Transparent Body. Two warm-white backlight
+    LEDs were in the way and moved to the nearest spot that keeps the light rules:
+    **D134 (L) 9.1 mm**, to case X 17.3, Y −10.2; **D122 (R) 6.75 mm**, to case
+    X −16.9, Y −12.1. Both boards were then rerouted whole (Freerouting), DRC 0 / 0 / 0,
+    and the whole unit checked with the plug envelope;
+  * **lead tails on the panel side (2026-11-15).** A part mounted on the back has its
+    leads and solder joints on the front, under whatever rests there:
+    * the OLED spacers have a 2 mm recess (pad radius + 0.5) over every such pad under
+      them: EFIS R J6 (4) and RN3 (9), EFIS L RN2 (1), FCU J10 (4), RN3 (4), C10 (2);
+    * **the PULL G-Switch leads (SW12/SW13 on both EFIS, the ALT pair on the FCU) must
+      be cut to 1.5 mm at most, joint included**: the BARO / ALT ring and rotor are
+      2.59 mm off the board front over them, so 1.09 mm stays free. Uncut (3.2 mm in
+      the model) they touch;
+  * the VH plug in J6 runs back along the case's top wall: 1.37 mm from it (EFIS L),
+    the FCU J10 plug 1.20 mm. The VHR housing sits on the header's pins, no wider than
+    its body;
   * **parts over 4.5 mm stay above Y −10** (electrolytics, J6, the SIP-9 networks) and
     out of the back board's USB-A plug: the back board's front edge is 4.9 mm behind
     this board. Its X comes from the real 15 cm SATA cables (measured 2026-11-13: 95 mm

@@ -1,13 +1,16 @@
 import pcbnew, math, heapq, sys
 f=sys.argv[1]; ref=sys.argv[2]; padn=sys.argv[3]
 W=float(sys.argv[4]); CLR=float(sys.argv[5]); VIA=0.8; VDR=0.4
+if len(sys.argv)>7: VIA,VDR=float(sys.argv[6]),float(sys.argv[7])   # optional via size and drill (default 0.8/0.4, power)
 b=pcbnew.LoadBoard(f)
 u=[x for x in b.GetFootprints() if x.GetReference()==ref][0]
 pad=[p for p in u.Pads() if p.GetNumber()==padn][0]
 net=pad.GetNetCode()
 G=0.1
 px,py=pcbnew.ToMM(pad.GetPosition().x),pcbnew.ToMM(pad.GetPosition().y)
-X0,X1,Y0,Y1=px-25,px+25,py-25,py+25
+import os
+WIN=float(os.environ.get("ASTAR_WIN","25"))     # search window half size, mm (the other end may be farther)
+X0,X1,Y0,Y1=px-WIN,px+WIN,py-WIN,py+WIN
 NX,NY=int((X1-X0)/G)+1,int((Y1-Y0)/G)+1
 LAY=[pcbnew.F_Cu,pcbnew.B_Cu]
 blocked=[[bytearray(NY) for _ in range(NX)] for _ in LAY]
@@ -45,7 +48,7 @@ for t in b.GetTracks():
 for fp in b.GetFootprints():
     for p in fp.Pads():
         cx,cy=pcbnew.ToMM(p.GetPosition().x),pcbnew.ToMM(p.GetPosition().y)
-        if abs(cx-px)>27 or abs(cy-py)>27: continue
+        if abs(cx-px)>WIN+2 or abs(cy-py)>WIN+2: continue
         bb=p.GetBoundingBox(); hw,hh=pcbnew.ToMM(bb.GetWidth())/2,pcbnew.ToMM(bb.GetHeight())/2
         cx,cy=pcbnew.ToMM(bb.GetCenter().x),pcbnew.ToMM(bb.GetCenter().y); ang=0
         th=p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH,pcbnew.PAD_ATTRIB_NPTH)

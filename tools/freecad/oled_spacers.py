@@ -1,7 +1,8 @@
 """Printed spacers that hold each OLED carrier at its height: 3D Files/OLED_Spacers.FCStd.
 
     FreeCADCmd -c "exec(open('tools/freecad/oled_spacers.py').read())"
-    (needs CARRIER_JSON from tools/pcbgen/carrier_keepouts.py, env KEEPOUTS)
+    (needs CARRIER_JSON from tools/pcbgen/carrier_keepouts.py, env KEEPOUTS, and the lead
+    tails of the section boards from tools/pcbgen/tail_pads.py, env TAILS)
 
 The carrier floats on the long pins of the section-board header: nothing else set its
 height (2026-11-05). Each spacer stands on the section board front (Z -13) and holds the
@@ -10,7 +11,10 @@ carrier back at Z -6.1, so 6.9 mm tall, everywhere the back of the carrier is fr
 * a rail along the top edge, above the top row of parts;
 * rails down the two short sides (EFIS: the side away from the header);
 * never under a part (courtyard + 0.3), nor under the folded FPC (bottom edge up to the top
-  of its pads), nor on a panel boss (r 3 + 0.5).
+  of its pads), nor on a panel boss (r 3 + 0.5);
+* a recess on the board side over every lead tail of a part mounted on the back of the
+  section board (EFIS R J6, 2026-11-15): pad radius + 0.5, TAIL_DEPTH deep, so the spacer
+  sits flat on the board over the solder joints (leads cut to 1.5 mm at most).
 Once the panel is screwed on, section board, spacer, carrier, foam and glass are clamped
 together, so the carrier cannot tilt even where it has a single header (EFIS).
 
@@ -33,6 +37,8 @@ import keep_gui
 
 OUT = os.path.join(REPO, "3D Files", "OLED_Spacers.FCStd")
 KO = json.load(open(os.environ["KEEPOUTS"]))
+TAILS = json.load(open(os.environ["TAILS"]))
+TAIL_DEPTH = 2.0                    # cut lead + solder joint, 1.5 at most, plus 0.5
 
 Z0, H = -13.0, 6.9                  # section board front .. carrier back (-6.1)
 CLR = 0.3                           # round every courtyard
@@ -49,11 +55,11 @@ EFIS_BOSSES = {"L": [(-70, 15), (70, 10), (-70, -28), (70, -28), (25, -38), (-60
 EFIS_BOSSES["R"] = [(-x, y) for x, y in EFIS_BOSSES["L"]]
 BOSS_R = 3.0 + 0.5
 
-SPACERS = [  # name, label, carrier, centre X, centre Y, bosses
-    ("FCU_OLED_Spacer_L", "FCU OLED Spacer L", "OLED_Carrier", -55.0, 27.85, FCU_BOSSES),
-    ("FCU_OLED_Spacer_R", "FCU OLED Spacer R", "OLED_Carrier", 55.0, 27.85, FCU_BOSSES),
-    ("EFIS_L_OLED_Spacer", "EFIS L OLED Spacer", "OLED_Carrier_1", -48.1, 14.35, EFIS_BOSSES["L"]),
-    ("EFIS_R_OLED_Spacer", "EFIS R OLED Spacer", "OLED_Carrier_1", 48.1, 14.35, EFIS_BOSSES["R"]),
+SPACERS = [  # name, label, carrier, centre X, centre Y, bosses, section board (tail_pads.py)
+    ("FCU_OLED_Spacer_L", "FCU OLED Spacer L", "OLED_Carrier", -55.0, 27.85, FCU_BOSSES, "FCU"),
+    ("FCU_OLED_Spacer_R", "FCU OLED Spacer R", "OLED_Carrier", 55.0, 27.85, FCU_BOSSES, "FCU"),
+    ("EFIS_L_OLED_Spacer", "EFIS L OLED Spacer", "OLED_Carrier_1", -48.1, 14.35, EFIS_BOSSES["L"], "EFIS_L"),
+    ("EFIS_R_OLED_Spacer", "EFIS R OLED Spacer", "OLED_Carrier_1", 48.1, 14.35, EFIS_BOSSES["R"], "EFIS_R"),
 ]
 DIMS = {"OLED_Carrier": (103.5, 23.0), "OLED_Carrier_1": (34.5, 23.0)}
 
@@ -124,7 +130,7 @@ def add_face(sk, face):
 
 gui = keep_gui.take(OUT)
 doc = App.newDocument("OLED_Spacers")
-for name, label, carrier, cx, cy, bosses in SPACERS:
+for name, label, carrier, cx, cy, bosses, unit in SPACERS:
     face, pins = outline(carrier, cx, cy, bosses)
     part = doc.addObject("App::Part", name)
     part.Label = label
@@ -161,6 +167,24 @@ for name, label, carrier, cx, cy, bosses in SPACERS:
     pp.Type = "ThroughAll"
     pp.Reversed = True                                   # up from the board side
     ps.Visibility = False
+    # recesses over the lead tails of back-mounted parts
+    doc.recompute()
+    under = []
+    for ref, num, tx, ty, tr in TAILS[unit]:
+        disc = Part.Face(Part.Wire(Part.makeCircle(tr + 0.5, App.Vector(tx, ty, Z0))))
+        if disc.common(face).Area > 1e-3:
+            under.append((ref, num, tx, ty, tr + 0.5))
+    tl = None
+    if under:
+        ts = sketch(body, name + "_Tails")
+        for ref, num, tx, ty, r in under:
+            ts.addGeometry(Part.Circle(App.Vector(tx, ty, 0), App.Vector(0, 0, 1), r))
+        tl = body.newObject("PartDesign::Pocket", name + "_TailRecesses")
+        tl.Profile = ts
+        tl.Length = TAIL_DEPTH
+        tl.Reversed = True
+        ts.Visibility = False
+        print("  %s: tail recesses %s" % (label, ", ".join("%s.%s" % (r, p) for r, p, *_ in under)))
     doc.recompute()
     s = body.Shape
     bb = s.BoundBox
@@ -168,7 +192,11 @@ for name, label, carrier, cx, cy, bosses in SPACERS:
           f"X {bb.XMin:.2f}..{bb.XMax:.2f} Y {bb.YMin:.2f}..{bb.YMax:.2f} Z {bb.ZMin:.2f}..{bb.ZMax:.2f}")
     for o in (sk, hs, ps, pad, hp):
         o.Visibility = False
-    pp.Visibility = True
+    if tl is not None:
+        pp.Visibility = False
+        tl.Visibility = True
+    else:
+        pp.Visibility = True
 doc.recompute()
 doc.saveAs(OUT)
 print("GUI settings kept:", keep_gui.put(OUT, gui), "view providers")

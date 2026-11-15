@@ -106,6 +106,71 @@ the panel origin: the STEP links at (0, 0, −14.6) in `EFIS_L/R.FCStd`, no rota
 | `print_1to1.py OUT_DIR` | 1:1 PDFs of every board, front and back (mirrored), on A4 with a 50 mm bar to check the printer scale: lay the real parts on the paper before ordering. The boards are not touched |
 | `efis_pcb.py` | Places a whole EFIS board: the panel-fixed parts, the Zero, the backlight under the legends (strings of 3), then the logic on the back. Tall back parts stay above Y −10 and out of the back board's USB-A plug |
 
+## USB-C plug slot in the section boards, 2026-11-15
+
+The Zero is soldered flat on the back of the section board, its USB-C centre 2.34 mm
+off the board. A 90-degree plug head is 6.5-7.8 mm thick, so half of it sits where the
+board is: every section board (EFIS_Left, EFIS_Right, FCU) has a 13 mm wide slot past
+the receptacle mouth (module centre + 12.75 to + 22.95 along the USB axis, R1 corners)
+that the plug head goes through. The receptacle overhangs into it by 0.6 mm, as designed.
+
+```
+KPY tools/pcbgen/usb_slot.py BOARD --dry                 # what is in the way, nothing written
+KPY tools/pcbgen/usb_slot.py BOARD [LED ...]              # slot + USB_SLOT rule area; moves panel LEDs in the way
+KPY tools/pcbgen/strip_routing.py BOARD                   # all tracks, vias and pours off (rule areas stay)
+KPY tools/pcbgen/clear_part.py BOARD REF ...              # any other part in the way (FCU: R109)
+KEEP=U FENCE=geo.json|fcu sh tools/pcbgen/route_board.sh BOARD work
+KPY tools/pcbgen/rule_area_vias.py BOARD
+KCLI pcb drc ... ; KPY tools/pcbgen/finish_board.py BOARD work/drc.json
+KPY tools/pcbgen/efis_silk.py BOARD                       # EFIS; FCU: silk_values.py
+KPY tools/pcbgen/slot_silk.py BOARD [REF:TEXT ...]
+```
+
+| Script | Does |
+|---|---|
+| `usb_slot.py` | Draws the slot on Edge.Cuts beyond U1's USB-C (direction from its "USB-C" Fab text) and a no-track, no-via rule area 0.3 mm round it. A panel LED in the way moves to the nearest spot that keeps the `efis_pcb.py` light rules; tracks cut by the slot and the dangling ends left behind go. `--dry` only lists the courtyards in the way |
+| `strip_routing.py` | Removes every track, via and copper pour, keeping rule areas, before a full reroute |
+| `clear_part.py` | Moves any part (either side) to the nearest spot within 15 mm: courtyard 1 mm from the others of its side, 0.5 mm from holes, 1 mm from Edge.Cuts. For an unrouted board |
+| `rule_area_vias.py` | Removes GND vias inside no-via rule areas: `stitch.py` and `fence.py` do not look at rule areas |
+| `slot_silk.py` | Moves silkscreen text that is in or near the slot (KiCad's DRC does not report text wholly inside a cut-out) to the nearest free place by its own part |
+| `join_islands.py` | A grid router between the islands the DRC lists as unconnected. Tried for a local repair after the slot; the tracks were long and ugly, so the boards were rerouted whole instead. Kept for small repairs |
+
+| `clear_part.py` | (see above) also `--radius MM` and `--avoid sec.json`: lead tails kept out of a printed part's footprint. It does not look at the case: check the moved part in 3D |
+| `tail_pads.py` | Plated pads of every back-mounted part on the three section boards, panel coordinates, JSON: `oled_spacers.py` recesses the spacers over them, the clearance checks find the power header J6 / J10 with it |
+| `edge_strips.py` | Rule-area strips along every board outline line for Freerouting (it ignores the copper-to-edge rule); `--remove` after the import |
+| `slot_corridor.py` | FCU: centres the track in the 1.62 mm corridor between the slot and the Zero window |
+| `fcu_route.sh` | The FCU route after the slot: `sh tools/pcbgen/fcu_route.sh unrouted.kicad_pcb out.kicad_pcb workdir` (edge strips, GND kept on U and J pins, DSN clearance 0.25, Freerouting, grid route of what it leaves open, fence, pours, corridor, neck-downs widened to 0.15, GND pads and islands, silk, DRC) |
+
+Fixed on 2026-11-15: `finish_board.py` and `gnd_islands.py` routed GND at 0.2 clearance (GND is in
+the power class, 0.25); `astar_route.py` takes an optional via size (`... W CLR VIA DRILL`) and
+`ASTAR_WIN` (search half-size, default 25 mm; the other end may be farther); `join_islands.py`
+takes `EDGE_CLR` (FCU 0.5). A DSN exported from a routed board and given back to Freerouting
+comes back far worse (114 open after 37 min): reroute from the unrouted board instead.
+
+### 3D clearance checks: record, dry run, mesh (2026-11-15)
+
+`tools/freecad/efis_clearance.py` (EFIS) and `tools/freecad/fcu_usb_check.py` (FCU) share
+`tools/freecad/clearance_lib.py`:
+* **dry run first:** `DRY=1` loads everything, lists every item (source, solids, bounding
+  box), flags two items with the same bounding box (a part loaded twice: the hub was, once)
+  and the number of pairs, then stops in about a minute. Read it before the long run;
+* **record:** every pair of solids measured is written to
+  `tools/freecad/clearance_cache/<unit>.json` with a fingerprint of both solids; a later run
+  takes unchanged pairs from it and measures only what moved. Committed, so it outlives the
+  session. First full run about 10–15 min per unit, then a few minutes;
+* **mesh distance** for large engraved bodies (panel, case): exact distToShape on them took
+  hours per pair; the mesh (0.02 mm) is within about 0.01 mm, overlaps still exact;
+* both need `TAILS=<tail_pads.py json>` (the power header plug) and, for the FCU,
+  `SECTION=FCU/FCU.step`. Export the STEP from the project folder, never from a copy
+  elsewhere: the 3D models are found by relative paths and are silently left out;
+* `import_steps.py` (GUI) puts the STEPs into `EFIS_L_PCB`, `EFIS_R_PCB`, `FCU_PCB.FCStd`:
+  `REIMPORT=1 ONLY=FCU_PCB`, keeping the user's colours (keep_gui).
+
+`dsn_drop_net.py` takes several KEEP prefixes, comma separated (`KEEP=U,C2-`: the
+Zero's GND pins and C2's GND pad stay in the DSN for the router).
+The whole unit is checked after: `efis_clearance.py` with `SECTION=` the new STEP (it
+carries the plug envelope) and, for the FCU, `tools/freecad/fcu_usb_check.py`.
+
 ## Full FCU board procedure
 
 This is how `FCU/FCU.kicad_pcb` was made (2026-10-22) and re-made

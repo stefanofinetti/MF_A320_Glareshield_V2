@@ -7,8 +7,8 @@ passes oscillate and stop with GND and a few signals open. GND is better made by
 the pours on both layers and stitching vias (stitch.py) anyway. But the GND pins
 of fine-pitch ICs end up boxed in by the tracks of their neighbours, where no
 pour gets in, so the net keeps the pins of the parts whose reference starts with
-the given prefix (default U): the router ties those together first. With no
-such pins the net is dropped entirely.
+the given prefix (default U; several as U,C2- : C2- is the part C2 alone): the router
+ties those together first. With no such pins the net is dropped entirely.
 """
 import re, sys
 
@@ -29,7 +29,8 @@ for j in range(i, len(t)):
             break
 block = t[i:j + 1]
 pm = re.search(r"\(pins ([^)]*)\)", block)
-pins = [p for p in pm.group(1).split() if keep and p.startswith(keep)] if pm else []
+keeps = [k for k in keep.split(",") if k]
+pins = [p for p in pm.group(1).split() if any(p.startswith(k) for k in keeps)] if pm else []
 if len(pins) >= 2:
     t = t[:i] + block[:pm.start()] + "(pins " + " ".join(pins) + ")" + block[pm.end():] + t[j + 1:]
     print(f"{net}: kept {len(pins)} pins of {keep}* parts")

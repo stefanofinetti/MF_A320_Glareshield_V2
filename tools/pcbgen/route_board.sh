@@ -3,7 +3,7 @@
 # vias and a DRC. Run from the repository root:
 #   sh tools/pcbgen/route_board.sh Hub_Power/Hub_Power.kicad_pcb [workdir]
 # The board must be unrouted (straight from the placement script). For the FCU,
-# which needs its keepouts and the Korry fence, see README.md instead. A board with
+# which needs its keepouts and the Korry fence, pass FENCE=fcu (keepouts already on the board). A board with
 # Korry cases (EFIS) runs keepouts.py first and passes FENCE=<geo.json>: the fence
 # vias then go in after the routing, before the pours.
 set -e
@@ -22,7 +22,9 @@ python "$D/dsn_drop_net.py" "$W/board.dsn" "$W/nognd.dsn" GND "${KEEP-}"
 java -jar "$FR" --gui.enabled=false --router.optimizer.enabled=false -de "$W/nognd.dsn" -do "$W/board.ses" -mp 40 > "$W/fr.log" 2>&1
 grep -E "Auto-routing stage completed" "$W/fr.log" | sed 's/.*completed: /freerouting: /'
 "$KPY" -u "$D/ses_import.py" "$PCB" "$W/board.ses" 2>&1 | grep -v "$Q"
-if [ -n "${FENCE-}" ]; then "$KPY" -u "$D/fence.py" "$PCB" "$FENCE" 2>&1 | grep -v "$Q"; fi
+# FENCE=fcu: the FCU's own Korry cavities (built into fence.py)
+if [ "${FENCE-}" = fcu ]; then "$KPY" -u "$D/fence.py" "$PCB" 2>&1 | grep -v "$Q"
+elif [ -n "${FENCE-}" ]; then "$KPY" -u "$D/fence.py" "$PCB" "$FENCE" 2>&1 | grep -v "$Q"; fi
 "$KPY" -u "$D/stitch.py" "$PCB" 4 2>&1 | grep -v "$Q"
 "$KPY" -u "$D/pour.py" "$PCB" 2>&1 | grep -v "$Q" | tail -1
 "$KPY" -u "$D/stitch.py" "$PCB" 4 2>&1 | grep -v "$Q"
