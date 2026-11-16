@@ -50,7 +50,7 @@ def to_back_wall(ref, X, rot):
 # ---- fixed parts ---------------------------------------------------------------
 to_back_wall("J1", 20.0, 0)          # DC jack, PJ-102A: mouth to the back at 0 deg
 to_back_wall("J2", -6.0, 90)         # USB-B: mouth to the back at 90 deg
-k.put("J3", -21.0, 35.0, rot=0)      # USB-A vertical to the FCU Zero, under the rocker, 11 mm in front of it
+k.put("J3", -21.0, 33.76, rot=0)     # USB-A vertical to the FCU Zero, under the rocker: plug centred between the rocker wires and the J8 plug (2026-11-16)
 k.put("J8", -14.0, 23.5, rot=0)      # JST VH to the master rocker, front edge (its wires run back up)
 k.put("J7", 8.0, 23.5, rot=0)        # JST VH power to the section board, front edge
 # SATA: underside, in the wings, both turned the same way. The plugs are UP-DOWN: the cable

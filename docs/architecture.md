@@ -1642,3 +1642,35 @@ Three faults found and fixed:
   15 mm on EFIS_L, where the tracks round U8 leave no closer spot.
 The Broadcom backlight LED (DFN, terminals only underneath, not hand-solderable) left the
 DigiKey list; the user has 1206 warm white LEDs (about 120 of the 140 needed).
+
+## Whole-unit FCU check and hub fixes (2026-11-16)
+
+`fcu_usb_check.py` had loaded the hub as one item, tagged "on its bosses" against the case,
+and had no master rocker, no rocker wires and no J7/J8/SATA plugs: the FCU unit had never
+been checked the way the EFIS units are. It now splits the hub by footprint (`HUB_FP`) and
+adds the KCD1 rocker (X -21, 20 deep, 10 mm of wires), the J8 plug with its four wires to the
+rocker (a 6 mm bundle down behind the rocker, then forward above J8, on the +X side of the
+USB-A plug), the J7 plug with a 10 mm wire bend, the SATA plugs under J4/J5 and the M2.5 heads.
+It found three faults on the hub, all fixed on `Hub_Power.kicad_pcb`:
+* **J3's USB-A plug touched the rocker wires** (-0.09 mm): J3 had been placed to clear the
+  rocker body only. J3 moved 1.24 mm towards the front edge (`hub_pcb.py` Y 33.76): the plug
+  now sits centred between the rocker wires (1.15 mm) and the J8 plug (1.11 mm).
+* **C1's leads came up under U1's body** (0.25 mm; the silk showed C1's pads inside U1's
+  outline): C1 moved X +2.6, Y +1.7, its joints 1.78 mm off U1 and clear of J2.
+* **F2's leads were under U2's body** (U2 body X 7.46...16.04, F2 pads at X 15.4 / 16.6):
+  F2 moved X +3.6; LED2 (+3.5), C7 (+3.1), LED3 and R6 (+3.0) moved right to make room.
+Routed again from the unrouted board (`route_board.sh`, `finish_board.py`, `gnd_islands.py
+U5.8 U5.2 w=0.15 via=0.5`), values by `silk_values.py`: DRC 0 errors, 0 unconnected, parity
+clean, the 6 silk-over-edge warnings of the USB-B overhang as before. STEP re-exported.
+
+Whole FCU unit after the fix, pairs under 1 mm that are not contacts by design:
+| Pair | mm | |
+|---|---|---|
+| ALT ring / rotor - ALT PULL leads | 0 | leads cut to 1.5 mm, see *lead tails* |
+| J8 wires - USB-A plug | 0.50 | the wire route as drawn; the wires move |
+| case floor - F2 bent body | 0.77 | as on 2026-11-02, set by the bend |
+| F2 - R2, F2 - "board?" | 0.90 / 0 | STEP artefacts: the bent body box enters the board, the model's own leads |
+
+**USB pairs are not length-matched** (Freerouting has no differential pairs; the hub routed
+on 2026-11-10 was not either). D+/D- length difference, before -> now: P1 25.0 -> 18.6 mm,
+P2 7.2 -> 9.7, P3 4.9 -> 10.6, UP 5.8 -> 30.8 mm.

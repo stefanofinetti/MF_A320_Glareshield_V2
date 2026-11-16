@@ -161,7 +161,8 @@ comes back far worse (114 open after 37 min): reroute from the unrouted board in
 * **mesh distance** for large engraved bodies (panel, case): exact distToShape on them took
   hours per pair; the mesh (0.02 mm) is within about 0.01 mm, overlaps still exact;
 * both need `TAILS=<tail_pads.py json>` (the power header plug) and, for the FCU,
-  `SECTION=FCU/FCU.step`. Export the STEP from the project folder, never from a copy
+  `SECTION=FCU/FCU.step` and `HUB_FP=<footprint_rects.py json of Hub_Power.kicad_pcb>`
+  (the hub is split by footprint, with the master rocker, J7/J8 and SATA plugs added). Export the STEP from the project folder, never from a copy
   elsewhere: the 3D models are found by relative paths and are silently left out;
 * `import_steps.py` (GUI) puts the STEPs into `EFIS_L_PCB`, `EFIS_R_PCB`, `FCU_PCB.FCStd`:
   `REIMPORT=1 ONLY=FCU_PCB`, keeping the user's colours (keep_gui).

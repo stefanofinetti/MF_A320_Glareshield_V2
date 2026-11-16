@@ -19,7 +19,7 @@ mkdir -p "$W"
 python "$D/dsn_drop_net.py" "$W/board.dsn" "$W/nognd.dsn" GND "${KEEP-}"
 # no optimizer: on the EFIS boards Freerouting 2.5.0 finishes the routing, then hangs in
 # its optimizer and never writes the session (2026-11-03)
-java -jar "$FR" --gui.enabled=false --router.optimizer.enabled=false -de "$W/nognd.dsn" -do "$W/board.ses" -mp 40 > "$W/fr.log" 2>&1
+java -jar "$FR" --gui.enabled=false --router.optimizer.enabled=false -de "$W/nognd.dsn" -do "$W/board.ses" -mp ${MP:-40} > "$W/fr.log" 2>&1
 grep -E "Auto-routing stage completed" "$W/fr.log" | sed 's/.*completed: /freerouting: /'
 "$KPY" -u "$D/ses_import.py" "$PCB" "$W/board.ses" 2>&1 | grep -v "$Q"
 # FENCE=fcu: the FCU's own Korry cavities (built into fence.py)

@@ -1,7 +1,8 @@
-"""Clearance check of the FCU unit after a section board change: the section board STEP and the
-Zero's 90-degree USB-C plug against everything in the unit.
+"""Whole-unit clearance check of the FCU: the section board STEP, the hub split by footprint, the
+plugs, the master rocker and the harnesses against everything in the unit.
 
-    set SECTION=<FCU/FCU.step> & set OUT=<report.txt>
+    set SECTION=<FCU/FCU.step> & set OUT=<report.txt> & set TAILS=<tail_pads.py json>
+    set HUB_FP=<footprint_rects.py json of Hub_Power/Hub_Power.kicad_pcb>
     "C:/Program Files/FreeCAD 1.1/bin/FreeCADCmd.exe" -c "exec(open('tools/freecad/fcu_usb_check.py').read())"
 
 Always run it with DRY=1 first: it lists the items (source, solids, bounding box), flags
@@ -13,8 +14,14 @@ Run from the repository root. Items (case coordinates, X right seen from the fro
   * the case (3D Files/Case_FCU.FCStd);
   * the hub board, Hub_Power/Hub_Power.step (current; it replaces the assembly's HUB_PCB
     link, which points at an older copy) rotated -90 deg about X and moved Y -30.6
-    (drill origin = case X 0, Z 0), as efis_clearance.py places the EFIS back boards;
+    (drill origin = case X 0, Z 0), as efis_clearance.py places the EFIS back boards, and
+    split into its footprints with HUB_FP (bent fuses drawn from their pads), so that a hub
+    part touching the case is reported (2026-11-16: it was one item, tagged "on its bosses");
   * the straight USB-A plug in the hub's J3 (17 x 9, 30 mm above the receptacle);
+  * what no file models: M2.5 pan heads, the KCD1 master rocker (case_fcu_hub.py: X -21,
+    Y 0, 18.76 x 12.89, 20 deep from the wall's outer face) plus 10 mm of wires, the J8 plug
+    and its four wires to the rocker (a 6 mm bundle on the +X side of the USB-A plug), the
+    J7 plug with 10 mm of wire bend, and the SATA plug heads with their relief under J4 / J5;
   * the 90-degree USB-C plug in the Zero, the same envelope as efis_clearance.py, turned:
     on the FCU the Zero (U1 at board 149.425, 83, rot -90) points its USB-C to -X.
 The section board, the hub and the two plugs are measured against every item (solid by solid,
@@ -110,21 +117,102 @@ hub = Part.Shape()
 hub.read(os.path.join(R, "Hub_Power", "Hub_Power.step"))
 hub.rotate(V(), V(1, 0, 0), -90)
 hub.translate(V(0, -30.6, 0))
-hp = pieces(hub)
-items["Hub board"] = ("new", hp)
 w("Hub board: %s" % bbs(hub.BoundBox))
 if "HUB_PCB" in items:                            # the assembly's link to an older copy (3D Files/Hub_Power.step)
     w("HUB_PCB link replaced by Hub_Power/Hub_Power.step (the link's was %s)" % bbs(Part.makeCompound(items["HUB_PCB"][1]).BoundBox))
     del items["HUB_PCB"]
-j3 = [p for p in hp if abs((p.BoundBox.XMin + p.BoundBox.XMax) / 2 + 21.0) < 6 and
-      abs((p.BoundBox.ZMin + p.BoundBox.ZMax) / 2 + 35.0) < 6 and (p.BoundBox.YMin + p.BoundBox.YMax) / 2 > -29.0
-      and p.BoundBox.XLength < 20]
-if not j3:
-    raise SystemExit("hub J3 not found")
-jb = Part.makeCompound(j3).BoundBox
+
+# ---- the hub split by footprint (2026-11-16; it was one item, so its parts against the case
+# all passed as "board on its bosses"), as efis_clearance.py splits the EFIS back boards.
+# HUB_FP from tools/pcbgen/footprint_rects.py Hub_Power/Hub_Power.kicad_pcb.
+fp = json.load(open(os.environ["HUB_FP"]))
+TOP, UNDER = -29.0, -30.6
+byref = {}
+for p in pieces(hub):
+    bb = p.BoundBox
+    cx, cz = (bb.XMin + bb.XMax) / 2, (bb.ZMin + bb.ZMax) / 2
+    if bb.YMin > UNDER - 0.05 and bb.YMax < TOP + 0.05 and bb.XLength > 40:
+        byref.setdefault("board", []).append(p)
+        continue
+    under = (bb.YMin + bb.YMax) / 2 < (TOP + UNDER) / 2
+    hit = None
+    for ref, f in fp.items():
+        x1, y1, x2, y2 = f["rect"]
+        if x1 - 0.3 <= cx <= x2 + 0.3 and y1 - 0.3 <= -cz <= y2 + 0.3 and f["back"] == under:
+            if hit is None or (x2 - x1) * (y2 - y1) < (fp[hit]["rect"][2] - fp[hit]["rect"][0]) * (fp[hit]["rect"][3] - fp[hit]["rect"][1]):
+                hit = ref
+    byref.setdefault(hit or "board?", []).append(p)
+import math
+_src = open(os.path.join(R, "tools", "pcbgen", "mk_bent_fuse_fp.py"), encoding="utf-8").read()
+_f = _src.index("FUSES = [")
+FUSES = eval(_src[_f + 8:_src.index("]\n", _f) + 1])
+TILT = 50.0
+for ref, f in fp.items():
+    for base, name, model, fw, ft, h0, h1, what in FUSES:
+        if f["fpid"].endswith(":" + name):        # bent fuse: body drawn from the pads (see efis_clearance.py)
+            (p1x, p1y), (p2x, p2y) = f["pads"][:2]
+            L = math.hypot(p2x - p1x, p2y - p1y)
+            ux, uz = (p2x - p1x) / L, -(p2y - p1y) / L
+            nx, nz = -uz, ux
+            mx, mz = (p1x + p2x) / 2, -(p1y + p2y) / 2
+            fx0, fy0, fx1, fy1 = f["fab"]
+            if ((fx0 + fx1) / 2 - mx) * nx + (-(fy0 + fy1) / 2 - mz) * nz < 0:
+                nx, nz = -nx, -nz
+            b = Part.makeBox(fw, ft, h1 - h0, V(-fw / 2, -ft / 2, h0))
+            b.rotate(V(), V(1, 0, 0), -TILT)
+            m = App.Matrix(ux, nx, 0, mx, 0, 0, -1, UNDER, uz, nz, 0, mz, 0, 0, 0, 1)
+            byref[ref + " (body from pads)"] = [b.transformGeometry(m)]
+            byref.pop(ref, None)
+for ref, ps in byref.items():
+    items["HB " + ref] = ("new", ps)
+for ref in [r for r in fp if not any(k == r or k.startswith(r + " ") for k in byref) and not r.startswith("H")]:
+    x1, y1, x2, y2 = fp[ref]["rect"]
+    b = box(x1, x2, UNDER - 11.5, UNDER, -y2, -y1) if fp[ref]["back"] else box(x1, x2, TOP, TOP + 11.5, -y2, -y1)
+    items["HB " + ref + " (no model: courtyard x 11.5)"] = ("new", [b])
+
+
+def top_of(ref):
+    return max(p.BoundBox.YMax for p in byref[ref]) if ref in byref else TOP + 11.5
+
+
+def rect(ref):
+    x1, y1, x2, y2 = fp[ref]["rect"]
+    return x1, x2, -y2, -y1                      # X0, X1, Z0, Z1
+
+
+jb = Part.makeCompound(byref["J3"]).BoundBox
 w("hub J3 (USB-A) body: %s" % bbs(jb))
 cx, cz = (jb.XMin + jb.XMax) / 2, (jb.ZMin + jb.ZMax) / 2
 items["USB-A plug in hub J3"] = ("new", [box(cx - 8.5, cx + 8.5, jb.YMax, jb.YMax + 30.0, cz - 4.5, cz + 4.5)])
+PLUG_X1 = cx + 8.5
+
+# ---- what no file models (as efis_clearance.py): M2.5 pan heads, the KCD1 master rocker in
+# the back wall (case_fcu_hub.py: X -21, Y 0; body 18.76 x 12.89, 20 deep from the wall's outer
+# face Z -69, then 10 mm of wires), the J8 plug and its wires to the rocker, the J7 plug with
+# 10 mm of wire bend, and the two SATA plug heads with their strain relief under J4 / J5.
+items["M2.5 pan heads (4)"] = ("new", [Part.makeCylinder(2.5, 2.0, V(fp[h]["pos"][0], TOP, -fp[h]["pos"][1]), V(0, 1, 0))
+                                       for h in ("H1", "H2", "H3", "H4")])
+RW, RH, RX = 18.76, 12.89, -21.0
+items["Rocker KCD1 body"] = ("new", [box(RX - RW / 2, RX + RW / 2, -RH / 2, RH / 2, -69.0, -49.0)])
+items["Rocker wires 10 mm"] = ("new", [box(RX - RW / 2, RX + RW / 2, -RH / 2, RH / 2, -49.0, -39.0)])
+VH_PLUG = 10.0
+jx0, jx1, jz0, jz1 = rect("J8")
+pt = top_of("J8") + VH_PLUG
+items["J8 plug"] = ("new", [box(jx0, jx1, top_of("J8"), pt, jz0, jz1)])
+# the four wires leave the rocker's terminals and come forward to J8 past the USB-A plug on
+# its +X side (the plug and cable fill X up to PLUG_X1): a 6 mm bundle down from the rocker's
+# terminals (6 mm deep), then forward 6 mm above the J8 plug into its top.
+items["J8 wires to rocker"] = ("new", [box(PLUG_X1 + 0.5, PLUG_X1 + 6.5, pt, RH / 2, -39.0, -33.0),
+                                       box(PLUG_X1 + 0.5, PLUG_X1 + 6.5, pt, pt + 6.0, -33.0, jz1)])
+jx0, jx1, jz0, jz1 = rect("J7")
+items["J7 plug + 10 mm wire bend"] = ("new", [box(jx0, jx1, top_of("J7"), top_of("J7") + VH_PLUG + 10.0, jz0, jz1)])
+for ref, s in (("J4", -1), ("J5", 1)):           # the cable leaves towards its EFIS
+    jbb = Part.makeCompound(byref[ref]).BoundBox
+    jx = (jbb.XMin + jbb.XMax) / 2
+    rel = (jx + 3.0, jx + 3.0 + 6.5) if s > 0 else (jx - 3.0 - 6.5, jx - 3.0)
+    items["SATA plug in %s" % ref] = ("new", [box(jx - 3.0, jx + 3.0, -45.2, jbb.YMin, -52.0 - 7.15, -52.0 + 7.15),
+                                              box(rel[0], rel[1], -45.2, -45.2 + 6.0, -52.0 - 5.35, -52.0 + 5.35)])
+    w("hub %s (SATA) body: %s" % (ref, bbs(jbb)))
 
 # U1 at board (149.425, 83): case X -0.575, Y 27; receptacle mouth 12.965 from the module
 # centre (as on the EFIS boards), here towards -X; centre Z -16.94.
@@ -153,8 +241,23 @@ def board_fit(a, b, board):
 
 BY_DESIGN = {("FCU Main PCB", "Section J10 plug + wires"): "mated VH plug in the section board power header",
              ("FCU Main PCB", "USB-C 90 plug in the Zero"): "mated USB-C (plug body in the slot)",
-             ("Hub board", "USB-A plug in hub J3"): "mated USB-A",
-             ("Hub board", "Case"): "board on its bosses, connectors in the wall"}
+             ("HB J3", "USB-A plug in hub J3"): "mated USB-A",
+             ("HB board", "Case"): "board on its bosses",
+             ("M2.5 pan heads (4)", "HB board"): "screw heads on the board",
+             ("HB J1", "Case"): "jack in its wall opening",
+             ("HB J2", "Case"): "USB-B in its wall opening",
+             ("HB J4", "SATA plug in J4"): "mated SATA",
+             ("HB J5", "SATA plug in J5"): "mated SATA",
+             ("SATA plug in J4", "Case"): "plug in its floor pocket",
+             ("SATA plug in J5", "Case"): "plug in its floor pocket",
+             ("HB J4", "Case"): "J4 over the SATA rib: the fixed, printed SATA geometry",
+             ("HB J5", "Case"): "J5 over the SATA rib: the fixed, printed SATA geometry",
+             ("Rocker KCD1 body", "Case"): "rocker in its wall cut",
+             ("Rocker KCD1 body", "Rocker wires 10 mm"): "same harness",
+             ("Rocker wires 10 mm", "J8 wires to rocker"): "same harness",
+             ("J8 plug", "J8 wires to rocker"): "same harness",
+             ("HB J8", "J8 plug"): "mated VH plug",
+             ("HB J7", "J7 plug + 10 mm wire bend"): "mated VH plug"}
 
 
 def big(s):
@@ -288,6 +391,8 @@ bad = 0
 for dd, a, b, ov, (ba, bb) in sorted(rows):
     tag = BY_DESIGN.get((a, b)) or BY_DESIGN.get((b, a))
     tag = tag or board_fit(a, b, "FCU Main PCB")
+    if not tag and a.startswith("HB ") and b.startswith("HB ") and "HB board" in (a, b):
+        tag = "mounted on the board"
     if not tag and "Case" in (a, b) and "FCU Main PCB" in (a, b) and 0.28 < dd < 0.36:
         tag = "section board edge in the case lip (outline unchanged by the slot)"
     if "Case" in (a, b) and "Top Ral 7031 Body" in a + b:
