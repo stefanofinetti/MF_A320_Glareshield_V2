@@ -1671,6 +1671,31 @@ Whole FCU unit after the fix, pairs under 1 mm that are not contacts by design:
 | case floor - F2 bent body | 0.77 | as on 2026-11-02, set by the bend |
 | F2 - R2, F2 - "board?" | 0.90 / 0 | STEP artefacts: the bent body box enters the board, the model's own leads |
 
-**USB pairs are not length-matched** (Freerouting has no differential pairs; the hub routed
-on 2026-11-10 was not either). D+/D- length difference, before -> now: P1 25.0 -> 18.6 mm,
-P2 7.2 -> 9.7, P3 4.9 -> 10.6, UP 5.8 -> 30.8 mm.
+**USB pairs** (Freerouting has no differential pairs; the hub routed on 2026-11-10 was not
+matched either). D+/D- length difference after the re-placement: P1 18.6 mm, P2 9.7, P3 10.6,
+UP 30.8 mm.
+
+*Upstream pair matched (2026-11-16).* UP is the only pair that runs at 480 Mbit/s (PC to the
+CY7C65632). Its D+ went the long way round over the top of the board and reached U4 (USBLC6)
+through a 13 mm stub, so the ESD clamp hung off the line instead of sitting in it. D+ was
+ripped and routed again beside D- with `tools/pcbgen/pair_route.py`, in two legs, J2.3 -> U4.4
+and U4.3 -> U5.4, so the pair now passes through U4 like D-. D+ crosses under D- on J2's
+through-hole pad, so the whole pair has one extra via on D+. D- then got trombone meanders
+(`meander.py`, 0.9 mm high, on the side away from D+): +11.5 mm on the J2 -> U4 leg and +1.0 mm
+on the U4 -> U5 leg (the 2.1 mm more that leg needed does not fit there, next to R12 and the
+GND vias). Each via counts 1.6 mm (board thickness):
+
+| UP pair | track | vias | electrical |
+|---|---|---|---|
+| D- | 71.25 mm | 2 | 74.45 mm |
+| D+ | 69.66 mm | 3 | 74.46 mm |
+
+*P1-P3 left as they are, on purpose.* The downstream ports only carry the three RP2040-Zero,
+which are full-speed devices (12 Mbit/s); the hub serves them through its transaction
+translator, so no 480 Mbit/s traffic ever runs on those tracks. At full speed a bit lasts 83 ns
+and the edges take 4-20 ns; 18.6 mm of difference is about 0.12 ns. P2 could not be matched
+anyway without routing it again, and every new route at U5's left row (pins 3-10, four pairs on
+0.5 mm pitch) blocks the next one: trying P1 first pushed the upstream D+ to four vias under the
+chip, so the upstream route was kept and P1 left alone.
+Only copper changed: the 63 footprints and the outline are the same, so the whole-unit FCU
+check above still holds. DRC: 0 errors, 0 unconnected, parity clean, the 6 silk warnings.
