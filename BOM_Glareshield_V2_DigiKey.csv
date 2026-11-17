@@ -23,7 +23,7 @@ Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Refe
 6,AO3400A,AOS,785-1000-1-ND,N-MOSFET 30V SOT-23
 7,B4P-VH(LF)(SN),JST,455-B4P-VH-ND,"JST VH 4-pin header, vertical (FCU J10, hub J7/J8, EFIS J6, EFIS back J3)"
 11,"74HC165D,653",Nexperia,1727-2788-1-ND,74HC165 SOIC-16
-3,DRV5033AJQDBZRQ1,TI,,"Omnipolar Hall switch SOT-23 (AJ thresholds, AEC-Q100; FAQDBZR out of stock until 2027-02)"
+3,DRV5033AJQDBZRQ1,TI,296-47768-1-ND,"Omnipolar Hall switch SOT-23 (AJ thresholds, AEC-Q100; FAQDBZR out of stock until 2027-02)"
 3,TLV75801PDBVT,TI,296-TLV75801PDBVTCT-ND,LDO 500 mA adjustable SOT-23-5
 7,USBLC6-2SC6,ST,497-5235-1-ND,USB ESD SOT-23-6
 2,B340A-13-F,Diodes,B340A-FDICT-ND,Schottky 40V 3A SMA (for SS34)
