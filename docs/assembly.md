@@ -30,7 +30,7 @@ the units*, *EFIS cases*.
 |---|---|---|---|---|---|
 | M2.5 × 5 pan head | section board to the panel bosses, into inserts | 6 (H1–H6) | 5 | 5 | **16** |
 | M2.5 × 8 pan head, or better 2.5 × 8 thread-forming for plastics (PT / Delta PT, WN 1412) | hub / EFIS back board to the case; Ø2.2 × 8 pilot, no insert | 4 | 4 | 4 | **12** |
-| M3 × 16 countersunk, DIN 7991 | panel to case, from the face | 4 | 4 ¹ | 4 ¹ | **12** |
+| M3 × 16 cylinder head (head about Ø5.5 × 3) | panel to case, from the face, in the Ø6 × 3.1 counterbore | 4 | 4 ¹ | 4 ¹ | **12** |
 | M3 × 8 countersunk, DIN 7991 | joint plates, 2 per plate | 8 for the 4 plates of both joints | | | **8** |
 | M3 grub screw, × 8 ² | SPD, HDG, V/S knobs, on the D flat | 3 | — | — | **3** |
 
@@ -54,7 +54,7 @@ the units*, *EFIS cases*.
 | Joint plate (`Joint_Plate.FCStd`, printed or steel mending plate) | back and bottom of each joint | **4** |
 
 1. Not stated in `architecture.md`: taken from the FCU, since the EFIS panels have
-   the same skirt and counterbore and take the FCU's bottom insert (Ø4.2 × 7). Try
+   the same skirt and Ø6 × 3.1 counterbore and take the FCU's bottom insert (Ø4.2 × 7). Try
    one in the first corner before buying.
 2. Length not drawn: from the base surface (r 11.5) to the D flat (2.6 from the
    axis) is 8.9 mm, so an M3 × 8 sits about 0.9 mm below the surface. The ALT and

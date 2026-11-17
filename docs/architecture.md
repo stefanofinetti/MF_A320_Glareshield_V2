@@ -1340,7 +1340,7 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
   * Print the case first, in the same position, as a test of the fit.
   * The section board (6 board screws, 16 stack pillars) stiffens it. The
     4 M3 screws only hold the panel to the case.
-* **Panel to case:** 4 M3 × 16 countersunk screws (DIN 7991) from the face,
+* **Panel to case:** 4 M3 × 16 cylinder-head screws (head about Ø5.5 × 3, in the Ø6 × 3.1 counterbore) from the face,
   into bosses that rise to the panel back (−12) through the board notches.
   * Top corners: boss Ø6, which is the most the notch allows (3.3 mm around
     the screw). Insert M3 OD 4.2 × 3.0, hole Ø4.0 × 5 (was Ø3.8: on the first print
