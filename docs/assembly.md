@@ -13,14 +13,52 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 | Steel ball Ø2 mm | ring detents: ALT 100/1000 and the BARO hPa/inHg of each EFIS, 3 in all | bearing ball |
 | Compression spring, 0.2 mm wire, Ø2 OD, 5 mm free length | the 3 ring detents | works compressed to 3.0–3.5 mm. Chosen: Amazon GUNGY 0.2 × 2 × 5, ZH-UF2-5 (0.66 N at its 2.25 mm limit); the stiffer ZH-UL2-5 would reach its 2 mm limit in the pocket |
 | Neodymium disc magnet Ø2 × 1 mm, N52 | the ALT and the 2 BARO ring rotors, 3 in all | polarity does not matter: the DRV5033 is omnipolar |
-| M2.5 heat-set inserts, Ø3.5 × 3.0 (3.05 mm pilot) | all 22 panel bosses | boss holes Ø3.35 × 6 deep (they print about 3.2), bosses Ø6 |
-| M2.5 × 5 pan-head screws | section board to the panel, 6 (H1–H6) | through the board into the boss inserts |
-| M2.5 × 8 pan-head screws (or 2.5 × 8 thread-forming for plastics) | hub board to the case, 4; the same on each EFIS case | no insert: they thread into a Ø2.2 × 8 pilot |
-| M2.5 threaded rod and nuts with washers | push/pull stacks: 6 (4 FCU + the BARO of each EFIS), 4 pillars each, 24 in all | rods about 50–52 mm, with printed spacers of 27.2 and 13.0 mm |
 | 2.54 mm single-row pin header, 4 × 6 pins | section board ↔ OLED carriers | pins trimmed to length, see step 4 |
 | Double-sided foam tape, 0.2 mm | glass ↔ carrier | |
 | USB-C cable with a 90° plug | Zero ↔ hub | the plug zone on the back is 16 × 14 mm |
 | Cyanoacrylate glue, a little grease | rotor, ball | |
+
+## Screws, inserts and hardware (all three units)
+
+Counts for the whole glareshield: FCU, EFIS L and EFIS R. Sources in
+`architecture.md`: *Bosses, inserts and hardware*, *Panel to case*, *Joining
+the units*, *EFIS cases*.
+
+**Screws**
+
+| Screw | Where | FCU | EFIS L | EFIS R | Total |
+|---|---|---|---|---|---|
+| M2.5 × 5 pan head | section board to the panel bosses, into inserts | 6 (H1–H6) | 5 | 5 | **16** |
+| M2.5 × 8 pan head, or better 2.5 × 8 thread-forming for plastics (PT / Delta PT, WN 1412) | hub / EFIS back board to the case; Ø2.2 × 8 pilot, no insert | 4 | 4 | 4 | **12** |
+| M3 × 16 countersunk, DIN 7991 | panel to case, from the face | 4 | 4 ¹ | 4 ¹ | **12** |
+| M3 × 8 countersunk, DIN 7991 | joint plates, 2 per plate | 8 for the 4 plates of both joints | | | **8** |
+| M3 grub screw, × 8 ² | SPD, HDG, V/S knobs, on the D flat | 3 | — | — | **3** |
+
+**Heat-set inserts**
+
+| Insert | Where | FCU | EFIS L | EFIS R | Total |
+|---|---|---|---|---|---|
+| M2.5, Ø3.5 × 3.0 (hole Ø3.35 × 6) | section board bosses + stack pillar bosses | 6 + 16 = 22 | 5 + 4 = 9 | 5 + 4 = 9 | **40** |
+| M3, OD 4.2 × 3.0 (hole Ø4.0 × 5) | FCU panel, top corners | 2 | — | — | **2** |
+| M3, OD 4.6 × 5.7 (hole Ø4.2 × 7) | FCU panel, bottom corners; all four EFIS panel corners | 2 | 4 | 4 | **10** |
+| M3, OD 4.2 × 3.0 (hole Ø4.0 × 6) | joint plate seats, put in from outside through the recess | 4 | 2 | 2 | **8** |
+
+**Pillars and joints**
+
+| Part | Where | Total |
+|---|---|---|
+| M2.5 threaded rod, cut to 50–52 mm (51 in the model) | 4 per stack: 4 FCU stacks + the BARO of each EFIS = 6 stacks | **24** |
+| M2.5 nut + washer | at the back of each pillar | **24 + 24** |
+| Printed spacers Ø6, bore Ø2.8, 27.2 and 13.0 mm | one of each per pillar | 24 + 24 |
+| Steel dowel Ø4 × 10 | 2 per FCU–EFIS joint | **4** |
+| Joint plate (`Joint_Plate.FCStd`, printed or steel mending plate) | back and bottom of each joint | **4** |
+
+1. Not stated in `architecture.md`: taken from the FCU, since the EFIS panels have
+   the same skirt and counterbore and take the FCU's bottom insert (Ø4.2 × 7). Try
+   one in the first corner before buying.
+2. Length not drawn: from the base surface (r 11.5) to the D flat (2.6 from the
+   axis) is 8.9 mm, so an M3 × 8 sits about 0.9 mm below the surface. The ALT and
+   BARO knobs have no grub screw: they are glued.
 
 ## 1. Printing
 
