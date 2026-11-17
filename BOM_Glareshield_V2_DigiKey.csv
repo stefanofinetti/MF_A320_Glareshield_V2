@@ -1,29 +1,29 @@
 Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Reference
-42,CL31A106MAHNNNE,Samsung,1276-1181-1-ND,MLCC 10uF 25V X5R 1206 (±20%)
+42,CL31A106KAHNFNE,Samsung,1276-CL31A106KAHNFNECT-ND,"MLCC 10uF 25V X5R 1206 (±10%; replaces CL31A106MAHNNNE, 2026-11-17)"
 27,CL31B104KBCNNNC,Samsung,1276-1017-1-ND,MLCC 100nF 50V X7R 1206
 36,CL31B105KAHNNNE,Samsung,1276-1097-1-ND,MLCC 1uF 25V X7R 1206
 8,CL31A475KAHNNNE,Samsung,1276-2880-1-ND,MLCC 4.7uF 25V X5R 1206
 8,CL31B225KAHNNNE,Samsung,1276-1072-1-ND,MLCC 2.2uF 25V X7R 1206
 2,CL31C220JBCNNNC,Samsung,1276-1203-1-ND,MLCC 22pF 50V C0G 1206
 3,EEU-FC1C470,Panasonic,P11196-ND,Electrolytic 47uF 16V 5x11 P2.0 (fits the P2.5 pads)
-3,ECA-1EM220,Panasonic,,Electrolytic 22uF 25V 5x11 P2.0 (fits the P2.5 pads)
-26,RC1206FR-0710KL,Yageo,,Resistor 10k 1% 1206
-6,RC1206FR-07100RL,Yageo,,Resistor 100R 1% 1206
-8,RC1206FR-07100KL,Yageo,,Resistor 100k 1% 1206
-7,RC1206FR-071KL,Yageo,,Resistor 1k 1% 1206
-19,RC1206FR-074K7L,Yageo,,Resistor 4.7k 1% 1206
-3,RC1206FR-0759KL,Yageo,,Resistor 59k 1% 1206
-44,RC1206FR-07510RL,Yageo,,"Resistor 510R 1% 1206, backlight strings"
-3,RC1206FR-072K2L,Yageo,,Resistor 2.2k 1% 1206
-4,RC1206FR-07680RL,Yageo,,Resistor 680R 1% 1206
-9,RC1206FR-07560KL,Yageo,,Resistor 560k 1% 1206
-1,RC1206FR-07620RL,Yageo,,Resistor 620R 1% 1206
-11,4609X-101-103LF,Bourns,,Resistor network 8 x 10k bussed SIP-9
+3,ECA-1EM220,Panasonic,P5149-ND,Electrolytic 22uF 25V 5x11 P2.0 (fits the P2.5 pads)
+26,RC1206FR-0710KL,Yageo,311-10.0KFRCT-ND,Resistor 10k 1% 1206
+6,RC1206FR-07100RL,Yageo,311-100FRCT-ND,Resistor 100R 1% 1206
+8,RC1206FR-07100KL,Yageo,311-100KFRCT-ND,Resistor 100k 1% 1206
+7,RC1206FR-071KL,Yageo,311-1.00KFRCT-ND,Resistor 1k 1% 1206
+19,RC1206FR-074K7L,Yageo,311-4.70KFRCT-ND,Resistor 4.7k 1% 1206
+3,RC1206FR-0759KL,Yageo,311-59.0KFRCT-ND,Resistor 59k 1% 1206
+44,RC1206FR-07510RL,Yageo,311-510FRCT-ND,"Resistor 510R 1% 1206, backlight strings"
+3,RC1206FR-132K2L,Yageo,13-RC1206FR-132K2LCT-ND,Resistor 2.2k 1% 1206 (the -13 is only the reel size)
+4,RC1206FR-07680RL,Yageo,311-680FRCT-ND,Resistor 680R 1% 1206
+9,RC1206FR-07560KL,Yageo,311-560KFRCT-ND,Resistor 560k 1% 1206
+1,RC1206FR-07620RL,Yageo,311-620FRCT-ND,Resistor 620R 1% 1206
+11,4609X-101-103LF,Bourns,4609X-101-103LF-ND,Resistor network 8 x 10k bussed SIP-9
 3,AO3401A,AOS,785-1001-1-ND,P-MOSFET 30V SOT-23
 6,AO3400A,AOS,785-1000-1-ND,N-MOSFET 30V SOT-23
 7,B4P-VH(LF)(SN),JST,455-B4P-VH-ND,"JST VH 4-pin header, vertical (FCU J10, hub J7/J8, EFIS J6, EFIS back J3)"
 11,"74HC165D,653",Nexperia,1727-2788-1-ND,74HC165 SOIC-16
-3,DRV5033FAQDBZR,TI,296-44589-1-ND,Omnipolar Hall switch SOT-23
+3,DRV5033AJQDBZRQ1,TI,,"Omnipolar Hall switch SOT-23 (AJ thresholds, AEC-Q100; FAQDBZR out of stock until 2027-02)"
 3,TLV75801PDBVT,TI,296-TLV75801PDBVTCT-ND,LDO 500 mA adjustable SOT-23-5
 7,USBLC6-2SC6,ST,497-5235-1-ND,USB ESD SOT-23-6
 2,B340A-13-F,Diodes,B340A-FDICT-ND,Schottky 40V 3A SMA (for SS34)
@@ -36,7 +36,8 @@ Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Refe
 1,ABMM-12.000MHZ-B2-T,Abracon,535-9152-1-ND,Crystal 12 MHz 18 pF 7.0x5.0 4-pad
 1,RC1206FR-07649RL,Yageo,311-649FRCT-ND,"Resistor 649R 1% 1206, hub RREF"
 1,CY7C65632-48AXC,Infineon,CY7C65632-48AXC-ND,USB 2.0 4-port hub TQFP-48 (replaces FE1.1s)
-2,B5P-VH(LF)(SN),JST,,"JST VH 5-pin header, vertical (EFIS back J6, source rocker) - stock not yet checked"
-7,VHR-4N,JST,,JST VH 4-pin housing for the harnesses - stock not yet checked
-2,VHR-5N,JST,,JST VH 5-pin housing - stock not yet checked
+2,B5P-VH(LF)(SN),JST,455-B5P-VH-ND,"JST VH 5-pin header, vertical (EFIS back J6, source rocker)"
+7,VHR-4N,JST,455-1185-ND,JST VH 4-pin housing for the harnesses
+2,VHR-5N,JST,455-1186-ND,JST VH 5-pin housing
 4,100AWSP3T1B4M2RE,E-Switch,EG2437-ND,"Toggle SPDT ON-OFF-ON, sealed, plain bushing, gold contacts, PCB pins (EFIS ADF/VOR levers, 2 per EFIS)"
+140,ASMD-CWG7-NX7J2,Broadcom,516-ASMD-CWG7-NX7J2CT-ND,LED warm white 2700K 3014 on the 1206 pads (backlight 120 + Korry 20)

@@ -538,6 +538,10 @@ design: U7 on the EFIS board is the same SOT-23 DRV5033 on the panel side
   down to 1 mT (TI datasheet). The ring field is about 40 mT over the
   sensor and 0.2 mT (Ø2 × 1) or 0.43 mT (Ø3 × 1) away, so it switches
   with margin either way.
+* **Ordered (2026-11-17): DRV5033AJQDBZRQ1**, the AEC-Q100 version of the AJ
+  in the same SOT-23 (DBZ), pins 1 VCC, 2 OUT, 3 GND. The FA was out of stock
+  at DigiKey until February 2027. Its 2.7 V minimum supply is met: U7 runs from
+  +3V3 on the FCU and on both EFIS. The schematics keep the value DRV5033FA.
 
 ## Push/pull stacks (2026-10-17)
 

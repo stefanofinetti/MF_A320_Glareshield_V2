@@ -24,7 +24,8 @@ OFF_BOARD = [
 NOTES = {
     "SATA 7P male 180 deg DIP": "Assmann A-SATA/7-M-BO-A-01-03-R or clone (in hand)",
     "G5V-2 12V": "Omron G5V-2-DC12, LCSC C28089",
-    "DRV5033FA Hall switch (SOT-23)": "DRV5033AJQDBZR (marking +QLAJ / 1J72) also works",
+    "DRV5033FA Hall switch (SOT-23)": "Ordered as DRV5033AJQDBZRQ1 (AJ thresholds fit, see docs; FA out of stock until 2027-02)",
+    "LED 1206 warm white": "Broadcom ASMD-CWG7-NX7J2, 3014 2700 K, on the 1206 hand-solder pads (DigiKey, 2026-11-17)",
 }
 
 
