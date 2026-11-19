@@ -1073,17 +1073,27 @@ positions are at rest.
   * **Not on the EFIS BARO rotors:** the EFIS bosses are at the same angles, and the 86.8°
     travel is longer than any free arc between two of them (about 64° for these lobes,
     75° at most even with a lobe 0.5 mm into a boss). Nothing at the front stops the BARO ring
-    either, so the BARO keeps the detent alone. `baro_knob.py` removes the lobes from its
-    copy of the ALT rotor.
-  * **BARO pin option (checked 2026-11-19, not built):** a pin from the EFIS panel back
-    into an arc slot in the BARO rotor. The panel back is at Z −8 round both BARO axes;
-    at r 10.5 there is 3.0 mm of solid material (Z −8 … −5) at every angle for a Ø2.1 hole
-    with 0.8 mm wall; at r 9.5 the wall breaks into the Ø16 floor hole, at r 10 only some
-    angles work. A slot at r 10.5 (r 9.15 … 11.85, 1.2 deep from the rotor top) clears the
-    magnet pocket (r 12, 143.4° in rotor coordinates) by 0.8 mm when the pin angle θp is
-    from 202° through 0 to 85°; θp 11 … 75° also keeps it clear of both seats.
-  * The panels are not changed: only the three rotors are reprinted (ALT, 2 × BARO).
-    The rotors only lost material, so no new clearance pair.
+    either. `baro_knob.py` removes the lobes from its copy of the ALT rotor.
+  * **BARO end stop: a pin in the panel back (2026-11-19)**, `tools/freecad/baro_pin.py`.
+    * The panel back is at Z −8 round both BARO axes and solid only to Z −5 inside r 12.5
+      (the BARO ring's flange sits on it above). At r 10.5 that 3 mm is solid at every angle
+      for a hole with 0.8 mm wall; at r 9.5 the wall breaks into the Ø16 floor hole.
+    * Pin: a 3.3 mm piece of the M2.5 pillar rod in a Ø2.0 hole, 2.4 mm deep to the drill
+      tip, at r 10.5, panel angle 43° round the BARO axis (same on EFIS L and R). It stands
+      1.5 mm out (Z −8 … −9.5). The hole stops 0.6 mm under the ring's seat, hidden by the ring.
+    * Slot in the BARO rotor face (feature `PinSlot`): r 9.1 … 11.9, 1.4 deep (0.6 floor),
+      round ends at rotor angles 1.25° and 84.75°. 58° (8.5 mm of wall) from the magnet
+      pocket, clear of both seats. Pin tip to slot floor 0.40, pin 1.0 mm in the slot.
+    * Past hPa or inHg the slot end meets the pin **0.84° (0.20 mm at the ball track) before
+      the seat centre**, as the ALT lobes; between the stops the smallest pin gap is 0.15 mm.
+    * Drill jig `3D Files/BARO_PIN_JIG.FCStd`: a Ø26.6 × 6 disc on the panel back, a Ø15.7
+      spigot in the floor hole, a Ø2.2 peg in the ball pocket (r 13.8, 270°) and a Ø2.2
+      guide. On the bare panel back it clears the pillars by 1.5, the Korry case by 0.5,
+      the Korry switches by 1.7, and does not enter the panel.
+    * Clearances in EFIS_L/R (checked by the script): pin to ring 1.2, to shaft 3.45, to the
+      board 3.46, to the OLED carrier 6.1; hole to ring 0.6.
+  * The panels are not reprinted: only the three rotors (ALT, 2 × BARO), the jig, and a
+    hole drilled in each EFIS panel back. The rotors only lost material.
 * **`3D Files/Hardware.FCStd`:** two Std Parts on their own axes, with Z = 0
   on the panel face.
   * **Pillar:** insert, M2.5 rod 51 mm (−10.5 … −61.5), spacers 27.2 and

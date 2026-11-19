@@ -10,6 +10,7 @@ Built from the FCU parts, which are only read (never saved):
     legends), so the ring travels 86.8 deg;
   - the notches sit where the ball (panel 270 deg) meets the rotor in those two positions:
     ring angles 313.4 and 226.6 deg, r 13.8 (ring coordinates: pointer on +Y);
+  - an arc slot in its face for the end-stop pin in the panel back (baro_pin.py);
   - the magnet goes over U7, which is at r 12, 100 deg on the EFIS board (moved there by
     tools/pcbgen/efis_move_u7.py): ring angle 143.4 deg, 53.4 deg counter-clockwise of the
     pointer. On "hPa" it is over U7 (input low); on "inHg" it is 16.5 mm away.
@@ -32,6 +33,7 @@ sys.path.insert(0, os.path.join(REPO, "tools", "freecad"))
 import keep_gui
 import rotor_grooves
 import rotor_stops
+import baro_pin
 import Draft
 
 V = App.Vector
@@ -105,6 +107,8 @@ rotor_stops.remove(doc, rotor)
 # detent seats: asymmetric radial grooves (rotor_grooves.py), where the ball meets the rotor on hPa and inHg
 seats = [ring_angle(BALL, HPA), ring_angle(BALL, INHG)]
 rotor_grooves.apply(doc, rotor, seats)
+# end stop: an arc slot for the pin in the panel back (baro_pin.py)
+baro_pin.apply(doc, rotor)
 for f in rotor.Group:
     if f is not binder:
         f.touch()

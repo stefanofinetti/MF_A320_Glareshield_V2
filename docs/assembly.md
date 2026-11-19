@@ -102,6 +102,8 @@ which carry the legends; 0.4 for everything else.
   - rotor `BARO_KNOB-Rotor.stl`: clear PLA, flat on the bed. Its seats and
     magnet pocket are placed for the BARO ring, so it is not the ALT rotor.
     Reprint the ones with round notches or symmetric V grooves (asymmetric seats since 2026-11-19);
+    the rotor with the arc slot for the end-stop pin (2026-11-19) replaces all earlier ones;
+  - drill jig `BARO_PIN_JIG.stl` (one, used on both EFIS): any PLA, the plate on the bed;
   - knob: lower piece `BARO_KNOB-MainBody.stl` as the ALT one, and cap
     `BARO_KNOB-Head.stl` upside down as the other caps. "PULL" over "STD" is
     engraved 0.4 mm into the top: paint the floor of the letters white in Bambu
@@ -187,6 +189,26 @@ spring, magnet. The full design is in `architecture.md`, *FCU ALT 100/1000*.
   the flat, with the rotor home.
 - [ ] After the section board is fitted: check that GP input ALT_100_1000
   reads low at "100" and high at "1000".
+
+## 5b. EFIS BARO end-stop pin (each EFIS, before its BARO ring)
+
+The BARO ring has no boss to stop against, so a pin in the panel back runs in an arc slot
+in the BARO rotor (`tools/freecad/baro_pin.py`). Do it with the panel back bare: board,
+ring, rotor and knob off.
+
+- [ ] Cut a **3.3 mm piece of M2.5 rod** (the pillar rod), ends filed flat.
+- [ ] Panel face down. Put the **jig** (`BARO_PIN_JIG.stl`) on the back round the BARO hole:
+  the big spigot in the Ø16 floor hole, the small peg in the ball pocket (spring and ball
+  out). It sits flat on the back between the four pillar bosses.
+- [ ] Tape a flag on a **Ø2.0 drill** 8.4 mm from its tip (6 mm of jig + 2.4 into the panel)
+  and drill through the guide down to the flag, by hand or at low speed. Deeper than 3 mm
+  breaks into the ring's seat.
+- [ ] Jig off, chips out. Screw the pin into the hole (it cuts its own thread) until it
+  bottoms, with a drop of **cyanoacrylate**. It must stand **1.4–1.6 mm** out of the back:
+  file the tip if it stands more.
+- [ ] Fit ball, spring, ring and rotor as in step 5, with the rotor's slot over the pin.
+  Check the clicks at "hPa" and "inHg" and that the pin stops the ring at each end, still
+  holding it. If the stop comes before the click, file the slot end.
 
 ## 6. Section board into the panel
 
