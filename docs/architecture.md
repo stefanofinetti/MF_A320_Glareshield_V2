@@ -525,7 +525,7 @@ design: U7 on the EFIS board is the same SOT-23 DRV5033 on the panel side
   pillar spacers. Both boards: DRC clean, no unconnected items, no parity issues.
 * **Parts (2026-11-09), `3D Files/BARO_KNOB.FCStd`, by `tools/freecad/baro_knob.py`:**
   * ring: a link to the ALT ring, which is the same part (the user's choice);
-  * rotor: a copy of the ALT rotor with the notches at ring angles 313.4° and
+  * rotor: a copy of the ALT rotor with the detent seats at ring angles 313.4° and
     226.6° (r 13.8, where the ball meets them on hPa and inHg) and the magnet
     at r 12, 143.4° (pointer on +Y). Its binder of the ring is detached;
   * knob: the ALT lower piece (it sits inside the ring) with the SPD cap 5 mm
@@ -1023,8 +1023,26 @@ positions are at rest.
   * ALT ball pocket `Pocket019` Ø2.35 × 4.5 (Ø2.1 printed 1.91);
     the detent springs arrived 2026-11-11 and fit the printed pocket
     exactly, neither tight nor loose: keep Ø2.35;
-  * rotor magnet pocket `Pocket002` Ø2.35 × 1, ball notches `Hole` Ø2.0 × 0.5
-    (the test rotor measured 2.08).
+  * rotor magnet pocket `Pocket002` Ø2.35 × 1; the ball notches were a `Hole` Ø2.0 × 0.5
+    (the test rotor measured 2.08), replaced by V grooves (see *Detent seats*).
+* **Detent seats (2026-11-19).** On the first assembly the ring locked after one click
+  and then the ball jumped out of the panel. Cause: the notch `Hole` had an angled 90°
+  drill point, so the Ø2 ball sank **1.09 mm**, not 0.5, with its equator 0.09 under
+  the notch rim. The rim held it from above, and forcing the ring tipped the rotor
+  back; in the notch the ball was only 0.41 mm inside the panel pocket, so it got out.
+  * Geometry: the rotor face is at Z −8.5, 0.5 behind the pocket mouth (−8); the pocket
+    runs to −3.5 (4.5 deep, the same on the FCU and both EFIS panels).
+  * Now each seat is a **radial V groove, 90° included, 0.8 deep, 1.6 wide** at the
+    face, from r 12.3 out through the rotor rim, centred on the ball track (r 13.8):
+    `tools/freecad/rotor_grooves.py` (features `SeatSketch1/2`, `Seat1/2`; it rewrites
+    the ALT rotor, and `baro_knob.py` uses it for the BARO rotor).
+  * The ball sinks **0.39 mm** (checked by dropping a Ø2 sphere on the solid) and leaves
+    on a 45° ramp. In a seat its centre stays 0.11 inside the pocket and its top 1.11;
+    to lose it, the rotor would have to move 1.1 mm back, against 0.4 before.
+  * Spring (5 free, 0.29 N/mm): 3.0 mm on the face (about 0.6 N), 3.39 in a seat
+    (about 0.47 N), inside its 2.25 mm limit.
+  * The panels are not changed: only the three rotors are reprinted (ALT, 2 × BARO).
+    The rotors only lost material, so no new clearance pair.
 * **`3D Files/Hardware.FCStd`:** two Std Parts on their own axes, with Z = 0
   on the panel face.
   * **Pillar:** insert, M2.5 rod 51 mm (−10.5 … −61.5), spacers 27.2 and

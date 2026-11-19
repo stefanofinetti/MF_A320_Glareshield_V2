@@ -30,6 +30,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)) i
                                     r"D:/MobiFlight/MF_A320_Glareshield_V2/tools/freecad", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "tools", "freecad"))
 import keep_gui
+import rotor_grooves
 import Draft
 
 V = App.Vector
@@ -39,7 +40,7 @@ FONT = os.path.join(D3, "Fonts", "OpenBus.ttf").replace("\\", "/")
 
 HPA, INHG, U7 = 46.6, 133.4, 100.0           # pointer angles and U7, panel degrees
 BALL, R_BALL, R_MAG = 270.0, 13.8, 12.0
-NOTCH_D, MAG_R = 2.0, 1.175                  # as the ALT rotor
+MAG_R = 1.175                                # as the ALT rotor
 CAP_DZ = 5.0                                 # SPD cap 14 ... 21 -> 19 ... 26 on the ALT neck
 TEXT = (("PULL", 2.2), ("STD", -2.2))        # line, baseline offset of its cap-height middle
 TEXT_H, TEXT_DEPTH = 3.2, 0.4
@@ -96,18 +97,20 @@ for n in left:                               # the origin, if removing the body 
         doc.removeObject(n)
 mag = [o for o in rotor.Group if o.TypeId == "Sketcher::SketchObject" and
        any(f.TypeId == "PartDesign::Pocket" and f.Profile and f.Profile[0] == o for f in rotor.Group)][0]
-hole = [o for o in rotor.Group if o.TypeId == "PartDesign::Hole"][0]
 reset_circles(mag, [at(R_MAG, ring_angle(U7, HPA))], MAG_R)
-reset_circles(hole.Profile[0], [at(R_BALL, ring_angle(BALL, HPA)), at(R_BALL, ring_angle(BALL, INHG))], NOTCH_D / 2)
+# detent seats: radial V grooves (rotor_grooves.py), where the ball meets the rotor on hPa and inHg
+seats = [ring_angle(BALL, HPA), ring_angle(BALL, INHG)]
+rotor_grooves.apply(doc, rotor, seats)
 for f in rotor.Group:
     if f is not binder:
         f.touch()
 doc.recompute()
+rotor_grooves.check(rotor, seats, "BARO rotor")
 for f in rotor.Shape.Faces:
     sf = f.Surface
-    if sf.__class__.__name__ == "Cylinder" and min(abs(sf.Radius - NOTCH_D / 2), abs(sf.Radius - MAG_R)) < 1e-3:
+    if sf.__class__.__name__ == "Cylinder" and abs(sf.Radius - MAG_R) < 1e-3:
         c = sf.Center
-        print("  rotor hole r %.3f at r %.2f, %.1f deg" % (sf.Radius, math.hypot(c.x, c.y), math.degrees(math.atan2(c.y, c.x)) % 360))
+        print("  magnet pocket r %.3f at r %.2f, %.1f deg" % (sf.Radius, math.hypot(c.x, c.y), math.degrees(math.atan2(c.y, c.x)) % 360))
 
 # ---- knob: ALT lower piece + SPD cap ---------------------------------------------------------
 knob = doc.addObject("App::Part", "Knob")

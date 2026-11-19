@@ -11,7 +11,7 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 | Part | For | Notes |
 |---|---|---|
 | Steel ball Ø2 mm | ring detents: ALT 100/1000 and the BARO hPa/inHg of each EFIS, 3 in all | bearing ball |
-| Compression spring, 0.2 mm wire, Ø2 OD, 5 mm free length | the 3 ring detents | works compressed to 3.0–3.5 mm. Chosen: Amazon GUNGY 0.2 × 2 × 5, ZH-UF2-5 (0.66 N at its 2.25 mm limit); the stiffer ZH-UL2-5 would reach its 2 mm limit in the pocket |
+| Compression spring, 0.2 mm wire, Ø2 OD, 5 mm free length | the 3 ring detents | works compressed to 3.0 mm on the rotor face and 3.4 mm in a seat. Chosen: Amazon GUNGY 0.2 × 2 × 5, ZH-UF2-5 (0.66 N at its 2.25 mm limit); the stiffer ZH-UL2-5 would reach its 2 mm limit in the pocket |
 | Neodymium disc magnet Ø2 × 1 mm, N52 | the ALT and the 2 BARO ring rotors, 3 in all | polarity does not matter: the DRV5033 is omnipolar |
 | 2.54 mm single-row pin header, 4 × 6 pins | section board ↔ OLED carriers | pins trimmed to length, see step 4 |
 | Double-sided foam tape, 0.2 mm | glass ↔ carrier | |
@@ -86,7 +86,9 @@ which carry the legends; 0.4 for everything else.
   small support goes under the pointer only. That face looks at the panel,
   so it is never seen.
 - [ ] **ALT rotor:** clear PLA, flat on the bed. Clear, so it does not
-  shadow the white ring around the ALT knob.
+  shadow the white ring around the ALT knob. Reprint it if it still has the
+  round notches: since 2026-11-19 the seats are radial V grooves (see
+  `architecture.md`, *Detent seats*).
 - [ ] **Korry caps** (`Korry.FCStd`): black cap plus clear lens, lens down on
   the bed, 0.2 nozzle. Small: 3 for the FCU and 7 for each EFIS. Large: 3, all on the
   FCU.
@@ -97,8 +99,9 @@ which carry the legends; 0.4 for everything else.
   base down on the bed. 0.4 nozzle.
 - [ ] **EFIS BARO** (`BARO_KNOB.FCStd`, two of each, 0.4 nozzle):
   - ring: the ALT ring (`ALT_KNOB_EXT-Ring.stl`), printed as the ALT one;
-  - rotor `BARO_KNOB-Rotor.stl`: clear PLA, flat on the bed. Its notches and
-    magnet pocket are placed for the BARO ring, so it is not the ALT rotor;
+  - rotor `BARO_KNOB-Rotor.stl`: clear PLA, flat on the bed. Its seats and
+    magnet pocket are placed for the BARO ring, so it is not the ALT rotor.
+    Reprint the ones with the round notches (V grooves since 2026-11-19);
   - knob: lower piece `BARO_KNOB-MainBody.stl` as the ALT one, and cap
     `BARO_KNOB-Head.stl` upside down as the other caps. "PULL" over "STD" is
     engraved 0.4 mm into the top: paint the floor of the letters white in Bambu
@@ -166,14 +169,19 @@ spring, magnet. The full design is in `architecture.md`, *FCU ALT 100/1000*.
   (r 12, under the pointer).
 - [ ] Panel face down. Put the **spring** in the ball pocket at
   (47.09, −21.3), then the **ball**, with a dab of **grease** so the spring
-  does not push it out.
+  does not push it out. The spring (5 mm) is longer than the pocket (4.5):
+  the ball stands about 2.5 mm out until the rotor presses it in.
 - [ ] Fit the **ring** from the front. Its tube goes through the Ø16 hole in
   the floor of the ALT recess.
 - [ ] Turn the ring to **"100"**, then slide the **rotor** onto the flat of
-  the tube from behind, with **notch A under the ball**. The magnet is then
-  over U7.
-- [ ] Check it clicks at "100" and at "1000", 59° apart. Then a drop of
-  **cyanoacrylate** on the flat.
+  the tube from behind, with **seat A over the ball**: the V groove catches
+  the ball and centres it while the rotor pushes it into the pocket. The
+  magnet is then over U7.
+- [ ] Push the rotor **fully home** and hold it there: the spring pushes it
+  back, and until it is glued nothing else holds it. A rotor that sits back
+  or tips lets the ball out of its pocket. Check it clicks at "100" and at
+  "1000", 59° apart, still holding it. Then a drop of **cyanoacrylate** on
+  the flat, with the rotor home.
 - [ ] After the section board is fitted: check that GP input ALT_100_1000
   reads low at "100" and high at "1000".
 
