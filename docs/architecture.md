@@ -1065,6 +1065,8 @@ positions are at rest.
     315° boss. Each meets it **0.84° (0.20 mm at the ball track) before the seat centre**,
     so the seat's 45° ramp holds the rotor against the stop. If a printed stop comes
     early, file the lobe's flank.
+  * **Bench, 2026-11-19:** printed and fitted, it works exactly as wanted: a firm stop at
+    each end on top of the click.
   * At the far end each lobe clears the other boss (135° / 45°) by 1.16 mm. Over the
     whole travel, checked in `FCU.FCStd`, nothing else is near: no board part reaches the
     lobes' zone (r 14.3 … 17, Z −10.5 … −8.5).
@@ -1073,6 +1075,13 @@ positions are at rest.
     75° at most even with a lobe 0.5 mm into a boss). Nothing at the front stops the BARO ring
     either, so the BARO keeps the detent alone. `baro_knob.py` removes the lobes from its
     copy of the ALT rotor.
+  * **BARO pin option (checked 2026-11-19, not built):** a pin from the EFIS panel back
+    into an arc slot in the BARO rotor. The panel back is at Z −8 round both BARO axes;
+    at r 10.5 there is 3.0 mm of solid material (Z −8 … −5) at every angle for a Ø2.1 hole
+    with 0.8 mm wall; at r 9.5 the wall breaks into the Ø16 floor hole, at r 10 only some
+    angles work. A slot at r 10.5 (r 9.15 … 11.85, 1.2 deep from the rotor top) clears the
+    magnet pocket (r 12, 143.4° in rotor coordinates) by 0.8 mm when the pin angle θp is
+    from 202° through 0 to 85°; θp 11 … 75° also keeps it clear of both seats.
   * The panels are not changed: only the three rotors are reprinted (ALT, 2 × BARO).
     The rotors only lost material, so no new clearance pair.
 * **`3D Files/Hardware.FCStd`:** two Std Parts on their own axes, with Z = 0
