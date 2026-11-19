@@ -176,11 +176,14 @@ spring, magnet. The full design is in `architecture.md`, *FCU ALT 100/1000*.
 - [ ] Turn the ring to **"100"**, then slide the **rotor** onto the flat of
   the tube from behind, with **seat A over the ball**: the seat catches
   the ball and centres it while the rotor pushes it into the pocket. The
-  magnet is then over U7.
+  magnet is then over U7. The two **stop lobes** on the rotor rim go
+  between the pillar bosses: on "100" one of them sits right against a
+  lower boss.
 - [ ] Push the rotor **fully home** and hold it there: the spring pushes it
   back, and until it is glued nothing else holds it. A rotor that sits back
   or tips lets the ball out of its pocket. Check it clicks at "100" and at
-  "1000", 59° apart, still holding it. Then a drop of **cyanoacrylate** on
+  "1000", 59° apart, and that a lobe stops it against a boss at each end,
+  still holding it. If a stop comes before the click, file that lobe's flank. Then a drop of **cyanoacrylate** on
   the flat, with the rotor home.
 - [ ] After the section board is fitted: check that GP input ALT_100_1000
   reads low at "100" and high at "1000".

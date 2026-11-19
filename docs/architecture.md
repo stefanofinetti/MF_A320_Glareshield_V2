@@ -1053,6 +1053,26 @@ positions are at rest.
     * Flat floor at 0.7, which the ball never reaches.
   * Spring (5 free, 0.29 N/mm): 3.0 mm on the face (about 0.6 N), 3.47 in a seat
     (about 0.44 N), inside its 2.25 mm limit.
+  * On the bench the asymmetric seat clicked a bit more but still did not hold the ring
+    at its ends. A spring change was ruled out (nothing more to order).
+* **ALT end stops (2026-11-19).** Two lobes on the ALT rotor rim stop against the panel's
+  lower pillar bosses (Ø6 at r 17.68, 225° and 315° round the ALT axis, Z −8 … −13,
+  0.39 outside the rotor rim, in the rotor's Z range): `tools/freecad/rotor_stops.py`
+  (features `StopLobeL/R`).
+  * Each lobe: 3 mm wide with a round end, out to r 17, the full 2 mm of the rotor. In
+    rotor coordinates (pointer on +Y) the left one is at 185.2°, the right one at 359.8°.
+  * Turning past "100" the left lobe meets the 225° boss; past "1000" the right lobe meets the
+    315° boss. Each meets it **0.84° (0.20 mm at the ball track) before the seat centre**,
+    so the seat's 45° ramp holds the rotor against the stop. If a printed stop comes
+    early, file the lobe's flank.
+  * At the far end each lobe clears the other boss (135° / 45°) by 1.16 mm. Over the
+    whole travel, checked in `FCU.FCStd`, nothing else is near: no board part reaches the
+    lobes' zone (r 14.3 … 17, Z −10.5 … −8.5).
+  * **Not on the EFIS BARO rotors:** the EFIS bosses are at the same angles, and the 86.8°
+    travel is longer than any free arc between two of them (about 64° for these lobes,
+    75° at most even with a lobe 0.5 mm into a boss). Nothing at the front stops the BARO ring
+    either, so the BARO keeps the detent alone. `baro_knob.py` removes the lobes from its
+    copy of the ALT rotor.
   * The panels are not changed: only the three rotors are reprinted (ALT, 2 × BARO).
     The rotors only lost material, so no new clearance pair.
 * **`3D Files/Hardware.FCStd`:** two Std Parts on their own axes, with Z = 0

@@ -5,7 +5,7 @@
 Built from the FCU parts, which are only read (never saved):
 * **Ring:** the FCU ALT ring as it is (ALT_KNOB_EXT.FCStd, body Ring). The EFIS panel has
   the same ring hole, halo, Ø16 floor hole and ball pocket (r 13.8 at 270 deg).
-* **Rotor:** the ALT rotor with its magnet and notches moved for the BARO ring:
+* **Rotor:** the ALT rotor without its end-stop lobes, magnet and seats moved for the BARO ring:
   - the pointer reads "hPa" at 46.6 deg and "inHg" at 133.4 deg (the inner ends of the
     legends), so the ring travels 86.8 deg;
   - the notches sit where the ball (panel 270 deg) meets the rotor in those two positions:
@@ -31,6 +31,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)) i
 sys.path.insert(0, os.path.join(REPO, "tools", "freecad"))
 import keep_gui
 import rotor_grooves
+import rotor_stops
 import Draft
 
 V = App.Vector
@@ -98,6 +99,9 @@ for n in left:                               # the origin, if removing the body 
 mag = [o for o in rotor.Group if o.TypeId == "Sketcher::SketchObject" and
        any(f.TypeId == "PartDesign::Pocket" and f.Profile and f.Profile[0] == o for f in rotor.Group)][0]
 reset_circles(mag, [at(R_MAG, ring_angle(U7, HPA))], MAG_R)
+# no end-stop lobes: the BARO travel (86.8 deg) is longer than the free arc between two
+# bosses, so the ALT rotor's lobes would hit them (rotor_stops.py)
+rotor_stops.remove(doc, rotor)
 # detent seats: asymmetric radial grooves (rotor_grooves.py), where the ball meets the rotor on hPa and inHg
 seats = [ring_angle(BALL, HPA), ring_angle(BALL, INHG)]
 rotor_grooves.apply(doc, rotor, seats)
