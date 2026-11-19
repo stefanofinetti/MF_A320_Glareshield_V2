@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glareshield V2 collaudo</title>
+<style>
+:root{
+  --bg:#f6f5f2; --card:#ffffff; --ink:#1d1d1b; --muted:#6b6a66; --line:#dddbd5;
+  --accent:#0b6bcb; --ok:#1f8a3b; --warn:#b26a00; --bad:#c0392b; --code:#f0eee9;
+  --hl:#fff4d6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151614; --card:#1e1f1d; --ink:#ecebe7; --muted:#a3a29c; --line:#34352f;
+    --accent:#5aa9ff; --ok:#4cc46d; --warn:#f0a73a; --bad:#ff6b5b; --code:#2a2b27; --hl:#3a3220;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151614; --card:#1e1f1d; --ink:#ecebe7; --muted:#a3a29c; --line:#34352f;
+  --accent:#5aa9ff; --ok:#4cc46d; --warn:#f0a73a; --bad:#ff6b5b; --code:#2a2b27; --hl:#3a3220;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:0 0 4px}
+h3{font-size:1rem;margin:18px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.prog{flex:1;min-width:160px;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog>div{height:100%;width:0;background:var(--ok);transition:width .2s}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+nav.toc a{font-size:.85rem;text-decoration:none;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--card)}
+nav.toc a.full{border-color:var(--ok);color:var(--ok)}
+button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 10px;margin:0 0 18px;scroll-margin-top:60px}
+.when{display:inline-block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:8px}
+ol.steps{list-style:none;padding:0;margin:0}
+ol.steps>li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+ol.steps>li:first-child{border-top:0}
+ol.steps>li>input[type=checkbox]{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--ok)}
+ol.steps>li.done>.body{opacity:.55}
+.body{flex:1;min-width:0}
+.body p{margin:4px 0}
+.cmd{display:flex;align-items:stretch;gap:6px;margin:6px 0}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;background:var(--code);border-radius:6px;padding:7px 10px;font:13px/1.4 ui-monospace,Consolas,monospace}
+code.i{background:var(--code);border-radius:4px;padding:1px 5px;font:13px ui-monospace,Consolas,monospace}
+.note,.warn,.stop{border-left:4px solid var(--accent);background:var(--hl);padding:8px 12px;border-radius:4px;margin:8px 0;font-size:.95rem}
+.warn{border-color:var(--warn)}
+.stop{border-color:var(--bad)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;border-radius:4px;padding:0 6px;margin-right:4px}
+.meter{background:var(--warn)} .pwr{background:var(--bad)} .run{background:var(--accent)} .eye{background:#6d5bb5}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}
+th,td{border-bottom:1px solid var(--line);text-align:left;padding:5px 8px;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+td input.m{font:inherit;width:90px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+label.f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+label.f input,label.f select{font:inherit;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:130px}
+.legend{font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin:6px 0}
+.grid label{display:flex;gap:6px;align-items:center;font-size:.92rem}
+.grid input{width:16px;height:16px;accent-color:var(--ok);flex:none}
+.chk{display:block;margin:6px 0}
+.chk input{margin-right:8px;width:16px;height:16px;vertical-align:-3px;accent-color:var(--ok)}
+.ok{color:var(--ok);font-weight:600} .bad{color:var(--bad);font-weight:600}
+footer{color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Glareshield V2: collaudo schede</h1>
+<p class="sub">Checklist del 20-11-2026, una scheda alla volta, nell'ordine della pagina. Spunte e misure restano salvate in questo browser. In fondo, “Copia risultati” prepara il testo da incollarmi in chat.</p>
+
+<div class="bar">
+  <div class="prog"><div id="pbar"></div></div>
+  <span id="ptxt">0 / 0</span>
+  <button id="theme">Tema</button>
+  <button id="reset">Azzera</button>
+</div>
+
+<nav class="toc" id="toc"></nav>
+
+<p class="legend">
+  <span class="tag pwr">12 V</span> collega o scollega l'alimentatore o l'USB &nbsp;
+  <span class="tag meter">TESTER</span> misura &nbsp;
+  <span class="tag eye">VISTA</span> controllo a occhio o con la lente &nbsp;
+  <span class="tag run">PC</span> PC o MobiFlight Connector
+</p>
+
+<div class="stop"><b>Regola per tutta la pagina:</b> prima di dare corrente a una scheda nuova, sempre il controllo dei corti col cicalino. Se un cicalino suona dove non deve, fermati e scrivimi: non si dà corrente.</div>
+
+<!-- ============================================================ 0 -->
+<section id="s0" data-name="Prima di saldare">
+  <span class="when">Prima di saldare</span>
+  <h2>0. Banco e prove sui pezzi</h2>
+  <ol class="steps">
+    <li><input type="checkbox"><div class="body">
+      <p><b>Sul banco:</b> alimentatore 12 V (quello del cockpit), tester con cicalino, cavo USB-A → USB-B per il PC, i tre cavetti corti USB-A → USB-C delle Zero, i due cavi SATA, lente.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag meter">TESTER</span> <b>Prova delle tre RP2040-Zero (clone)</b>, prima di saldarle: il loro regolatore 3V3 non ha marcatura. Zero collegata al PC via USB-C, resistenza da <b>33 Ω</b> tra il pin <b>3V3</b> e <b>GND</b> (circa 100 mA) per qualche minuto. La tensione deve restare <b>≥ 3,2 V</b> e il regolatore non deve scottare.</p>
+      <div class="tw"><table>
+        <tr><th>Zero</th><th>3V3 a vuoto</th><th>3V3 con 33 Ω</th><th>Per</th></tr>
+        <tr><td>1</td><td><input class="m" data-k="z1_0" placeholder="V"></td><td><input class="m" data-k="z1_1" placeholder="V"></td><td>FCU</td></tr>
+        <tr><td>2</td><td><input class="m" data-k="z2_0" placeholder="V"></td><td><input class="m" data-k="z2_1" placeholder="V"></td><td>EFIS L</td></tr>
+        <tr><td>3</td><td><input class="m" data-k="z3_0" placeholder="V"></td><td><input class="m" data-k="z3_1" placeholder="V"></td><td>EFIS R</td></tr>
+      </table></div>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><b>LED 3014 bianco caldo:</b> salda 2–3 LED su una scheda di scorta, poi prova con la funzione diodo del tester: devono accendersi debolmente. Solo dopo, le schede vere.</p>
+      <label class="f">Come è andata: <input data-k="led_try" style="width:100%;max-width:520px" placeholder="es. saldatore 300 °C, tutti accesi"></label>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <div class="warn"><b>Reofori dei PULL:</b> SW12 e SW13 su tutti e due gli EFIS e la coppia ALT sull'FCU vanno tagliati a <b>1,5 mm al massimo, saldatura compresa</b>, lato pannello. Sopra ci girano la ghiera e il rotore.</div>
+    </div></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 1 -->
+<section id="s1" data-name="Hub Power">
+  <span class="when">Hub da solo: niente FCU, niente SATA</span>
+  <h2>1. Hub Power</h2>
+  <p>Connettori: <b>J1</b> 12 V, <b>J2</b> USB-B verso il PC, <b>J3</b> USB-A verso la Zero dell'FCU, <b>J4/J5</b> SATA verso EFIS L/R, <b>J7</b> alimentazione FCU, <b>J8</b> rocker master. LED di stato: <b>LED1</b> 12V, <b>LED2</b> 5V LED, <b>LED3</b> 5V LOGIC.</p>
+  <p class="legend">J7 (e J10 sull'FCU, J3/J6 sugli EFIS): pin 1 +12V_SEC · 2 GND · 3 +5V_LED · 4 GND. SATA: S1 GND · S2 D+ · S3 D− · S4 GND · S5/S6 +12 V · S7 GND.</p>
+  <ol class="steps">
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag eye">VISTA</span> U5 (CY7C65632, TQFP-48 a passo 0,5): con la lente, nessun ponte tra i pin, specie nella fila sinistra (pin 3–10, le coppie USB). Verso di U3, U4, U6, U7, D1 e dei LED come sulla serigrafia.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag meter">TESTER</span> Senza corrente, cicalino su J7: <b>pin 1 – pin 2</b> e <b>pin 3 – pin 2</b> <b>non devono suonare</b>. Poi lo stesso sul VBUS di J3 (pin 1) verso GND.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p>Collega il rocker master su J8. <span class="tag pwr">12 V</span> Rocker su <b>OFF</b>, collega il 12 V a J1: tutti i LED <b>spenti</b>.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p>Rocker su <b>ON</b>: LED1, LED2 e LED3 accesi. <span class="tag meter">TESTER</span> Misura:</p>
+      <div class="tw"><table>
+        <tr><th>Dove</th><th>Atteso</th><th>Letto</th></tr>
+        <tr><td>J7 pin 1 – pin 2</td><td>12 V circa</td><td><input class="m" data-k="h_12" placeholder="V"></td></tr>
+        <tr><td>J7 pin 3 – pin 2</td><td>5,0 V</td><td><input class="m" data-k="h_5led" placeholder="V"></td></tr>
+        <tr><td>J3 VBUS (pin 1 – pin 4)</td><td>5,0 V</td><td><input class="m" data-k="h_vbus" placeholder="V"></td></tr>
+        <tr><td>J4 e J5, S5 – S1</td><td>12 V circa</td><td><input class="m" data-k="h_sata" placeholder="V"></td></tr>
+      </table></div>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag pwr">USB</span> Collega J2 al PC. <span class="tag run">PC</span> Il PC deve vedere un hub USB nuovo (Cypress, VID 04B4):</p>
+      <div class="cmd"><code>Get-PnpDevice -PresentOnly | Where-Object InstanceId -match 'VID_04B4' | Format-Table Status,FriendlyName,InstanceId -AutoSize</code><button class="cp">Copia</button></div>
+      <label class="chk"><input type="checkbox" data-k="h_enum"> compare un hub con Status <b>OK</b></label>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag pwr">12 V</span> Scollega il 12 V e lascia l'USB: il 5 V logico passa al VBUS del PC (TPS2115A). LED3 resta acceso, l'hub resta visto dal PC, LED1 e LED2 spenti.</p>
+      <label class="chk"><input type="checkbox" data-k="h_pcvbus"> solo USB: LED3 acceso e hub ancora visto</label>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p>Ricollega il 12 V, poi rocker su <b>OFF</b> con l'USB ancora collegato: si spegne <b>tutto</b>, anche LED3, e l'hub sparisce dal PC. OFF vuol dire tutto spento.</p>
+      <label class="chk"><input type="checkbox" data-k="h_off"> OFF spegne tutto, anche con il PC collegato</label>
+    </div></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 2 -->
+<section id="s2" data-name="EFIS back board">
+  <span class="when">Back board da sola, una per volta</span>
+  <h2>2. EFIS Back L e R</h2>
+  <p>Connettori: <b>J1</b> SATA dall'FCU (sotto), <b>J2</b> USB-A verso la Zero, <b>J3</b> alimentazione della scheda EFIS, <b>J4</b> USB-B locale, <b>J5</b> 12 V locale, <b>J6</b> rocker LOCAL · OFF · FCU. Relè <b>K1</b>. LED <b>LED1</b> 12V, <b>LED2</b> 5V LED.</p>
+  <ol class="steps">
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag meter">TESTER</span> Senza corrente, cicalino su J3: <b>pin 1 – pin 2</b> e <b>pin 3 – pin 2</b> non devono suonare. Lo stesso sul VBUS di J2.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p>Collega il rocker su J6. <span class="tag pwr">12 V</span> 12 V su J5, rocker su <b>OFF</b>: tutto spento. Su <b>FCU</b> senza SATA: tutto spento.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p>Rocker su <b>LOCAL</b>: <b>click del relè K1</b>, LED1 e LED2 accesi. <span class="tag meter">TESTER</span></p>
+      <div class="tw"><table>
+        <tr><th>Dove</th><th>Atteso</th><th>Back L</th><th>Back R</th></tr>
+        <tr><td>J3 pin 1 – pin 2</td><td>12 V circa</td><td><input class="m" data-k="bl_12" placeholder="V"></td><td><input class="m" data-k="br_12" placeholder="V"></td></tr>
+        <tr><td>J3 pin 3 – pin 2</td><td>5,0 V</td><td><input class="m" data-k="bl_5" placeholder="V"></td><td><input class="m" data-k="br_5" placeholder="V"></td></tr>
+        <tr><td>J2 VBUS (pin 1 – pin 4)</td><td>5,0 V</td><td><input class="m" data-k="bl_vb" placeholder="V"></td><td><input class="m" data-k="br_vb" placeholder="V"></td></tr>
+      </table></div>
+      <label class="chk"><input type="checkbox" data-k="bl_ok"> Back L: K1 scatta in LOCAL, si rilascia in OFF e in FCU</label>
+      <label class="chk"><input type="checkbox" data-k="br_ok"> Back R: K1 scatta in LOCAL, si rilascia in OFF e in FCU</label>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag pwr">12 V</span> Togli il 12 V locale. Collega il SATA all'hub (12 V acceso, master ON). Rocker su <b>FCU</b>: LED accesi, <b>nessun click</b> di K1, stesse tensioni su J3 e J2. Master dell'hub su OFF: si spegne anche la back board.</p>
+      <label class="chk"><input type="checkbox" data-k="bl_fcu"> Back L in modo FCU dal SATA</label>
+      <label class="chk"><input type="checkbox" data-k="br_fcu"> Back R in modo FCU dal SATA</label>
+    </div></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 3 -->
+<section id="s3" data-name="FCU">
+  <span class="when">Scheda di sezione FCU, poi pannello</span>
+  <h2>3. FCU</h2>
+  <ol class="steps">
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag eye">VISTA</span> Zero saldata piatta con tutte le piazzole, USB-C verso sinistra (visto dal fronte). Verso di U2–U4 (74HC165), U5 (TCA9548A), U6 (TLC5927), U8 (TLV758P), U7 (Hall). LED verdi e bianchi con la polarità della serigrafia. Reofori PULL dell'ALT tagliati.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag meter">TESTER</span> Senza corrente, cicalino verso GND: <b>+12V_SEC</b> (J10 pin 1), <b>+5V_LED</b> (J10 pin 3), <b>3V3</b> della Zero (pin 21, anche J16 pin 1), <b>+3V8</b> (J15 e J17 pin 1). Nessuno deve suonare.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag pwr">12 V</span> Solo il cablaggio di potenza hub J7 → FCU J10, <b>senza</b> USB alla Zero. <span class="tag meter">TESTER</span></p>
+      <div class="tw"><table>
+        <tr><th>Dove</th><th>Atteso</th><th>Letto</th></tr>
+        <tr><td>+3V8 (J15 pin 1 – GND)</td><td>3,8 V</td><td><input class="m" data-k="f_38" placeholder="V"></td></tr>
+        <tr><td>retroilluminazione</td><td>spenta (GP26 non pilotato)</td><td><select data-k="f_blof"><option></option><option>spenta</option><option>accesa</option></select></td></tr>
+      </table></div>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag pwr">USB</span> Hub collegato al PC. Tieni premuto <b>BOOT</b> sulla Zero e collega il cavetto J3 → USB-C: compare l'unità <b>RPI-RP2</b>. Trascinaci la uf2 dell'FCU (<code class="i">SF_GSV2_FCU_zero</code>), da:</p>
+      <div class="cmd"><code>D:\MobiFlight\MF_A320_Glareshield_V2\Firmware\_build\SF_GSV2\Community\firmware</code><button class="cp">Copia</button></div>
+      <p class="legend">La cartella si riempie con <code class="i">pio run</code>: se è vuota chiedimi di compilare.</p>
+      <p><span class="tag meter">TESTER</span> 3V3 della Zero (pin 21 – 22): <input class="m" data-k="f_33" placeholder="V"> V</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag run">PC</span> MobiFlight Connector → <b>Modules</b>: compare <b>SF GSV2 FCU Zero</b>. Aggiungi i dispositivi:</p>
+      <div class="tw"><table>
+        <tr><th>Dispositivo</th><th>Pin</th></tr>
+        <tr><td>Input shift register, 3 moduli</td><td>latch GP10 · clock GP11 · data GP12</td></tr>
+        <tr><td>Encoder SPD / HDG / ALT / V/S</td><td>GP2-3 · GP4-5 · GP6-7 · GP8-9</td></tr>
+        <tr><td>Output shift register, 2 moduli (TLC5927)</td><td>latch GP15 (LE) · clock GP14 · data GP13</td></tr>
+        <tr><td>Output PWM integral / annunciatori</td><td>GP26 · GP27</td></tr>
+        <tr><td>Custom device SF_GSV2_FCU</td><td>indirizzo 0x70, config SH1106</td></tr>
+      </table></div>
+      <p>Carica la configurazione nella scheda.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag run">PC</span> <b>Ingressi:</b> premi ognuno e guarda che il Connector lo veda (log o finestra di configurazione input). Spunta quelli giusti:</p>
+      <div class="grid" data-list="fcu_in"></div>
+      <p><b>Encoder</b>: un giro orario deve dare incrementi, e uno scatto un solo passo.</p>
+      <div class="grid" data-list="fcu_enc"></div>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag run">PC</span> <b>Luci:</b> con un output di prova e il pulsante <b>Test</b>.</p>
+      <label class="chk"><input type="checkbox" data-k="f_int"> GP26 PWM: tutte le scritte e i Korry si accendono, e si abbassano a PWM basso</label>
+      <p>Annunciatori, uscite TLC5927 0–5 (con GP27 al massimo):</p>
+      <div class="grid" data-list="fcu_ann"></div>
+      <label class="f">LED di retroilluminazione spenti o fiochi: <input data-k="f_bldark" style="width:100%;max-width:520px" placeholder="es. D45, stringa sotto LOC"></label>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag run">PC</span> <b>OLED</b> (con le due strisce montate): al collegamento si accendono. Messaggio <b>22 Light Test = 2</b>: tutti i segmenti. Messaggio <b>20 OLED Brightness</b> = 10 e poi 255: la luminosità cambia.</p>
+      <div class="grid" data-list="fcu_oled"></div>
+    </div></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 4 -->
+<section id="s4" data-name="EFIS L">
+  <span class="when">Scheda di sezione EFIS L, sulla sua back board</span>
+  <h2>4. EFIS L</h2>
+  <div class="efis" data-p="el"></div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section id="s5" data-name="EFIS R">
+  <span class="when">Scheda di sezione EFIS R, sulla sua back board</span>
+  <h2>5. EFIS R</h2>
+  <div class="efis" data-p="er"></div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section id="s6" data-name="Unità complete">
+  <span class="when">Tre unità montate e unite</span>
+  <h2>6. Unità complete</h2>
+  <ol class="steps">
+    <li><input type="checkbox"><div class="body">
+      <p>EFIS su <b>FCU</b>, master ON, solo il PC sull'hub: in MobiFlight compaiono <b>tre</b> moduli (FCU e due EFIS), tutti tramite l'hub.</p>
+      <label class="chk"><input type="checkbox" data-k="u_three"> tre moduli visti</label>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p>Un EFIS su <b>LOCAL</b> con il suo 12 V e il suo USB-B al PC: sparisce dall'hub e ricompare dalla porta diretta, con lo stesso numero di serie.</p>
+      <label class="chk"><input type="checkbox" data-k="u_local"> passaggio LOCAL ↔ FCU funziona</label>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p>Master su <b>OFF</b>: si spengono FCU ed EFIS in modo FCU. Un EFIS in LOCAL resta acceso.</p>
+      <label class="chk"><input type="checkbox" data-k="u_off"> master OFF come atteso</label>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p>Ghiere ALT 100/1000 e BARO hPa/inHg: click netto nelle due posizioni, la sfera non esce, e l'ingresso cambia stato. Rotore in battuta, poi la goccia di cianoacrilato.</p>
+      <label class="chk"><input type="checkbox" data-k="u_rings"> tre ghiere ok, rotori incollati</label>
+    </div></li>
+  </ol>
+</section>
+
+<!-- ============================================================ R -->
+<section id="sr" data-name="Risultati">
+  <span class="when">Fine</span>
+  <h2>Risultati</h2>
+  <label class="f">Note libere: <input data-k="notes" style="width:100%;max-width:620px"></label>
+  <p><button id="copy">Copia risultati</button> <span id="copied" class="legend"></span></p>
+  <div class="cmd"><code id="summary"></code></div>
+</section>
+
+<footer>Glareshield V2 · docs/bench_test.html · fonti: docs/architecture.md, docs/assembly.md, Firmware/README.md</footer>
+</main>
+
+<template id="efis-tpl">
+  <ol class="steps">
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag eye">VISTA</span> Zero saldata piatta, slot del connettore USB-C libero. Verso dei 74HC165, TLC5927, TLV758P (U8), Hall U7. Polarità dei LED. <b>Reofori SW12/SW13 tagliati.</b></p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag meter">TESTER</span> Senza corrente, cicalino verso GND: +12V_SEC (J6 pin 1), +5V_LED (J6 pin 3), 3V3 della Zero (pin 21), +3V8 (J1 pin 1). Nessuno deve suonare.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag pwr">12 V</span> Cablaggio J3 della back board → J6, rocker su LOCAL, <b>senza</b> USB alla Zero. +3V8 su J1 pin 1: <input class="m" data-k="P_38" placeholder="V"> V (atteso 3,8). Retroilluminazione spenta.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag pwr">USB</span> USB-B locale al PC. BOOT premuto, cavetto J2 → USB-C: unità <b>RPI-RP2</b>, copia la uf2 dell'EFIS (<code class="i">SF_GSV2_EFIS_zero</code>, la stessa per L e R). 3V3 della Zero: <input class="m" data-k="P_33" placeholder="V"> V.</p>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag run">PC</span> Connector: <b>SF GSV2 EFIS Zero</b>. Annota il numero di serie, che distingue L da R: <input class="m" data-k="P_ser" style="width:200px" placeholder="serial"></p>
+      <div class="tw"><table>
+        <tr><th>Dispositivo</th><th>Pin</th></tr>
+        <tr><td>Input shift register, 4 moduli</td><td>latch GP4 · clock GP5 · data GP6</td></tr>
+        <tr><td>Encoder BARO</td><td>GP2-3</td></tr>
+        <tr><td>Output shift register, 2 moduli (TLC5927)</td><td>latch GP9 (LE) · clock GP8 · data GP7</td></tr>
+        <tr><td>Output PWM integral / annunciatori</td><td>GP10 · GP11</td></tr>
+        <tr><td>Custom device SF_GSV2_EFIS</td><td>indirizzo 0x3C, config SH1106</td></tr>
+      </table></div>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag run">PC</span> <b>Ingressi</b>, uno alla volta:</p>
+      <div class="grid" data-list="efis_in"></div>
+      <p>Selettore <b>MODE</b>, ogni posizione:</p>
+      <div class="grid" data-list="efis_mode"></div>
+      <p>Selettore <b>RANGE</b>, ogni posizione:</p>
+      <div class="grid" data-list="efis_range"></div>
+      <p>Levette ADF/VOR. Se una è al contrario, lo sistemiamo nel Connector:</p>
+      <div class="grid" data-list="efis_lever"></div>
+      <label class="chk"><input type="checkbox" data-k="P_enc"> encoder BARO: orario = incremento, uno scatto = un passo</label>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag run">PC</span> <b>Luci:</b> GP10 accende e regola tutte le scritte. Annunciatori, uscite TLC5927 0–6:</p>
+      <label class="chk"><input type="checkbox" data-k="P_int"> retroilluminazione GP10 ok</label>
+      <div class="grid" data-list="efis_ann"></div>
+    </div></li>
+    <li><input type="checkbox"><div class="body">
+      <p><span class="tag run">PC</span> <b>OLED QNH:</b> si accende al collegamento; Light Test (22 = 2) accende tutti i segmenti; Brightness (20) cambia la luminosità.</p>
+      <label class="chk"><input type="checkbox" data-k="P_oled"> OLED ok</label>
+    </div></li>
+  </ol>
+</template>
+
+<script>
+(function(){
+  var KEY = "gsv2-bench-2026-11-20";
+  var LISTS = {
+    fcu_in: ["LOC","AP1","AP2","A/THR","EXPED","APPR","SPD/MACH","HDG-V/S / TRK-FPA","METRIC ALT",
+             "SPD push","SPD pull","HDG push","HDG pull","ALT push","ALT pull","V/S push","V/S pull","ALT 100/1000 (Hall)"],
+    fcu_enc: ["SPD","HDG","ALT","V/S"],
+    fcu_ann: ["0 LOC","1 AP1","2 AP2","3 A/THR","4 EXPED","5 APPR"],
+    fcu_oled: ["L1","L2","L3","R1","R2","R3"],
+    efis_in: ["FD","LS","CSTR","WPT","VOR.D","NDB","ARPT","BARO push","BARO pull","hPa/inHg (Hall)"],
+    efis_mode: ["LS","VOR","NAV","ARC","PLAN"],
+    efis_range: ["10","20","40","80","160","320"],
+    efis_lever: ["1 ADF","1 OFF","1 VOR","2 ADF","2 OFF","2 VOR"],
+    efis_ann: ["0 FD","1 LS","2 CSTR","3 WPT","4 VOR.D","5 NDB","6 ARPT"]
+  };
+
+  // EFIS sections from the template, with the keys prefixed per board
+  var tpl = document.getElementById("efis-tpl").innerHTML;
+  Array.prototype.forEach.call(document.querySelectorAll("div.efis"), function(d){
+    d.innerHTML = tpl.replace(/data-k="P_/g, 'data-k="' + d.dataset.p + '_')
+                     .replace(/data-list="/g, 'data-prefix="' + d.dataset.p + '" data-list="');
+  });
+  // checkbox grids
+  Array.prototype.forEach.call(document.querySelectorAll(".grid[data-list]"), function(g){
+    var pre = (g.dataset.prefix || "") + g.dataset.list;
+    LISTS[g.dataset.list].forEach(function(name, i){
+      var l = document.createElement("label");
+      l.innerHTML = '<input type="checkbox" data-k="' + pre + "_" + i + '"> ' + name;
+      g.appendChild(l);
+    });
+  });
+
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { st = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+
+  try { var t = localStorage.getItem(KEY + "-theme"); if (t) document.documentElement.dataset.theme = t; } catch(e){}
+  document.getElementById("theme").onclick = function(){
+    var dark = getComputedStyle(document.body).backgroundColor === "rgb(21, 22, 20)";
+    var next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(KEY + "-theme", next); } catch(e){}
+  };
+
+  // table of contents with per-section progress
+  var secs = Array.prototype.slice.call(document.querySelectorAll("section[data-name]"));
+  var toc = document.getElementById("toc");
+  secs.forEach(function(s){
+    var a = document.createElement("a"); a.href = "#" + s.id; s._a = a; toc.appendChild(a);
+  });
+
+  var steps = Array.prototype.slice.call(document.querySelectorAll("ol.steps>li>input[type=checkbox]"));
+  steps.forEach(function(cb, i){
+    var id = "s" + i;
+    cb.checked = !!st[id];
+    mark(cb);
+    cb.addEventListener("change", function(){ st[id] = cb.checked; save(); mark(cb); progress(); });
+  });
+  function mark(cb){ var li = cb.closest("li"); if (li) li.classList.toggle("done", cb.checked); }
+  function progress(){
+    var n = steps.filter(function(c){ return c.checked; }).length;
+    document.getElementById("pbar").style.width = (100 * n / steps.length) + "%";
+    document.getElementById("ptxt").textContent = n + " / " + steps.length;
+    secs.forEach(function(s){
+      var c = Array.prototype.slice.call(s.querySelectorAll("ol.steps>li>input[type=checkbox]"));
+      var d = c.filter(function(x){ return x.checked; }).length;
+      s._a.textContent = s.dataset.name + (c.length ? " " + d + "/" + c.length : "");
+      s._a.classList.toggle("full", c.length > 0 && d === c.length);
+    });
+  }
+  progress();
+
+  var fields = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  fields.forEach(function(el){
+    var k = el.dataset.k;
+    if (el.type === "checkbox") el.checked = !!st[k]; else if (st[k] != null) el.value = st[k];
+    el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input", function(){
+      st[k] = el.type === "checkbox" ? el.checked : el.value; save(); summary();
+    });
+  });
+
+  function v(k){ return st[k] ? String(st[k]) : "—"; }
+  function yn(k){ return st[k] ? "OK" : "no/da fare"; }
+  function missing(pre, list){
+    var m = LISTS[list].filter(function(_, i){ return !st[pre + list + "_" + i]; });
+    return m.length ? "manca " + m.join(", ") : "tutti OK";
+  }
+  function efis(p, name){
+    return [
+      name + ": +3V8 " + v(p + "_38") + " V, 3V3 " + v(p + "_33") + " V, serial " + v(p + "_ser"),
+      "  ingressi " + missing(p, "efis_in") + "; MODE " + missing(p, "efis_mode") + "; RANGE " + missing(p, "efis_range") +
+        "; levette " + missing(p, "efis_lever") + "; encoder " + yn(p + "_enc"),
+      "  luci " + yn(p + "_int") + ", annunciatori " + missing(p, "efis_ann") + ", OLED " + yn(p + "_oled")
+    ].join("\n");
+  }
+  function summary(){
+    var s = [
+      "Glareshield V2 collaudo 2026-11-20",
+      "Zero 3V3 a vuoto/33 ohm: 1 " + v("z1_0") + "/" + v("z1_1") + ", 2 " + v("z2_0") + "/" + v("z2_1") + ", 3 " + v("z3_0") + "/" + v("z3_1"),
+      "LED 3014 prova: " + v("led_try"),
+      "Hub: 12V " + v("h_12") + ", 5V_LED " + v("h_5led") + ", VBUS J3 " + v("h_vbus") + ", SATA " + v("h_sata") +
+        "; enumerazione " + yn("h_enum") + ", solo PC " + yn("h_pcvbus") + ", OFF " + yn("h_off"),
+      "Back L: 12V " + v("bl_12") + ", 5V " + v("bl_5") + ", VBUS " + v("bl_vb") + ", relè " + yn("bl_ok") + ", modo FCU " + yn("bl_fcu"),
+      "Back R: 12V " + v("br_12") + ", 5V " + v("br_5") + ", VBUS " + v("br_vb") + ", relè " + yn("br_ok") + ", modo FCU " + yn("br_fcu"),
+      "FCU: +3V8 " + v("f_38") + " V, retro senza USB " + v("f_blof") + ", 3V3 " + v("f_33") + " V",
+      "  ingressi " + missing("", "fcu_in") + "; encoder " + missing("", "fcu_enc"),
+      "  integral " + yn("f_int") + ", annunciatori " + missing("", "fcu_ann") + ", LED spenti: " + v("f_bldark"),
+      "  OLED " + missing("", "fcu_oled"),
+      efis("el", "EFIS L"),
+      efis("er", "EFIS R"),
+      "Unità: tre moduli " + yn("u_three") + ", LOCAL/FCU " + yn("u_local") + ", master OFF " + yn("u_off") + ", ghiere " + yn("u_rings"),
+      "Note: " + v("notes")
+    ].join("\n");
+    document.getElementById("summary").textContent = s;
+    return s;
+  }
+  summary();
+
+  function copy(text, done){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text); done(); });
+    } else { fallback(text); done(); }
+  }
+  function fallback(text){
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); } catch(e){} document.body.removeChild(ta);
+  }
+  document.getElementById("copy").onclick = function(){
+    copy(summary(), function(){ document.getElementById("copied").textContent = "copiato"; });
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("button.cp"), function(b){
+    b.onclick = function(){
+      var code = b.parentNode.querySelector("code").textContent;
+      copy(code, function(){ b.textContent = "Copiato"; setTimeout(function(){ b.textContent = "Copia"; }, 1200); });
+    };
+  });
+  document.getElementById("reset").onclick = function(){
+    if (!confirm("Azzerare spunte e misure?")) return;
+    st = {}; save(); location.reload();
+  };
+})();
+</script>
+</body>
+</html>
