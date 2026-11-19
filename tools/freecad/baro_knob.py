@@ -98,7 +98,7 @@ for n in left:                               # the origin, if removing the body 
 mag = [o for o in rotor.Group if o.TypeId == "Sketcher::SketchObject" and
        any(f.TypeId == "PartDesign::Pocket" and f.Profile and f.Profile[0] == o for f in rotor.Group)][0]
 reset_circles(mag, [at(R_MAG, ring_angle(U7, HPA))], MAG_R)
-# detent seats: radial V grooves (rotor_grooves.py), where the ball meets the rotor on hPa and inHg
+# detent seats: asymmetric radial grooves (rotor_grooves.py), where the ball meets the rotor on hPa and inHg
 seats = [ring_angle(BALL, HPA), ring_angle(BALL, INHG)]
 rotor_grooves.apply(doc, rotor, seats)
 for f in rotor.Group:
