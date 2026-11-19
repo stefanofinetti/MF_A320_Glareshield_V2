@@ -212,9 +212,10 @@ footer{color:var(--muted);font-size:.85rem;text-align:center}
       </table></div>
     </div></li>
     <li><input type="checkbox"><div class="body">
-      <p><span class="tag pwr">USB</span> Hub collegato al PC. Tieni premuto <b>BOOT</b> sulla Zero e collega il cavetto J3 → USB-C: compare l'unità <b>RPI-RP2</b>. Trascinaci la uf2 dell'FCU (<code class="i">SF_GSV2_FCU_zero</code>), da:</p>
+      <p><span class="tag run">PC</span> Una volta sola, prima della prima scheda: MobiFlight Connector chiuso, estrai il pacchetto nella cartella <b>Community</b> del Connector (dentro ci va la cartella <code class="i">SF_GSV2</code>), poi riapri il Connector. Senza, non riconosce le schede.</p>
+      <div class="cmd"><code>D:\MobiFlight\MF_A320_Glareshield_V2\Firmware\_dist\SF_GSV2_0.0.1.zip</code><button class="cp">Copia</button></div>
+      <p><span class="tag pwr">USB</span> Hub collegato al PC. Tieni premuto <b>BOOT</b> sulla Zero e collega il cavetto J3 → USB-C: compare l'unità <b>RPI-RP2</b>. Trascinaci <code class="i">SF_GSV2_FCU_zero_0_0_1.uf2</code>, da:</p>
       <div class="cmd"><code>D:\MobiFlight\MF_A320_Glareshield_V2\Firmware\_build\SF_GSV2\Community\firmware</code><button class="cp">Copia</button></div>
-      <p class="legend">La cartella si riempie con <code class="i">pio run</code>: se è vuota chiedimi di compilare.</p>
       <p><span class="tag meter">TESTER</span> 3V3 della Zero (pin 21 – 22): <input class="m" data-k="f_33" placeholder="V"> V</p>
     </div></li>
     <li><input type="checkbox"><div class="body">
@@ -311,7 +312,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center}
       <p><span class="tag pwr">12 V</span> Cablaggio J3 della back board → J6, rocker su LOCAL, <b>senza</b> USB alla Zero. +3V8 su J1 pin 1: <input class="m" data-k="P_38" placeholder="V"> V (atteso 3,8). Retroilluminazione spenta.</p>
     </div></li>
     <li><input type="checkbox"><div class="body">
-      <p><span class="tag pwr">USB</span> USB-B locale al PC. BOOT premuto, cavetto J2 → USB-C: unità <b>RPI-RP2</b>, copia la uf2 dell'EFIS (<code class="i">SF_GSV2_EFIS_zero</code>, la stessa per L e R). 3V3 della Zero: <input class="m" data-k="P_33" placeholder="V"> V.</p>
+      <p><span class="tag pwr">USB</span> USB-B locale al PC. BOOT premuto, cavetto J2 → USB-C: unità <b>RPI-RP2</b>, copia <code class="i">SF_GSV2_EFIS_zero_0_0_1.uf2</code> (la stessa per L e R, stessa cartella dell'FCU). 3V3 della Zero: <input class="m" data-k="P_33" placeholder="V"> V.</p>
     </div></li>
     <li><input type="checkbox"><div class="body">
       <p><span class="tag run">PC</span> Connector: <b>SF GSV2 EFIS Zero</b>. Annota il numero di serie, che distingue L da R: <input class="m" data-k="P_ser" style="width:200px" placeholder="serial"></p>
