@@ -10,9 +10,11 @@ EFIS_R.FCStd (read only).
 Why: the ALT ring stops on two lobes against the pillar bosses (rotor_stops.py), but the
 BARO travel (86.8 deg) is longer than any free arc between two bosses and nothing at the
 front can stop the ring. The panels cannot be reprinted, so the stop is drilled in:
-* **Pin:** a 3.3 mm piece of the M2.5 pillar rod, screwed (self-tapping, a drop of CA) into
-  a Ø2.0 hole drilled 2.4 mm deep (to the drill tip) in the panel back, at r 10.5 and
-  panel angle THETA_P round the BARO axis. It stands 1.5 mm out of the back (Z -8 ... -9.5).
+* **Pin:** an M2.5 x 3 grub screw, socket outwards, screwed (self-tapping, a drop of CA)
+  into a Ø2.0 hole drilled 2.4 mm deep (to the drill tip; about 1.8 at full diameter) in the
+  panel back, at r 10.5 and panel angle THETA_P round the BARO axis. It does not bottom: it
+  is set 1.5 mm out of the back (Z -8 ... -9.5), 1.5 mm in the panel. An x4 would not fit:
+  bottomed it stands 2.2 out, into the slot floor.
   The panel there is solid from Z -8 to -5; above it lies the BARO ring's flange, so the
   hole stops 0.6 mm short of the ring's seat and is hidden under the ring.
 * **Slot:** an arc in the rotor face towards the panel (rotor Z -8.5 global, 0.5 below the
@@ -46,6 +48,7 @@ STOP_EARLY = 0.2             # mm at the ball track (r 13.8) before the seat cen
 R_BALL = 13.8
 Z_BACK = -8.0                # panel back (global, Z 0 on the panel face)
 PIN_OUT = 1.5                # pin out of the panel back
+PIN_L = 3.0                  # M2.5 x 3 grub screw
 HOLE_D, HOLE_TIP = 2.0, 2.4  # drill, depth to the tip
 # jig, panel coordinates (BARO axis at the origin)
 JIG_T = 6.0                  # plate thickness, Z -14 ... -8
@@ -171,7 +174,7 @@ def check(repo, jig_shape):
         ax = V(gp.Base.x, gp.Base.y, 0)
         yaw0 = gp.Rotation.toEuler()[0]
         rotor = Part.getShape(rot).copy()               # as placed: on hPa
-        pin = Part.makeCylinder(PIN_D / 2, PIN_OUT + HOLE_TIP - 0.6,
+        pin = Part.makeCylinder(PIN_D / 2, PIN_L,
                                 ax + at(R_PIN, THETA_P, Z_BACK - PIN_OUT))
         hole = Part.makeCylinder(HOLE_D / 2, HOLE_TIP, ax + at(R_PIN, THETA_P, Z_BACK))
         jig = jig_shape.copy()

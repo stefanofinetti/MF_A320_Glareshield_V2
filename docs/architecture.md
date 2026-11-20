@@ -1079,9 +1079,10 @@ positions are at rest.
     * The panel back is at Z −8 round both BARO axes and solid only to Z −5 inside r 12.5
       (the BARO ring's flange sits on it above). At r 10.5 that 3 mm is solid at every angle
       for a hole with 0.8 mm wall; at r 9.5 the wall breaks into the Ø16 floor hole.
-    * Pin: a 3.3 mm piece of the M2.5 pillar rod in a Ø2.0 hole, 2.4 mm deep to the drill
-      tip, at r 10.5, panel angle 43° round the BARO axis (same on EFIS L and R). It stands
-      1.5 mm out (Z −8 … −9.5). The hole stops 0.6 mm under the ring's seat, hidden by the ring.
+    * Pin: an **M2.5 × 3 grub screw**, socket outwards, in a Ø2.0 hole, 2.4 mm deep to the
+      drill tip (about 1.8 at full diameter), at r 10.5, panel angle 43° round the BARO axis
+      (same on EFIS L and R). Set 1.5 mm out (Z −8 … −9.5), not bottomed: 1.5 mm in the panel.
+      An × 4 would not do: bottomed it stands 2.2 out, past the slot floor (1.9). The hole stops 0.6 mm under the ring's seat, hidden by the ring.
     * Slot in the BARO rotor face (feature `PinSlot`): r 9.1 … 11.9, 1.4 deep (0.6 floor),
       round ends at rotor angles 1.25° and 84.75°. 58° (8.5 mm of wall) from the magnet
       pocket, clear of both seats. Pin tip to slot floor 0.40, pin 1.0 mm in the slot.
@@ -1092,7 +1093,7 @@ positions are at rest.
       drawn Ø2.45. First print (2026-11-20): a Ø2.2 peg came out 2.12 and was tight in the
       pocket, a Ø2.2 hole came out 1.79 and a 1.97 drill would not go in; now about 1.92 and 2.04. On the bare panel back it clears the pillars by 1.5, the Korry case by 0.5,
       the Korry switches by 1.7, and does not enter the panel.
-    * Clearances in EFIS_L/R (checked by the script): pin to ring 1.2, to shaft 3.45, to the
+    * Clearances in EFIS_L/R (checked by the script): pin to ring 1.5, to shaft 3.45, to the
       board 3.46, to the OLED carrier 6.1; hole to ring 0.6.
   * The panels are not reprinted: only the three rotors (ALT, 2 × BARO), the jig, and a
     hole drilled in each EFIS panel back. The rotors only lost material.

@@ -49,6 +49,7 @@ the units*, *EFIS cases*.
 |---|---|---|
 | M2.5 threaded rod, cut to 50–52 mm (51 in the model) | 4 per stack: 4 FCU stacks + the BARO of each EFIS = 6 stacks | **24** |
 | M2.5 nut + washer | at the back of each pillar | **24 + 24** |
+| M2.5 × 3 grub screw (set screw) | BARO end-stop pin, one per EFIS (step 5b) | **2** |
 | Printed spacers Ø6, bore Ø2.8, 27.2 and 13.0 mm | one of each per pillar | 24 + 24 |
 | Steel dowel Ø4 × 10 | 2 per FCU–EFIS joint | **4** |
 | Joint plate (`Joint_Plate.FCStd`, printed or steel mending plate) | back and bottom of each joint | **4** |
@@ -197,16 +198,18 @@ The BARO ring has no boss to stop against, so a pin in the panel back runs in an
 in the BARO rotor (`tools/freecad/baro_pin.py`). Do it with the panel back bare: board,
 ring, rotor and knob off.
 
-- [ ] Cut a **3.3 mm piece of M2.5 rod** (the pillar rod), ends filed flat.
+- [ ] The pin is an **M2.5 × 3 grub screw** (an × 4 is too long: see below). Hex key 1.25.
 - [ ] Panel face down. Put the **jig** (`BARO_PIN_JIG.stl`) on the back round the BARO hole:
   the big spigot in the Ø16 floor hole, the small peg in the ball pocket (spring and ball
   out). It sits flat on the back between the four pillar bosses.
 - [ ] Tape a flag on a **Ø2.0 drill** 8.4 mm from its tip (6 mm of jig + 2.4 into the panel)
   and drill through the guide down to the flag, by hand or at low speed. Deeper than 3 mm
   breaks into the ring's seat.
-- [ ] Jig off, chips out. Screw the pin into the hole (it cuts its own thread) until it
-  bottoms, with a drop of **cyanoacrylate**. It must stand **1.4–1.6 mm** out of the back:
-  file the tip if it stands more.
+- [ ] Jig off, chips out. Screw the grub in, **socket outwards** (it cuts its own thread),
+  until it stands **1.4–1.6 mm** out of the back: check with the caliper's depth rod. It
+  does not reach the bottom (about 1.5 mm in). Then a drop of **cyanoacrylate** where it
+  enters: only once the height is right, or it grabs half way. Socket outwards, it can still
+  be set or taken out with the key.
 - [ ] Fit ball, spring, ring and rotor as in step 5, with the rotor's slot over the pin.
   Check the clicks at "hPa" and "inHg" and that the pin stops the ring at each end, still
   holding it. If the stop comes before the click, file the slot end.
