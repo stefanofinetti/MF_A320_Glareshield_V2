@@ -38,8 +38,7 @@ V = App.Vector
 R_PIN = 10.5                 # pin circle round the BARO axis
 THETA_P = 43.0               # pin panel angle
 PIN_D = 2.5                  # M2.5 rod
-SLOT_W = 2.8                 # printed slot width (pin + 0.15 a side)
-SHRINK = 0.4                 # narrow pockets print ~0.4 under (bench 2026-11-20): drawn 3.2
+SLOT_W = 2.8                 # slot width (pin + 0.15 a side)
 SLOT_DEPTH = 1.4             # into the rotor face (rotor 2 mm thick)
 Z_FACE = -3.5                # rotor face towards the panel, rotor body coordinates
 HALF_TRAVEL = 43.4           # hPa 46.6 deg, inHg 133.4 deg: yaw -43.4 ... +43.4
@@ -74,7 +73,7 @@ def slot_ends():
 def _slot_profile(sk):
     sk.deleteAllGeometry()
     a1, a2 = (math.radians(a) for a in slot_ends())
-    h = (SLOT_W + SHRINK) / 2          # drawn; the cap centres stay, so printed ends are as designed
+    h = SLOT_W / 2
     c1, c2 = at(R_PIN, math.degrees(a1)), at(R_PIN, math.degrees(a2))
     z = V(0, 0, 1)
     sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(), z, R_PIN + h), a1, a2))            # 0 outer
