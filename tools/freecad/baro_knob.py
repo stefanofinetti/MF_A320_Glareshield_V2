@@ -43,7 +43,7 @@ FONT = os.path.join(D3, "Fonts", "OpenBus.ttf").replace("\\", "/")
 
 HPA, INHG, U7 = 46.6, 133.4, 100.0           # pointer angles and U7, panel degrees
 BALL, R_BALL, R_MAG = 270.0, 13.8, 12.0
-MAG_R = 1.175                                # as the ALT rotor
+MAG_R = rotor_stops.MAG_R                    # as the ALT rotor (printed size, rotor_stops.py)
 CAP_DZ = 5.0                                 # SPD cap 14 ... 21 -> 19 ... 26 on the ALT neck
 TEXT = (("PULL", 2.2), ("STD", -2.2))        # line, baseline offset of its cap-height middle
 TEXT_H, TEXT_DEPTH = 3.2, 0.4

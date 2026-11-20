@@ -103,6 +103,7 @@ which carry the legends; 0.4 for everything else.
     magnet pocket are placed for the BARO ring, so it is not the ALT rotor.
     Reprint the ones with round notches or symmetric V grooves (asymmetric seats since 2026-11-19);
     the rotor with the arc slot for the end-stop pin (2026-11-19) replaces all earlier ones;
+    rotors printed before 2026-11-20 (ALT too) have a magnet pocket too small for the Ø2 magnet;
   - drill jig `BARO_PIN_JIG.stl` (one, used on both EFIS): any PLA, the plate on the bed;
   - knob: lower piece `BARO_KNOB-MainBody.stl` as the ALT one, and cap
     `BARO_KNOB-Head.stl` upside down as the other caps. "PULL" over "STD" is

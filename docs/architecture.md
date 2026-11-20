@@ -1023,7 +1023,8 @@ positions are at rest.
   * ALT ball pocket `Pocket019` Ø2.35 × 4.5 (Ø2.1 printed 1.91);
     the detent springs arrived 2026-11-11 and fit the printed pocket
     exactly, neither tight nor loose: keep Ø2.35;
-  * rotor magnet pocket `Pocket002` Ø2.35 × 1; the ball notches were a `Hole` Ø2.0 × 0.5
+  * rotor magnet pocket `Pocket002` Ø2.55 × 1 (drawn Ø2.35 it printed about 1.92 and the Ø2
+    magnet would not go in; Ø2.55 prints about 2.12; set by `rotor_stops.py`, 2026-11-20); the ball notches were a `Hole` Ø2.0 × 0.5
     (the test rotor measured 2.08), replaced by asymmetric seats (see *Detent seats*).
 * **Detent seats (2026-11-19).** On the first assembly the ring locked after one click
   and then the ball jumped out of the panel. Cause: the notch `Hole` had an angled 90°

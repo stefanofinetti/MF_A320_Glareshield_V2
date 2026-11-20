@@ -42,6 +42,9 @@ STOP_EARLY = 0.2             # mm at r 13.8 (the ball track) before the seat cen
 YAW_100, YAW_1000 = 27.0, -32.0
 LOBES = (("StopLobeL", 225.0, YAW_100, -1), ("StopLobeR", 315.0, YAW_1000, 1))
 NAMES = ("StopLobeL", "StopLobeR")
+# magnet pocket for the Ø2 × 1 disc: drawn Ø2.35 it printed about 1.92 (bench, 2026-11-20;
+# small holes print about 0.43 under), so it is drawn Ø2.55 for about 2.12
+MAG_R = 1.275
 
 
 def _seg_dist(p, a, b):
@@ -117,6 +120,28 @@ def apply(doc, rotor):
             f.Visibility = f == rotor.Tip
     doc.recompute()
     return angles
+
+
+def set_magnet(doc, rotor, r=MAG_R):
+    """Set the radius of the rotor's magnet pocket (the pocket drawn from one small circle)."""
+    for f in rotor.Group:
+        if f.TypeId != "PartDesign::Pocket" or not f.Profile:
+            continue
+        sk = f.Profile[0]
+        geo = sk.Geometry
+        if len(geo) != 1 or geo[0].__class__.__name__ != "Circle" or not 1.0 < geo[0].Radius < 1.5:
+            continue
+        for i, c in enumerate(sk.Constraints):
+            if c.Type == "Radius":
+                sk.setDatum(i, App.Units.Quantity("%f mm" % r))
+            elif c.Type == "Diameter":
+                sk.setDatum(i, App.Units.Quantity("%f mm" % (2 * r)))
+        if abs(sk.Geometry[0].Radius - r) > 1e-6:          # no dimension: set the circle
+            g = sk.Geometry[0]
+            g.Radius = r
+            sk.Geometry = [g]
+        return sk
+    raise RuntimeError("magnet pocket not found")
 
 
 def remove(doc, rotor):
@@ -204,10 +229,14 @@ if __name__ == "__main__" or "rotor_stops" not in sys.modules:
     doc = App.openDocument(path)
     rotor = doc.getObject("Body001")
     angles = apply(doc, rotor)
+    mag = set_magnet(doc, rotor)
+    doc.recompute()
     for n, a in angles.items():
         print("%s at %.2f deg (body), gap to the other boss at the far end %.2f mm" % (
             n, a, lobe_clearance(a + (YAW_1000 if n == "StopLobeL" else YAW_100), 135.0 if n == "StopLobeL" else 45.0)))
     sh = rotor.Shape
+    print("magnet pocket:", ["r %.3f" % f.Surface.Radius for f in sh.Faces
+                             if f.Surface.__class__.__name__ == "Cylinder" and 1.0 < f.Surface.Radius < 1.5])
     print("ALT rotor: valid %s, %d solid(s), vol %.2f, BB %s" % (sh.isValid(), len(sh.Solids), sh.Volume, sh.BoundBox))
     print("invalid:", [o.Name for o in doc.Objects if o.State and "Invalid" in o.State])
     doc.save()
