@@ -1082,11 +1082,13 @@ positions are at rest.
     * Pin: a 3.3 mm piece of the M2.5 pillar rod in a Ø2.0 hole, 2.4 mm deep to the drill
       tip, at r 10.5, panel angle 43° round the BARO axis (same on EFIS L and R). It stands
       1.5 mm out (Z −8 … −9.5). The hole stops 0.6 mm under the ring's seat, hidden by the ring.
-    * Slot in the BARO rotor face (feature `PinSlot`): r 9.1 … 11.9, 1.4 deep (0.6 floor),
+    * Slot in the BARO rotor face (feature `PinSlot`): 2.8 wide printed, drawn 3.2 (r 8.9 …
+      12.1; narrow pockets print about 0.4 under, 2026-11-20), 1.4 deep (0.6 floor),
       round ends at rotor angles 1.25° and 84.75°. 58° (8.5 mm of wall) from the magnet
       pocket, clear of both seats. Pin tip to slot floor 0.40, pin 1.0 mm in the slot.
     * Past hPa or inHg the slot end meets the pin **0.84° (0.20 mm at the ball track) before
-      the seat centre**, as the ALT lobes; between the stops the smallest pin gap is 0.15 mm.
+      the seat centre**, as the ALT lobes, at the printed width (the model, drawn 0.4 wider,
+      shows the stop 0.06 mm past the seat); between the stops the pin gap is 0.15 printed.
     * Drill jig `3D Files/BARO_PIN_JIG.FCStd`: a Ø26.6 × 6 disc on the panel back, a Ø15.7
       spigot in the floor hole, a Ø2.0 peg in the ball pocket (r 13.8, 270°) and a guide
       drawn Ø2.45. First print (2026-11-20): a Ø2.2 peg came out 2.12 and was tight in the
