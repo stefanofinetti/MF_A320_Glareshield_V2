@@ -1076,6 +1076,12 @@ positions are at rest.
     75° at most even with a lobe 0.5 mm into a boss). Nothing at the front stops the BARO ring
     either. `baro_knob.py` removes the lobes from its copy of the ALT rotor.
   * **BARO end stop: a pin in the panel back (2026-11-19)**, `tools/freecad/baro_pin.py`.
+    * **Printed since 2026-11-20:** `efis_panel.py` pads the pin on the Transparent body
+      (feature `BaroPin_Pad`), Ø2.58 drawn (a printed peg comes out ~0.08 under, so about
+      2.5) × 1.5, Z −8 … −9.5, same place as the drilled one below. The drilled pin and the
+      jig remain for the panels printed before. The user's own EFIS have a piece of Ø1.75
+      PLA filament glued in the drilled hole, about 1.1 out: it works, the ring turns about
+      2° further at each end and the seat still holds it.
     * The panel back is at Z −8 round both BARO axes and solid only to Z −5 inside r 12.5
       (the BARO ring's flange sits on it above). At r 10.5 that 3 mm is solid at every angle
       for a hole with 0.8 mm wall; at r 9.5 the wall breaks into the Ø16 floor hole.
@@ -1095,8 +1101,9 @@ positions are at rest.
       the Korry switches by 1.7, and does not enter the panel.
     * Clearances in EFIS_L/R (checked by the script): pin to ring 1.5, to shaft 3.45, to the
       board 3.46, to the OLED carrier 6.1; hole to ring 0.6.
-  * The panels are not reprinted: only the three rotors (ALT, 2 × BARO), the jig, and a
-    hole drilled in each EFIS panel back. The rotors only lost material.
+  * The user's panels are not reprinted: only the three rotors (ALT, 2 × BARO), the jig, and
+    a hole drilled in each EFIS panel back. The rotors only lost material. Panels printed
+    from 2026-11-20 on carry the pin.
 * **`3D Files/Hardware.FCStd`:** two Std Parts on their own axes, with Z = 0
   on the panel face.
   * **Pillar:** insert, M2.5 rod 51 mm (−10.5 … −61.5), spacers 27.2 and

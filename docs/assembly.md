@@ -49,7 +49,7 @@ the units*, *EFIS cases*.
 |---|---|---|
 | M2.5 threaded rod, cut to 50–52 mm (51 in the model) | 4 per stack: 4 FCU stacks + the BARO of each EFIS = 6 stacks | **24** |
 | M2.5 nut + washer | at the back of each pillar | **24 + 24** |
-| M2.5 × 3 grub screw (set screw) | BARO end-stop pin, one per EFIS (step 5b) | **2** |
+| M2.5 × 3 grub screw (set screw) | BARO end-stop pin, only on EFIS panels printed before 2026-11-20 (step 5b): later panels have it printed | 0–2 |
 | Printed spacers Ø6, bore Ø2.8, 27.2 and 13.0 mm | one of each per pillar | 24 + 24 |
 | Steel dowel Ø4 × 10 | 2 per FCU–EFIS joint | **4** |
 | Joint plate (`Joint_Plate.FCStd`, printed or steel mending plate) | back and bottom of each joint | **4** |
@@ -105,7 +105,8 @@ which carry the legends; 0.4 for everything else.
     Reprint the ones with round notches or symmetric V grooves (asymmetric seats since 2026-11-19);
     the rotor with the arc slot for the end-stop pin (2026-11-19) replaces all earlier ones;
     rotors printed before 2026-11-20 (ALT too) have a magnet pocket too small for the Ø2 magnet;
-  - drill jig `BARO_PIN_JIG.stl` (one, used on both EFIS): any PLA, the plate on the bed;
+  - drill jig `BARO_PIN_JIG.stl`, only for EFIS panels printed before 2026-11-20 (one, used
+    on both EFIS): any PLA, the plate on the bed;
   - knob: lower piece `BARO_KNOB-MainBody.stl` as the ALT one, and cap
     `BARO_KNOB-Head.stl` upside down as the other caps. "PULL" over "STD" is
     engraved 0.4 mm into the top: paint the floor of the letters white in Bambu
@@ -195,24 +196,35 @@ spring, magnet. The full design is in `architecture.md`, *FCU ALT 100/1000*.
 ## 5b. EFIS BARO end-stop pin (each EFIS, before its BARO ring)
 
 The BARO ring has no boss to stop against, so a pin in the panel back runs in an arc slot
-in the BARO rotor (`tools/freecad/baro_pin.py`). Do it with the panel back bare: board,
-ring, rotor and knob off.
+in the BARO rotor (`tools/freecad/baro_pin.py`).
 
-- [ ] The pin is an **M2.5 × 3 grub screw** (an × 4 is too long: see below). Hex key 1.25.
+**Panels printed from 2026-11-20 on:** the pin is printed on the diffuser back (Ø2.58 drawn,
+about 2.5 printed, 1.5 high, at r 10.5 and 43° round the BARO axis).
+- [ ] Clean the pin: no stringing or blob at its foot, round top; it must stand
+  **1.4–1.6 mm** out of the back (caliper depth rod).
+- [ ] Fit ball, spring, ring and rotor as in step 5, with the rotor's slot over the pin.
+  Check the clicks at "hPa" and "inHg" and that the pin stops the ring at each end, still
+  holding it. If the stop comes before the click, file the slot end.
+
+**Panels printed before 2026-11-20** have no pin: drill one in, with the panel back bare
+(board, ring, rotor and knob off).
+
 - [ ] Panel face down. Put the **jig** (`BARO_PIN_JIG.stl`) on the back round the BARO hole:
   the big spigot in the Ø16 floor hole, the small peg in the ball pocket (spring and ball
   out). It sits flat on the back between the four pillar bosses.
 - [ ] Tape a flag on a **Ø2.0 drill** 8.4 mm from its tip (6 mm of jig + 2.4 into the panel)
   and drill through the guide down to the flag, by hand or at low speed. Deeper than 3 mm
   breaks into the ring's seat.
-- [ ] Jig off, chips out. Screw the grub in, **socket outwards** (it cuts its own thread),
-  until it stands **1.4–1.6 mm** out of the back: check with the caliper's depth rod. It
-  does not reach the bottom (about 1.5 mm in). Then a drop of **cyanoacrylate** where it
-  enters: only once the height is right, or it grabs half way. Socket outwards, it can still
-  be set or taken out with the key.
-- [ ] Fit ball, spring, ring and rotor as in step 5, with the rotor's slot over the pin.
-  Check the clicks at "hPa" and "inHg" and that the pin stops the ring at each end, still
-  holding it. If the stop comes before the click, file the slot end.
+- [ ] Jig off, chips out. The pin, either:
+  - an **M2.5 × 3 grub screw** (an × 4 is too long: bottomed it stands 2.2 out, into the
+    slot floor), hex key 1.25, **socket outwards** (it cuts its own thread), until it stands
+    **1.4–1.6 mm** out: check with the caliper's depth rod. It does not reach the bottom.
+    Then a drop of **cyanoacrylate** where it enters, only once the height is right;
+  - or a piece of **Ø1.75 PLA filament** glued in, standing a little over 1 mm out (the
+    user's EFIS, 2026-11-20: works). Thinner than the 2.5 pin, it lets the ring turn about
+    2° further at each end (the stop comes about 1.2° past the seat centre): the click
+    still holds it.
+- [ ] Then the ring and rotor as above.
 
 ## 6. Section board into the panel
 

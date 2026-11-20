@@ -14,7 +14,8 @@ ShapeString for the legends), no solid booleans:
               opening, R0.8 on the outer corners, 0.5 chamfer on the FCU-side edge
   Transparent diffuser -3 ... -5 and -5 ... -8, fills in the face slots and the
               legends up to -0.24, halo ring round BARO, glass pocket, Ø6 bosses
-              -8 ... -13 with Ø3.35 x 6 insert holes, Hall channel under BARO
+              -8 ... -13 with Ø3.35 x 6 insert holes, Hall channel under BARO,
+              BARO end-stop pin Ø2.58 x 1.5 on the back (-8 ... -9.5)
   White       0.24 caps on every lit slot and legend
   KorryCase   black, -3 ... -13, 0.9 walls (19 x 15 outside, 17.2 x 13.2 inside);
               each row is one block, neighbours share a 1.8 (1.7) wall
@@ -31,6 +32,7 @@ V = App.Vector
 REPO = os.path.abspath(".")
 sys.path.insert(0, os.path.join(REPO, "tools", "freecad"))
 import keep_gui                      # keeps the user's colours and visibility across runs
+import baro_pin                      # BARO end stop: pin place and height
 OUT = {"L": os.path.join(REPO, "3D Files", "EFIS_L.FCStd"), "R": os.path.join(REPO, "3D Files", "EFIS_R.FCStd")}
 FONT = os.path.join(REPO, "3D Files", "Fonts", "OpenBus.ttf").replace("\\", "/")
 
@@ -67,6 +69,7 @@ BOSS_FILL_CLR = 0.3                 # pocket fill under the upper BARO bosses st
 SLOT_W, TICK_L = 0.6, 2.0
 SCALE_R = 13.4                      # 13.9 on the reference; 0.5 less makes room for a navy gap
                                     # round every legend (the MODE and RANGE knobs must stay inside r 13.1)
+PIN_PRINT_D = baro_pin.PIN_D + 0.08   # a printed peg comes out ~0.08 under (2.2 -> 2.12): ~2.5
 STACK = 12.5                        # BARO stack bosses, a 25 x 25 square as the FCU stacks
 PCB_BOSSES = [(-70.0, 15.0), (70.0, 10.0), (-70.0, -28.0), (70.0, -28.0), (25.0, -38.0)]   # provisional
 CASE_SCREWS_IN = 4.5                # from the side and from the top/bottom edge, as the FCU
@@ -585,6 +588,14 @@ def build(side):
     hc = Sk(tr, "HallChannel", -8.0, s)
     hc.circle(bx, by + HALL_DY, HALL_R)
     hp = tr.newObject("PartDesign::Pocket", "HallChannel_Pocket"); hp.Profile = hc.sk; hp.Length = 4.5; hp.Reversed = True
+    # BARO end-stop pin, printed on the diffuser back (2026-11-20; panels printed before have
+    # it drilled in, docs/assembly.md 5b): it runs in the arc slot of the BARO rotor
+    # (baro_pin.py). Same place on both panels, the BARO block is not mirrored.
+    pp = Sk(tr, "BaroPin", -8.0, s)
+    pa = math.radians(baro_pin.THETA_P)
+    pp.circle(bx + baro_pin.R_PIN * math.cos(pa), by + baro_pin.R_PIN * math.sin(pa), PIN_PRINT_D / 2)
+    ppd = tr.newObject("PartDesign::Pad", "BaroPin_Pad"); ppd.Profile = pp.sk
+    ppd.Length = baro_pin.PIN_OUT; ppd.Reversed = True
     rt = Sk(tr, "RotaryTab", -8.0, s)
     for x, y in (lay["mode"], lay["range"]):
         rt.rect(x - ROTARY_TAB_DX, y, *ROTARY_TAB)

@@ -9,7 +9,9 @@ EFIS_R.FCStd (read only).
 
 Why: the ALT ring stops on two lobes against the pillar bosses (rotor_stops.py), but the
 BARO travel (86.8 deg) is longer than any free arc between two bosses and nothing at the
-front can stop the ring. The panels cannot be reprinted, so the stop is drilled in:
+front can stop the ring. Panels printed from 2026-11-20 on have the pin printed
+(efis_panel.py, BaroPin_Pad, from R_PIN, THETA_P, PIN_D and PIN_OUT here); on the user's
+panels, already printed, the stop is drilled in:
 * **Pin:** an M2.5 x 3 grub screw, socket outwards, screwed (self-tapping, a drop of CA)
   into a Ø2.0 hole drilled 2.4 mm deep (to the drill tip; about 1.8 at full diameter) in the
   panel back, at r 10.5 and panel angle THETA_P round the BARO axis. It does not bottom: it
