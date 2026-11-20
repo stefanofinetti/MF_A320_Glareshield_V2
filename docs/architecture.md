@@ -1087,8 +1087,9 @@ positions are at rest.
     * Past hPa or inHg the slot end meets the pin **0.84° (0.20 mm at the ball track) before
       the seat centre**, as the ALT lobes; between the stops the smallest pin gap is 0.15 mm.
     * Drill jig `3D Files/BARO_PIN_JIG.FCStd`: a Ø26.6 × 6 disc on the panel back, a Ø15.7
-      spigot in the floor hole, a Ø2.2 peg in the ball pocket (r 13.8, 270°) and a Ø2.2
-      guide. On the bare panel back it clears the pillars by 1.5, the Korry case by 0.5,
+      spigot in the floor hole, a Ø2.0 peg in the ball pocket (r 13.8, 270°) and a guide
+      drawn Ø2.45. First print (2026-11-20): a Ø2.2 peg came out 2.12 and was tight in the
+      pocket, a Ø2.2 hole came out 1.79 and a 1.97 drill would not go in; now about 1.92 and 2.04. On the bare panel back it clears the pillars by 1.5, the Korry case by 0.5,
       the Korry switches by 1.7, and does not enter the panel.
     * Clearances in EFIS_L/R (checked by the script): pin to ring 1.2, to shaft 3.45, to the
       board 3.46, to the OLED carrier 6.1; hole to ring 0.6.

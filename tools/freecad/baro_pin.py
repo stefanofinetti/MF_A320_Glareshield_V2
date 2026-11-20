@@ -21,7 +21,7 @@ front can stop the ring. The panels cannot be reprinted, so the stop is drilled 
   seat's 45 deg ramp holds the ring against the pin. The slot runs THETA_P +- 50 deg in rotor
   coordinates: 58 deg (8.5 mm of wall) from the magnet pocket, clear of both seats.
 * **Jig:** a disc on the panel back, centred by a spigot in the Ø16 floor hole and turned
-  by a peg in the ball pocket (r 13.8, 270 deg), with a Ø2.2 guide for the drill.
+  by a peg in the ball pocket (r 13.8, 270 deg), with a guide drawn Ø2.45 (about 2.04 printed) for the drill.
 
 Angles: panel coordinates round the BARO axis; the rotor is linked turned (pointer - 90) deg
 (-43.4 on hPa, +43.4 on inHg), so a panel angle a is rotor angle a - yaw.
@@ -51,9 +51,10 @@ HOLE_D, HOLE_TIP = 2.0, 2.4  # drill, depth to the tip
 JIG_T = 6.0                  # plate thickness, Z -14 ... -8
 JIG_R = 13.3                 # plate radius (the panel back is flat at Z -8 inside r 14)
 SPIGOT_R, SPIGOT_H = 7.85, 2.5    # in the Ø16 floor hole
-PEG_R, PEG_H, PEG_AT = 1.1, 1.5, 270.0   # in the Ø2.35 ball pocket
+# printed sizes (bench, 2026-11-20): a Ø2.2 peg came out 2.12, a Ø2.2 hole 1.79
+PEG_R, PEG_H, PEG_AT = 1.0, 1.5, 270.0   # in the ball pocket (Ø2.35 drawn, ~2.1 printed): ~1.92
 TAB_R = 1.8                  # plate lobe round the peg (r 15.6: the Korry case wall is at 16.1)
-GUIDE_D = 2.2                # for a Ø2.0 drill (prints a little under)
+GUIDE_D = 2.45               # prints ~2.04: a Ø2.0 (1.97) drill goes in with < 0.1 play
 NAMES = ("PinSlotSketch", "PinSlot")
 
 
