@@ -363,8 +363,11 @@ outlived the MCU, cannot happen here.
 
 ## Panel backlight (2026-10-17, warm white since 2026-10-28)
 
-**The decision:** warm white 1206 LEDs, **XINGLIGHT XL-3216WWC** (LCSC
-C965830, 2800–3400 K, 0.8 mm high), in **strings of 3 with 510 Ω on
+**The decision:** warm white LEDs on the 1206 hand-solder pads, **ordered as
+Broadcom ASMD-CWG7-NX7J2** (DigiKey 516-ASMD-CWG7-NX7J2CT-ND, 3014, 2700 K,
+2026-11-17). Its terminals wrap up the package sides, so it hand-solders like a
+1206. A Chinese 1206 warm white (e.g. XINGLIGHT XL-3216WWC, LCSC C965830,
+2800–3400 K) fits the same pads if the user buys those later. In **strings of 3 with 510 Ω on
 +12V_SEC**, about 6 mA per string. On each board they sit in a hierarchical
 sheet, `backlight.kicad_sch`, that connects to the main sheet only through
 `+12V_SEC` and `BL_RET`. Brightness is set by the PWM on the integral
@@ -1723,8 +1726,6 @@ Three faults found and fixed:
 * **EFIS L/R: the TLV758P had no input cap nearby** (the 22 µF electrolytic was 26–40 mm
   away; the datasheet asks for 1 µF on IN). C17 10 µF added, 4 mm from U8 on EFIS_R and
   15 mm on EFIS_L, where the tracks round U8 leave no closer spot.
-The Broadcom backlight LED (DFN, terminals only underneath, not hand-solderable) left the
-DigiKey list; the user has 1206 warm white LEDs (about 120 of the 140 needed).
 
 ## Whole-unit FCU check and hub fixes (2026-11-16)
 
