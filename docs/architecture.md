@@ -1634,6 +1634,10 @@ the panel only where the panel fixes them, everything else on the back.
   it: those two short arcs may come out dimmer. Model
   `Libraries/3dmodels/100AWSP3T1B4M2RE.step` (E-Switch), offset 4.7, 0, −0.05 in the
   footprint, which keeps its old name `Toggle_Switch_100SP1T1B4M2QE`. DigiKey EG2437-ND.
+  **Measured on the part (the user, 2026-11-26):** body 12.53 × 6.57 × 10.4 tall, bushing
+  Ø6 standing 5.82 over the body (the STEP: 6.1), lever about 12.75. The body and pockets
+  agree with the STEP; the bushing shows about 3.2 over the face instead of 3.5, which the
+  user prefers. Nothing redrawn.
 
 ### EFIS assemblies (2026-11-10)
 
