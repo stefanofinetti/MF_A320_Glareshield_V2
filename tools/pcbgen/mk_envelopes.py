@@ -88,7 +88,7 @@ def sata_male_vertical():
     tongue = box(1.0, 1.0, 11.8, 1.6, 1.5, 7.6)
     pins = [pin_sq(x, y, 0.5, -3.0, 1.5) for x, y in ((2.6, 2.5), (3.87, 1.0), (5.14, 1.0), (6.41, 2.5),
                                                        (7.68, 1.0), (8.95, 1.0), (10.22, 2.5))]
-    pegs = [pin_rd(x, y, 1.2, -2.5, 0.1) for x, y in ((0, 0), (12.83, 1.0))]
+    pegs = [pin_rd(x, y, 1.2, -2.5, 0.1) for x, y in ((0, 1.0), (12.83, 1.0))]
     save("SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO", [body, tongue] + pins + pegs)
 
 

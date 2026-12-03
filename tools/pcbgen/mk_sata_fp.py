@@ -5,9 +5,12 @@
 From the Assmann A-SATA/7-M-BO-A-01-03-R drawing, "Recommended PCB layout"
 (the user's parts are Chinese clones of it). Origin: the left mounting hole.
 X to the right, Y down, as in KiCad. Pins 1-7 left to right; 1, 4 and 7 are
-the grounds in the lower row. The right mounting hole sits 1.00 lower than the
-left one (the part's polarisation). Body 16.10 x 6.45 mm, 8.40 mm proud of
-the board, mouth away from it.
+the grounds in the lower row. Both mounting holes sit on the line of the upper
+(signal) pin row, Y 1.00. The drawing's "Recommended PCB layout" puts the left
+hole 1.00 higher (Y 0): wrong on the user's parts (2026-12-03, the first boards
+needed the left peg cut off). The origin stays where the left hole was, so the
+pads do not move on the boards. Body 16.10 x 6.45 mm, 8.40 mm proud of the
+board, mouth away from it.
 """
 import os
 
@@ -15,7 +18,7 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "..", "Libraries", "GSV2.pre
                    "SATA_7P_Male_Vertical_THT_Assmann_A-SATA7-M-BO.kicad_mod")
 PINS = [(1, 2.60, 2.50), (2, 3.87, 1.00), (3, 5.14, 1.00), (4, 6.41, 2.50),
         (5, 7.68, 1.00), (6, 8.95, 1.00), (7, 10.22, 2.50)]
-MOUNT = [(0.0, 0.0), (12.83, 1.00)]
+MOUNT = [(0.0, 1.00), (12.83, 1.00)]   # both on the signal row line (the user's parts, 2026-12-03)
 CX = 12.83 / 2                     # body centred between the mounting holes
 BY0, BY1 = 1.25 - 6.45 / 2, 1.25 + 6.45 / 2   # body across the two pin rows
 

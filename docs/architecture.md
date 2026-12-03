@@ -1163,8 +1163,16 @@ The user's receptacles are clones of the **Assmann A-SATA/7-M-BO-A-01-03-R**
 recommended PCB layout (`tools/pcbgen/mk_sata_fp.py`):
 * 7 pins at 1.27 mm, Ø0.74 holes (0.75 drilled, Ø1.05 pads), in two rows 1.5 mm apart.
   The grounds S1, S4, S7 are in the row away from the fixing holes.
-* Two harpoon tabs in Ø1.35 holes (1.4 drilled), 12.83 mm apart, the right
-  one 1.00 mm lower than the left: that offset is the polarisation.
+* Two harpoon tabs in Ø1.35 holes (1.4 drilled), 12.83 mm apart, **both on the line of
+  the signal pin row** (S2, S3, S5, S6), 1.5 mm from the ground row. Fixed 2026-12-03:
+  the drawing's "Recommended PCB layout" puts the left hole (S1 side) 1.00 mm further out
+  than the right one, and the footprint copied it; on the user's parts both pegs are in
+  line with the signal row. The first boards (Hub_Power J4/J5, EFIS_Back_L/R J1, ordered
+  before the fix) have the S1-side hole 1 mm out: **cut the S1-side peg off flush**, check
+  that the 7 pins drop in, solder them and put a drop of epoxy between body and board.
+  Do not drill the hole wider: tracks pass 1.2–1.8 mm from the hole centres.
+  `tools/pcbgen/fix_sata_pegs.py` moved the hole in the three boards (pads and routing
+  unchanged, zones refilled, DRC 0 errors).
 * Body 16.10 × 6.45 mm, 8.40 mm proud of the board, mouth away from it.
 * **Mated, receptacle plus plug: 14.6 mm** from the board surface to the far
   side of the plug (measured 14.60–14.63, 2026-11-01). The plug adds about
