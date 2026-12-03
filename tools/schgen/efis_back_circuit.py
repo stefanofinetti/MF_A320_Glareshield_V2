@@ -59,7 +59,7 @@ place("Device:D", "D3", "1N4148W", "Diode_SMD:D_SOD-123", 290, 95, {"1": "RLY", 
       desc="Coil flyback")
 CP("C1", "100uF/25V", 360, 105, "+12V_SEC")
 C("C2", "10uF/25V", 375, 105, "+12V_SEC")
-LEDR("R1", "LED1", "2k2", 395, 100, "+12V_SEC", "12V")
+LEDR("R1", "LED1", "1k", 395, 100, "+12V_SEC", "12V")
 flag("+12V_SEC", 345, 115)
 flag("12V_LOC", 260, 100)
 
@@ -84,7 +84,7 @@ place("Converter_DCDC:R-78E5.0-1.0", "U3", "R-78E5.0-1.0", R78, 50, 185,
       {"1": "+12V_SEC", "2": "GND", "3": "+5V_LED"}, desc="RECOM R-78E5.0-1.0, 1 A")
 C("C7", "10uF/10V", 78, 185, "+5V_LED")
 CP("C8", "47uF/16V", 95, 185, "+5V_LED")
-LEDR("R2", "LED2", "680", 115, 180, "+5V_LED", "5V LED")
+LEDR("R2", "LED2", "220", 115, 180, "+5V_LED", "5V LED")
 
 # ---- 6. power to the section board ------------------------------------
 text("6 · EFIS SECTION POWER — JST VH 3.96 mm: 1 +12V_SEC · 2 GND · 3 +5V_LED · 4 GND", 15, 215)

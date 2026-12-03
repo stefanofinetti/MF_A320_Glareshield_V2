@@ -199,6 +199,7 @@ that has been proven in service, or follows the hub chip's datasheet.
 | Downstream (revised 2026-10-22) | P1: J3 USB-A to the FCU Zero, 0.5 A polyfuse + 10 µF. P2/P3: J4/J5 SATA to EFIS L/R (D+/D−, +12V_SEC through F5/F6 MF-RHT070), USBLC6 ESD on each. P4 unused | — |
 | Section power (revised 2026-10-22) | J7 JST VH 4-pin to the FCU only: +12V_SEC, GND, +5V_LED, GND | — |
 | Master switch (2026-10-22) | Rocker KCD1 (15 × 21 mm snap-in, 3 A) DPDT ON-ON, 6-pin, using the common and the ON contact of each pole, in the back wall, wired to J8 (screw terminal, 5.08 mm). Pole 1 (T1–T2) switches the 12 V input directly. Pole 2 (T3–T4) holds OFF_X at GND while ON. In OFF, R14 pulls it up: TPS2115A D0 = 1 and, through D2, D1 = 1, so its output goes Hi-Z and the hub cannot run on PC VBUS either (TI datasheet, Table 1). OFF means everything off, including both EFIS units in FCU mode | TPS2115A datasheet |
+| Indicator LEDs (2026-12-03) | 1206, on the hub (LED1 12V, LED2 5V LED, LED3 5V LOGIC) and on each EFIS back board (LED1 12V, LED2 5V LED). The 5 V ones are green with 220R (about 13 mA); the 12 V one has 1k (about 10 mA, 0.1 W in the resistor). The first boards had 680R and 2k2: the green LEDs were barely lit | user, bench |
 
 * **External USB connector: USB-B** (through hole, as V1) until a
   hand-solderable USB-C receptacle turns up. The footprint is the only

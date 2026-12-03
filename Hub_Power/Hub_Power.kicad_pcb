@@ -105,7 +105,7 @@
 				)
 			)
 		)
-		(property "Value" "2k2"
+		(property "Value" "1k"
 			(at 0 2.188425 0)
 			(layer "F.SilkS")
 			(uuid "c0d2ae65-7f73-4fa7-8b46-0b8df1b3e1bc")
@@ -1846,7 +1846,7 @@
 				)
 			)
 		)
-		(property "Value" "680"
+		(property "Value" "220"
 			(at 3.508425 0 0)
 			(layer "F.SilkS")
 			(uuid "4f4cbdff-e6c7-4003-8101-e2f3c34336bf")
@@ -1993,7 +1993,7 @@
 				)
 			)
 		)
-		(property "Value" "680"
+		(property "Value" "220"
 			(at 0 2.188425 0)
 			(layer "F.SilkS")
 			(uuid "066b5ad2-c36b-43e4-9bbe-61ffb859c116")

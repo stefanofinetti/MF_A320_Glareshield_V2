@@ -2216,7 +2216,7 @@
 				)
 			)
 		)
-		(property "Value" "2k2"
+		(property "Value" "1k"
 			(at 3.508425 0 0)
 			(layer "F.SilkS")
 			(uuid "dec7b284-5f06-45c8-9739-9348007ce21a")
@@ -5388,7 +5388,7 @@
 				)
 			)
 		)
-		(property "Value" "680"
+		(property "Value" "220"
 			(at 3.508425 0 0)
 			(layer "F.SilkS")
 			(uuid "6119ee90-2aed-4a77-b295-6ae824487eff")

@@ -25,6 +25,9 @@ NOTES = {
     "SATA 7P male 180 deg DIP": "Assmann A-SATA/7-M-BO-A-01-03-R or clone (in hand)",
     "G5V-2 12V": "Omron G5V-2-DC12, LCSC C28089",
     "DRV5033FA Hall switch (SOT-23)": "Ordered as DRV5033AJQDBZRQ1 (AJ thresholds fit, see docs; FA out of stock until 2027-02)",
+    "LED 1206 indicator (5V LED)": "green, with a 220R (2026-12-03)",
+    "LED 1206 indicator (5V LOGIC)": "green, with a 220R (2026-12-03)",
+    "LED 1206 indicator (12V)": "with a 1k (2026-12-03)",
     "LED 1206 warm white": "Broadcom ASMD-CWG7-NX7J2, 3014 2700 K, on the 1206 hand-solder pads (DigiKey, 2026-11-17)",
 }
 

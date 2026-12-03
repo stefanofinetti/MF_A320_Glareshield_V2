@@ -18,7 +18,7 @@ place("Device:D_Schottky", "D1", "SB560", DIODE, 73, 42.5, {"2": "12V_IN", "1": 
 PF("F1", "MF-RHT070", "GSV2:Fuse_Bourns_MF-RHT070", 105, 40, "+12V", "12V_LEDREG")
 PF("F2", "MF-RHT200", "GSV2:Fuse_MF-RHT200_Round15_Bent50", 128, 40, "+12V", "+12V_SEC")
 PF("F3", "MF-RHT050", "GSV2:Fuse_Bourns_MF-RHT050_Bent50", 151, 40, "+12V", "12V_LOGIC")
-LEDR("R1", "LED1", "2k2", 175, 40, "+12V", "12V")
+LEDR("R1", "LED1", "1k", 175, 40, "+12V", "12V")
 flag("12V_IN", 30, 62)
 flag("+12V", 45, 62)
 text("F1 LED 5 V · F2 sections 12 V (FCU backlight + both EFIS over SATA) · F3 logic 5 V", 100, 70, 1.5)
@@ -33,7 +33,7 @@ place("Converter_DCDC:R-78E5.0-1.0", "U1", "R-78E5.0-1.0", R78,
       65, 105, {"1": "12V_LEDREG", "2": "GND", "3": "+5V_LED"}, desc="RECOM R-78E5.0-1.0, 1 A")
 C("C3", "10uF/10V", 97, 105, "+5V_LED")
 CP("C4", "47uF/16V", 115, 105, "+5V_LED")
-LEDR("R2", "LED2", "680", 140, 97, "+5V_LED", "5V LED")
+LEDR("R2", "LED2", "220", 140, 97, "+5V_LED", "5V LED")
 flag("12V_LEDREG", 20, 125)
 
 # ---- 3. logic 5 V + selector ------------------------------------------
@@ -53,7 +53,7 @@ place("TPS2115A:TPS2115A", "U3", "TPS2115A", "Package_SO:TSSOP-8_4.4x3mm_P0.65mm
 R("R5", "620", 165, 172, "ILIM", "GND")
 C("C9", "100nF", 178, 160, "VBUS_UP")
 CP("C10", "100uF/16V", 192, 160, "+5V")
-LEDR("R6", "LED3", "680", 190, 172, "+5V", "5V LOGIC")
+LEDR("R6", "LED3", "220", 190, 172, "+5V", "5V LOGIC")
 flag("12V_LOGIC", 20, 185)
 text("ILIM = 500/R5 ≈ 0.8 A. STAT unused (open drain, low on IN1).", 110, 200, 1.5)
 
