@@ -7,7 +7,7 @@ glareshield: one Waveshare RP2040-Zero each on EFIS L, FCU and EFIS R.
 
 The custom devices drive only the OLEDs. Everything else on the boards is
 stock MobiFlight, configured in the Connector: the 74HC165 inputs, the
-encoders, the TLC5927 annunciators, the PWM lighting channels and the pots.
+encoders, the TLC5927 annunciators and the PWM lighting channels.
 
 ## What this tracks
 
@@ -67,9 +67,11 @@ The board.json files carry the same map, so the Connector shows
 | GP7 / GP8 / GP9 | TLC5927 SDI / CLK / LE | Output shift register, see below |
 | GP10 | Integral lighting (panel + Korry legends) | Output, PWM |
 | GP11 | Annunciator rail dimmer | Output, PWM |
-| GP12 | Flood (fitted on one EFIS) | Output, PWM |
-| GP26 / GP27 | Pots integral / flood (fitted on one EFIS) | Analog input |
-| GP13–15, GP28, GP29 | spare | — |
+| GP12–15, GP26–29 | spare (GP12 was the flood PWM and GP26/27 the pots, dropped from the board 2026-10-22) | — |
+
+Checked against the schematics' netlists on 2026-12-04: EFIS L, EFIS R and
+FCU match this map pin for pin, as do the TLC5927 outputs, the 74HC165
+counts and the TCA9548A channels.
 
 ### FCU
 

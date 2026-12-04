@@ -36,7 +36,7 @@
     }
   },
   "ModuleLimits": {
-    "MaxAnalogInputs": 4,
+    "MaxAnalogInputs": 0,
     "MaxInputShifters": 2,
     "MaxButtons": 20,
     "MaxEncoders": 4,
@@ -139,7 +139,7 @@
       "isI2C": false,
       "isPWM": true,
       "Pin": 12,
-      "Name": "GP12 PWM FLOOD"
+      "Name": "GP12"
     },
     {
       "isAnalog": false,
@@ -167,14 +167,14 @@
       "isI2C": false,
       "isPWM": true,
       "Pin": 26,
-      "Name": "GP26 POT INTEG"
+      "Name": "GP26"
     },
     {
       "isAnalog": true,
       "isI2C": false,
       "isPWM": true,
       "Pin": 27,
-      "Name": "GP27 POT FLOOD"
+      "Name": "GP27"
     },
     {
       "isAnalog": true,
