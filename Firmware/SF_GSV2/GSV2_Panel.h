@@ -47,7 +47,9 @@ protected:
 
     // routes the I2C bus to display n; a no-op where there is no multiplexer
     virtual void select(uint8_t n) {}
-    // how the section brings up its bus, e.g. the FCU resets its multiplexer
+    // how the section brings up its bus, e.g. the FCU resets its multiplexer.
+    // Also called after a display failed to answer, to free a bus it may have
+    // left stuck, so it must be safe to call more than once.
     virtual void beginBus() {}
     // runs once the bus is up and before the first frame, e.g. to lay out the FCU fields
     virtual void prepare() {}
@@ -68,9 +70,11 @@ private:
     void applyContrast();
     void applyPower();
     bool showing() const { return _powered && !_powerSaving && !_shutdown; }
+    bool present(uint8_t n) const { return n < _oledCount && _oled[n] && _present[n]; }
 
     uint8_t        _oledCount;
     OLEDInterface *_oled[GSV2_MAX_OLEDS] = {};
+    bool           _present[GSV2_MAX_OLEDS] = {}; // answered at start; the others are never addressed again
     bool           _initialised  = false;
     bool           _powered      = true;  // until the sim says otherwise, so a bench test shows something
     bool           _powerSaving  = false;

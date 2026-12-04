@@ -30,6 +30,8 @@ void GSV2_Panel::attach(uint8_t addrI2C, const char *config)
     Wire.setSCL(GSV2_I2C_SCL);
     Wire.setClock(GSV2_I2C_CLOCK);
     Wire.begin();
+    // a transfer that times out restarts the I2C block instead of leaving it stuck
+    Wire.setTimeout(25, true);
     beginBus();
     prepare();
 
@@ -49,8 +51,16 @@ void GSV2_Panel::attach(uint8_t addrI2C, const char *config)
         _oled[n] = new OLEDInterface(type, &Wire);
         select(n);
         // the SH1106 driver reports a module that does not answer; the SSD1306 one does not check
-        if (!_oled[n]->begin(SCREEN_ADDRESS))
-            cmdMessenger.sendCmd(kStatus, F("SF_GSV2: an OLED did not start"));
+        _present[n] = _oled[n]->begin(SCREEN_ADDRESS);
+        if (!_present[n]) {
+            char msg[48];
+            snprintf(msg, sizeof(msg), "SF_GSV2: OLED %u does not answer, skipped", n);
+            cmdMessenger.sendCmd(kStatus, msg);
+            // a faulty channel can hold the bus, multiplexer included: start both again
+            Wire.end();
+            Wire.begin();
+            beginBus();
+        }
     }
     _initialised = true;
 
@@ -64,10 +74,13 @@ void GSV2_Panel::detach()
         return;
     _initialised = false;
     for (uint8_t n = 0; n < _oledCount; n++) {
-        select(n);
-        _oled[n]->setOn(false);
+        if (present(n)) {
+            select(n);
+            _oled[n]->setOn(false);
+        }
         delete _oled[n];
-        _oled[n] = nullptr;
+        _oled[n]  = nullptr;
+        _present[n] = false;
     }
     endBus();
 }
@@ -151,7 +164,7 @@ void GSV2_Panel::update()
 
 void GSV2_Panel::redraw(uint8_t n)
 {
-    if (!_initialised || n >= _oledCount || !showing())
+    if (!_initialised || !present(n) || !showing())
         return;
     select(n);
     _oled[n]->clearDisplay();
@@ -174,6 +187,8 @@ void GSV2_Panel::applyContrast()
     if (_contrast < 0)
         return;
     for (uint8_t n = 0; n < _oledCount; n++) {
+        if (!present(n))
+            continue;
         select(n);
         _oled[n]->setContrast((uint8_t)_contrast);
     }
@@ -188,6 +203,8 @@ void GSV2_Panel::applyPower()
 {
     bool on = showing();
     for (uint8_t n = 0; n < _oledCount; n++) {
+        if (!present(n))
+            continue;
         select(n);
         _oled[n]->setOn(on);
     }

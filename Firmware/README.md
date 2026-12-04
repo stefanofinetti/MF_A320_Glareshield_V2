@@ -241,6 +241,17 @@ Round($*$*255, 0)
 on the `N_` variable. Which variables exist and move is still an open item
 in `docs/architecture.md`.
 
+**A display that does not answer is skipped.** At start every OLED is
+initialised once; one that does not answer is reported in the Connector log
+(`SF_GSV2: OLED n does not answer, skipped`, n = multiplexer channel) and is
+never addressed again until the next config upload or reset. After each
+failure the I2C block is restarted and, on the FCU, the TCA9548A is reset
+through GP28, because a faulty channel can hold the whole bus, multiplexer
+included. Wire also restarts itself after a 25 ms timeout. Without this, 0.0.2
+locked up on the first config upload of the first FCU board (2026-12-04),
+whose channel 4 stops the bus as soon as it is selected, and the Connector
+saw every command time out.
+
 ## Bench test with a bare Zero
 
 No PCB is needed.
@@ -281,5 +292,6 @@ the one OLED and only the last survives, so that is no test.
 * `USE_2ND_CORE` would move the drawing to the RP2040's second core and keep
   the encoders free during a frame. The core supports it for custom
   devices; it is not enabled until the single-core version works.
-* A display that loses power and comes back is not re-initialised. Only a
-  config upload or a reset does that.
+* A display that loses power and comes back is not re-initialised, and one
+  that was skipped at start stays skipped. Only a config upload or a reset
+  brings them back.
