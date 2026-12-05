@@ -83,6 +83,28 @@ static const uint8_t INIT[] = {
     0xAF        // display on
 };
 
+// SH1106 status byte (read with D/C# = command): bit 6 = 1 while the display is OFF.
+// A glass that ACKs but never changes it is not receiving the data bits: in I2C mode
+// SDA comes in on D1 (FPC contact 19) and the ACK goes out on D2 (contact 20).
+static int status()
+{
+    Wire.beginTransmission(OLED);
+    Wire.write(0x00);
+    if (Wire.endTransmission(false) != 0)
+        return -1;
+    if (Wire.requestFrom(OLED, (uint8_t)1) != 1)
+        return -1;
+    return Wire.read();
+}
+
+static String hex(int v)
+{
+    if (v < 0)
+        return "--";
+    String s = String(v, HEX);
+    return (v < 16 ? "0x0" : "0x") + s;
+}
+
 static void line(const String &s)
 {
     report += s + "\r\n";
@@ -126,7 +148,17 @@ static void runPass()
         }
         else
         {
-            s += "answers, start-up sent: it must be ALL WHITE now";
+            static const uint8_t OFF[] = {0xAE}, ON[] = {0xAF};
+            int on1 = status();
+            cmds(OFF, 1);
+            delay(5);
+            int off = status();
+            cmds(ON, 1);
+            delay(5);
+            int on2 = status();
+            bool obeys = on1 >= 0 && off >= 0 && on2 >= 0 && !(on1 & 0x40) && (off & 0x40) && !(on2 & 0x40);
+            s += "answers, start-up sent. Status on " + hex(on1) + " / off " + hex(off) + " / on " + hex(on2) +
+                 (obeys ? ": OBEYS commands, must be ALL WHITE" : ": DOES NOT OBEY (data not reaching it: FPC contact 19?)");
         }
         line(s);
         if (!tcaSelect(0))

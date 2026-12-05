@@ -13,8 +13,7 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 | Steel ball Ø2 mm | ring detents: ALT 100/1000 and the BARO hPa/inHg of each EFIS, 3 in all | bearing ball |
 | Compression spring, 0.2 mm wire, Ø2 OD, 5 mm free length | the 3 ring detents | works compressed to 3.0 mm on the rotor face and 3.5 mm in a seat. Chosen: Amazon GUNGY 0.2 × 2 × 5, ZH-UF2-5 (0.66 N at its 2.25 mm limit); the stiffer ZH-UL2-5 would reach its 2 mm limit in the pocket |
 | Neodymium disc magnet Ø2 × 1 mm, N52 | the ALT and the 2 BARO ring rotors, 3 in all | polarity does not matter: the DRV5033 is omnipolar |
-| 2.54 mm single-row pin header, 4 × 6 pins | section board ↔ OLED carriers | pins trimmed to length, see step 4 |
-| Double-sided foam tape, 0.2 mm | glass ↔ carrier | |
+| 2.54 mm single-row pin header, 4 × 6 pins | section board ↔ OLED carriers | long pins left untrimmed, see step 4 |
 | USB-C cable with a 90° plug | Zero ↔ hub | the plug zone on the back is 16 × 14 mm |
 | Cyanoacrylate glue, a little grease | rotor, ball | |
 
@@ -144,8 +143,8 @@ which carry the legends; 0.4 for everything else.
 
 ## 4. OLED strips (two carriers)
 
-The carrier sits behind the glasses, from Z −5.5 to −7.1, with 1.2 mm of foam
-between it and the glass. The section board is at −13.
+The carrier sits behind the glasses, from Z −5.5 to −7.1, and the glasses rest
+straight on its front. The section board is at −13.
 
 - [ ] Solder the carrier parts on its back, the side that faces the
   section board.
@@ -164,11 +163,10 @@ between it and the glass. The section board is at −13.
   the boards are stacked, the carrier back is buried in the 5.9 mm gap and
   cannot be reached. Before folding the glasses, power the board and run
   the OLED bench test (`tools/oled_test`): every glass must go white.
-- [ ] **1.2 mm foam tape** on the carrier front, with a hole over each
-  header pin: pin and joint stand about 0.8 mm proud and must not touch the
-  glass. The foam takes up the millimetre the carrier moved back, so the
-  glass stays where it was. Then fold the glasses onto it, three side by
-  side with no gaps.
+- [ ] Fold the glasses onto the carrier front, three side by side with no
+  gaps. **Nothing goes between glass and carrier:** the FPC is just long
+  enough to wrap round the carrier and lay the glass flat on it (found on
+  the bench 2026-12-05; the 1.2 mm foam written here before did not fit).
 
 ## 5. ALT 100/1000 ring
 

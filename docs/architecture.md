@@ -747,12 +747,13 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
     joints made from the front did not hold, and four of the six glasses
     were dead or intermittent. The spacer is now 5.9 mm (carrier back −7.1,
     front −5.5): the pins come 0.5 mm out of the front, untrimmed, and the
-    joint fills the hole. A 1.2 mm foam tape, holed at the pins, takes the
-    place of the 0.2 mm one, so the glass stays at −4.3.
+    joint fills the hole. The glasses lie straight on the carrier front:
+    the FPC is only just long enough to wrap round the carrier, so the 1.2 mm
+    foam planned here on 2026-12-05 (to keep the glass at −4.3) does not fit,
+    and neither did the earlier 0.2 mm tape (bench, 2026-12-05).
   * They are **soldered from the carrier front**, before the glasses are
     folded onto it. Once stacked, the carrier back is buried in the 5.9 mm
     gap and cannot be reached. Sequence in `assembly.md`, step 4.
-  * The 1.2 mm foam tape between glass and carrier, holed at the pins, keeps the joints off the glass.
   * A standard SMD header was too short: about 6 mm of pin past the body,
     against the roughly 7 mm needed to cross a 6.9 mm gap and a 1.6 mm
     board.
@@ -762,12 +763,14 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
   * rotate it 180° about Y;
   * move it to (∓55, 27.85, −5.5).
 
-  The carrier front then sits at Z −5.5, 1.2 mm of foam behind the glass, and
+  The carrier front then sits at Z −5.5, with the glass resting on it, and
   its back at −7.1 (−4.5 / −6.1 until 2026-12-05; the links in `FCU.FCStd`,
   `EFIS_L.FCStd` and `EFIS_R.FCStd` moved on 2026-12-05). The glass model on
   each FPC footprint is offset 1 mm further out (z −2.7, was −1.7), as are the
   glass solids in `OLED_Carrier.FCStd` / `OLED_Carrier_1.FCStd`, so the glasses
-  stay at Z −4.40 … −2.94 with the foam behind them, where they were checked.
+  stay at Z −4.40 … −2.94, where they were checked. **That offset is now wrong:**
+  with no foam the glasses really sit at about −5.5 … −4.04, 1.1 mm further back
+  (bench, 2026-12-05); the models have not been moved yet.
 * **Measured on the samples (2026-11-01):** glass 34.3 × 22.9 mm; the lit
   area, by eye, 34.1 × 18.7 mm; the FPC contacts span about 22 mm in all.
   Photos of the FPC (pin 1, BS0–BS2) still to come.
@@ -820,8 +823,8 @@ The carriers floated on the long header pins: nothing set their height. A printe
     header on the EFIS, which has a single header.
   * Courtyards + 0.3 and the folded FPC (bottom edge up to the pads) stay clear, and so
     do the panel bosses (r 3.5). It stays 0.75 mm inside the glass pocket walls.
-* It stays in. Once the panel is screwed on, section board, spacer, carrier, foam and
-  glass are clamped together, so a carrier held by one header (EFIS) cannot tilt. This
+* It stays in. Once the panel is screwed on, section board, spacer and carrier are
+  clamped together, so a carrier held by one header (EFIS) cannot tilt. This
   replaces a dummy header, which would have needed new holes and re-routing.
 * The two EFIS spacers are the **same shape**, not mirror images. Both EFIS use the
   same carrier, header 15 right of the glass centre seen from the front.

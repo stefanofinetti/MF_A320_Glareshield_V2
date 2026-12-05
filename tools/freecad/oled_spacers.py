@@ -17,7 +17,7 @@ of the carrier is free:
 * a recess on the board side over every lead tail of a part mounted on the back of the
   section board (EFIS R J6, 2026-11-15): pad radius + 0.5, TAIL_DEPTH deep, so the spacer
   sits flat on the board over the solder joints (leads cut to 1.5 mm at most).
-Once the panel is screwed on, section board, spacer, carrier, foam and glass are clamped
+Once the panel is screwed on, section board, spacer and carrier are clamped
 together, so the carrier cannot tilt even where it has a single header (EFIS).
 
 Four Parts, each a PartDesign Body, drawn in the coordinates of the panel it goes in, so
