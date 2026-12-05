@@ -1526,7 +1526,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../Libraries/3dmodels/OLED_SH1106_1.3in_glass.step"
 			(offset
-				(xyz 0 3.5 -1.7)
+				(xyz 0 3.5 -2.7)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2109,7 +2109,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../Libraries/3dmodels/OLED_SH1106_1.3in_glass.step"
 			(offset
-				(xyz 0 3.5 -1.7)
+				(xyz 0 3.5 -2.7)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -4450,7 +4450,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../Libraries/3dmodels/OLED_SH1106_1.3in_glass.step"
 			(offset
-				(xyz 0 3.5 -1.7)
+				(xyz 0 3.5 -2.7)
 			)
 			(scale
 				(xyz 1 1 1)

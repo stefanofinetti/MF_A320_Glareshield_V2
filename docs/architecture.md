@@ -764,7 +764,10 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
 
   The carrier front then sits at Z −5.5, 1.2 mm of foam behind the glass, and
   its back at −7.1 (−4.5 / −6.1 until 2026-12-05; the links in `FCU.FCStd`,
-  `EFIS_L.FCStd` and `EFIS_R.FCStd` still sit at the old height).
+  `EFIS_L.FCStd` and `EFIS_R.FCStd` moved on 2026-12-05). The glass model on
+  each FPC footprint is offset 1 mm further out (z −2.7, was −1.7), as are the
+  glass solids in `OLED_Carrier.FCStd` / `OLED_Carrier_1.FCStd`, so the glasses
+  stay at Z −4.40 … −2.94 with the foam behind them, where they were checked.
 * **Measured on the samples (2026-11-01):** glass 34.3 × 22.9 mm; the lit
   area, by eye, 34.1 × 18.7 mm; the FPC contacts span about 22 mm in all.
   Photos of the FPC (pin 1, BS0–BS2) still to come.
