@@ -144,25 +144,30 @@ which carry the legends; 0.4 for everything else.
 
 ## 4. OLED strips (two carriers)
 
-The carrier sits right behind the glasses, from Z −4.5 to −6.1. The section
-board is at −13.
+The carrier sits behind the glasses, from Z −5.5 to −7.1, with 1.2 mm of foam
+between it and the glass. The section board is at −13.
 
 - [ ] Solder the carrier parts on its back, the side that faces the
   section board.
 - [ ] For each of the three glasses, fold the FPC round the bottom edge of
   the carrier and solder it to its pads on the back: contact 1 on the
   pad marked **1**, contact 30 on the pad marked **30**.
-- [ ] **Trim the long header pins** on the section board so they stop
-  0.5 mm short of the carrier front. That is about **5.5 mm above the
-  header body**: the body is 2.5 mm, the gap 6.9 mm, the carrier 1.6 mm.
+- [ ] **Do not trim the long header pins.** A standard 2.54 header has 5.5 mm
+  of pin over its 2.5 mm body: with the 5.9 mm spacer and the 1.6 mm carrier
+  the pin comes **0.5 mm out of the carrier front**, so the solder wets the
+  whole hole and the pin. (Until 2026-12-05 the spacer was 6.9 mm: the pins
+  stopped 0.5 mm inside the holes and the joints pulled off by hand.)
 - [ ] Slide the printed **OLED spacer** over the header pins, header body in its
-  pocket, flat on the section board (`OLED_Spacers.FCStd`, 6.9 mm, it stays in).
+  pocket, flat on the section board (`OLED_Spacers.FCStd`, 5.9 mm, it stays in).
 - [ ] Fit the carrier over the pins, its back resting on the spacer, and **solder them from the carrier
   front**, the glass side, while the glasses still hang on their FPCs. Once
-  the boards are stacked, the carrier back is buried in the 6.9 mm gap and
-  cannot be reached.
-- [ ] 0.2 mm foam tape on the carrier front. It also absorbs any solder that
-  came through the holes. Then fold the glasses onto it, three side by
+  the boards are stacked, the carrier back is buried in the 5.9 mm gap and
+  cannot be reached. Before folding the glasses, power the board and run
+  the OLED bench test (`tools/oled_test`): every glass must go white.
+- [ ] **1.2 mm foam tape** on the carrier front, with a hole over each
+  header pin: pin and joint stand about 0.8 mm proud and must not touch the
+  glass. The foam takes up the millimetre the carrier moved back, so the
+  glass stays where it was. Then fold the glasses onto it, three side by
   side with no gaps.
 
 ## 5. ALT 100/1000 ring

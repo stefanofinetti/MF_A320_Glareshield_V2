@@ -6,7 +6,9 @@
 
 The carrier floats on the long pins of the section-board header: nothing else set its
 height (2026-11-05). Each spacer stands on the section board front (Z -13) and holds the
-carrier back at Z -6.1, so 6.9 mm tall, everywhere the back of the carrier is free:
+carrier back at Z -7.1, so 5.9 mm tall (6.9 until 2026-12-05: the header pins, 5.5 over
+the body, stopped inside the carrier holes and the joints did not hold), everywhere the back
+of the carrier is free:
 * a block round each header, with a pocket for the header body (2.5 mm) and a hole per pin;
 * a rail along the top edge, above the top row of parts;
 * rails down the two short sides (EFIS: the side away from the header);
@@ -40,7 +42,9 @@ KO = json.load(open(os.environ["KEEPOUTS"]))
 TAILS = json.load(open(os.environ["TAILS"]))
 TAIL_DEPTH = 2.0                    # cut lead + solder joint, 1.5 at most, plus 0.5
 
-Z0, H = -13.0, 6.9                  # section board front .. carrier back (-6.1)
+Z0, H = -13.0, 5.9                  # section board front .. carrier back (-7.1), 2026-12-05:
+                                    # a 2.54 header's long pin is 5.5 over its 2.5 body, so it
+                                    # now ends 0.5 out of the carrier front (it stopped 0.5 short)
 CLR = 0.3                           # round every courtyard
 RAIL = 1.6                          # rail width on the carrier back
 SIDE_OUT, TOP_OUT = 1.0, 0.25       # into the glass pocket gap (1.75 at the sides, 0.55 above)

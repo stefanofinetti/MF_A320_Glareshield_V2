@@ -739,13 +739,20 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
   * On the FCU they land at x −72.25, −37.75, 37.75 and 72.25, y 27.85.
 * **Header, decided 2026-10-20:** a standard THT 2.54 header sits on the
   section board, body on the panel side, from Z −13 to −10.5. Its long pins
-  enter plated holes in the carrier (no header body there). They are
-  trimmed to stop 0.5 mm short of the carrier front, about 5.5 mm above
-  the header body, so they do not touch the glass.
+  enter plated holes in the carrier (no header body there).
+  * **Corrected 2026-12-05.** The pins were meant to be trimmed to stop
+    0.5 mm short of the carrier front. But a standard 2.54 header has only
+    **5.5 mm of pin over its 2.5 mm body** (the user's parts; I had assumed
+    about 6), so even untrimmed they stopped 0.5 mm inside the holes, the
+    joints made from the front did not hold, and four of the six glasses
+    were dead or intermittent. The spacer is now 5.9 mm (carrier back −7.1,
+    front −5.5): the pins come 0.5 mm out of the front, untrimmed, and the
+    joint fills the hole. A 1.2 mm foam tape, holed at the pins, takes the
+    place of the 0.2 mm one, so the glass stays at −4.3.
   * They are **soldered from the carrier front**, before the glasses are
-    folded onto it. Once stacked, the carrier back is buried in the 6.9 mm
+    folded onto it. Once stacked, the carrier back is buried in the 5.9 mm
     gap and cannot be reached. Sequence in `assembly.md`, step 4.
-  * A 0.2 mm foam tape between glass and carrier absorbs any solder there.
+  * The 1.2 mm foam tape between glass and carrier, holed at the pins, keeps the joints off the glass.
   * A standard SMD header was too short: about 6 mm of pin past the body,
     against the roughly 7 mm needed to cross a 6.9 mm gap and a 1.6 mm
     board.
@@ -753,10 +760,11 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
   with `--drill-origin`, so it is centred on the strip. Each strip takes
   one link:
   * rotate it 180° about Y;
-  * move it to (∓55, 27.85, −4.5).
+  * move it to (∓55, 27.85, −5.5).
 
-  The carrier front then sits at Z −4.5 against the glass, and its back at
-  −6.1.
+  The carrier front then sits at Z −5.5, 1.2 mm of foam behind the glass, and
+  its back at −7.1 (−4.5 / −6.1 until 2026-12-05; the links in `FCU.FCStd`,
+  `EFIS_L.FCStd` and `EFIS_R.FCStd` still sit at the old height).
 * **Measured on the samples (2026-11-01):** glass 34.3 × 22.9 mm; the lit
   area, by eye, 34.1 × 18.7 mm; the FPC contacts span about 22 mm in all.
   Photos of the FPC (pin 1, BS0–BS2) still to come.
@@ -800,8 +808,8 @@ The carriers floated on the long header pins: nothing set their height. A printe
 * `3D Files/OLED_Spacers.FCStd`, from `tools/freecad/oled_spacers.py` (keepouts from
   `tools/pcbgen/carrier_keepouts.py`). Four Parts, each one PartDesign Body: FCU strip
   L and R, EFIS L and R.
-* Each stands on the section board front (Z −13) and holds the carrier back at −6.1, so
-  **6.9 mm tall**. It touches the carrier only where the back is free:
+* Each stands on the section board front (Z −13) and holds the carrier back at −7.1, so
+  **5.9 mm tall** (6.9 until 2026-12-05, see the header note above). It touches the carrier only where the back is free:
   * a block round each header, with a pocket for the header body (2.84 × 15.54 × 2.7)
     and a Ø1.5 hole per pin (1.2 printed too tight in PETG), so it slides over the pins;
   * a rail along the top edge, 1.6 mm wide, above the top row of parts;
