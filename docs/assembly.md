@@ -321,16 +321,53 @@ over the ±2 mm push/pull travel.
 ## 8. Wiring
 
 - [ ] J10: power from the hub (+12V_SEC, GND, +5V_LED, GND).
-- [ ] Master rocker (KCD1 DPDT, only the ON side used) to hub J8, four AWG 20 wires:
-  J8-1 `+12V_RAW`, J8-2 `+12V`, J8-3 `OFF_X`, J8-4 GND.
-  * Pole 1: its common (centre pin) to one of J8-1 / J8-2, its ON contact to the other.
-  * Pole 2: its common to one of J8-3 / J8-4, its ON contact to the other.
+- [x] Master rocker (KCD1 DPDT, only the ON side used) to hub J8, four AWG 20 wires
+  (wired and beeper-tested 2026-12-07). Seen from behind, 1 at the bottom: each
+  column is a pole, the centre pin is its common, and with 1 pressed the centre
+  pin closes to the **top** pin. The bottom row stays free.
+
+  | Wire | J8 | Rocker pin |
+  |---|---|---|
+  | yellow `+12V_RAW` (jack, after D1) | 1 | left column, centre |
+  | red `+12V` (switched, to F1–F3) | 2 | left column, top |
+  | blue `OFF_X` | 3 | right column, top |
+  | black GND | 4 | right column, centre |
+
   * The two commons are **never** joined: they carry +12 V and GND.
-  * Find the ON contact with the beeper: rocker on 1, the outer pin that beeps to the centre pin.
-    The contacts on the OFF side stay free.
+  * Test: on 1, yellow–red and blue–black beep; on 0, nothing beeps.
   * `OFF_X` is not optional: unwired, R14 holds it high and the TPS2115A keeps
-    the hub's 5 V off, even from the PC USB.
+    the hub's 5 V off, even from the PC USB. D2 (BAT43W) forces SEL high in OFF too;
+    without it the hub still works on 1, but on 0 it can stay on from the PC USB.
+  * Hub check: on 1 with 12 V, LED1 (`+12V`), LED2 (`+5V_LED`) and LED3 (`+5V`) light;
+    with the USB-B to the PC a new "Generic USB Hub" appears (CY7C65632, VID 04B4).
+    Without 12 V the hub runs from the PC VBUS (LED3 only).
 - [ ] USB-C, 90° cable from the Zero straight back to the hub.
+
+### EFIS source rocker (EFIS L and R, same wiring)
+
+KCD1 DPDT ON-OFF-ON, legend **1 = LOCAL · 0 = OFF · 2 = FCU**, to the EFIS back
+board J6 (JST VH 5-pin), five AWG 20 wires (both wired and beeper-tested
+2026-12-07). Seen from behind, 1 at the bottom: with 1 pressed the centre pins
+close to the **top** row, with 2 to the **bottom** row.
+
+| Wire | J6 | Net | Rocker pin |
+|---|---|---|---|
+| yellow | 1 | `12V_LOC` (EFIS jack, after F and D2) | left column, top |
+| green | 2 | `12V_FCU` (from the FCU over the SATA) | left column, bottom |
+| red | 3 | `+12V_SEC` (feeds the EFIS) | left column, centre |
+| blue | 4 | `RLY` (K1 coil) | right column, top |
+| yellow | 5 | `12V_LOC` | right column, centre |
+| — | — | free | right column, bottom |
+
+* J6-1 and J6-5 are joined on the board: the two yellows can be swapped.
+  No bridge on the rocker.
+* LOCAL: 12 V from the EFIS jack and K1 pulled in, so the Zero's USB goes to
+  the local USB-B. FCU: 12 V from the SATA, K1 at rest, the Zero's USB goes
+  over the SATA to the hub (the FCU must be on).
+* Test: on 1, yellow–red and yellow–blue beep; on 0, nothing; on 2, only
+  green–red. On 1 with 12 V on the jack the back board's LEDs light.
+* K1 check without a Zero: on 1 with 12 V, J2 (USB-A) pins 3/2 beep to J4
+  (USB-B) pins 3/2; with K1 at rest they beep to the SATA J1-2 (D+) / J1-3 (D−).
 
 ## Open points
 
