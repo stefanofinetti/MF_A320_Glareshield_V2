@@ -31,6 +31,9 @@ sees the magnet) and **release** when it opens.
 | Output (LED, PWM) | Integral lighting | **GP26 PWM INTEG** |
 | Output (LED, PWM) | Annunciator dimmer | **GP27 PWM ANN** |
 
+Every shift register row lists the pins in the Connector's order: latch, clock, data.
+On the TLC5927 the latch is the **highest** GPIO (GP15), the data the lowest (GP13).
+
 GP28 (TCA9548A reset) belongs to the firmware: it is not in the pin list. GP29 is spare.
 
 ### GPIO map
@@ -43,7 +46,7 @@ GP28 (TCA9548A reset) belongs to the firmware: it is not in the pin list. GP29 i
 | GP6 / GP7 | 7 / 8 | ALT encoder A / B |
 | GP8 / GP9 | 9 / 10 | V/S encoder A / B |
 | GP10 / GP11 / GP12 | 11 / 12 / 13 | 74HC165 latch / clock / data |
-| GP13 / GP14 / GP15 | 14 / 15 / 16 | TLC5927 SDI / CLK / LE |
+| GP15 / GP14 / GP13 | 16 / 15 / 14 | TLC5927 latch (LE) / clock (CLK) / data (SDI) |
 | GP26 | 17 | PWM integral lighting (Korry legends + panel) |
 | GP27 | 18 | PWM annunciator rail |
 | GP28 | 19 | TCA9548A reset (firmware) |
@@ -123,7 +126,7 @@ GP12–GP15 and GP26–GP29 are spare.
 | GP0 / GP1 | 1 / 2 | I2C SDA / SCL → OLED (custom device) |
 | GP2 / GP3 | 3 / 4 | BARO encoder A / B |
 | GP4 / GP5 / GP6 | 5 / 6 / 7 | 74HC165 latch / clock / data |
-| GP7 / GP8 / GP9 | 8 / 9 / 10 | TLC5927 SDI / CLK / LE |
+| GP9 / GP8 / GP7 | 10 / 9 / 8 | TLC5927 latch (LE) / clock (CLK) / data (SDI) |
 | GP10 | 11 | PWM integral lighting |
 | GP11 | 12 | PWM annunciator rail |
 | GP12–GP15, GP26–GP29 | 13–20 | spare |
