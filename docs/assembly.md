@@ -16,6 +16,7 @@ centre, Y up, Z = 0 on the panel face, the back towards −Z (see
 | 2.54 mm single-row pin header, 4 × 6 pins | section board ↔ OLED carriers | long pins left untrimmed, see step 4 |
 | USB-C cable with a 90° plug | Zero ↔ hub | the plug zone on the back is 16 × 14 mm |
 | Cyanoacrylate glue, a little grease | rotor, ball | |
+| Wire AWG 20, PVC, insulation Ø1.7 mm or more | every JST VH harness (hub J7 ↔ FCU J10, EFIS back J3 ↔ section J6) and the rocker wires (hub J8, EFIS back J6) | the VH crimp terminal (SVH-21T-P1.1) takes AWG 22–18 and an insulation Ø1.7–3.0 mm: the insulation grip does not hold a thin AWG 22. The user's AWG 20 measures Ø1.79–1.80 (2026-12-07). Strip about 2.5 mm; pull-test every crimp before it goes in the housing |
 
 ## Screws, inserts and hardware (all three units)
 
@@ -320,6 +321,15 @@ over the ±2 mm push/pull travel.
 ## 8. Wiring
 
 - [ ] J10: power from the hub (+12V_SEC, GND, +5V_LED, GND).
+- [ ] Master rocker (KCD1 DPDT, only the ON side used) to hub J8, four AWG 20 wires:
+  J8-1 `+12V_RAW`, J8-2 `+12V`, J8-3 `OFF_X`, J8-4 GND.
+  * Pole 1: its common (centre pin) to one of J8-1 / J8-2, its ON contact to the other.
+  * Pole 2: its common to one of J8-3 / J8-4, its ON contact to the other.
+  * The two commons are **never** joined: they carry +12 V and GND.
+  * Find the ON contact with the beeper: rocker on 1, the outer pin that beeps to the centre pin.
+    The contacts on the OFF side stay free.
+  * `OFF_X` is not optional: unwired, R14 holds it high and the TPS2115A keeps
+    the hub's 5 V off, even from the PC USB.
 - [ ] USB-C, 90° cable from the Zero straight back to the hub.
 
 ## Open points
