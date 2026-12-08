@@ -19,17 +19,21 @@ sees the magnet) and **release** when it opens.
 
 ### Devices to add
 
-| Connector device | Name (suggested) | Pins / settings |
+| Connector device | Name (exact: `SF_Cockpit_V2.mfproj` uses it) | Pins / settings |
 |---|---|---|
-| Custom device `SF_GSV2_FCU` | FCU OLEDs | Address **0x70** (the TCA9548A), Config `SH1106` |
-| Encoder | SPD | Left **GP2 SPD A**, Right **GP3 SPD B** |
-| Encoder | HDG | Left **GP4 HDG A**, Right **GP5 HDG B** |
-| Encoder | ALT | Left **GP6 ALT A**, Right **GP7 ALT B** |
-| Encoder | V/S | Left **GP8 VS A**, Right **GP9 VS B** |
-| Input shift register | FCU Inputs | Latch **GP10**, Clock **GP11**, Data **GP12**, **3 modules** |
-| Output shift register | FCU Annunciators | Latch **GP15 TLC LE**, Clock **GP14 TLC CLK**, Data **GP13 TLC SDI**, **2 modules** |
-| Output (LED, PWM) | Integral lighting | **GP26 PWM INTEG** |
-| Output (LED, PWM) | Annunciator dimmer | **GP27 PWM ANN** |
+| Custom device `SF_GSV2_FCU` | `FCU_OLED` | Address **0x70** (the TCA9548A), Config `SH1106` |
+| Encoder | `FCU_SPD_ENC` | Left **GP2 SPD A**, Right **GP3 SPD B** |
+| Encoder | `FCU_HDG_ENC` | Left **GP4 HDG A**, Right **GP5 HDG B** |
+| Encoder | `FCU_ALT_ENC` | Left **GP6 ALT A**, Right **GP7 ALT B** |
+| Encoder | `FCU_VSPD_ENC` | Left **GP8 VS A**, Right **GP9 VS B** |
+| Input shift register | `InputShifter` | Latch **GP10**, Clock **GP11**, Data **GP12**, **3 modules** |
+| Output shift register | `FCU_ANN` | Latch **GP15 TLC LE**, Clock **GP14 TLC CLK**, Data **GP13 TLC SDI**, **2 modules** |
+| Output (LED, PWM) | `FCU_INTEG` | **GP26 PWM INTEG** |
+| Output (LED, PWM) | `FCU_ANN_DIM` | **GP27 PWM ANN** |
+
+The project's FCU configs are written by `tools/mfproj/build_fcu.py` (Fenix
+variables and commands from V1, board serial SN-50552078B0DE549C). A device
+named differently on the board leaves its configs without a device.
 
 Every shift register row lists the pins in the Connector's order: latch, clock, data.
 On the TLC5927 the latch is the **highest** GPIO (GP15), the data the lowest (GP13).
