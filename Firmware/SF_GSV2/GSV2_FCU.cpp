@@ -156,7 +156,8 @@ uint8_t GSV2_FCU::setValue(int16_t messageID, const char *message)
         return fieldMask(FCU_FIELD_HDG);
     case MSG_FCU_TRK_MODE:
         _trkMode = atoi(message);
-        return fieldMask(FCU_FIELD_HDG) | fieldMask(FCU_FIELD_LBL) | fieldMask(FCU_FIELD_VS);
+        return fieldMask(FCU_FIELD_HDG) | fieldMask(FCU_FIELD_LBL_HDG) | fieldMask(FCU_FIELD_LBL_VS) |
+               fieldMask(FCU_FIELD_VS);
     case MSG_FCU_ALT_VALUE:
         copyValue(_altValue, message);
         return fieldMask(FCU_FIELD_ALT);
@@ -205,8 +206,11 @@ void GSV2_FCU::drawField(uint8_t f, Adafruit_GFX &g)
     case FCU_FIELD_HDG:
         drawHdg(g);
         break;
-    case FCU_FIELD_LBL:
-        drawLbl(g);
+    case FCU_FIELD_LBL_HDG:
+        drawLblHdg(g);
+        break;
+    case FCU_FIELD_LBL_VS:
+        drawLblVs(g);
         break;
     case FCU_FIELD_ALT:
         drawAlt(g);
@@ -305,19 +309,29 @@ void GSV2_FCU::drawHdg(Adafruit_GFX &g)
     g.println(hdg);
 }
 
-void GSV2_FCU::drawLbl(Adafruit_GFX &g)
+// V1 drew both halves in one window, HDG/TRK at x 30 and V/S/FPA at x 74.
+void GSV2_FCU::drawLblHdg(Adafruit_GFX &g)
 {
     g.setFont(&FreeSans8pt7b);
     if (_lightTest || _trkMode == 0) {
-        g.setCursor(30, 30);
+        g.setCursor(0, 30);
         g.println("HDG");
-        g.setCursor(74, 30);
+    }
+    if (_lightTest || _trkMode != 0) {
+        g.setCursor(0, 45);
+        g.println("TRK");
+    }
+}
+
+void GSV2_FCU::drawLblVs(Adafruit_GFX &g)
+{
+    g.setFont(&FreeSans8pt7b);
+    if (_lightTest || _trkMode == 0) {
+        g.setCursor(0, 30);
         g.println("V/S");
     }
     if (_lightTest || _trkMode != 0) {
-        g.setCursor(30, 45);
-        g.println("TRK");
-        g.setCursor(74, 45);
+        g.setCursor(0, 45);
         g.println("FPA");
     }
 }

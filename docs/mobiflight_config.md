@@ -21,7 +21,7 @@ sees the magnet) and **release** when it opens.
 
 | Connector device | Name (exact: `SF_Cockpit_V2.mfproj` uses it) | Pins / settings |
 |---|---|---|
-| Custom device `SF_GSV2_FCU` | `FCU_OLED` | Address **0x70** (the TCA9548A), Config `SH1106` |
+| Custom device `SF_GSV2_FCU` | `SF GSV2 FCU` (the default name; renaming it in the Connector panel failed on 11.4.2) | Address **0x70** (the TCA9548A), Config `SH1106` |
 | Encoder | `FCU_SPD_ENC` | Left **GP2 SPD A**, Right **GP3 SPD B** |
 | Encoder | `FCU_HDG_ENC` | Left **GP4 HDG A**, Right **GP5 HDG B** |
 | Encoder | `FCU_ALT_ENC` | Left **GP6 ALT A**, Right **GP7 ALT B** |

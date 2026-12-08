@@ -99,7 +99,7 @@ strips of three").
 |---|---|---|---|---|---|---|
 | Display | L1 | L2 | L3 | R1 | R2 | R3 |
 | Strip, x on the canvas | left, 0–127 | left, 128–255 | left, 256–383 | right, 0–127 | right, 128–255 | right, 256–383 |
-| Placeholder window | SPD | HDG | — | HDG-V/S / TRK-FPA | ALT | V/S |
+| Placeholder window | SPD | HDG | HDG / TRK indicator, right edge | V/S / FPA indicator, left edge | ALT | V/S |
 
 Each strip is drawn as one **384 × 64 canvas** (`GSV2_Strip.h`) whose three
 128 px blocks are the three displays, each with its own 1 KB buffer. The

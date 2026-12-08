@@ -33,7 +33,7 @@ NS = uuid.UUID("6f1d3c55-2b0e-4c1a-9a57-5f2c0e8e0f01")
 ISR = "InputShifter"
 ENC = {"SPD": "FCU_SPD_ENC", "HDG": "FCU_HDG_ENC", "ALT": "FCU_ALT_ENC", "VS": "FCU_VSPD_ENC"}
 ANN = "FCU_ANN"          # output shift register, TLC5927, 2 modules
-OLED = "FCU_OLED"        # custom device SF_GSV2_FCU
+OLED = "SF GSV2 FCU"     # custom device SF_GSV2_FCU, keeps the default name the Connector gives it
 INTEG = "FCU_INTEG"      # PWM output GP26
 ANN_DIM = "FCU_ANN_DIM"  # PWM output GP27
 
@@ -98,9 +98,11 @@ def tlc(name, pin, var):
 
 def pwm(name, device, source):
     dev = {"Name": device, "Pin": device, "Brightness": 255, "PwmMode": True, "Type": "Output"}
-    # Fenix squares the lit level (docs/architecture.md, lighting channels)
+    # Fenix squares the lit level (docs/architecture.md, lighting channels).
+    # Clamp to 1 first: the PWM value is a byte, and anything above 255 wraps
+    # round to dim (seen 2026-12-08: N_FCU_LIGHTING passes 1 at half travel).
     return output(name, source, dev, "Output", num(1),
-                  [{"Type": "Transformation", "Expression": "Round($*$*255,0)", "Active": True}])
+                  [{"Type": "Transformation", "Expression": "Round(Min($,1)*Min($,1)*255,0)", "Active": True}])
 
 
 def transform(expr):
@@ -150,7 +152,11 @@ def items():
     for pin, var in enumerate(["LOC", "AP1", "AP2", "ATHR", "EXPED", "APPR"]):
         out.append(tlc(f"FCU {var} annunciator", pin, f"I_FCU_{var}"))
     # --- Lighting ---------------------------------------------------------------
-    out.append(pwm("FCU integral lighting", INTEG, "(L:N_FCU_LIGHTING)"))
+    # The knob (A_, 0..1 over the whole travel) gated by the lit flag (N_ > 0,
+    # so it is dark when the aircraft is unpowered). N_ itself runs past 1
+    # and reaches it at half travel, so it cannot be the level.
+    out.append(pwm("FCU integral lighting", INTEG,
+                   "(L:A_FCU_LIGHTING) (L:N_FCU_LIGHTING) 0 > *"))
     out.append(pwm("FCU annunciator dimmer", ANN_DIM, "(L:N_BRIGHTNESS_ANNUNCIATORS)"))
     return out
 

@@ -14,6 +14,7 @@
     "MessageSize": 90
   },
   "HardwareIds": [
+    "^VID_2E8A&PID_000A",
     "^VID_2E8A&PID_0003"
   ],
   "Info": {

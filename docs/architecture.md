@@ -90,8 +90,10 @@ tested in the sim.**
   * On a desk unit, the desk lamp is the flood. V1's strip was only ever
     switched on to test it, and neither MOZA nor WinCtrl has one.
   * Integral brightness is set **in the sim only**, as on WinCtrl. The
-    hardware follows `L:N_FCU_LIGHTING`; the `A_` column above is just the
-    sim's own knob.
+    hardware follows the sim's knob `L:A_FCU_LIGHTING` (0..1), squared like
+    Fenix does, and goes dark when `L:N_FCU_LIGHTING` is 0. `N_` itself
+    reaches 1 at half travel and keeps rising, so it cannot drive the PWM:
+    above 255 the byte wraps and the light flickers max/dim (seen 2026-12-08).
   * A dedicated brightness panel, or a future overhead, may add a knob
     later.
 
