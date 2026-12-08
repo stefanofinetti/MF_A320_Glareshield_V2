@@ -1006,11 +1006,20 @@ positions are at rest.
 | Pin for the knob cap | Ø7, from +1 to +6, flat at 2.5 mm from the axis |
 | Shoulder (the cap sits on it, which carries the push) | +1 |
 | Tube | **Ø11.6**, guided in the Ø12 panel hole (0.2 mm a side) and, on the ALT, in the ring's Ø12 bore |
-| Disc, part of the stem | Ø26, 2 mm, from −27.2 to −29.2, between the PULL and PUSH G-Switch pairs |
-| Tube bottom | −35 |
-| Bore | **Ø6.4** (was 6.2: too tight on the first print, 2026-10-23), from the bottom up to −17.4 |
-| D in the bore | flat at **1.7 mm** from the axis (was 1.6), from −29.5 to −22 (0.3 mm chamfers). **Bench-tested 2026-10-23 with Ø6.4:** the encoder slides in freely, the push/pull stroke is unhindered and the D still drives the rotation with no play |
+| Disc, part of the stem | Ø26, 2 mm, from −28.2 to −30.2 (was −27.2 … −29.2), between the PULL and PUSH G-Switch pairs |
+| Tube bottom | −36 (was −35) |
+| Bore | **Ø6.4** (was 6.2: too tight on the first print, 2026-10-23), from the bottom up to −18.4 |
+| D in the bore | flat at **1.7 mm** from the axis (was 1.6), from −30.5 to −23 (0.3 mm chamfers). **Bench-tested 2026-10-23 with Ø6.4:** the encoder slides in freely, the push/pull stroke is unhindered and the D still drives the rotation with no play |
 
+* **Stem 1 mm longer (2026-12-08):** on the bench the section board sits about 1 mm further
+  back than drawn, on 1 mm PTFE washers between the panel bosses and the board (without them
+  the screws pressed the round buttons against the Korry cases). The whole stack moves back
+  with it, so the stem grew 1 mm between the shoulder and the disc: pin, shoulder and pin D
+  stay where they were (+1 … +6), everything from the disc down moved −1 mm (`Shaft.FCStd`,
+  sketch constraints 35 → 36 and 27.2 → 28.2). `FCU.FCStd` still has the board at −13.
+  Clearances with the board group 1 mm back, from the 2026-11-16 record: section board
+  part over hub J8 1.26 → **0.26**, J7 / J8 plugs 1.65 → 0.65, J8 wires 1.72 → 0.72, hub
+  board 2.06 → 1.06; every other moving/fixed pair was ≥ 2.5, so ≥ 1.5 now.
 * **Why Ø11.6:** at Ø10 only the encoder shaft located the stem, and the knob
   wobbled. Now it is guided at the panel and at the encoder. Check the fit
   with a test print, and go to 11.5 or 11.7 as needed.
