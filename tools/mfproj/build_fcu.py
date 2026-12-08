@@ -161,6 +161,21 @@ def items():
     return out
 
 
+PROFILE = "SF GSV2 FCU"
+
+
+def profile(proj, label):
+    """The project's profile with this label: one entry of ConfigFiles, each
+    with its own inputs and outputs, all run by one RUN (Connector 11.4).
+    Other profiles (the EFIS) are left untouched."""
+    for cfg in proj["ConfigFiles"]:
+        if cfg.get("Label") == label:
+            return cfg
+    cfg = {"Label": label, "ReferenceOnly": False, "EmbedContent": True, "ConfigItems": []}
+    proj["ConfigFiles"].append(cfg)
+    return cfg
+
+
 def main(path):
     backup = path.replace(".mfproj", f".backup-{date.today().isoformat()}.mfproj")
     if not os.path.exists(backup):  # keep the first copy of the day
@@ -169,7 +184,7 @@ def main(path):
         proj = json.load(f)
     new = items()
     mine = {i["GUID"] for i in new}
-    cfg = proj["ConfigFiles"][0]
+    cfg = profile(proj, PROFILE)
     cfg["ConfigItems"] = [i for i in cfg["ConfigItems"] if i.get("GUID") not in mine] + new
     with open(path, "w", encoding="utf-8") as f:
         json.dump(proj, f, indent=2, ensure_ascii=False)
