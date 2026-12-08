@@ -274,7 +274,7 @@ Each pillar is an **M2.5 threaded rod**:
   bench the board needs 1 mm more than drawn, or the screws press the round buttons
   against the Korry cases; a pillar boss without its washer lets the stack's nuts pull
   the board forward again. With the board 1 mm back, cut the rods 1 mm longer (about 52)
-  and print the 1 mm longer stem (`STL Files/Shaft-MainShaftBody.stl`, Z −36 … +6).
+  and print the stem 1 mm longer on the knob side (`STL Files/Shaft-MainShaftBody.stl`, Z −35 … +7).
 - [ ] Rods into the inserts, through the section board holes H7–H22.
 - [ ] The 27.2 mm spacers on, then the **PUSH board**, its G-Switches facing
   the section board.
