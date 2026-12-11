@@ -1,4 +1,4 @@
-/*  FCU OLED bench test, no MobiFlight (2026-12-05).
+/*  FCU and EFIS OLED bench test, no MobiFlight (2026-12-05, EFIS 2026-12-12).
 
     For each TCA9548A channel 0-5 (L1 L2 L3 R1 R2 R3) it checks that the
     multiplexer and the SH1106 at 0x3C answer, starts the display and turns
@@ -11,13 +11,23 @@
     display fixed while powered lights up on its own.
 
     FCU wiring: GP0 SDA, GP1 SCL, GP28 TCA9548A reset (active low).
+    EFIS wiring (build with -DEFIS_OLED): GP0 SDA, GP1 SCL, one SH1106 straight
+    on the bus, no multiplexer; its reset is the RC R11/C16 on the board.
 */
 #include <Arduino.h>
 #include <Wire.h>
 
 static const uint8_t PIN_SDA = 0, PIN_SCL = 1, PIN_TCA_RST = 28;
 static const uint8_t TCA = 0x70, OLED = 0x3C;
+#ifdef EFIS_OLED
+static const char *TITLE = "EFIS OLED test";
+static const uint8_t CHANNELS = 1;
+static const char *NAME[1] = {"BARO"};
+#else
+static const char *TITLE = "FCU OLED test";
+static const uint8_t CHANNELS = 6;
 static const char *NAME[6] = {"L1", "L2", "L3", "R1", "R2", "R3"};
+#endif
 
 static String report;
 
@@ -33,6 +43,10 @@ static void busStart()
 
 static void tcaReset()
 {
+#ifdef EFIS_OLED
+    busStart(); // no multiplexer: just restart the bus
+    return;
+#endif
     digitalWrite(PIN_TCA_RST, LOW);
     delay(2);
     digitalWrite(PIN_TCA_RST, HIGH);
@@ -48,6 +62,9 @@ static bool ack(uint8_t addr)
 
 static bool tcaSelect(uint8_t mask)
 {
+#ifdef EFIS_OLED
+    return true; // the display sits straight on the bus
+#endif
     Wire.beginTransmission(TCA);
     Wire.write(mask);
     return Wire.endTransmission() == 0;
@@ -114,30 +131,37 @@ static void line(const String &s)
 static void runPass()
 {
     report = "";
-    line("=== FCU OLED test ===");
+    line(String("=== ") + TITLE + " ===");
     pinMode(PIN_SDA, INPUT);
     pinMode(PIN_SCL, INPUT);
     line(String("Bus idle: SDA ") + (digitalRead(PIN_SDA) ? "high" : "LOW (stuck)") +
          ", SCL " + (digitalRead(PIN_SCL) ? "high" : "LOW (stuck)"));
     tcaReset();
+#ifdef EFIS_OLED
+    // with nothing on the bus only the 4.7k pull-ups answer for it: idle high
+    // and no ACK at 0x3C is the right result before the carrier is soldered
+#else
     if (!ack(TCA))
     {
         line("TCA9548A at 0x70: NO ANSWER. Stop: check the Zero side of the bus.");
         return;
     }
     line("TCA9548A at 0x70: ok");
+#endif
 
-    for (uint8_t ch = 0; ch < 6; ch++)
+    for (uint8_t ch = 0; ch < CHANNELS; ch++)
     {
         String s = String("ch ") + ch + " " + NAME[ch] + ": ";
         if (!tcaSelect(1 << ch))
         {
             s += "TCA does not take the channel";
         }
+#ifndef EFIS_OLED
         else if (!ack(TCA))
         {
             s += "BUS LOCKED as soon as the channel opens (SCL/SDA shorted)";
         }
+#endif
         else if (!ack(OLED))
         {
             s += "no answer at 0x3C";
@@ -172,8 +196,10 @@ static void runPass()
 
 void setup()
 {
+#ifndef EFIS_OLED // on the EFIS GP28 is not the multiplexer reset: leave it alone
     pinMode(PIN_TCA_RST, OUTPUT);
     digitalWrite(PIN_TCA_RST, HIGH);
+#endif
     Serial.begin(115200);
     uint32_t t = millis();
     while (!Serial && millis() - t < 3000)
