@@ -18,7 +18,7 @@ Run from the repository root. Items (case coordinates, X right seen from the fro
     split into its footprints with HUB_FP (bent fuses drawn from their pads), so that a hub
     part touching the case is reported (2026-11-16: it was one item, tagged "on its bosses");
   * the straight USB-A plug in the hub's J3 (17 x 9, 30 mm above the receptacle);
-  * what no file models: M2.5 pan heads, the KCD1 master rocker (case_fcu_hub.py: X -21,
+  * what no file models: the KCD1 master rocker (case_fcu_hub.py: X -21,
     Y 0, 18.76 x 12.89, 20 deep from the wall's outer face) plus 10 mm of wires, the J8 plug
     and its four wires to the rocker (a 6 mm bundle on the +X side of the USB-A plug), the
     J7 plug with 10 mm of wire bend, and the SATA plug heads with their relief under J4 / J5;
@@ -186,12 +186,10 @@ cx, cz = (jb.XMin + jb.XMax) / 2, (jb.ZMin + jb.ZMax) / 2
 items["USB-A plug in hub J3"] = ("new", [box(cx - 8.5, cx + 8.5, jb.YMax, jb.YMax + 30.0, cz - 4.5, cz + 4.5)])
 PLUG_X1 = cx + 8.5
 
-# ---- what no file models (as efis_clearance.py): M2.5 pan heads, the KCD1 master rocker in
+# ---- what no file models (as efis_clearance.py): the KCD1 master rocker in
 # the back wall (case_fcu_hub.py: X -21, Y 0; body 18.76 x 12.89, 20 deep from the wall's outer
 # face Z -69, then 10 mm of wires), the J8 plug and its wires to the rocker, the J7 plug with
 # 10 mm of wire bend, and the two SATA plug heads with their strain relief under J4 / J5.
-items["M2.5 pan heads (4)"] = ("new", [Part.makeCylinder(2.5, 2.0, V(fp[h]["pos"][0], TOP, -fp[h]["pos"][1]), V(0, 1, 0))
-                                       for h in ("H1", "H2", "H3", "H4")])
 RW, RH, RX = 18.76, 12.89, -21.0
 items["Rocker KCD1 body"] = ("new", [box(RX - RW / 2, RX + RW / 2, -RH / 2, RH / 2, -69.0, -49.0)])
 items["Rocker wires 10 mm"] = ("new", [box(RX - RW / 2, RX + RW / 2, -RH / 2, RH / 2, -49.0, -39.0)])
@@ -242,8 +240,7 @@ def board_fit(a, b, board):
 BY_DESIGN = {("FCU Main PCB", "Section J10 plug + wires"): "mated VH plug in the section board power header",
              ("FCU Main PCB", "USB-C 90 plug in the Zero"): "mated USB-C (plug body in the slot)",
              ("HB J3", "USB-A plug in hub J3"): "mated USB-A",
-             ("HB board", "Case"): "board on its bosses",
-             ("M2.5 pan heads (4)", "HB board"): "screw heads on the board",
+             ("HB board", "Case"): "board on its slide rails (no screws since 2026-12-12)",
              ("HB J1", "Case"): "jack in its wall opening",
              ("HB J2", "Case"): "USB-B in its wall opening",
              ("HB J4", "SATA plug in J4"): "mated SATA",

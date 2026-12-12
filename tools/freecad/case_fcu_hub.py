@@ -31,11 +31,17 @@ BOARD_UNDER = -30.6       # hub underside
 BOARD_TOP = -29.0
 WALL_IN, WALL_OUT = -66.0, -69.0
 
-# Hub fixing: 4 bosses under the board's M2.5 holes. No inserts (an upright iron cannot reach
-# them in a 90 mm deep case): the M2.5 x 8 screw cuts its own thread in a 2.2 pilot (2026-11-03).
-HOLES = [(-58.5, -23.0), (56.5, -23.0), (-58.5, -62.0), (56.5, -62.0)]   # (X, Z)
-BOSS_D = 6.0
-INSERT_HOLE_D, INSERT_HOLE_DEPTH = 2.2, 8.0     # self-tapping pilot (prints about 2.05): 6.4 of thread, 1.6 spare
+# Hub fixing: a slide, no screws (the user's design, 2026-12-12: the screws into bosses were a
+# pain and the back ones could not be started). Two rails the board rests on, a corner lip at
+# the back end of each rail that its back edge goes under (1.5 mm, so it cannot lift), teeth in
+# front of its front edge (the cables cannot push it forwards). It goes in slightly tilted,
+# back corners under the lips, then the front down behind the teeth. As case_efis.py.
+BOARD_X0, BOARD_X1, BOARD_FRONT, BOARD_BACK = -62.0, 60.0, -19.5, -65.5   # Hub_Power.kicad_pcb
+RAIL_SUPPORT, RAIL_GAP, RAIL_WALL = 2.5, 0.3, 2.0
+RAIL_WALL_TOP = BOARD_TOP - 0.2
+LIP_OVER, LIP_UNDER, LIP_TOP, LIP_TO = 2.0, BOARD_TOP + 0.2, BOARD_TOP + 1.4, BOARD_BACK + 1.5
+TOOTH_Z0, TOOTH_Z1, TOOTH_TOP = BOARD_FRONT + 0.3, BOARD_FRONT + 2.3, BOARD_UNDER + 1.2
+TEETH = [(-64.3, -59.0), (57.0, 62.3)]       # on the front corners, over the rail wall too (merged, not edge to edge)
 
 # Back wall openings: the connector body plus 0.5 mm all round (from the hub STEP).
 OPENINGS = {
@@ -64,6 +70,15 @@ GAP = 0.4                          # clearance all round
 CHANNEL_W, CHANNEL_TOP = 6.0, FLOOR_OUT + 4.0
 RIB_TOP, RIB_WALL = CHANNEL_TOP + 1.5, 1.6
 FLANK_OUT = 130.0
+# Room to pull the plug out (the user, 2026-12-12: with 0.4 all round nothing could grip it).
+# The head stands free between the floor and the receptacle (Y -45.2 ... -39.2), so the
+# opening grows round it: PULL_END at both ends of the head (along Z) for the tips of a pair
+# of pliers, PULL_SIDE on the face away from the cable for a thin blade, and a 45 deg
+# chamfer on the outer edge to lead the tips in. The cable side (strain relief, channel,
+# the stop that sets the 181.8 mm run) does not change. As case_efis.py, but only 1.5 on the
+# side: a part under the hub (X -41.0 ... -36.5 by J4, 32.5 ... 37.0 by J5) hangs down to
+# Y -41.5, and the frame must stay 1.5 from it, as the old rib did.
+PULL_END, PULL_SIDE, PULL_CHAMFER = 3.0, 1.5, 0.8
 
 
 def backup():
@@ -97,16 +112,22 @@ for o in list(body.Group):                          # drop the previous run's fe
         doc.removeObject(o.Name)
 doc.recompute()
 
-for i, (x, z) in enumerate(HOLES, 1):
-    c = add(body, "AdditiveCylinder", f"Hub_Boss{i}")
-    c.Radius, c.Height = BOSS_D / 2, BOARD_UNDER - (FLOOR_IN - 0.5)
-    place(c, V(x, FLOOR_IN - 0.5, z), axis_y=True)
-    t = add(body, "AdditiveBox", f"Hub_Boss{i}_Drop")   # teardrop: a square corner at -Z, sides tangent
-    t.Length, t.Height, t.Width = BOSS_D / 2, BOSS_D / 2, c.Height
-    place_rot(t, V(x, FLOOR_IN - 0.5, z), V(0, 1, 0), 135)
-    h = add(body, "SubtractiveCylinder", f"Hub_Insert{i}")
-    h.Radius, h.Height = INSERT_HOLE_D / 2, INSERT_HOLE_DEPTH + 0.1
-    place(h, V(x, BOARD_UNDER - INSERT_HOLE_DEPTH, z), axis_y=True)
+def box(label, x0, x1, y0, y1, z0, z1):
+    f = add(body, "AdditiveBox", label)
+    f.Length, f.Width, f.Height = x1 - x0, y1 - y0, z1 - z0
+    place(f, V(x0, y0, z0))
+
+
+for tag, e, d in (("L", BOARD_X0, -1), ("R", BOARD_X1, 1)):
+    xi, xg, xo = e - d * RAIL_SUPPORT, e + d * RAIL_GAP, e + d * (RAIL_GAP + RAIL_WALL)
+    zb = WALL_IN - 0.5
+    box(f"Hub_Rail_{tag}", min(xi, xg), max(xi, xg), FLOOR_IN - 0.5, BOARD_UNDER, zb, TOOTH_Z0)
+    box(f"Hub_Rail_{tag}_Wall", min(xg, xo), max(xg, xo), FLOOR_IN - 0.5, RAIL_WALL_TOP, zb, TOOTH_Z0)
+    xl = e - d * LIP_OVER
+    box(f"Hub_Lip_{tag}", min(xl, xg), max(xl, xg), LIP_UNDER, LIP_TOP, zb, LIP_TO)
+    box(f"Hub_Lip_{tag}_Wall", min(xg, xo), max(xg, xo), RAIL_WALL_TOP, LIP_TOP, zb, LIP_TO)
+for i, (a, b) in enumerate(TEETH, 1):
+    box(f"Hub_Tooth{i}", a, b, FLOOR_IN - 0.5, TOOTH_TOP, TOOTH_Z0, TOOTH_Z1)
 
 for name, (x0, x1, y0, y1) in OPENINGS.items():
     b = add(body, "SubtractiveBox", f"Hub_{name}_Opening")
@@ -135,7 +156,16 @@ for side, (cx, cz, d) in SATA.items():
     f = add(body, "AdditiveBox", f"Hub_SATA_{side}_Rib45")         # 45 deg fillet under the -Z face
     f.Length, f.Width, f.Height = x1 - x0, 3.6, 3.6
     place_rot(f, V(x0, RIB_TOP, z0), V(1, 0, 0), 135)
-    for part, (a0, a1, w) in (("Head", (hx0, hx1, HEAD[1])),
+    ox0, ox1 = (hx0, hx1 + PULL_SIDE) if d < 0 else (hx0 - PULL_SIDE, hx1)   # away from the cable
+    fx0, fx1 = ox0 - RIB_WALL, ox1 + RIB_WALL
+    fz0 = cz - HEAD[1] / 2 - GAP - PULL_END - RIB_WALL
+    fr = add(body, "AdditiveBox", f"Hub_SATA_{side}_PullFrame")      # the rib round the wider opening
+    fr.Length, fr.Width, fr.Height = fx1 - fx0, RIB_TOP - (FLOOR_IN - 0.5), (HEAD[1] + 2 * (GAP + PULL_END + RIB_WALL))
+    place(fr, V(fx0, FLOOR_IN - 0.5, fz0))
+    f = add(body, "AdditiveBox", f"Hub_SATA_{side}_PullFrame45")    # 45 deg fillet under its -Z face
+    f.Length, f.Width, f.Height = fx1 - fx0, 3.6, 3.6
+    place_rot(f, V(fx0, RIB_TOP, fz0), V(1, 0, 0), 135)
+    for part, (a0, a1, w) in (("Head", (ox0, ox1, HEAD[1] + 2 * PULL_END)),
                               ("Relief", ((rx, hx0) if d < 0 else (hx1, rx)) + (RELIEF[1],))):
         b = add(body, "SubtractiveBox", f"Hub_SATA_{side}_{part}")
         b.Length, b.Width, b.Height = a1 - a0, (RIB_TOP + 1.0) - (FLOOR_OUT - 1.0), w + 2 * GAP
@@ -147,6 +177,13 @@ for side, (cx, cz, d) in SATA.items():
     r = add(body, "SubtractiveBox", f"Hub_SATA_{side}_Channel45")    # roof opens at 45 deg to the outer face
     r.Length, r.Width, r.Height = c1 - c0, 6.0, 6.0
     place_rot(r, V(c0, CHANNEL_TOP, cz + CHANNEL_W / 2), V(1, 0, 0), 135)
+    w = add(body, "SubtractiveWedge", f"Hub_SATA_{side}_PullChamfer")  # 45 deg lead-in on the outer face
+    c, oz0, oz1 = PULL_CHAMFER, cz - HEAD[1] / 2 - GAP - PULL_END, cz + HEAD[1] / 2 + GAP + PULL_END
+    w.Ymin, w.Ymax = FLOOR_OUT - 1.0, FLOOR_OUT + c
+    w.Xmin, w.Xmax, w.Zmin, w.Zmax = ox0 - c - 1.0, ox1 + c + 1.0, oz0 - c - 1.0, oz1 + c + 1.0
+    w.X2min, w.X2max, w.Z2min, w.Z2max = ox0, ox1, oz0, oz1
+    w.MapMode = "Deactivated"
+    w.Placement = App.Placement()
 
 doc.recompute()
 bad = [o.Label for o in body.Group if o.Label.startswith("Hub_") and not o.isValid()]

@@ -21,8 +21,10 @@ face at -69, with the FCU case's sections:
     teardrop bosses inside) and the two joint-plate seats with their inserts and
     bosses, all as on the FCU case, so the FCU's pins and plates meet them;
   * the back board (EFIS_Back_L / EFIS_Back_R, placed by tools/pcbgen/efis_back_layout.py):
-    four Ø6 teardrop bosses from the floor to its underside at Y -30.6, Ø2.2 x 8 pilots
-    for M2.5 thread-forming screws; the DC jack and USB-B openings and the source rocker
+    a slide, no screws: two rails it rests on (underside Y -30.6), a corner lip at the
+    back of each rail over its back corners, teeth in front of its front edge; the board
+    goes in tilted, back corners under the lips, front down behind the teeth. The DC jack
+    and USB-B openings and the source rocker
     (KCD1) in the back wall, all clear of the unit's BARO stack;
   * the SATA plug pocket under the back board's J1 and the cable channel from it
     to the FCU-side flank, covered inside by a rib, as on the FCU case.
@@ -77,7 +79,27 @@ SATA_X = {k: SATA_RUN - e - 3.0 - 0.4 - 76.5 for k, e in FCU_POCKET_END.items()}
 sys.path.insert(0, os.path.join(REPO, "tools", "pcbgen"))
 import efis_back_layout as BL
 BOARD_UNDER, BOARD_TOP = -30.6, -29.0
-BOSS_D, PILOT_D, PILOT_DEPTH = 6.0, 2.2, 8.0
+# The slide (the user's design, 2026-12-12; screws into bosses were a pain and the back ones
+# could not be started at all): two rails the board rests on, a corner lip at the back end of
+# each rail that the back edge goes under, teeth in front of the front edge.
+RAIL_SUPPORT, RAIL_GAP, RAIL_WALL = 2.5, 0.3, 2.0   # under the board edge, side play, outer wall
+RAIL_WALL_TOP = BOARD_TOP - 0.2                      # the wall stops at the board's top face
+RAIL_FRONT = BL.FRONT_Z + 0.3                        # rails end where the teeth start
+BLIP_OVER, BLIP_UNDER, BLIP_TOP = 2.0, BOARD_TOP + 0.2, BOARD_TOP + 1.4   # corner lip: 2.0 over the board, 0.2 play
+BLIP_TO = BL.BACK_Z + 1.5                            # the back edge goes 1.5 under it
+TOOTH_Z0, TOOTH_Z1, TOOTH_TOP = BL.FRONT_Z + 0.3, BL.FRONT_Z + 2.3, BOARD_UNDER + 1.2
+# Teeth (X from, X to, Z of the front face). A corner tooth spans the rail's outer wall too, so the
+# two merge (touching along one edge only, they made the mesh non-manifold). A tooth is swept by everything under the board as it
+# slides in from the front, so it stands where no bottom part or THT lead passes, over the whole
+# depth. On the corners where the section board leaves room in front; on EFIS L the FCU-side
+# corner has a Korry body 0.8 from the edge (X 44.9 ... 57.6, from Z -18.7) and F1 / C8 under
+# the board, so that tooth stands alone at X 26.0 ... 27.6, between U2's and J5's leads, 1.8 deep
+# (1.1 behind a section-board screw, BoardScrew5, from Z -16.3); a rib under the board (0.2 below
+# it) runs back from it to Z -24 (1.0 from U2's leads) to stiffen it: nothing passes over that
+# strip on the way in.
+TEETH = {"L": [(-33.3, -28.0, TOOTH_Z1), (26.0, 27.6, TOOTH_Z0 + 1.8)],
+         "R": [(-64.3, -59.0, TOOTH_Z1), (28.0, 33.3, TOOTH_Z1)]}
+TOOTH_RIBS = {"L": [(26.0, 27.6, -24.0)], "R": []}      # (X from, X to, Z of the back end)
 # openings: the connector body plus 0.5, from the X the board puts the part at
 # (jack J5: body -2.6 ... +6.9 from it; USB-B J4: +-6.0)
 OPENINGS = {"Jack": (-3.1, 7.4, BOARD_TOP - 0.5, -17.5, "jack"), "USB_B": (-6.5, 6.5, BOARD_TOP - 0.5, -17.6, "usb_b")}
@@ -87,6 +109,13 @@ ROCKER_WALL, ROCKER_THIN_MARGIN = 2.5, 3.0
 SATA_Z, HEAD, RELIEF, GAP = -52.0, (6.0, 14.3), (6.5, 10.7), 0.4
 CHANNEL_W, CHANNEL_TOP = 6.0, FLOOR_OUT + 4.0
 RIB_TOP, RIB_WALL = CHANNEL_TOP + 1.5, 1.6
+# Room to pull the plug out (the user, 2026-12-12: with 0.4 all round nothing could grip it).
+# The head stands free between the floor and the receptacle (Y -45.2 ... -39.2), so the
+# opening grows round it: PULL_END at both ends of the head (along Z) for the tips of a pair
+# of pliers, PULL_SIDE on the face away from the cable for a thin blade, and a 45 deg
+# chamfer on the outer edge to lead the tips in. The cable side (strain relief, channel,
+# the stop that sets the 181.8 mm run) does not change.
+PULL_END, PULL_SIDE, PULL_CHAMFER = 3.0, 2.5, 0.8
 
 
 # ---- sketch helpers (as case_fcu_joints.py) ---------------------------------------------------
@@ -285,15 +314,33 @@ def build(side):
     unit = BL.UNIT[side]
     if abs(unit["j1"] - jx) > 1e-6:
         raise SystemExit("efis_back_layout.py puts J1 at %.2f, the SATA cable at %.2f" % (unit["j1"], jx))
-    board_holes = BL.holes(side)
-    sk = at(body, "BackBoard_Bosses", "XZ_Plane", FLOOR_IN - 0.5)
-    for hx, hz in board_holes:
-        teardrop(sk, (hx, FLOOR_IN - 0.5, hz), BOSS_D / 2, V(0, 0, -1))
-    feats.append(extrude(body, "Pad", "BackBoard_Bosses_Pad", sk, BOARD_UNDER - (FLOOR_IN - 0.5), V(0, 1, 0)))
-    sk = at(body, "BackBoard_Pilots", "XZ_Plane", BOARD_UNDER)
-    for hx, hz in board_holes:
-        circle(sk, (hx, BOARD_UNDER, hz), PILOT_D / 2)
-    feats.append(extrude(body, "Pocket", "BackBoard_Pilots_Pocket", sk, PILOT_DEPTH, V(0, -1, 0)))
+    # the back board slide (the user's design, 2026-12-12; it replaces four bosses and screws):
+    # it goes in slightly tilted, its back corners under the two corner lips at the back of the
+    # rails, then the front goes down behind the teeth. The rails carry it, the lips stop it
+    # lifting, the teeth stop the cables pushing it forwards.
+    x0, x1 = unit["x0"], unit["x1"]
+    sk = at(body, "BackBoard_Rails", "XY_Plane", BACK_IN - 0.5)
+    for e, d_ in ((x0, -1), (x1, 1)):
+        xi, xg, xo = e - d_ * RAIL_SUPPORT, e + d_ * RAIL_GAP, e + d_ * (RAIL_GAP + RAIL_WALL)
+        zs = BACK_IN - 0.5
+        poly(sk, [(xi, FLOOR_IN - 0.5, zs), (xo, FLOOR_IN - 0.5, zs), (xo, RAIL_WALL_TOP, zs),
+                  (xg, RAIL_WALL_TOP, zs), (xg, BOARD_UNDER, zs), (xi, BOARD_UNDER, zs)])
+    feats.append(extrude(body, "Pad", "BackBoard_Rails_Pad", sk, RAIL_FRONT - (BACK_IN - 0.5), V(0, 0, 1)))
+    sk = at(body, "BackBoard_Lips", "XY_Plane", BACK_IN - 0.5)
+    for e, d_ in ((x0, -1), (x1, 1)):
+        xi, xg, xo = e - d_ * BLIP_OVER, e + d_ * RAIL_GAP, e + d_ * (RAIL_GAP + RAIL_WALL)
+        zs = BACK_IN - 0.5
+        poly(sk, [(xi, BLIP_UNDER, zs), (xg, BLIP_UNDER, zs), (xg, RAIL_WALL_TOP, zs), (xo, RAIL_WALL_TOP, zs),
+                  (xo, BLIP_TOP, zs), (xi, BLIP_TOP, zs)])
+    feats.append(extrude(body, "Pad", "BackBoard_Lips_Pad", sk, BLIP_TO - (BACK_IN - 0.5), V(0, 0, 1)))
+    for i, (a, b, zf) in enumerate(TEETH[side], 1):
+        sk = at(body, "BackBoard_Tooth%d" % i, "XY_Plane", TOOTH_Z0)
+        poly(sk, [(a, FLOOR_IN - 0.5, TOOTH_Z0), (b, FLOOR_IN - 0.5, TOOTH_Z0), (b, TOOTH_TOP, TOOTH_Z0), (a, TOOTH_TOP, TOOTH_Z0)])
+        feats.append(extrude(body, "Pad", "BackBoard_Tooth%d_Pad" % i, sk, zf - TOOTH_Z0, V(0, 0, 1)))
+    for i, (a, b, zb) in enumerate(TOOTH_RIBS[side], 1):
+        sk = at(body, "BackBoard_ToothRib%d" % i, "XY_Plane", zb)
+        poly(sk, [(a, FLOOR_IN - 0.5, zb), (b, FLOOR_IN - 0.5, zb), (b, BOARD_UNDER - 0.2, zb), (a, BOARD_UNDER - 0.2, zb)])
+        feats.append(extrude(body, "Pad", "BackBoard_ToothRib%d_Pad" % i, sk, TOOTH_Z0 - zb, V(0, 0, 1)))
 
     # back wall: jack, USB-B, rocker
     z_s = BACK_OUT - 1.0
@@ -324,10 +371,18 @@ def build(side):
     poly(sk, [(rib_x0, FLOOR_IN - 0.5, rz0 - (RIB_TOP - (FLOOR_IN - 0.5))), (rib_x0, RIB_TOP, rz0),
               (rib_x0, RIB_TOP, rz1), (rib_x0, FLOOR_IN - 0.5, rz1)])          # 45 deg under its -Z face
     feats.append(extrude(body, "Pad", "SATA_Rib_Pad", sk, rib_x1 - rib_x0, V(1, 0, 0)))
+    # the wider opening for pulling the plug: on the side away from the cable and at both ends
+    ox0, ox1 = (hx0 - PULL_SIDE, hx1) if d > 0 else (hx0, hx1 + PULL_SIDE)
+    oz0, oz1 = SATA_Z - HEAD[1] / 2 - GAP - PULL_END, SATA_Z + HEAD[1] / 2 + GAP + PULL_END
+    fx0, fx1 = ox0 - RIB_WALL, ox1 + RIB_WALL           # the rib frames it, 45 deg under its -Z face
+    fz0, fz1 = oz0 - RIB_WALL, oz1 + RIB_WALL
+    sk = at(body, "SATA_PullFrame", "YZ_Plane", fx0)
+    poly(sk, [(fx0, FLOOR_IN - 0.5, fz0 - (RIB_TOP - (FLOOR_IN - 0.5))), (fx0, RIB_TOP, fz0),
+              (fx0, RIB_TOP, fz1), (fx0, FLOOR_IN - 0.5, fz1)])
+    feats.append(extrude(body, "Pad", "SATA_PullFrame_Pad", sk, fx1 - fx0, V(1, 0, 0)))
     y_s = FLOOR_OUT - 1.0
     sk = at(body, "SATA_PlugPocket", "XZ_Plane", y_s)
-    poly(sk, [(hx0, y_s, SATA_Z - HEAD[1] / 2 - GAP), (hx1, y_s, SATA_Z - HEAD[1] / 2 - GAP),
-              (hx1, y_s, SATA_Z + HEAD[1] / 2 + GAP), (hx0, y_s, SATA_Z + HEAD[1] / 2 + GAP)])
+    poly(sk, [(ox0, y_s, oz0), (ox1, y_s, oz0), (ox1, y_s, oz1), (ox0, y_s, oz1)])
     ra, rb = (hx1, rxe) if d > 0 else (rxe, hx0)
     poly(sk, [(ra, y_s, SATA_Z - RELIEF[1] / 2 - GAP), (rb, y_s, SATA_Z - RELIEF[1] / 2 - GAP),
               (rb, y_s, SATA_Z + RELIEF[1] / 2 + GAP), (ra, y_s, SATA_Z + RELIEF[1] / 2 + GAP)])
@@ -337,6 +392,15 @@ def build(side):
     poly(sk, [(rxe, y_s, zc0), (rxe, CHANNEL_TOP, zc0), (rxe, CHANNEL_TOP, zc1),
               (rxe, y_s, zc1 + (CHANNEL_TOP - y_s))])          # roof at 45 deg to the outer face
     feats.append(extrude(body, "Pocket", "SATA_Channel_Pocket", sk, abs(s * HALF_W - rxe) + 1.0, V(d, 0, 0)))
+    # 45 deg chamfer round the pull opening on the outer face: a pocket from the face,
+    # PULL_CHAMFER wider all round, tapered back to the opening at PULL_CHAMFER deep
+    c = PULL_CHAMFER
+    sk = at(body, "SATA_PullChamfer", "XZ_Plane", FLOOR_OUT)
+    poly(sk, [(ox0 - c, FLOOR_OUT, oz0 - c), (ox1 + c, FLOOR_OUT, oz0 - c),
+              (ox1 + c, FLOOR_OUT, oz1 + c), (ox0 - c, FLOOR_OUT, oz1 + c)])
+    f = extrude(body, "Pocket", "SATA_PullChamfer_Pocket", sk, c, V(0, 1, 0))
+    f.TaperAngle = -45.0
+    feats.append(f)
 
     body.Tip = feats[-1]
     doc.recompute()

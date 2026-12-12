@@ -1481,7 +1481,7 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
 * The FCU case cavity must reach about Z −66 (see *Push/pull stack boards*).
 * **Hub features on the FCU case** (2026-11-02), drawn by
   `tools/freecad/case_fcu_hub.py` (every feature labelled `Hub_…`, redrawn on each run):
-  * four Ø6 bosses from the floor to Y −30.6 under the hub's M2.5 holes, with a
+  * (replaced on 2026-12-12 by the slide: see *Back board slide*) four Ø6 bosses from the floor to Y −30.6 under the hub's M2.5 holes, with a
     **Ø2.2 × 8 pilot and no insert** (2026-11-03, the user's choice for the
     reprint): an M2.5 × 8 screw cuts its own thread in the PLA (6.4 mm of it).
     It goes in once, so wear does not matter; a 2.5 mm thread-forming screw for
@@ -1534,7 +1534,7 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
   * **FCU-side flank:** dowel holes Ø4.1 × 6 at Y ±30, Z −25 with teardrop bosses, and the
     two joint-plate seats (bottom at Z −31, back at Y +20) with their inserts and bosses,
     as on the FCU case. **The cases touch** and are held by the Ø4 dowels and the plates;
-  * **back board:** four Ø6 teardrop bosses from the floor to Y −30.6, Ø2.2 × 8 pilots for
+  * **back board:** (replaced on 2026-12-12 by the slide: see *Back board slide*) four Ø6 teardrop bosses from the floor to Y −30.6, Ø2.2 × 8 pilots for
     M2.5 thread-forming screws (no inserts), at the holes of `EFIS_Back_L` / `EFIS_Back_R`
     (`efis_back_layout.py`, 2026-11-14);
   * **back wall:** DC jack and USB-B openings (body + 0.5, from the board top to about
@@ -1823,3 +1823,53 @@ anyway without routing it again, and every new route at U5's left row (pins 3-10
 chip, so the upstream route was kept and P1 left alone.
 Only copper changed: the 63 footprints and the outline are the same, so the whole-unit FCU
 check above still holds. DRC: 0 errors, 0 unconnected, parity clean, the 6 silk warnings.
+
+## Back board slide and SATA pull relief (2026-12-12)
+
+**Why.** Screwing the hub and the EFIS back boards onto their bosses was a pain, and the two back
+screws could not be started at all. A SATA plug in its floor pocket could not be pulled out:
+there was no room to get pliers or a lever on it.
+
+**Slide** (the user's design; `case_fcu_hub.py`, `case_efis.py`). No screws. The four bosses
+are gone. The board's holes stay but are unused.
+* **Rails:** one on each side, from the back wall to Z −19.2. Each carries 2.5 mm under the
+  board edge (top Y −30.6). Its outer wall rises to Y −29.2, 0.3 mm off the board edge.
+* **Corner lips:** at the back end of each rail, 2.0 mm over the board, 0.2 mm above it
+  (underside Y −28.8, Z −66 … −64). The back edge goes 1.5 mm under them, so the board
+  cannot lift.
+* **Teeth:** in front of the front edge, 0.3 mm off it (Z −19.2), standing 1.2 mm above the
+  rail top (Y −29.4). Pushing in the power and USB cables drives the board against them.
+  * On the FCU and on EFIS R, the teeth sit on the front corners, over the rail wall too, so
+    the two merge (edge to edge they made the exported mesh non-manifold).
+  * On EFIS L the FCU-side corner has a Korry body 0.8 mm in front of the edge, and F1 / C8
+    under the board. That tooth therefore stands alone at X 26.0 … 27.6, 1.8 mm deep,
+    between U2's and J5's leads. Nothing passes over that strip on the way in. A rib under
+    the board, 0.2 mm below it, runs back to Z −24 to stiffen it.
+* **Fitting:** the board goes in slightly tilted, lifted over the teeth. Its back corners go
+  under the lips and its connectors into the wall openings. Then its front drops behind the
+  teeth.
+
+**SATA pull relief** (same day).
+* The plug pocket in the rib is opened 3 mm beyond each end of the plug head, and on the side
+  away from the cable: 2.5 mm on EFIS, 1.5 mm on the FCU, where a hub part hangs down to
+  Y −41.5.
+* A 0.8 mm × 45° chamfer runs round the opening on the outer floor face.
+* The opening in the rib grows from 15.1 to 21.9 mm along Z.
+* The nearest board part is 1.44 mm away (EFIS) and 1.50 mm away (FCU). The plug is 0.40 mm
+  from the case.
+
+**Checks, case as drawn:**
+* **Whole unit** (`efis_clearance.py` L / R, `fcu_usb_check.py`; the pan heads were dropped,
+  board × case is now "on its slide rails"). EFIS L and R: 0 pairs to fix. FCU: 6 pairs, the
+  same ones accepted on 2026-11-16 (table above), none involving the slide. Nearest
+  non-design gaps to the case:
+  * EFIS L: BoardScrew5 1.10 mm (in front of the X 26 tooth);
+  * EFIS L and R: BARO PCBs 1.50 mm;
+  * FCU: F2's bent body over the floor 0.77 mm, as before.
+* **Insertion** (scratch script: the board STEP with every part as one block). Tilted 2.5°
+  about its back lower edge, it slides from 46.5 mm forward to home in 1.5 mm steps, then
+  drops flat. A steeper approach (25° … 5°) was checked too.
+  * The parts' overlap with the case is 0 in every pose, on all three boards.
+  * The nearest gap is 0.36 mm. That is taken with the board resting on the rails: in
+    reality it rides 1.2 mm higher over the teeth.
+  * The bare board itself has to be lifted over the 1.2 mm teeth.

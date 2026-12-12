@@ -15,14 +15,14 @@ Items (case coordinates, X right seen from the front, Y up, Z back):
   * the case;
   * the back board STEP, rotated -90 deg about X and moved Y -30.6 (drill origin = case
     X 0, Z 0), split into its footprints (and the bare board);
-  * what no file models: M2.5 pan heads on the four holes (Ø5 x 2), the KCD1 rocker body
+  * what no file models: the KCD1 rocker body
     (18.76 x 12.89, 20 deep from the wall's outer face) and 10 mm of wires behind it, the
     wire bundle from J6 up to the rocker, the J3 plug with 10 mm of wire bend, the straight
     USB-A plug in J2 (17 x 9, 30 mm above the receptacle), the SATA plug head and relief
     under J1, and any footprint the STEP has no model for (its courtyard, 11.5 mm high).
 Every new item (all but the assembly's own links) is measured against every item with
 distToShape, solid by solid; pairs closer than 3 mm are listed with the overlap volume.
-Contacts by design (the board on its bosses, mated plugs...) are labelled "by design";
+Contacts by design (the board on its slide rails, mated plugs...) are labelled "by design";
 an overlap is always a fault.
 """
 import json, os, time
@@ -203,10 +203,6 @@ spec = importlib.util.spec_from_file_location("bl", os.path.join(R, "tools", "pc
 BL = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(BL)
 unit = BL.UNIT[SIDE]
-heads = []
-for hx, hz in BL.holes(SIDE):
-    heads.append(Part.makeCylinder(2.5, 2.0, V(hx, TOP, hz), V(0, 1, 0)))
-items["M2.5 pan heads (4)"] = ("new", heads)
 RW, RH = 18.76, 12.89
 rx = unit["rocker"]
 items["Rocker KCD1 body"] = ("new", [box(rx - RW / 2, rx + RW / 2, -RH / 2, RH / 2, -69.0, -49.0)])
@@ -238,8 +234,7 @@ items["USB-C 90 plug in the Zero"] = ("new", [box(zx - 6.2, zx + 6.2, MOUTH - 4.
                                             box(zx - 3.0, zx + 3.0, MOUTH - 4.0, MOUTH - 0.5, ZC - 20.0, ZC - 10.0)])
 
 BY_DESIGN = {("EFIS PCB", "Section J6 plug + wires"): "mated VH plug in the section board power header",
-             ("BB board", "Case"): "board on its bosses",
-             ("M2.5 pan heads (4)", "BB board"): "screw heads on the board",
+             ("BB board", "Case"): "board on its slide rails (no screws since 2026-12-12)",
              ("BB J1", "SATA plug head + relief"): "mated SATA",
              ("SATA plug head + relief", "Case"): "plug in its floor pocket",
              ("Rocker KCD1 body", "Case"): "rocker in its wall cut",
