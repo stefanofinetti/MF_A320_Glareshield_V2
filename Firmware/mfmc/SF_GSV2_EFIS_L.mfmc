@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ModuleType>SF GSV2 EFIS Zero</ModuleType>
+  <ModuleName>SF GSV2 EFIS L</ModuleName>
+  <PowerSavingTime>600</PowerSavingTime>
+  <CustomDevice Name="SF GSV2 EFIS" CustomType="SF_GSV2_EFIS" Pins="60" Config="SH1106">
+    <ConfiguredPins>
+      <string>60</string>
+    </ConfiguredPins>
+  </CustomDevice>
+  <Encoder Name="EFIS_BARO_ENC" PinLeft="2" PinRight="3" EncoderType="1" />
+  <InputShiftRegister Name="InputShifter" LatchPin="4" ClockPin="5" DataPin="6" NumModules="4" />
+  <ShiftRegister Name="EFIS_ANN" LatchPin="9" ClockPin="8" DataPin="7" NumModules="2" />
+  <Output Name="EFIS_INTEG" Pin="10" />
+  <Output Name="EFIS_ANN_DIM" Pin="11" />
+</Config>

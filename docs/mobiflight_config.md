@@ -15,6 +15,15 @@ sees the magnet) and **release** when it opens.
 
 ---
 
+## Board configurations ready to load (2026-12-12)
+
+`tools/mfproj/build_mfmc.py` writes `Firmware/mfmc/SF_GSV2_FCU.mfmc`, `SF_GSV2_EFIS_L.mfmc` and
+`SF_GSV2_EFIS_R.mfmc`: every device of the tables below, with these names and pins. In the
+Connector: Modules, select the board, **Load config from file**, then **Upload config**. The
+module name comes from the file (`SF GSV2 FCU`, `SF GSV2 EFIS L`, `SF GSV2 EFIS R`), so the
+profiles in `SF_Cockpit_V2.mfproj` find their devices. Encoders are written with type 1, as on
+the V1 FCU; the custom device with its I2C address and `SH1106`.
+
 ## FCU — board `SF GSV2 FCU Zero`
 
 ### Devices to add

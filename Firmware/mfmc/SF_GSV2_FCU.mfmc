@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ModuleType>SF GSV2 FCU Zero</ModuleType>
+  <ModuleName>SF GSV2 FCU</ModuleName>
+  <PowerSavingTime>600</PowerSavingTime>
+  <CustomDevice Name="SF GSV2 FCU" CustomType="SF_GSV2_FCU" Pins="112" Config="SH1106">
+    <ConfiguredPins>
+      <string>112</string>
+    </ConfiguredPins>
+  </CustomDevice>
+  <Encoder Name="FCU_SPD_ENC" PinLeft="2" PinRight="3" EncoderType="1" />
+  <Encoder Name="FCU_HDG_ENC" PinLeft="4" PinRight="5" EncoderType="1" />
+  <Encoder Name="FCU_ALT_ENC" PinLeft="6" PinRight="7" EncoderType="1" />
+  <Encoder Name="FCU_VSPD_ENC" PinLeft="8" PinRight="9" EncoderType="1" />
+  <InputShiftRegister Name="InputShifter" LatchPin="10" ClockPin="11" DataPin="12" NumModules="3" />
+  <ShiftRegister Name="FCU_ANN" LatchPin="15" ClockPin="14" DataPin="13" NumModules="2" />
+  <Output Name="FCU_INTEG" Pin="26" />
+  <Output Name="FCU_ANN_DIM" Pin="27" />
+</Config>
