@@ -107,19 +107,23 @@ test) are in `Firmware/README.md`.
 
 ## EFIS L and EFIS R — board `SF GSV2 EFIS Zero`
 
-Both EFIS run the same firmware and have the same pin map; the Connector
-tells them apart by their serial numbers. Configure each one separately.
+Both EFIS run the same firmware and have the same pin map and device names.
+Name the boards **`SF GSV2 EFIS L`** and **`SF GSV2 EFIS R`**: each has its
+own profile with that label in `SF_Cockpit_V2.mfproj`, written by
+`tools/mfproj/build_efis.py` (Fenix EFIS1 = L, EFIS2 = R; commands from V1).
+Until the serials are filled in the script, the Connector binds each
+profile to the board with the same name.
 
-### Devices to add
+### Devices to add (the same on both boards)
 
-| Connector device | Name (suggested) | Pins / settings |
+| Connector device | Name (exact: `SF_Cockpit_V2.mfproj` uses it) | Pins / settings |
 |---|---|---|
-| Custom device `SF_GSV2_EFIS` | EFIS OLED | Address **0x3C** (the OLED itself), Config `SH1106` |
-| Encoder | BARO | Left **GP2 BARO A**, Right **GP3 BARO B** |
-| Input shift register | EFIS Inputs | Latch **GP4**, Clock **GP5**, Data **GP6**, **4 modules** |
-| Output shift register | EFIS Annunciators | Latch **GP9 TLC LE**, Clock **GP8 TLC CLK**, Data **GP7 TLC SDI**, **2 modules** |
-| Output (LED, PWM) | Integral lighting | **GP10 PWM INTEG** |
-| Output (LED, PWM) | Annunciator dimmer | **GP11 PWM ANN** |
+| Custom device `SF_GSV2_EFIS` | `SF GSV2 EFIS` (the default name) | Address **0x3C** (the OLED itself), Config `SH1106` |
+| Encoder | `EFIS_BARO_ENC` | Left **GP2 BARO A**, Right **GP3 BARO B** |
+| Input shift register | `InputShifter` | Latch **GP4**, Clock **GP5**, Data **GP6**, **4 modules** |
+| Output shift register | `EFIS_ANN` | Latch **GP9 TLC LE**, Clock **GP8 TLC CLK**, Data **GP7 TLC SDI**, **2 modules** |
+| Output (LED, PWM) | `EFIS_INTEG` | **GP10 PWM INTEG** |
+| Output (LED, PWM) | `EFIS_ANN_DIM` | **GP11 PWM ANN** |
 
 GP12–GP15 and GP26–GP29 are spare.
 
