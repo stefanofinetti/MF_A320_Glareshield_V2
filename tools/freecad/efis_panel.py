@@ -435,6 +435,29 @@ def rotary_pocket(body, lay, s):
     return pb, pt
 
 
+def carrier_passage(body, bosses, gb, x0, x1, s):
+    """Flat on the upper BARO stack bosses, at the line the OLED carrier's lower edge
+    sweeps (2026-12-12). The carrier comes in soldered to the section board, both straight
+    along Z from behind, so its edge (y +2.85, the glass bottom) passes over the bosses
+    (-8 ... -13, up to y +3.8): with them round, the board could not reach the panel. Cut
+    from -13.5 to -8, from gb (0.3 under the carrier, the line the BossFill stops at) up
+    past the boss. The Ø3.35 insert hole tops out at y +2.475, so 0.075 of wall is left
+    there and the Ø3.5 insert's knurl comes flush with the flat: it still holds round
+    the other three quarters and stays 0.3 clear of the carrier."""
+    cp = Sk(body, "CarrierPassage", -13.5, s)
+    n = 0
+    for x, y in bosses:
+        if y + 3.0 > gb and y - 3.0 < gb and x0 < x < x1:
+            top = y + 3.0 + 0.5
+            cp.rect(x, (gb + top) / 2, 7.0, top - gb); n += 1
+    if not n:
+        body.Document.removeObject(cp.sk.Name)
+        return None
+    pk = body.newObject("PartDesign::Pocket", "CarrierPassage_Pocket"); pk.Profile = cp.sk
+    pk.Length = 5.5; pk.Reversed = True
+    return pk
+
+
 def build(side):
     gui = keep_gui.take(OUT[side])      # before anything overwrites the file
     links = keep_gui.take_links(OUT[side])   # the user's links (PCB, OLED spacer) come back too
@@ -603,6 +626,7 @@ def build(side):
     rp.Length = ROTARY_TAB_DEPTH; rp.Reversed = True
     lever_pocket(tr, lay, s)
     rotary_pocket(tr, lay, s)
+    carrier_passage(tr, bosses, gb, g_x0, g_x1, s)
 
     # ---- White ----------------------------------------------------------------------------
     wh = doc.addObject("PartDesign::Body", "White"); wh.Label = "EFIS %s White Parts" % side; grp.addObject(wh)
