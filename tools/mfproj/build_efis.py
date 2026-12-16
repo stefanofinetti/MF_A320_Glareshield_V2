@@ -24,9 +24,10 @@ What changed for V2:
 
 Both boards carry the same device names; the Connector tells them apart by
 the board name and serial. Rename the boards to the CONTROLLERS names below.
-Until the serials are filled in, the Connector binds each profile to the
-board with the same name (auto-binding); once they are known, put them here
-and run the script again.
+A serial not known yet is written as "SN-", never "": the Connector (11.4.3,
+ControllerAutoBinder) binds by name only when the serial prefix matches too.
+With "" the profile stays unbound and its outputs are dropped without an
+error, while the board's inputs still show in the log (2026-12-15).
 """
 import json
 import os
@@ -39,8 +40,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_fcu import LT_TEST, NS, action, num, profile, transform  # noqa: E402
 
 CONTROLLERS = {
-    "L": {"Name": "SF GSV2 EFIS L", "Serial": ""},
-    "R": {"Name": "SF GSV2 EFIS R", "Serial": ""},
+    "L": {"Name": "SF GSV2 EFIS L", "Serial": "SN-"},  # not known yet: bound by name
+    "R": {"Name": "SF GSV2 EFIS R", "Serial": "SN-50552078A8AD471C"},
 }
 SIM = {"L": "EFIS1", "R": "EFIS2"}  # Fenix: EFIS1 captain side, EFIS2 F/O side
 

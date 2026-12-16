@@ -120,8 +120,10 @@ Both EFIS run the same firmware and have the same pin map and device names.
 Name the boards **`SF GSV2 EFIS L`** and **`SF GSV2 EFIS R`**: each has its
 own profile with that label in `SF_Cockpit_V2.mfproj`, written by
 `tools/mfproj/build_efis.py` (Fenix EFIS1 = L, EFIS2 = R; commands from V1).
-Until the serials are filled in the script, the Connector binds each
-profile to the board with the same name.
+EFIS R is SN-50552078A8AD471C. EFIS L's serial is not known yet: the script
+writes `SN-`, and the Connector binds that profile to the board with the same
+name. The serial must never be empty: the Connector matches the `SN-` prefix
+together with the name, and an unbound profile drops its outputs silently.
 
 ### Devices to add (the same on both boards)
 
@@ -218,6 +220,12 @@ both lines high. If one click gives no step or an irregular count, switch to
 `[00]`.
 
 ## Annunciators and ANN LT TEST
+
+The Connector's test mode cannot light an annunciator, on any of the three
+boards: it turns on one config at a time and turns the previous one off, and an
+annunciator needs its dimmer (`EFIS_ANN_DIM`, `FCU_ANN_DIM`) on at the same
+time. Check them in Run, with the sim's ANN LT switch on TEST. The displays and
+the integral lighting do react in test mode.
 
 The TLC5927 outputs are ordinary MobiFlight outputs; the light test goes in
 each annunciator's RPN, e.g. `(L:I_FCU_AP1) (L:S_OH_IN_LT_ANN_LT) 2 == or`.
