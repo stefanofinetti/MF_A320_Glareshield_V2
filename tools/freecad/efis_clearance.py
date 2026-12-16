@@ -93,7 +93,7 @@ if os.environ.get("SECTION"):
 # the MODE / RANGE rotaries on the section board front (Adafruit 2925 drawing, the user's
 # clones): body Ø16 x 10 from the board, the tab (2 x 1, 2 tall, measured by the user) 7.95
 # left of the axis, the M9 bushing (Ø8.7 measured) 6.5 and the Ø6 shaft 15 above the body.
-# The printed knobs are not modelled.
+# Their knobs are links in the assembly (efis_link_knobs.py).
 import Part as _P
 for _n, (_x, _y) in (("MODE", (2.40, -5.90)), ("RANGE", (51.95, -5.80))):
     _x = _x if SIDE == "L" else -_x
@@ -277,6 +277,8 @@ def by_design(a, b):
         o = b if a.endswith(" rotary") else a
         if o == "EFIS PCB":
             return "rotary soldered on the section board"
+        if o in ("MODE_Knob", "RANGE_Knob"):
+            return "knob on its rotary shaft"
         if "Top Ral 7031 Body" in o or "Transparent Body" in o:
             return "rotary in its panel pocket / bushing hole"
     if "BB board" in (a, b) and (a.startswith("BB ") and b.startswith("BB ")):

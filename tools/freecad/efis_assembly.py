@@ -12,7 +12,7 @@ face, the F/O unit with every block at its mirrored X, unmirrored):
   FCU shaft turned 180 deg, the push and encoder boards of PushPull_PCB.FCStd at -43.4 and
   -58.0, four pillars on the 25 mm stack square.
 * **Board screws:** Hardware BoardScrew on the five panel bosses.
-Not yet: the case, the EFIS back board (its X waits for the SATA cables), the MODE/RANGE knobs.
+Not here: the case and the back board (efis_link_case.py), the MODE/RANGE knobs (efis_link_knobs.py).
 Rerunnable: the links it makes are replaced by name, in the groups PCB, Korry, BARO and
 Hardware; nothing else in the files changes, and their GUI settings are kept (keep_gui).
 FreeCADCmd writes no view providers for the new links, and the GUI then opens them hidden:

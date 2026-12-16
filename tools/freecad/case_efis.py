@@ -290,24 +290,6 @@ def build(side):
     poly(sk, [(x_in, BACK_Y - BOSS_HALF - 1.5, z_s), (x_s, BACK_Y - BOSS_HALF - 1.5, z_s),
               (x_s, BACK_Y + BOSS_HALF + 1.5, z_s), (x_in, BACK_Y + BOSS_HALF + 1.5, z_s)])
     feats.append(extrude(body, "Pad", "Joint_BackBoss_Pad", sk, BACK_OUT + PLATE_T + INSERT_DEPTH + BOSS_FLOOR - z_s, V(0, 0, 1)))
-    x_o = s * (HALF_W + 1.0)
-    sk = at(body, "Joint_BottomSeat", "YZ_Plane", x_o)
-    poly(sk, [(x_o, FLOOR_OUT - 1.0, BOTTOM_Z - seat_w / 2), (x_o, FLOOR_OUT + PLATE_T, BOTTOM_Z - seat_w / 2),
-              (x_o, FLOOR_OUT + PLATE_T, BOTTOM_Z + seat_w / 2), (x_o, FLOOR_OUT - 1.0, BOTTOM_Z + seat_w / 2)])
-    feats.append(extrude(body, "Pocket", "Joint_BottomSeat_Pocket", sk, seat_l + 1.0, V(-s, 0, 0)))
-    z_s = BACK_OUT - 1.0
-    sk = xy("Joint_BackSeat", z_s)
-    xa = s * (HALF_W - seat_l)
-    poly(sk, [(xa, BACK_Y - seat_w / 2, z_s), (x_o, BACK_Y - seat_w / 2, z_s),
-              (x_o, BACK_Y + seat_w / 2, z_s), (xa, BACK_Y + seat_w / 2, z_s)])
-    feats.append(extrude(body, "Pocket", "Joint_BackSeat_Pocket", sk, PLATE_T + 1.0, V(0, 0, 1)))
-    off = FLOOR_OUT + PLATE_T
-    sk = at(body, "Joint_BottomInsert", "XZ_Plane", off)
-    circle(sk, (sxw, off, BOTTOM_Z), INSERT_D / 2)
-    feats.append(extrude(body, "Pocket", "Joint_BottomInsert_Pocket", sk, INSERT_DEPTH, V(0, 1, 0)))
-    sk = xy("Joint_BackInsert", BACK_OUT + PLATE_T)
-    circle(sk, (sxw, BACK_Y, BACK_OUT + PLATE_T), INSERT_D / 2)
-    feats.append(extrude(body, "Pocket", "Joint_BackInsert_Pocket", sk, INSERT_DEPTH, V(0, 0, 1)))
 
     # back board (EFIS_Back_L / _R): its holes, in case coordinates
     jx = -s * SATA_X[s]                             # J1 (Captain -17.5, F/O +13.5)
@@ -341,6 +323,28 @@ def build(side):
         sk = at(body, "BackBoard_ToothRib%d" % i, "XY_Plane", zb)
         poly(sk, [(a, FLOOR_IN - 0.5, zb), (b, FLOOR_IN - 0.5, zb), (b, BOARD_UNDER - 0.2, zb), (a, BOARD_UNDER - 0.2, zb)])
         feats.append(extrude(body, "Pad", "BackBoard_ToothRib%d_Pad" % i, sk, TOOTH_Z0 - zb, V(0, 0, 1)))
+
+    # joint plate seats and inserts, cut after the slide: the F/O's left rail stands over the end
+    # of the bottom seat, and drawn after it it filled the last 3 mm (the user had to cut the
+    # plate on 2026-12-15)
+    x_o = s * (HALF_W + 1.0)
+    sk = at(body, "Joint_BottomSeat", "YZ_Plane", x_o)
+    poly(sk, [(x_o, FLOOR_OUT - 1.0, BOTTOM_Z - seat_w / 2), (x_o, FLOOR_OUT + PLATE_T, BOTTOM_Z - seat_w / 2),
+              (x_o, FLOOR_OUT + PLATE_T, BOTTOM_Z + seat_w / 2), (x_o, FLOOR_OUT - 1.0, BOTTOM_Z + seat_w / 2)])
+    feats.append(extrude(body, "Pocket", "Joint_BottomSeat_Pocket", sk, seat_l + 1.0, V(-s, 0, 0)))
+    z_s = BACK_OUT - 1.0
+    sk = xy("Joint_BackSeat", z_s)
+    xa = s * (HALF_W - seat_l)
+    poly(sk, [(xa, BACK_Y - seat_w / 2, z_s), (x_o, BACK_Y - seat_w / 2, z_s),
+              (x_o, BACK_Y + seat_w / 2, z_s), (xa, BACK_Y + seat_w / 2, z_s)])
+    feats.append(extrude(body, "Pocket", "Joint_BackSeat_Pocket", sk, PLATE_T + 1.0, V(0, 0, 1)))
+    off = FLOOR_OUT + PLATE_T
+    sk = at(body, "Joint_BottomInsert", "XZ_Plane", off)
+    circle(sk, (sxw, off, BOTTOM_Z), INSERT_D / 2)
+    feats.append(extrude(body, "Pocket", "Joint_BottomInsert_Pocket", sk, INSERT_DEPTH, V(0, 1, 0)))
+    sk = xy("Joint_BackInsert", BACK_OUT + PLATE_T)
+    circle(sk, (sxw, BACK_Y, BACK_OUT + PLATE_T), INSERT_D / 2)
+    feats.append(extrude(body, "Pocket", "Joint_BackInsert_Pocket", sk, INSERT_DEPTH, V(0, 0, 1)))
 
     # back wall: jack, USB-B, rocker
     z_s = BACK_OUT - 1.0
@@ -414,6 +418,14 @@ def build(side):
     rep = ["Case_EFIS_%s: invalid %s, valid %s, solids %d, volume %.0f mm3, bbox %s" %
            (side, bad or "none", sh.isValid(), len(sh.Solids), sh.Volume, sh.BoundBox),
            "  back board X %.1f ... %.1f, J1 X %.1f, rocker X %.1f, channel to X %.1f" % (unit["x0"], unit["x1"], jx, unit["rocker"], s * HALF_W)]
+    # nothing may stand in the two joint plate seats, whatever is drawn later
+    xb = min(s * HALF_W, s * (HALF_W - seat_l))
+    for what, seat in (("bottom", Part.makeBox(seat_l, PLATE_T, seat_w, V(xb, FLOOR_OUT, BOTTOM_Z - seat_w / 2))),
+                       ("back", Part.makeBox(seat_l, seat_w, PLATE_T, V(xb, BACK_Y - seat_w / 2, BACK_OUT)))):
+        left = sh.common(seat).Volume
+        if left > 0.01:
+            raise SystemExit("Case_EFIS_%s: %.2f mm3 inside the %s joint plate seat" % (side, left, what))
+    rep.append("  joint plate seats: clear")
     doc.saveAs(path_out)
     App.closeDocument(doc.Name)
     keep_gui.put(path_out, gui)

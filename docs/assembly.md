@@ -33,6 +33,7 @@ the units*, *EFIS cases*.
 | M3 × 16 cylinder head (head about Ø5.5 × 3) | panel to case, from the face, in the Ø6 × 3.1 counterbore | 4 | 4 ¹ | 4 ¹ | **12** |
 | M3 × 8 countersunk, DIN 7991 | joint plates, 2 per plate | 8 for the 4 plates of both joints | | | **8** |
 | M3 grub screw, × 8 ² | SPD, HDG, V/S knobs, on the D flat | 3 | — | — | **3** |
+| M3 × 3 grub screw | MODE and RANGE knobs, on the rotary shaft; cuts its own thread in the PLA, no insert | — | 2 | 2 | **4** |
 
 **Heat-set inserts**
 
@@ -111,6 +112,15 @@ which carry the legends; 0.4 for everything else.
     `BARO_KNOB-Head.stl` upside down as the other caps. "PULL" over "STD" is
     engraved 0.4 mm into the top: paint the floor of the letters white in Bambu
     Studio.
+- [ ] **EFIS MODE and RANGE knobs** (`MODE_RANGE_KNOB.FCStd`, the Overhead V3 ADIRS knob; one
+  design for both, two per EFIS, four in all):
+  - [x] EFIS R: two, printed and fitted (2026-12-16);
+  - [ ] EFIS L: two;
+  - knob `MODE_RANGE_KNOB-ADIRS_Knob_grey.stl`: grey, base down, 0.4 nozzle;
+  - index insert, one per knob, in three colour bands: load `MODE_RANGE_KNOB-ADIRS_IndexBlackL_black.stl`,
+    `…IndexWhite_white.stl` and `…IndexBlackR_black.stl` together in Bambu Studio as one object
+    with three parts. It lies on its side, so the bands are layers (0.6 black, 1.2 white,
+    0.6 black: two filament changes). Glue it in the 2.5 slot of the knob.
 - [ ] **Knob caps:** upside down, with the top on the bed, so the top comes
   out smooth and the glue hole needs no support. SPD and V/S use the same
   cap (`SPD_KNOB.FCStd`, body *Head*), so print it twice.

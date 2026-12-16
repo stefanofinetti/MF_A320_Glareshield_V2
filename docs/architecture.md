@@ -75,7 +75,7 @@ tested in the sim.**
 |---|---|---|---|
 | Integral (panel + Korry legends) | `L:A_FCU_LIGHTING` 0..1 (`MainPanel_FCU_Lighting_Knob`) | `L:N_FCU_LIGHTING`, which lights `Integral_FCU_Glareshield` and the EFIS knobs | every section |
 | Annunciators | — | `L:N_BRIGHTNESS_ANNUNCIATORS`; the switch is `L:S_OH_IN_LT_ANN_LT` 0 DIM / 1 BRT / 2 TEST | every section |
-| OLED brightness | sim only | `L:A_FCU_LIGHTING_TEXT` 0..1 → SSD1306/SH1106 contrast (cmd 0x81), displays off when `L:B_FCU_POWER` = 0. Fenix keeps a floor (`VAR_MIN` 0.03–0.1) while powered. **Not** the integral light | every section, via custom device |
+| OLED brightness | sim only | `L:A_FCU_LIGHTING_TEXT` 0..1 → SSD1306/SH1106 contrast, pre-charge and VCOM (cmds 0x81, 0xD9, 0xDB; contrast alone did not visibly dim them, 2026-12-16), displays off when `L:B_FCU_POWER` = 0. Fenix keeps a floor (`VAR_MIN` 0.03–0.1) while powered. **Not** the integral light | every section, via custom device |
 
 * **`A_` is the knob position, `N_` is the lit level.** The RMP already
   dims on `L:N_PED_LIGHTING_PEDESTAL`.
@@ -167,7 +167,7 @@ board on two Dupont headers: ENC (A, B, GND) from the encoder board and PUSH
 
 * A framebuffer per OLED (264 KB RAM). The Mega had to share one 1 KB
   buffer among all seven displays.
-* OLED contrast follows `A_FCU_LIGHTING_TEXT`.
+* OLED brightness follows `A_FCU_LIGHTING_TEXT`.
 * ANN TEST handling.
 * One firmware for both EFIS. Left and right are told apart by the
   MobiFlight serial.
@@ -1432,6 +1432,10 @@ as the FCU "Panel" group, all PartDesign from sketches and ShapeStrings:
       for DIN 7991 M3 × 8, flush with the case faces. Two per joint, four in all.
     * **The EFIS cases have the same seats on their FCU-side flank,** at the
       same Z −31 and Y +20 (drawn 2026-11-13, see *EFIS cases*).
+      Fixed 2026-12-16: since the slide of 2026-12-12 the F/O case's left rail filled the last
+      3.0 mm of its bottom seat. The seats are now cut after the slide and `case_efis.py` stops
+      if anything stands in them. **The printed EFIS R still has it**: there a plate may reach
+      only 12 mm past the joint.
   * **Two Ø4 locating pins** in the touching flanks, with matching holes.
     They keep the front panels exactly flush, which the screw clearance
     alone would not.
@@ -1574,8 +1578,8 @@ the panel only where the panel fixes them, everything else on the back.
     (the user, on the part, 2026-11-03): the locating tab (2 × 1, 2 high, lying
     horizontal) is left of the shaft, 2.6 from the Ø8.7 thread, so centred 7.95 from
     the axis; pin 1 is just above it and the positions run clockwise. Position 1,
-    against the stop, is pin 1 at 157.5°: the printed knob, held by a threaded hex
-    bush, is fitted with its pointer on LS / 10 there;
+    against the stop, is pin 1 at 157.5°: the printed knob, held by an M3
+    grub screw (*MODE / RANGE knob* below), is fitted with its pointer on LS / 10 there;
   * **tab pocket in the diffuser:** 1.6 wide × 2.6 tall × 2.5 deep (Z −8 … −5.5) left of each
     rotary, `RotaryTab` in `EFIS_L/R.FCStd` (`efis_panel.py`);
   * **body pocket (2026-11-15):** the rotary body is Ø16 × 10 on the board (drawing of the
@@ -1700,8 +1704,24 @@ the `efis_panel.py` constants (the F/O unit at mirrored X), in four groups:
   saves, and writes views to `Renders/` (not committed).
 * `efis_panel.py` carries the links over when it rebuilds a panel, but not their
   groups: run `efis_assembly.py` and `show_links.py` again after it.
-* Not linked yet: the case, the EFIS back boards (`EFIS_Back_L/_R`, case coordinates) and
-  the MODE/RANGE knobs, which are not drawn.
+* The case and the back board are linked by `tools/freecad/efis_link_case.py`, the MODE/RANGE
+  knobs (`MODE_Knob`, `RANGE_Knob`, pointer on LS / 10) by `tools/freecad/efis_link_knobs.py`.
+
+### MODE / RANGE knob (2026-12-16)
+
+`3D Files/MODE_RANGE_KNOB.FCStd` is the Overhead V3 ADIRS knob as it is, imported by
+`tools/freecad/mode_range_knob.py` from that project's `Knobs.FCStd`. The user printed it for
+EFIS R and it fits: same 1P8T rotary, same board depth. One design for MODE and RANGE of both EFIS.
+
+* Skirt Ø24 × 2.5, bar 13.4 wide from +12 (pointer) to −15.4 (tail), 20 high. Black-white-black
+  index insert 2.4 × 1.5 glued in a 2.5 slot. M3 × 3 grub screw in the side, threaded in the PLA.
+* The base sits 0.5 in front of the face. The Ø9.7 recess hides the rotary thread.
+* Checked on both complete units by `tools/freecad/mode_range_knob_clearance.py`, whole turn and
+  way in: face 0.5, rotary shaft 0.25, rotary thread 0.5, ADF/VOR levers 7.4, Korry caps 8.3,
+  MODE to RANGE 17.9. No overlap.
+* The skirt stays inside r 13.1, so the scale shows; only the tail goes past it, opposite the
+  pointer. No position legend is ever covered. With the pointer straight up (NAV / 40) the tail
+  covers the top 0.5 mm of the lever number below (1 / 2), seen straight from the front.
 
 ## Routing (2026-10-22)
 
@@ -1873,3 +1893,31 @@ are gone. The board's holes stay but are unused.
   * The nearest gap is 0.36 mm. That is taken with the board resting on the rails: in
     reality it rides 1.2 mm higher over the teeth.
   * The bare board itself has to be lifted over the 1.2 mm teeth.
+
+## Desk stand (2026-12-16)
+
+`3D Files/Desk_Stand.FCStd`, drawn by `tools/freecad/desk_stand.py`. It holds the joined units
+with their floor **120 mm above the desk** (the user's height). Approved by the user from a 3D
+page before any solid was drawn.
+
+* **Fixing:** the two bottom joint-plate seats. Each head's tongue (24 x 12 x 2.8) takes the
+  place of the bottom `Joint_Plate`; two M3 x 16 per head go up into the cases' own inserts. The
+  two back plates stay. The tongue reaches 12 mm past the joint on each side, to fit the EFIS R
+  already printed (its seat is free for 12.2).
+* **Loads:** the case rests on the head over its depth, and an 8 mm lip behind the back wall
+  takes the push of the buttons, so the two screws only hold the unit down.
+* **Parts:** 2 heads (identical, 80 x 59 x 40), frames L and R (mirrored, 220 x 108 x 20),
+  high beam 245 x 40 x 12, low beam 245 x 30 x 12. All fit the 256 mm bed, no supports.
+* **Hardware:** 20 M3 x 16 cylinder-head screws (4 to the unit, 8 heads to frames, 8 beams),
+  16 M3 inserts OD 4.6 x 5.7 in holes 4.2 drawn (8 in the frames, 8 in the beam ends). Screw holes
+  drawn 3.7, head counterbores 6.5.
+* **Assembly:** inserts; beams between the frames; heads onto the unit; frames up into the
+  heads and the eight side screws. The frames cover the unit screws.
+* **Stability, calculated, not tested:** with 1.4 kg for the units (estimate) and about 0.43 kg
+  for the stand it tips at about 13 N pushing the highest controls and about 8.5 N pulling a
+  knob. The feet reach 30 mm in front of the panel and 190 mm behind it. Rubber feet needed.
+* **Clearances** (`tools/freecad/desk_stand_clearance.py`, the three complete units, cables, back
+  plugs and the EFIS R as printed): no overlap; contact only where the case rests on the heads.
+  SATA cables 2.0 above the heads, unit screws to frame 1.0, head to front panels 2.0. Assembly
+  path 0 overlap. A screwdriver up to Ø5 clears the cheeks by 0.2.
+* **Print files:** `tools/freecad/desk_stand_stl.py`, each part in its print position.
