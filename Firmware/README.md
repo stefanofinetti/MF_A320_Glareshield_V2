@@ -182,9 +182,19 @@ The FCU IDs no longer leave room for the EFIS ones, as V1's did: each board
 has its own device.
 
 * **20 OLED Brightness** ← `L:A_FCU_LIGHTING_TEXT` as it is, 0..1. The
-  firmware sends it as contrast (command 0x81), 0..255. A value above 1 is
-  taken as raw contrast, which is handy on the bench. Until the first value
-  arrives the displays keep the driver's default.
+  firmware turns it into three settings that move together: contrast
+  (command 0x81) from 8 to 255, pre-charge (0xD9) and VCOM level (0xDB).
+  Up to 0.0.4 only the contrast moved, and in the sim the displays looked
+  always at full (2026-12-16). 0.0.5 moved all three but repeated them with
+  the periodic redraw, and a lit display goes dark when it gets them, even
+  with unchanged values. From 0.0.6 they are sent only when the value
+  changes, with the displays asleep for about 30 ms. Tried on EFIS R and FCU in the
+  sim (2026-12-16): it follows the knob, barely readable at the minimum, with
+  a blink at every step of the knob. A value
+  above 1 is taken as raw contrast with the other two at full. Until the
+  first value arrives the displays keep the driver's default. If the bottom
+  of the range turns out too dark, raise it in the output config with a
+  transform, e.g. `0.2+0.8*$`; no new firmware needed.
 * **21 Display Power** ← `L:B_FCU_POWER`. 0 puts the controllers to sleep
   (command 0xAE): fully dark, nothing redrawn. 1 wakes them and repaints
   with whatever arrived meanwhile. The displays start on, so a bench test
@@ -252,6 +262,20 @@ locked up on the first config upload of the first FCU board (2026-12-04),
 whose channel 4 stops the bus as soon as it is selected, and the Connector
 saw every command time out.
 
+## Releasing and updating the boards
+
+Delete `_build`, set `VERSION` and build both environments; the package lands
+in `_dist`. `copy_fw_files.py` writes the version into the board files only
+when it creates `_build`, so a leftover folder gives a package whose board
+files name a firmware that is not in it, and the Connector then stops with
+*Firmware not found*.
+
+With the package in `Community`, the Connector flashes the Zero over USB: it
+opens the port at 1200 baud, which puts the RP2040 in its bootloader, and
+copies the UF2 on the `RPI-RP2` drive. Done on EFIS R and on the FCU
+(2026-12-16), no need to open the case. The BOOT button is only needed if that
+fails.
+
 ## Bench test with a bare Zero
 
 No PCB is needed.
@@ -270,7 +294,8 @@ No PCB is needed.
 5. **Exercise it** from an output config with the *Test* button, or with the
    sim running:
    * Baro Mode 2 → `5td`; Baro Select 0 → `29.92`;
-   * OLED Brightness `10`, then `255` → visibly dimmer, then full;
+   * OLED Brightness `0`, then `1` → dimmest, then full (`10` is contrast
+     alone, a much smaller change);
    * Display Power `0` → dark, `1` → back;
    * Light Test `2` → `8888` with both labels.
 

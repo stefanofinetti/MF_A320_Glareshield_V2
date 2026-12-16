@@ -20,6 +20,13 @@
 #define MSG_SHUTDOWN    -1 // sent by the Connector when it closes
 #define MSG_POWERSAVING -2 // sent by the Connector entering / leaving power saving
 
+// Contrast with the sim knob at its minimum. Fenix keeps a floor as well, so the
+// displays never go fully dark while the FCU is powered.
+#define GSV2_CONTRAST_MIN 8
+
+// How long the displays sleep before new brightness settings are sent
+#define GSV2_SLEEP_MS 30
+
 #define ANN_LT_TEST 2 // position of the ANN LT switch that lights everything
 
 #define VALUE_LEN 8 // longest value string kept, terminator included
@@ -67,7 +74,8 @@ protected:
     bool           _lightTest = false;
 
 private:
-    void applyContrast();
+    void applyBrightness();
+    void setAllOn(bool on);
     void applyPower();
     bool showing() const { return _powered && !_powerSaving && !_shutdown; }
     bool present(uint8_t n) const { return n < _oledCount && _oled[n] && _present[n]; }
@@ -80,6 +88,7 @@ private:
     bool           _powerSaving  = false;
     bool           _shutdown     = false;
     int16_t        _contrast     = -1;    // -1 = leave the driver's default until a value arrives
+    uint8_t        _drive        = 255;   // pre-charge and VCOM, see OLEDInterface::setBrightness()
     uint8_t        _refreshIndex = 0;     // which display update() redraws next
     uint32_t       _lastRefresh  = 0;
 };

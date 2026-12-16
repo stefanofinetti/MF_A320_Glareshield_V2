@@ -12,6 +12,8 @@
 
 // Command bytes shared by the SSD1306 and the SH1106
 #define OLED_CMD_CONTRAST    0x81
+#define OLED_CMD_PRECHARGE   0xD9
+#define OLED_CMD_VCOM        0xDB
 #define OLED_CMD_DISPLAY_OFF 0xAE
 #define OLED_CMD_DISPLAY_ON  0xAF
 
@@ -88,10 +90,32 @@ public:
             _sh1106->oled_command(c);
     }
 
-    void setContrast(uint8_t level)
+    /* Contrast alone (0x81) hardly dims these glasses: the pre-charge pulse and the
+       VCOM deselect level light the pixels as well. drive scales those two, 255 being
+       what the Adafruit drivers set at start and 0 the lowest the controllers allow.
+
+       Pre-charge and discharge share one byte, in opposite nibbles on the two
+       controllers. Neither may be 0, and their sum stays 16 so that the frame rate
+       does not change with the brightness.
+
+       Only call it while the display is asleep, see GSV2_Panel::applyBrightness(). */
+    void setBrightness(uint8_t contrast, uint8_t drive)
     {
-        command(OLED_CMD_CONTRAST);
-        command(level);
+        uint8_t precharge = 1 + (drive * 14 + 127) / 255; // 1..15
+        uint8_t discharge = 16 - precharge;
+        uint8_t vcom      = (drive * 0x40 + 127) / 255;   // 0..0x40
+        uint8_t periods   = _type == SSD1306 ? (precharge << 4) | discharge
+                                             : (discharge << 4) | precharge;
+
+        const uint8_t cmd[] = {OLED_CMD_CONTRAST, contrast,
+                               OLED_CMD_PRECHARGE, periods,
+                               OLED_CMD_VCOM, vcom};
+        if (_type == SSD1306) {
+            for (uint8_t c : cmd)
+                _ssd1306->ssd1306_command(c);
+        } else {
+            _sh1106->oled_commandList(cmd, sizeof(cmd));
+        }
     }
 
     void setOn(bool on)

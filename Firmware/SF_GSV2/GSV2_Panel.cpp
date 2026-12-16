@@ -112,15 +112,19 @@ void GSV2_Panel::set(int16_t messageID, char *message)
         break;
 
     case MSG_BRIGHTNESS: {
-        // the LVar is 0..1; anything above 1 is taken as raw contrast, handy on the bench
+        // the LVar is 0..1; anything above 1 is taken as raw contrast with the rest at
+        // full, handy on the bench
         float level = atof(message);
         if (level < 0)
             level = 0;
-        if (level <= 1.0f)
-            _contrast = (int16_t)(level * 255.0f + 0.5f);
-        else
+        if (level <= 1.0f) {
+            _contrast = (int16_t)(GSV2_CONTRAST_MIN + level * (255 - GSV2_CONTRAST_MIN) + 0.5f);
+            _drive    = (uint8_t)(level * 255.0f + 0.5f);
+        } else {
             _contrast = level > 255.0f ? 255 : (int16_t)level;
-        applyContrast();
+            _drive    = 255;
+        }
+        applyBrightness();
         break;
     }
 
@@ -151,6 +155,7 @@ void GSV2_Panel::set(int16_t messageID, char *message)
     display which missed an update gets painted again instead of showing a stale
     frame until the next value happens to arrive. One display per call, in turn,
     so the loop is never blocked for more than one frame (about 25 ms).
+    The brightness is not repeated here: see applyBrightness().
 ********************************************************************************** */
 void GSV2_Panel::update()
 {
@@ -182,15 +187,37 @@ void GSV2_Panel::redrawMask(uint8_t mask)
             redraw(n);
 }
 
-void GSV2_Panel::applyContrast()
+/* **********************************************************************************
+    These SH1106 glasses only take the new settings while asleep. Sent to a lit
+    display, even the values it already has turn it dark until the next sleep / wake
+    (0.0.5, 2026-12-16). So: all asleep, let the frame in progress end, set, wake.
+********************************************************************************** */
+void GSV2_Panel::applyBrightness()
 {
     if (_contrast < 0)
         return;
+    bool on = showing();
+    if (on) {
+        setAllOn(false);
+        delay(GSV2_SLEEP_MS);
+    }
     for (uint8_t n = 0; n < _oledCount; n++) {
         if (!present(n))
             continue;
         select(n);
-        _oled[n]->setContrast((uint8_t)_contrast);
+        _oled[n]->setBrightness((uint8_t)_contrast, _drive);
+    }
+    if (on)
+        setAllOn(true);
+}
+
+void GSV2_Panel::setAllOn(bool on)
+{
+    for (uint8_t n = 0; n < _oledCount; n++) {
+        if (!present(n))
+            continue;
+        select(n);
+        _oled[n]->setOn(on);
     }
 }
 
@@ -202,12 +229,7 @@ void GSV2_Panel::applyContrast()
 void GSV2_Panel::applyPower()
 {
     bool on = showing();
-    for (uint8_t n = 0; n < _oledCount; n++) {
-        if (!present(n))
-            continue;
-        select(n);
-        _oled[n]->setOn(on);
-    }
+    setAllOn(on);
     if (on)
         redrawMask(0xFF);
 }
