@@ -1,6 +1,6 @@
 # Architecture
 
-Working draft, started 2026-10-17. Nothing here is built or tested yet.
+Started 2026-10-17. All three units are built and working (2026-12-29).
 The sections below are dated: a later section overrides an earlier one where
 they differ, and the summary at the top is kept current.
 
@@ -10,8 +10,7 @@ they differ, and the summary at the top is kept current.
 * MobiFlight custom firmware, a custom device per section like `SF_FCU`.
 * OLEDs: bare 1.3" SH1106 glasses, 128 × 64, I2C at 0x3C, **white** (the
   orange acrylic in front gives the colour). The FCU has six on two carrier
-  boards. The EFIS QNH display is still a 4-pin module header in the
-  schematic.
+  boards, each EFIS has one on its own carrier.
 * **Three separate units** (EFIS L, FCU, EFIS R), each with its own case.
   They butt together flush, joined by plates and locating pins, and the
   EFIS hang off the FCU on SATA cables. EFIS L and R are mirror images, in
@@ -792,6 +791,11 @@ it. Each strip of three glasses therefore sits on its own **carrier**:
     and VCC by 26–28.
   * Below the pads the FPC lies folded, so there are no parts there, only
     the GND pour, which joins the GND pins at the lower end of their pads.
+  * **The fold is tight.** With the FPC taut its contacts cover the pads exactly, so
+    it bends sharply round the board edge. On EFIS L two reused glasses, already
+    desoldered and resoldered, ended with cracked FPC tracks: the diode test from J1 read
+    0.5-0.8 V flat and OL folded, with the joints good (2026-12-23). New glasses work.
+    A next revision should put J3 about 1 mm nearer the bottom edge.
   * Silkscreen: one line above each part, its reference and the value in
     short form (C12 4u7). `silk_values.py` is not run on the carriers: with
     rows 4.5 mm apart it put some values next to the neighbouring part.
@@ -1920,4 +1924,13 @@ page before any solid was drawn.
   plugs and the EFIS R as printed): no overlap; contact only where the case rests on the heads.
   SATA cables 2.0 above the heads, unit screws to frame 1.0, head to front panels 2.0. Assembly
   path 0 overlap. A screwdriver up to Ø5 clears the cheeks by 0.2.
+* **Shoes (2026-12-17), drawn, not printed yet:** on the printed stand a pull on a knob lifts the
+  rear, and a push or pull on BARO (115 mm outboard of the foot) turns the unit. Two mirrored
+  shoes, `Shoe_L` and `Shoe_R` (260 x 26.6 x 19, sole 10 thick), are glued under the whole feet:
+  the case floor goes to **130 mm** above the desk plus the rubber feet, and the front support to
+  70 mm in front of the panel. Walls 4 high, 0.3 clear of the foot each side; the inner wall starts
+  in front of the low beam (2.5 clear). No overlap with the stand, its screws or the units.
+  Calculated with estimated weights: the pull that lifts the rear goes from about 7.3 to 11.4 N with
+  FCU + EFIS R, from 9.0 to 13.9 N with all three. The turning is the feet sliding: rubber feet
+  and weight low at the back help most, wider feet only about 15 %.
 * **Print files:** `tools/freecad/desk_stand_stl.py`, each part in its print position.

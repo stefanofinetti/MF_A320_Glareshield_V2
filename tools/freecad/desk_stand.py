@@ -9,6 +9,8 @@ place of the two bottom Joint_Plates; the two back plates stay. Approved by the 
     side of the joint, not 15: the printed EFIS R has its seat filled past 12.2.
   * Frame (L and R, mirrored): leg and foot in one, printed flat.
   * Beam_High, Beam_Low: between the frames, ends in 2.5 deep pockets.
+  * Shoe (L and R, mirrored, 2026-12-17): glued under the whole foot. It lifts the unit 10 mm more
+    and brings the front support 40 mm further out, against tipping when a knob is pulled.
 All screws M3 x 16 cylinder head, inserts M3 OD 4.6 x 5.7 in holes Ø4.2, as the panel's.
 
 Run from the repository root, FreeCAD closed:
@@ -59,6 +61,10 @@ _y = -112.0
 BEAMS = {"Beam_High": ((leg_mid(_y), _y), 40.0, math.atan2(93.5, 115.0), 12.0),
          "Beam_Low": ((-165.0, DESK + 8.5), 30.0, 0.0, 8.0)}
 BEAM_INSERT_DEPTH, BEAM_GRIP = 9.5, 10.0         # the M3 x 16 goes 6 into the beam
+
+# shoes: walls each side of the foot; the inner one starts in front of the low beam
+SHOE_T, SHOE_FRONT, SHOE_FIT, SHOE_WALL, SHOE_WALL_H = 10.0, 70.0, 0.3, 3.0, 4.0
+FOOT_FRONT, FOOT_REAR, SHOE_INNER_REAR = 30.0, -190.0, -147.0
 
 
 def normal(sk):
@@ -235,6 +241,21 @@ for nm, (c, w, ang, off) in BEAMS.items():
             z, y = along(c, a, ang)
             circle(sk, (s * BEAM_END, y, z), INSERT_D)
         extrude(b, "Pocket", sk, BEAM_INSERT_DEPTH, V(-s, 0, 0))
+
+# ---- shoes
+for side, s in (("L", -1), ("R", 1)):
+    b = new_body("Shoe_" + side)
+    xo = s * (JOINT + FRAME_T / 2 + SHOE_FIT + SHOE_WALL)               # outer face
+    xi = s * (JOINT - FRAME_T / 2 - SHOE_FIT - SHOE_WALL)               # inner face
+    inw, z0 = V(-s, 0, 0), FOOT_FRONT + SHOE_FIT
+    sk = at(b, "Profile", "YZ_Plane", xo)
+    poly(sk, [(xo, y, z) for z, y in ((FOOT_REAR, DESK - SHOE_T), (SHOE_FRONT, DESK - SHOE_T), (SHOE_FRONT, DESK + 1.0),
+                                      (z0, DESK + 9.0), (z0, DESK), (FOOT_REAR, DESK))])
+    extrude(b, "Pad", sk, abs(xo - xi), inw)
+    for nm, x, zr, way in (("OuterWall", xo, FOOT_REAR, inw), ("InnerWall", xi, SHOE_INNER_REAR, V(s, 0, 0))):
+        sk = at(b, nm, "YZ_Plane", x)
+        poly(sk, [(x, y, z) for z, y in ((zr, DESK - 1.0), (z0 + 1.0, DESK - 1.0), (z0 + 1.0, DESK + SHOE_WALL_H), (zr, DESK + SHOE_WALL_H))])
+        extrude(b, "Pad", sk, SHOE_WALL, way)
 
 doc.recompute()
 bad = 0

@@ -5,8 +5,10 @@ unit: the FCU in the centre and the two EFIS panels either side, driven by
 [MobiFlight](https://www.mobiflight.com/). It is a redesign from scratch,
 not a revision.
 
-**Work in progress.** Nothing here has been built yet. The design is in
-[docs/architecture.md](docs/architecture.md).
+**Status, 2026-12-29:** all three units (FCU, EFIS L, EFIS R) are built and
+working. The design is in [docs/architecture.md](docs/architecture.md), the build
+steps in [docs/assembly.md](docs/assembly.md), the MobiFlight side in
+[docs/mobiflight_config.md](docs/mobiflight_config.md).
 
 ## What changes from V1
 
@@ -28,16 +30,18 @@ not a revision.
 | Folder | Content |
 |---|---|
 | `Hub_Power/` | KiCad: USB hub, power input and distribution |
+| `EFIS_Back_L/`, `EFIS_Back_R/` | KiCad: back boards of the two EFIS units (SATA link, own USB-B and 12 V) |
 | `EFIS_Left/` | KiCad: left EFIS section board |
 | `EFIS_Right/` | KiCad: right EFIS, mirror image of the left |
 | `FCU/` | KiCad: FCU section board |
 | `PushPull_Encoder/` | KiCad: encoder board of the push/pull stack |
 | `PushPull_Buttons/` | KiCad: push-button board of the push/pull stack |
+| `OLED_Carrier/`, `OLED_Carrier_1/` | KiCad: carriers of the bare OLED glasses, three for each FCU strip, one for an EFIS |
 | `Firmware/` | MobiFlight custom firmware for the section boards (`SF_GSV2`), see its [README](Firmware/README.md) |
 | `Libraries/` | Shared KiCad parts (GSV2) and 3D models |
 | `tools/schgen/` | Generator of the first-draft schematics |
 | `3D Files/` | FreeCAD sources |
-| `STL Files/` | STL / 3MF for printing |
+| `STL Files/` | some STL / 3MF exports. The set is not complete and may be older than the design: export from `3D Files/` before printing |
 | `docs/` | design notes |
 
 ## License

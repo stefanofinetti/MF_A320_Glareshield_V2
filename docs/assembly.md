@@ -161,7 +161,14 @@ straight on its front. The section board is at −13.
   section board.
 - [ ] For each of the three glasses, fold the FPC round the bottom edge of
   the carrier and solder it to its pads on the back: contact 1 on the
-  pad marked **1**, contact 30 on the pad marked **30**.
+  pad marked **1**, contact 30 on the pad marked **30**. For a softer bend, solder
+  the contacts about 1 mm nearer the bottom edge than the pads, over a strip of
+  Kapton just below the pads (there is ground under the solder mask there).
+  Fold each glass **once**, without creasing the FPC: do not reuse a glass whose
+  FPC has been folded and resoldered, its tracks crack at the bend.
+- [ ] Check each glass before fitting the carrier, no power, diode test on the EFIS
+  carrier J1, flat and again folded: red on 2, black on 3, 4 and 5, then red on 3,
+  black on 6. All read 0.5-0.8 V; OL is an open track or joint, 0 a short.
 - [ ] **Do not trim the long header pins.** A standard 2.54 header has 5.5 mm
   of pin over its 2.5 mm body: with the 5.9 mm spacer and the 1.6 mm carrier
   the pin comes **0.5 mm out of the carrier front**, so the solder wets the

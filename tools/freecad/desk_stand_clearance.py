@@ -8,7 +8,7 @@ their joined positions, the cases from their files, the two back joint plates, t
 in their channels, the plugs in the back openings (opening + 2 mm, 40 mm behind the wall), and
 the stand with its 20 screws. Solids whose bounding boxes are more than NEAR apart are not
 measured: their box gap is a lower bound. Then the assembly path: heads up onto the units,
-frames and beams up into the heads, the screwdriver under each unit screw.
+frames and beams up into the heads, the shoes up onto the feet, the screwdriver under each unit screw.
 """
 import math, os, re, sys
 import FreeCAD as App
@@ -81,7 +81,7 @@ for side, dx in (("L", -206.5), ("R", 206.5)):
     unit["EFIS_%s back plug USB-B" % side] = box(dx + u["usb_b"] - 8.5, dx + u["usb_b"] + 8.5, -31.5, -15.6, -109, -69)
 
 stand = {}
-d = App.openDocument(D + "Desk_Stand.FCStd")
+d = App.openDocument(os.path.join(os.environ.get("DESK_STAND_DIR", D), "Desk_Stand.FCStd"))
 for o in d.Objects:
     if o.TypeId == "PartDesign::Body":
         stand[o.Label] = o.Shape.copy()
@@ -196,6 +196,12 @@ for k in (30, 20, 10, 5, 0):
             if bgap(m_.BoundBox, s.BoundBox) < 0.01:
                 tot += m_.common(s).Volume
     w("  frames and beams %4.1f below: %.3f" % (k, tot))
+for k in (10, 5, 3, 1, 0):
+    tot = 0.0
+    for n_ in ("Shoe_L", "Shoe_R"):
+        m_ = moved(stand[n_], 0, -k, 0)
+        tot += sum(m_.common(x).Volume for p_, x in list(stand.items()) + list(scr.items()) if p_[:4] != "Shoe")
+    w("  shoes %4.1f below: %.3f" % (k, tot))
 for s in (-1, 1):
     for q in (-1, 1):
         c = Part.makeCylinder(2.5, 100, V(s * 130 + q * 7.5, -56.6, -31), V(0, -1, 0))

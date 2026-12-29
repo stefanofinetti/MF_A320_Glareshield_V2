@@ -3,7 +3,7 @@
 MobiFlight custom firmware for the section boards of the second-generation
 glareshield: one Waveshare RP2040-Zero each on EFIS L, FCU and EFIS R.
 
-**Status, 2026-10-17: builds for both boards. Not yet run on hardware.**
+**Status, 2026-12-29: running on all three boards (FCU, EFIS L, EFIS R).**
 
 The custom devices drive only the OLEDs. Everything else on the boards is
 stock MobiFlight, configured in the Connector: the 74HC165 inputs, the
