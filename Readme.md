@@ -41,7 +41,7 @@ steps in [docs/assembly.md](docs/assembly.md), the MobiFlight side in
 | `Libraries/` | Shared KiCad parts (GSV2) and 3D models |
 | `tools/schgen/` | Generator of the first-draft schematics |
 | `3D Files/` | FreeCAD sources |
-| `STL Files/` | some STL / 3MF exports. The set is not complete and may be older than the design: export from `3D Files/` before printing |
+| `STL Files/` | STL files of every printed part, with the number of copies in its [README](STL%20Files/README.md) |
 | `docs/` | design notes |
 
 ## License
